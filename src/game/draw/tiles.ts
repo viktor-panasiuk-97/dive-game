@@ -1,4 +1,10 @@
-import type { SkCanvas, SkImage, SkPaint } from '@shopify/react-native-skia';
+import {
+  type SkCanvas,
+  type SkImage,
+  type SkPaint,
+  Skia,
+  TileMode,
+} from '@shopify/react-native-skia';
 
 import type { WorldDrawer, WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 import type { WorldSheet } from '@engine/graphics/types';
@@ -15,6 +21,10 @@ const BLOCK_SIZE = CELL_SIZE * 8; // world px
 const WATER_OPACITY = 0.7;
 const TILE_OVERLAP = 1; // world px
 const TILE_DRAW_SIZE = CELL_SIZE + TILE_OVERLAP; // world px
+const DEPTH_HEIGHT = CELL_SIZE * 40; // world px
+const DEPTH_COLORS = ['rgba(3, 18, 60, 0)', 'rgba(3, 18, 60, 0.8)'].map((color) =>
+  Skia.Color(color),
+);
 
 const createTileSheet = (source: WorldSheet['source']): WorldSheet => ({
   source,
@@ -50,6 +60,26 @@ export function createTileDrawer({
 }: WorldDrawerResources): WorldDrawer<GameEntities> {
   const waterPaint = paint.copy();
   waterPaint.setAlphaf(WATER_OPACITY);
+  const depthPaint = Skia.Paint();
+  depthPaint.setAntiAlias(false);
+  let depthMap: readonly string[] | null = null;
+
+  const setDepthShader = (map: readonly string[]) => {
+    if (map === depthMap) return;
+
+    const surfaceRow = map.findIndex((row) => row.includes(LEVEL_CHARS.water));
+    const top = (surfaceRow + 1 - map.length) * CELL_SIZE;
+    const shader = Skia.Shader.MakeLinearGradient(
+      { x: 0, y: top },
+      { x: 0, y: top + DEPTH_HEIGHT },
+      DEPTH_COLORS,
+      null,
+      TileMode.Clamp,
+    );
+    depthPaint.setShader(shader);
+    shader.dispose();
+    depthMap = map;
+  };
 
   const drawTile = (
     canvas: SkCanvas,
@@ -76,6 +106,8 @@ export function createTileDrawer({
       const firstRow = Math.max(0, map.length - block.top / CELL_SIZE);
       const lastRow = Math.min(map.length, map.length - block.bottom / CELL_SIZE);
 
+      setDepthShader(map);
+
       for (let row = firstRow; row < lastRow; row++) {
         for (let column = firstColumn; column < lastColumn; column++) {
           const sheet = getTileSheet(map, row, column);
@@ -88,6 +120,22 @@ export function createTileDrawer({
               column * CELL_SIZE,
               (row - map.length) * CELL_SIZE,
               sheet === TILE_SHEETS.ground ? paint : waterPaint,
+            );
+          }
+        }
+      }
+
+      for (let row = firstRow; row < lastRow; row++) {
+        for (let column = firstColumn; column < lastColumn; column++) {
+          if (getTileSheet(map, row, column) === TILE_SHEETS.water) {
+            canvas.drawRect(
+              {
+                x: column * CELL_SIZE,
+                y: (row - map.length) * CELL_SIZE,
+                width: CELL_SIZE,
+                height: CELL_SIZE,
+              },
+              depthPaint,
             );
           }
         }
@@ -115,6 +163,7 @@ export function createTileDrawer({
     dispose: () => {
       layer.dispose();
       waterPaint.dispose();
+      depthPaint.dispose();
     },
   };
 }
