@@ -9,3 +9,4 @@ export { GasolineBar } from './GasolineBar';
 export { GameOverModal } from './GameOverModal';
 export { AirBar } from './AirBar';
 export { VolumeControl } from './VolumeControl';
+export { BarIcon } from './BarIcon';

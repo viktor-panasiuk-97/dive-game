@@ -1,10 +1,13 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
 
-import { clamp } from '@engine/math/clamp';
+import { BarIcon } from '@/components/BarIcon';
 
 const BAR_WIDTH = 140; // dp
 const BAR_HEIGHT = 14; // dp
+const BAR_BORDER = 2; // dp
+const ICON_OVERLAP = 8; // dp
+const FILL_SPAN = BAR_WIDTH - BAR_BORDER * 2 - ICON_OVERLAP; // dp
 const LOW_PROGRESS = 0.15;
 
 const BLINK: CSSAnimationProperties = {
@@ -29,26 +32,31 @@ type ProgressBarProps = {
 export function ProgressBar({ variant, progress, blinksWhenLow }: ProgressBarProps) {
   const isBlinking = blinksWhenLow && progress <= LOW_PROGRESS;
 
+  const fillWidth = progress > 0 ? ICON_OVERLAP + Math.min(progress, 1) * FILL_SPAN : 0;
+
   return (
-    <Animated.View style={[styles.track, isBlinking && BLINK]}>
-      <View
-        style={[
-          styles.fill,
-          { backgroundColor: FILL_COLORS[variant], width: `${clamp(progress, 0, 1) * 100}%` },
-        ]}
-      >
-        <View style={styles.gloss} />
-      </View>
-    </Animated.View>
+    <View style={styles.row}>
+      <BarIcon variant={variant} />
+      <Animated.View style={[styles.track, isBlinking && BLINK]}>
+        <View style={[styles.fill, { backgroundColor: FILL_COLORS[variant], width: fillWidth }]}>
+          <View style={styles.gloss} />
+        </View>
+      </Animated.View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   track: {
     width: BAR_WIDTH,
     height: BAR_HEIGHT,
     borderRadius: BAR_HEIGHT / 2,
-    borderWidth: 2, // dp
+    borderWidth: BAR_BORDER,
+    marginLeft: -ICON_OVERLAP,
     borderColor: '#ffffff',
     backgroundColor: 'rgba(0, 0, 0, 0.45)',
     overflow: 'hidden',
