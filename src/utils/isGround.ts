@@ -5,6 +5,7 @@ const GROUND_CHARS: ReadonlySet<string> = new Set([
   LEVEL_CHARS.coal,
   LEVEL_CHARS.silver,
   LEVEL_CHARS.gold,
+  LEVEL_CHARS.groundMine,
 ]);
 
 /** Whether the map char is ground, with or without a resource hidden inside. */

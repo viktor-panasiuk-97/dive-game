@@ -12,6 +12,10 @@ export const LEVEL_CHARS = {
   silver: 'S',
   /** Ground with gold hidden inside. */
   gold: 'G',
+  /** Water with a mine floating in it. */
+  mine: 'M',
+  /** Ground with a mine hidden inside. */
+  groundMine: 'm',
   /** Water with a plant on the ground below; its type and size come from the cell. */
   plant: '*',
 } as const;

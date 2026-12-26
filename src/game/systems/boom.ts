@@ -5,7 +5,7 @@ import type { GameEntities } from '@/game/entities';
 
 export const BOOM_DURATION = 450; // ms
 
-/** Plays the resource explosions and drops the finished ones. */
+/** Plays the explosions and drops the finished ones. */
 export const BoomHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const { booms } = entities;
   const delta = clampFrameDelta(time.delta);

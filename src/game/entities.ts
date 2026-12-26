@@ -17,8 +17,8 @@ export type GameEntities = LoopEntities & {
   map: string[];
   /** Bottom left corners (world px) of changed cells that aren't redrawn yet. */
   dugCells: { x: number; y: number }[];
-  /** Explosions of the dug out resources that are still playing, with their time so far (ms). */
-  booms: { column: number; level: number; resource: Resource; elapsed: number }[];
+  /** Explosions of the dug out resources and the mines that are still playing, with their time so far (ms). */
+  booms: { column: number; level: number; kind: Resource | 'mine'; elapsed: number }[];
   /** Sounds the systems asked for that aren't played yet. */
   sounds: DigSound[];
   submarine: {
