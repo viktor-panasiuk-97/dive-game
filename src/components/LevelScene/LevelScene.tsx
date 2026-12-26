@@ -9,6 +9,7 @@ import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
 import { SYSTEMS } from '@/game/systems';
 import { useLevelLoop } from '@/hooks/useLevelLoop';
+import { useLevelSounds } from '@/hooks/useLevelSounds';
 
 const SLOTS: SystemSlots<GameEntities> = new Map();
 const QUALITY = { scale: 1, lowCopies: false };
@@ -23,6 +24,7 @@ type LevelSceneProps = {
 
 export function LevelScene({ children }: LevelSceneProps) {
   const { loop, setDirection } = useLevelLoop();
+  useLevelSounds(loop);
 
   return (
     <EngineGameScene
