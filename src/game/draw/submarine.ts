@@ -7,6 +7,7 @@ import type { SpriteSource } from '@engine/ui/Sprite';
 
 import { type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getSteering } from '@/utils/getSteering';
 
 const FRAME_SIZE = 200; // sheet px
@@ -30,6 +31,10 @@ const createPartSheet = (source: SpriteSource, columns: number): WorldSheet => (
 
 const SHAKE_ANGLE = 0.5; // degrees
 const SHAKE_PERIOD = 250; // ms
+const BOB_HEIGHT = 5; // world px
+const BOB_PERIOD = 2000; // ms
+/** How fast the bobbing starts and stops, so the submarine doesn't jump. */
+const BOB_INERTIA = 200; // ms
 
 /** The parts share one frame box, so they're drawn over each other in this order. */
 const PARTS = [
@@ -58,13 +63,22 @@ export const SUBMARINE_SHEETS = PARTS.map(({ sheet }) => sheet);
 
 /** Draws the submarine in world coordinates. */
 export function createSubmarineDrawer({ images, paint }: WorldDrawerResources) {
+  let bobStrength = 0;
+  let bobTime = 0;
+
   return (canvas: SkCanvas, now: number, entities: GameEntities) => {
     const { submarine, gasoline } = entities;
     const direction = getSteering(entities);
     const isMoving = direction.x !== 0 || direction.y !== 0;
+    const isIdle = !isMoving && !submarine.drilling && !submarine.drillTarget;
+
+    bobStrength += (Number(isIdle) - bobStrength) * getEaseFactor(now - bobTime, BOB_INERTIA);
+    bobTime = now;
+
+    const bob = Math.sin((now / BOB_PERIOD) * Math.PI * 2) * BOB_HEIGHT * bobStrength;
     const target = {
       x: submarine.x + submarine.sink.x,
-      y: -(submarine.y + submarine.sink.y + SUBMARINE_SIZE),
+      y: -(submarine.y + submarine.sink.y + SUBMARINE_SIZE) + bob,
       width: SUBMARINE_SIZE,
       height: SUBMARINE_SIZE,
     };
