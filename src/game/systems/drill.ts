@@ -38,13 +38,24 @@ function mutateCenter({ submarine }: GameEntities) {
   submarine.alignTo = { axis, position: (cell + 0.5) * CELL_SIZE - SUBMARINE_SIZE / 2 };
 }
 
-/** Turns the drilled cell into water and moves the submarine to where the drill got, if it fits. */
-function mutateBreak({ map, submarine, dugCells }: GameEntities) {
-  const { column, level } = submarine.drillTarget!;
+function mutateSetWater({ map, dugCells }: GameEntities, column: number, level: number) {
   const row = map.length - 1 - level;
 
   map[row] = map[row].slice(0, column) + LEVEL_CHARS.water + map[row].slice(column + 1);
   dugCells.push({ x: column * CELL_SIZE, y: level * CELL_SIZE });
+}
+
+/** Turns the drilled cell into water, along with the plant on it, and moves the submarine to where the drill got, if it fits. */
+function mutateBreak(entities: GameEntities) {
+  const { map, submarine } = entities;
+  const { column, level } = submarine.drillTarget!;
+
+  mutateSetWater(entities, column, level);
+
+  if (map[map.length - 2 - level]?.[column] === LEVEL_CHARS.plant) {
+    mutateSetWater(entities, column, level + 1);
+  }
+
   submarine.drillTarget = null;
 
   const box = getSubmarineBox(submarine.pitch);
