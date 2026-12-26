@@ -2,19 +2,30 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
+import { Button } from '@/components/Button';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { useProfileStore } from '@/store';
 
 type ShopCardProps = {
   name: string;
   price: number; // credits
   sprite: keyof typeof SPRITE_SOURCES;
   stats: string[];
+  owned: boolean;
+  onBuy: () => void;
   /** Drawn centered over the image. */
   overlay?: ReactNode;
 };
 
-export function ShopCard({ name, price, sprite, stats, overlay }: ShopCardProps) {
+export function ShopCard({ name, price, sprite, stats, owned, onBuy, overlay }: ShopCardProps) {
   const { t } = useTranslation();
+  const affordable = useProfileStore((state) => state.credits >= price);
+  const spendCredits = useProfileStore((state) => state.spendCredits);
+
+  const buy = () => {
+    spendCredits(price);
+    onBuy();
+  };
 
   return (
     <View style={styles.root}>
@@ -29,13 +40,20 @@ export function ShopCard({ name, price, sprite, stats, overlay }: ShopCardProps)
           {stat}
         </Text>
       ))}
+      <View style={styles.action}>
+        {owned ? (
+          <Text style={styles.owned}>{t('shop.own')}</Text>
+        ) : (
+          <Button title={t('shop.buy')} onPress={buy} disabled={!affordable} />
+        )}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
-    width: 200, // dp
+    width: 224, // dp
     padding: 12, // dp
     borderRadius: 12, // dp
     alignItems: 'center',
@@ -60,6 +78,17 @@ const styles = StyleSheet.create({
   },
   stat: {
     fontSize: 13,
+    textAlign: 'center',
+  },
+  action: {
+    marginTop: 8, // dp
+    minHeight: 48, // dp
+    alignSelf: 'stretch',
+    justifyContent: 'center',
+  },
+  owned: {
+    fontSize: 18,
+    fontWeight: 'bold',
     textAlign: 'center',
   },
 });

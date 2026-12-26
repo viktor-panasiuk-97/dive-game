@@ -55,6 +55,8 @@
     "high": "High (100%)"
   },
   "shop": {
+    "buy": "Buy",
+    "own": "Own",
     "tabs": {
       "boats": "Boats",
       "submarines": "Submarines"

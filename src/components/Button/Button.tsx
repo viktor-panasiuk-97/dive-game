@@ -5,16 +5,18 @@ import { useClickSound } from '@/hooks/useClickSound';
 type ButtonProps = {
   title: string;
   onPress: () => void;
+  disabled?: boolean;
 };
 
-export function Button({ title, onPress }: ButtonProps) {
+export function Button({ title, onPress, disabled = false }: ButtonProps) {
   const withClickSound = useClickSound();
 
   return (
     <Pressable
       accessibilityRole="button"
+      disabled={disabled}
       onPress={withClickSound(onPress)}
-      style={({ pressed }) => [styles.root, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.root, pressed && styles.pressed, disabled && styles.disabled]}
     >
       <Text style={styles.title}>{title}</Text>
     </Pressable>
@@ -32,6 +34,9 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
+  },
+  disabled: {
+    opacity: 0.4,
   },
   title: {
     fontSize: 18,

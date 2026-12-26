@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ShopCard } from '@/components/ShopCard';
 import { SUBMARINES, type Submarine } from '@/constants/submarines';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { useInventoryStore } from '@/store';
 
 const FRAME_SIZE = 200; // sheet px
 const FRAMES = 6;
@@ -16,6 +17,8 @@ type SubmarineCardProps = {
 export function SubmarineCard({ submarine }: SubmarineCardProps) {
   const { t } = useTranslation();
   const config = SUBMARINES[submarine];
+  const owned = useInventoryStore((state) => state.submarines.includes(submarine));
+  const addSubmarine = useInventoryStore((state) => state.addSubmarine);
   const stats = [
     t('shop.stats.gasoline', { value: config.gasolineCapacity }),
     t('shop.stats.air', { value: config.airCapacity }),
@@ -35,6 +38,8 @@ export function SubmarineCard({ submarine }: SubmarineCardProps) {
       price={config.price}
       sprite={config.sprite}
       stats={stats}
+      owned={owned}
+      onBuy={() => addSubmarine(submarine)}
       overlay={<Sprite sheet={drillSheet} scale={DRILL_SCALE} />}
     />
   );
