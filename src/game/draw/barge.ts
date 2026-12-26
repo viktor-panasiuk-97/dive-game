@@ -7,13 +7,15 @@ import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 
-const SCALE = 2.4; // world px per sheet px
+const SCALE = 1.68; // world px per sheet px
 const WIDTH = 240; // sheet px
 const HEIGHT = 200; // sheet px
 const DRAFT_LINE = 175; // sheet px from the top, the hull below it is below the waterline
 const WATERLINE_OFFSET = CELL_SIZE * 0.2; // world px below the top of the surface cell
 const HULL_LENGTH = 232; // sheet px
 const FUNNEL_TOP = 110; // sheet px from the top, nothing is drawn above it
+const BOB_HEIGHT = 4; // world px
+const BOB_PERIOD = 3000; // ms
 
 export const BARGE_SHEET: WorldSheet = {
   ...SPRITE_SOURCES.objectsOreBarge,
@@ -42,17 +44,20 @@ export const getBargeRect = (map: readonly string[]) => ({
 /** World y of the highest drawn point of the barge. */
 export const getBargeTop = (map: readonly string[]) => getBargeRect(map).y + FUNNEL_TOP * SCALE;
 
-/** Draws the barge floating in the middle of the level. */
+/** Draws the barge bobbing on the waves in the middle of the level. */
 export function createBargeDrawer({ images, paint }: WorldDrawerResources) {
-  return (canvas: SkCanvas, { map }: GameEntities) => {
+  return (canvas: SkCanvas, now: number, { map }: GameEntities) => {
     const sprite = images.get(BARGE_SHEET.source);
 
     if (!sprite) return;
 
+    const rect = getBargeRect(map);
+    rect.y += Math.sin((now / BOB_PERIOD) * Math.PI * 2) * BOB_HEIGHT;
+
     canvas.drawImageRect(
       sprite.image,
       { x: 0, y: 0, width: sprite.image.width(), height: sprite.image.height() },
-      getBargeRect(map),
+      rect,
       paint,
     );
   };

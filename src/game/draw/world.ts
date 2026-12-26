@@ -52,7 +52,7 @@ export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<
       drawInWorld(() => drawFish(canvas, now, view, entities));
       drawInWorld(() => drawMines(canvas, now, view, entities));
       drawInWorld(() => drawHeaps(canvas, entities));
-      drawInWorld(() => drawBarge(canvas, entities));
+      drawInWorld(() => drawBarge(canvas, now, entities));
       drawInWorld(() => drawUnloadArea(canvas, now, entities));
       drawInWorld(() => drawSubmarine(canvas, now, entities));
       drawInWorld(() => drawExplosions(canvas, entities));
