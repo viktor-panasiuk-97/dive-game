@@ -8,6 +8,8 @@ export const SUBMARINE_SIZE = 190; // world px
 export const GASOLINE_CAPACITY = 1000; // L
 export const AIR_CAPACITY = 1000; // kg
 
+export type DigSound = 'groundBreak' | 'pickup';
+
 export type GameEntities = LoopEntities & {
   /** Offset (world px) the camera was shaken by on the last frame. */
   cameraShake: { x: number; y: number };
@@ -17,6 +19,8 @@ export type GameEntities = LoopEntities & {
   dugCells: { x: number; y: number }[];
   /** Explosions of the dug out resources that are still playing, with their time so far (ms). */
   booms: { column: number; level: number; resource: Resource; elapsed: number }[];
+  /** Sounds the systems asked for that aren't played yet. */
+  sounds: DigSound[];
   submarine: {
     /** Bottom left corner of the box in world px. */
     x: number;
@@ -61,6 +65,7 @@ export function createGameEntities(map: readonly string[]): GameEntities {
     map: [...map],
     dugCells: [],
     booms: [],
+    sounds: [],
     submarine: {
       x: (map[0].length * CELL_SIZE - SUBMARINE_SIZE) / 2,
       y: (map.length - 8) * CELL_SIZE,

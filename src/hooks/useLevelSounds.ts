@@ -6,6 +6,7 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 import type { GameEntities } from '@/game/entities';
 import { isGameOver } from '@/utils/isGameOver';
 
+import { useDigSounds } from './useDigSounds';
 import { useFadedSound } from './useFadedSound';
 
 const SWIM_FADE = 0.4; // s
@@ -34,6 +35,7 @@ export function useLevelSounds(loop: GameLoop<GameEntities>) {
     drone.current?.play();
   }, [drone]);
 
+  useDigSounds(loop);
   useFadedSound(loop, swim, isSwimming, SWIM_FADE, getSwimTune);
   useFadedSound(loop, drill, isDrilling, DRILL_FADE);
 }

@@ -54,7 +54,12 @@ function mutateBreak(entities: GameEntities) {
 
   const resource = getResource(map[map.length - 1 - level][column]);
 
-  if (resource) entities.booms.push({ column, level, resource, elapsed: 0 });
+  entities.sounds.push('groundBreak');
+
+  if (resource) {
+    entities.booms.push({ column, level, resource, elapsed: 0 });
+    entities.sounds.push('pickup');
+  }
 
   mutateSetWater(entities, column, level);
 

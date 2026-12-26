@@ -4,6 +4,8 @@ import deepDrone from '@assets/sounds/background/deep_4_loop.mp3';
 import drillDirt from '@assets/sounds/effects/drill_dirt_2.mp3';
 import drillIdle from '@assets/sounds/effects/drill_idle.mp3';
 import drillRock from '@assets/sounds/effects/drill_rock_1.mp3';
+import groundBreak from '@assets/sounds/effects/snowman_die.mp3';
+import pickup from '@assets/sounds/effects/pickup_gem.mp3';
 import submarineSwim from '@assets/sounds/effects/sub_engine_propfan_1.wav';
 
 const SOUNDS = {
@@ -11,6 +13,8 @@ const SOUNDS = {
   drillDirt: { source: drillDirt, level: 0.5 },
   drillIdle: { source: drillIdle, level: 0.085 },
   drillRock: { source: drillRock, level: 0.5 },
+  groundBreak: { source: groundBreak, level: 0.8 },
+  pickup: { source: pickup, level: 0.3 },
   submarineSwim: { source: submarineSwim, level: 0.39 },
 } satisfies SoundTable;
 
