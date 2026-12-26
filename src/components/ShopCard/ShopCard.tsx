@@ -44,7 +44,7 @@ export function ShopCard({ name, price, sprite, stats, owned, onBuy, overlay }: 
         {owned ? (
           <Text style={styles.owned}>{t('shop.own')}</Text>
         ) : (
-          <Button title={t('shop.buy')} onPress={buy} disabled={!affordable} />
+          <Button title={t('shop.buy')} onPress={buy} disabled={!affordable} variant="filled" />
         )}
       </View>
     </View>

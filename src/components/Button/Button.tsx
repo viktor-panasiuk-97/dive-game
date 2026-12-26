@@ -6,9 +6,11 @@ type ButtonProps = {
   title: string;
   onPress: () => void;
   disabled?: boolean;
+  /** `filled` is for light backgrounds. */
+  variant?: 'outline' | 'filled';
 };
 
-export function Button({ title, onPress, disabled = false }: ButtonProps) {
+export function Button({ title, onPress, disabled = false, variant = 'outline' }: ButtonProps) {
   const withClickSound = useClickSound();
 
   return (
@@ -16,7 +18,12 @@ export function Button({ title, onPress, disabled = false }: ButtonProps) {
       accessibilityRole="button"
       disabled={disabled}
       onPress={withClickSound(onPress)}
-      style={({ pressed }) => [styles.root, pressed && styles.pressed, disabled && styles.disabled]}
+      style={({ pressed }) => [
+        styles.root,
+        styles[variant],
+        pressed && styles.pressed,
+        disabled && styles.disabled,
+      ]}
     >
       <Text style={styles.title}>{title}</Text>
     </Pressable>
@@ -25,14 +32,24 @@ export function Button({ title, onPress, disabled = false }: ButtonProps) {
 
 const styles = StyleSheet.create({
   root: {
-    minWidth: 200, // dp
     paddingVertical: 12, // dp
     paddingHorizontal: 24, // dp
-    borderRadius: 8, // dp
     alignItems: 'center',
+    boxShadow: '0px 6px 10px rgba(0, 0, 0, 0.5)',
+  },
+  outline: {
+    minWidth: 280, // dp
+    borderWidth: 1, // dp
+    borderColor: '#ffffff',
+    backgroundColor: 'rgba(11, 46, 79, 0.7)',
+  },
+  filled: {
+    minWidth: 200, // dp
     backgroundColor: '#1e6091',
   },
   pressed: {
+    transform: [{ translateY: 2 }], // dp
+    boxShadow: '0px 2px 4px rgba(0, 0, 0, 0.5)',
     opacity: 0.7,
   },
   disabled: {

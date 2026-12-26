@@ -15,6 +15,6 @@ const styles = StyleSheet.create({
     gap: 8, // dp
     paddingVertical: 16, // dp
     width: 400, // dp
-    backgroundColor: 'rgba(11, 46, 79, 0.7)',
+    backgroundColor: 'rgba(36, 112, 163, 0.4)',
   },
 });
