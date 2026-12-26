@@ -8,6 +8,7 @@ import { isGameOver } from '@/utils/isGameOver';
 
 import { useDigSounds } from './useDigSounds';
 import { useFadedSound } from './useFadedSound';
+import { useLowSupplyAlarm } from './useLowSupplyAlarm';
 
 const SWIM_FADE = 0.4; // s
 const DRILL_FADE = 0.25; // s
@@ -24,7 +25,7 @@ const getSwimTune = ({ submarine }: GameEntities) => (submarine.boosting ? BOOST
 /**
  * Loops the background drone, the engine sound while the submarine is steered, and the drill
  * sound while it drills, the last two faded in and out. Boosting speeds the engine up and makes it
- * louder.
+ * louder. The klaxon sounds while gasoline or air is low.
  */
 export function useLevelSounds(loop: GameLoop<GameEntities>) {
   const drone = useSoundPlayer('deepDrone', { loop: true });
@@ -36,6 +37,7 @@ export function useLevelSounds(loop: GameLoop<GameEntities>) {
   }, [drone]);
 
   useDigSounds(loop);
+  useLowSupplyAlarm(loop);
   useFadedSound(loop, swim, isSwimming, SWIM_FADE, getSwimTune);
   useFadedSound(loop, drill, isDrilling, DRILL_FADE);
 }
