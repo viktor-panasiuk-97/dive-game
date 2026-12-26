@@ -20,7 +20,7 @@ const isDrilling = ({ submarine }: GameEntities) => submarine.drilling;
 export function useLevelSounds(loop: GameLoop<GameEntities>) {
   const drone = useSoundPlayer('deepDrone', { loop: true });
   const swim = useSoundPlayer('submarineSwim', { loop: true });
-  const drill = useSoundPlayer('submarineDrill', { loop: true });
+  const drill = useSoundPlayer('drillIdle', { loop: true });
 
   useEffect(() => {
     drone.current?.play();
