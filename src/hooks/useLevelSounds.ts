@@ -6,6 +6,7 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 import type { GameEntities } from '@/game/entities';
 import { isGameOver } from '@/utils/isGameOver';
 
+import { useDangerBeep } from './useDangerBeep';
 import { useDigSounds } from './useDigSounds';
 import { useFadedSound } from './useFadedSound';
 import { useLowSupplyAlarm } from './useLowSupplyAlarm';
@@ -25,7 +26,8 @@ const getSwimTune = ({ submarine }: GameEntities) => (submarine.boosting ? BOOST
 /**
  * Loops the background drone, the engine sound while the submarine is steered, and the drill
  * sound while it drills, the last two faded in and out. Boosting speeds the engine up and makes it
- * louder. The klaxon sounds while gasoline or air is low.
+ * louder. The klaxon sounds while gasoline or air
+ * is low, the beep while a mine is armed.
  */
 export function useLevelSounds(loop: GameLoop<GameEntities>) {
   const drone = useSoundPlayer('deepDrone', { loop: true });
@@ -38,6 +40,7 @@ export function useLevelSounds(loop: GameLoop<GameEntities>) {
 
   useDigSounds(loop);
   useLowSupplyAlarm(loop);
+  useDangerBeep(loop);
   useFadedSound(loop, swim, isSwimming, SWIM_FADE, getSwimTune);
   useFadedSound(loop, drill, isDrilling, DRILL_FADE);
 }

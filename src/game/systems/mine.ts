@@ -1,16 +1,42 @@
+import { clampFrameDelta } from '@engine/loop/frame';
 import type { GameSystem } from '@engine/loop/types';
 
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
+import { isMine } from '@/utils/isMine';
 import { mutateClearCell } from './clearCell';
 
 const REACH = 1; // world px
 const FLOATING_MINE_SIZE = 80; // world px
+const FUSE_DURATION = 2000; // ms
+const BLAST_RADIUS = 1; // cells around the mine
 
-/** Blows up the mines the submarine's solid part touches. */
-export const MineHandler: GameSystem<GameEntities> = (entities) => {
-  const { map, submarine } = entities;
+/** Blows up the mine, sets off the mines around it and destroys the plain ground there. */
+function mutateExplodeMine(entities: GameEntities, column: number, level: number) {
+  const { map, armedMines } = entities;
+  const armed = armedMines.findIndex((mine) => mine.column === column && mine.level === level);
+
+  if (armed >= 0) armedMines.splice(armed, 1);
+
+  entities.booms.push({ column, level, kind: 'mine', elapsed: 0 });
+  entities.sounds.push('mineExplosion');
+  mutateClearCell(entities, column, level);
+
+  for (let y = level - BLAST_RADIUS; y <= level + BLAST_RADIUS; y++) {
+    for (let x = column - BLAST_RADIUS; x <= column + BLAST_RADIUS; x++) {
+      const char = map[map.length - 1 - y]?.[x];
+
+      if (isMine(char)) mutateExplodeMine(entities, x, y);
+      else if (char === LEVEL_CHARS.ground) mutateClearCell(entities, x, y);
+    }
+  }
+}
+
+/** Blows up the mines the submarine's solid part touches and the armed ones whose time is up. */
+export const MineHandler: GameSystem<GameEntities> = (entities, { time }) => {
+  const { map, submarine, armedMines } = entities;
+  const delta = clampFrameDelta(time.delta);
   const box = getSubmarineBox(submarine.pitch);
   const left = submarine.x + box.x - REACH;
   const right = submarine.x + box.x + box.width + REACH;
@@ -31,10 +57,17 @@ export const MineHandler: GameSystem<GameEntities> = (entities) => {
 
       if (!isTouched) continue;
 
-      entities.booms.push({ column, level, kind: 'mine', elapsed: 0 });
-      entities.sounds.push('mineExplosion');
-      mutateClearCell(entities, column, level);
+      mutateExplodeMine(entities, column, level);
     }
+  }
+
+  for (const mine of armedMines) mine.elapsed += delta;
+
+  let expired;
+
+  // A blast removes other armed mines too, so the list is searched again after each one.
+  while ((expired = armedMines.find((mine) => mine.elapsed >= FUSE_DURATION))) {
+    mutateExplodeMine(entities, expired.column, expired.level);
   }
 
   return entities;

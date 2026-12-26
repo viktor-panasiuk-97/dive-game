@@ -19,6 +19,10 @@ export type GameEntities = LoopEntities & {
   dugCells: { x: number; y: number }[];
   /** Explosions of the dug out resources and the mines that are still playing, with their time so far (ms). */
   booms: { column: number; level: number; kind: Resource | 'mine'; elapsed: number }[];
+  /** Mines the submarine came near, with the time since (ms). */
+  armedMines: { column: number; level: number; elapsed: number }[];
+  /** True while any mine is armed. */
+  danger: boolean;
   /** Sounds the systems asked for that aren't played yet. */
   sounds: DigSound[];
   submarine: {
@@ -65,6 +69,8 @@ export function createGameEntities(map: readonly string[]): GameEntities {
     map: [...map],
     dugCells: [],
     booms: [],
+    armedMines: [],
+    danger: false,
     sounds: [],
     submarine: {
       x: (map[0].length * CELL_SIZE - SUBMARINE_SIZE) / 2,

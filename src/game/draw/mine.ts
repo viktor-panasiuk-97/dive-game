@@ -6,6 +6,7 @@ import type { WorldSheet } from '@engine/graphics/types';
 import mineSheet from '@assets/images/objects/mine_7x300.webp';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { isMine } from '@/utils/isMine';
 
 const FRAME_SIZE = 300; // sheet px
 const FRAMES = 7;
@@ -14,6 +15,8 @@ const SIZE = (SHEET_SIZE * 2) / 3; // world px
 const BOB_HEIGHT = 10; // world px
 const BOB_PERIOD = 2400; // ms
 const BOB_PHASE_STEP = 0.9; // rad per column
+const FADE_PERIOD = 500; // ms
+const MIN_ALPHA = 0.2;
 
 type View = { left: number; right: number; bottom: number; top: number };
 
@@ -27,9 +30,12 @@ export const MINE_SHEET: WorldSheet = {
   maxScale: SHEET_SIZE / FRAME_SIZE,
 };
 
-/** Draws the mines floating in water in view, bobbing on the waves, in world coordinates. */
+/**
+ * Draws the mines floating in water in view, bobbing on the waves, in world coordinates. Armed
+ * mines fade in and out, the hidden ground ones included.
+ */
 export function createMineDrawer({ images, paint }: WorldDrawerResources) {
-  return (canvas: SkCanvas, now: number, view: View, { map }: GameEntities) => {
+  return (canvas: SkCanvas, now: number, view: View, { map, armedMines }: GameEntities) => {
     const sprite = images.get(MINE_SHEET.source);
 
     if (!sprite) return;
@@ -47,21 +53,33 @@ export function createMineDrawer({ images, paint }: WorldDrawerResources) {
 
     for (let level = firstLevel; level < lastLevel; level++) {
       for (let column = firstColumn; column < lastColumn; column++) {
-        if (map[map.length - 1 - level][column] !== LEVEL_CHARS.mine) continue;
+        const char = map[map.length - 1 - level][column];
+
+        if (!isMine(char)) continue;
+
+        const armed = armedMines.find((mine) => mine.column === column && mine.level === level);
+        const isFloating = char === LEVEL_CHARS.mine;
+
+        if (!isFloating && !armed) continue;
 
         const phase = (now / BOB_PERIOD) * Math.PI * 2 + column * BOB_PHASE_STEP + level;
+        const bob = isFloating ? Math.sin(phase) * BOB_HEIGHT : 0;
+        const pulse = armed ? (1 + Math.cos((armed.elapsed / FADE_PERIOD) * Math.PI * 2)) / 2 : 1;
+
+        paint.setAlphaf(MIN_ALPHA + (1 - MIN_ALPHA) * pulse);
 
         canvas.drawImageRect(
           sprite.image,
           source,
           {
             x: (column + 0.5) * CELL_SIZE - SIZE / 2,
-            y: -(level + 0.5) * CELL_SIZE - SIZE / 2 + Math.sin(phase) * BOB_HEIGHT,
+            y: -(level + 0.5) * CELL_SIZE - SIZE / 2 + bob,
             width: SIZE,
             height: SIZE,
           },
           paint,
         );
+        paint.setAlphaf(1);
       }
     }
   };

@@ -79,6 +79,14 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const { sink } = submarine;
   const delta = clampFrameDelta(time.delta);
 
+  const { map } = entities;
+  const locked = submarine.drillTarget;
+
+  // A mine blast can destroy the cell being drilled.
+  if (locked && !isGround(map[map.length - 1 - locked.level][locked.column])) {
+    submarine.drillTarget = null;
+  }
+
   if (!submarine.drilling) {
     submarine.drillTarget = null;
   } else if (!submarine.drillTarget) {

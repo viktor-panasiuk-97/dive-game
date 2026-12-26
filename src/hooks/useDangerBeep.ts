@@ -1,0 +1,18 @@
+import { useSoundPlayer } from '@engine/audio/hooks';
+import type { GameLoop } from '@engine/loop/createGameLoop';
+
+import type { GameEntities } from '@/game/entities';
+import { isGameOver } from '@/utils/isGameOver';
+
+import { useFadedSound } from './useFadedSound';
+
+const FADE = 0.05; // s
+
+const isInDanger = (entities: GameEntities) => !isGameOver(entities) && entities.danger;
+
+/** Loops the beep while a mine is armed. */
+export function useDangerBeep(loop: GameLoop<GameEntities>) {
+  const beep = useSoundPlayer('mineBeep', { loop: true });
+
+  useFadedSound(loop, beep, isInDanger, FADE);
+}
