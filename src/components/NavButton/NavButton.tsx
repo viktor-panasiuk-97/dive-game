@@ -1,8 +1,13 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Image, Pressable, StyleSheet } from 'react-native';
 
+import back from '@assets/images/ui/back.webp';
+import home from '@assets/images/ui/home.webp';
 import { useClickSound } from '@/hooks/useClickSound';
+
+const BUTTON_SIZE = 56; // dp
+const ICONS = { back, home };
 
 type NavButtonProps = {
   variant?: 'back' | 'home';
@@ -15,31 +20,21 @@ export function NavButton({ variant = 'back' }: NavButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={t(`nav.${variant}`)}
       onPress={withClickSound(() => (variant === 'home' ? router.dismissTo('/') : router.back()))}
-      style={({ pressed }) => [styles.root, pressed && styles.pressed]}
+      style={({ pressed }) => pressed && styles.pressed}
     >
-      <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>
-        {t(`nav.${variant}`)}
-      </Text>
+      <Image source={ICONS[variant]} style={styles.icon} fadeDuration={0} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  root: {
-    width: 56, // dp
-    height: 56, // dp
-    padding: 4, // dp
-    borderRadius: 28, // dp
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#1e6091',
-  },
   pressed: {
     opacity: 0.7,
   },
-  title: {
-    fontSize: 14,
-    color: '#ffffff',
+  icon: {
+    width: BUTTON_SIZE,
+    height: BUTTON_SIZE,
   },
 });
