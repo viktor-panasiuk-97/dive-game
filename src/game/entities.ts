@@ -8,7 +8,7 @@ export const SUBMARINE_SIZE = 190; // world px
 export const GASOLINE_CAPACITY = 1000; // L
 export const AIR_CAPACITY = 1000; // kg
 
-export type DigSound = 'groundBreak' | 'pickup';
+export type DigSound = 'groundBreak' | 'pickup' | 'mineExplosion';
 
 export type GameEntities = LoopEntities & {
   /** Offset (world px) the camera was shaken by on the last frame. */

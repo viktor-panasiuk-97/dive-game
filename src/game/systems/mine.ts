@@ -6,7 +6,7 @@ import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { mutateClearCell } from './clearCell';
 
 const REACH = 1; // world px
-const FLOATING_MINE_SIZE = 120; // world px
+const FLOATING_MINE_SIZE = 80; // world px
 
 /** Blows up the mines the submarine's solid part touches. */
 export const MineHandler: GameSystem<GameEntities> = (entities) => {
@@ -32,6 +32,7 @@ export const MineHandler: GameSystem<GameEntities> = (entities) => {
       if (!isTouched) continue;
 
       entities.booms.push({ column, level, kind: 'mine', elapsed: 0 });
+      entities.sounds.push('mineExplosion');
       mutateClearCell(entities, column, level);
     }
   }

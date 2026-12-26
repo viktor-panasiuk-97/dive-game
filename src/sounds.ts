@@ -1,6 +1,7 @@
 import { registerSounds, type SoundTable } from '@engine/audio/soundRegistry';
 
 import deepDrone from '@assets/sounds/background/deep_4_loop.mp3';
+import mineExplosion from '@assets/sounds/effects/crack_3.mp3';
 import drillDirt from '@assets/sounds/effects/drill_dirt_2.mp3';
 import drillIdle from '@assets/sounds/effects/drill_idle.mp3';
 import drillRock from '@assets/sounds/effects/drill_rock_1.mp3';
@@ -16,6 +17,7 @@ const SOUNDS = {
   drillRock: { source: drillRock, level: 0.5 },
   groundBreak: { source: groundBreak, level: 0.8 },
   klaxon: { source: klaxon, level: 0.5 },
+  mineExplosion: { source: mineExplosion, level: 0.7 },
   pickup: { source: pickup, level: 0.3 },
   submarineSwim: { source: submarineSwim, level: 0.39 },
 } satisfies SoundTable;

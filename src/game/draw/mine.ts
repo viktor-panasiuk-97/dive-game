@@ -9,7 +9,8 @@ import { CELL_SIZE, type GameEntities } from '@/game/entities';
 
 const FRAME_SIZE = 300; // sheet px
 const FRAMES = 7;
-const SIZE = CELL_SIZE * 1.4; // world px
+const SHEET_SIZE = CELL_SIZE * 1.4; // world px, the explosion frames are drawn this big
+const SIZE = (SHEET_SIZE * 2) / 3; // world px
 const BOB_HEIGHT = 10; // world px
 const BOB_PERIOD = 2400; // ms
 const BOB_PHASE_STEP = 0.9; // rad per column
@@ -23,7 +24,7 @@ export const MINE_SHEET: WorldSheet = {
   height: FRAME_SIZE,
   cellWidth: FRAME_SIZE,
   cellHeight: FRAME_SIZE,
-  maxScale: SIZE / FRAME_SIZE,
+  maxScale: SHEET_SIZE / FRAME_SIZE,
 };
 
 /** Draws the mines floating in water in view, bobbing on the waves, in world coordinates. */
