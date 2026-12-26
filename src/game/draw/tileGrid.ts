@@ -4,7 +4,7 @@ import { CELL_SIZE } from '@/game/entities';
 
 export const TILE_SIZE = 200; // sheet px
 export const BLOCK_SIZE = CELL_SIZE * 8; // world px
-export const TILE_OVERLAP = 1; // world px
+export const TILE_OVERLAP = 2; // world px
 const TILE_DRAW_SIZE = CELL_SIZE + TILE_OVERLAP; // world px
 
 type Rect = { x: number; y: number; width: number; height: number };
