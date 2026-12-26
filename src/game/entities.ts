@@ -42,6 +42,8 @@ export type GameEntities = LoopEntities & {
   gasoline: number;
   /** Left in the air tank (kg). The game is over at 0. */
   air: number;
+  /** True while the submarine is at the station under the barge. */
+  station: boolean;
   /** Where the direction pad points. */
   direction: Direction;
 };
@@ -66,6 +68,7 @@ export function createGameEntities(map: readonly string[]): GameEntities {
     },
     gasoline: GASOLINE_CAPACITY,
     air: AIR_CAPACITY,
+    station: false,
     direction: { x: 0, y: 0 },
   };
 }
