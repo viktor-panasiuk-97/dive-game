@@ -6,6 +6,7 @@ import water from '@assets/images/tiles/water.webp';
 import waterSurface from '@assets/images/tiles/water_surface.webp';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { isGround } from '@/utils/isGround';
 import { createDepthShade } from './depthShade';
 import { BLOCK_SIZE, drawTile, TILE_OVERLAP, TILE_SIZE } from './tileGrid';
 
@@ -34,7 +35,7 @@ function getWaterSheet(map: readonly string[], surfaceRow: number, row: number, 
   const char = map[row][column];
 
   if (char === LEVEL_CHARS.empty) return null;
-  if (char === LEVEL_CHARS.ground) {
+  if (isGround(char)) {
     if (row < surfaceRow) return null;
 
     return row === surfaceRow ? SHEETS.waterSurface : SHEETS.water;

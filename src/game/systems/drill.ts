@@ -7,7 +7,9 @@ import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getHeading } from '@/utils/getHeading';
+import { getResource } from '@/utils/getResource';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
+import { isGround } from '@/utils/isGround';
 import { overlapsGround } from '@/utils/overlapsGround';
 
 const REACH = 1; // world px
@@ -24,7 +26,7 @@ function getCellAhead({ map, direction, submarine }: GameEntities) {
   const column = Math.floor(x / CELL_SIZE);
   const level = Math.floor(y / CELL_SIZE);
 
-  if (map[map.length - 1 - level]?.[column] !== LEVEL_CHARS.ground) return null;
+  if (!isGround(map[map.length - 1 - level]?.[column])) return null;
 
   return { column, level, heading, elapsed: 0 };
 }
@@ -49,6 +51,10 @@ function mutateSetWater({ map, dugCells }: GameEntities, column: number, level: 
 function mutateBreak(entities: GameEntities) {
   const { map, submarine } = entities;
   const { column, level } = submarine.drillTarget!;
+
+  const resource = getResource(map[map.length - 1 - level][column]);
+
+  if (resource) entities.booms.push({ column, level, resource, elapsed: 0 });
 
   mutateSetWater(entities, column, level);
 

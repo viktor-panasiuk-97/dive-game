@@ -1,6 +1,7 @@
 import type { LoopEntities } from '@engine/loop/types';
 
 import type { Direction } from '@/components/DirectionPad';
+import type { Resource } from '@/utils/getResource';
 
 export const CELL_SIZE = 180; // world px
 export const SUBMARINE_SIZE = 190; // world px
@@ -14,6 +15,8 @@ export type GameEntities = LoopEntities & {
   map: string[];
   /** Bottom left corners (world px) of changed cells that aren't redrawn yet. */
   dugCells: { x: number; y: number }[];
+  /** Explosions of the dug out resources that are still playing, with their time so far (ms). */
+  booms: { column: number; level: number; resource: Resource; elapsed: number }[];
   submarine: {
     /** Bottom left corner of the box in world px. */
     x: number;
@@ -57,6 +60,7 @@ export function createGameEntities(map: readonly string[]): GameEntities {
     cameraShake: { x: 0, y: 0 },
     map: [...map],
     dugCells: [],
+    booms: [],
     submarine: {
       x: (map[0].length * CELL_SIZE - SUBMARINE_SIZE) / 2,
       y: (map.length - 8) * CELL_SIZE,

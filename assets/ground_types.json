@@ -1,6 +1,10 @@
 {
   "ground": {
     "hardness": 1,
-    "resources": []
+    "resources": [
+      { "type": "coal", "chance": 0.08, "minDepth": 0 },
+      { "type": "silver", "chance": 0.04, "minDepth": 10 },
+      { "type": "gold", "chance": 0.02, "minDepth": 20 }
+    ]
   }
 }
