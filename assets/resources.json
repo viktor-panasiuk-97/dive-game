@@ -28,5 +28,115 @@
     "boomSprite": "objectsResourcesGoldBoom6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 2
+  },
+  "copper": {
+    "char": "U",
+    "chance": 0.025,
+    "minDepth": 5,
+    "price": 15,
+    "regularNumberInTile": [2, 4],
+    "boomSprite": "objectsResourcesCopperBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 3
+  },
+  "iron": {
+    "char": "I",
+    "chance": 0.025,
+    "minDepth": 8,
+    "price": 18,
+    "regularNumberInTile": [2, 4],
+    "boomSprite": "objectsResourcesIronBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 4
+  },
+  "quartz": {
+    "char": "Q",
+    "chance": 0.015,
+    "minDepth": 12,
+    "price": 30,
+    "regularNumberInTile": [2, 3],
+    "boomSprite": "objectsResourcesQuartzBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 5
+  },
+  "amethyst": {
+    "char": "T",
+    "chance": 0.01,
+    "minDepth": 25,
+    "price": 75,
+    "regularNumberInTile": [1, 2],
+    "boomSprite": "objectsResourcesAmethystBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 6
+  },
+  "emerald": {
+    "char": "E",
+    "chance": 0.008,
+    "minDepth": 30,
+    "price": 100,
+    "regularNumberInTile": [1, 2],
+    "boomSprite": "objectsResourcesEmeraldBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 7
+  },
+  "sapphire": {
+    "char": "P",
+    "chance": 0.007,
+    "minDepth": 35,
+    "price": 120,
+    "regularNumberInTile": [1, 2],
+    "boomSprite": "objectsResourcesSapphireBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 8
+  },
+  "ruby": {
+    "char": "B",
+    "chance": 0.006,
+    "minDepth": 40,
+    "price": 140,
+    "regularNumberInTile": [1, 2],
+    "boomSprite": "objectsResourcesRubyBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 9
+  },
+  "platinum": {
+    "char": "N",
+    "chance": 0.005,
+    "minDepth": 45,
+    "price": 170,
+    "regularNumberInTile": [1, 2],
+    "boomSprite": "objectsResourcesPlatinumBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 10
+  },
+  "diamond": {
+    "char": "D",
+    "chance": 0.004,
+    "minDepth": 55,
+    "price": 250,
+    "regularNumberInTile": [1, 1],
+    "boomSprite": "objectsResourcesDiamondBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 11
+  },
+  "uranium": {
+    "char": "X",
+    "chance": 0.003,
+    "minDepth": 60,
+    "price": 280,
+    "regularNumberInTile": [1, 1],
+    "boomSprite": "objectsResourcesUraniumBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 12
+  },
+  "abyssal": {
+    "char": "Y",
+    "chance": 0.002,
+    "minDepth": 80,
+    "price": 500,
+    "regularNumberInTile": [1, 1],
+    "boomSprite": "objectsResourcesAbyssalBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 13
   }
 }

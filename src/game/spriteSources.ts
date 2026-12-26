@@ -49,7 +49,95 @@ export const SPRITE_SOURCES = {
     source: require('@assets/images/objects/resources.webp'),
     low: {
       source: require('@assets/images-low/objects/resources.webp'),
-      width: 390,
+      width: 1820,
+      height: 130,
+    },
+  },
+  objectsResourcesCopperBoom6x200: {
+    source: require('@assets/images/objects/resources/copper_boom_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources/copper_boom_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  objectsResourcesIronBoom6x200: {
+    source: require('@assets/images/objects/resources/iron_boom_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources/iron_boom_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  objectsResourcesQuartzBoom6x200: {
+    source: require('@assets/images/objects/resources/quartz_boom_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources/quartz_boom_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  objectsResourcesAmethystBoom6x200: {
+    source: require('@assets/images/objects/resources/amethyst_boom_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources/amethyst_boom_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  objectsResourcesEmeraldBoom6x200: {
+    source: require('@assets/images/objects/resources/emerald_boom_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources/emerald_boom_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  objectsResourcesSapphireBoom6x200: {
+    source: require('@assets/images/objects/resources/sapphire_boom_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources/sapphire_boom_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  objectsResourcesRubyBoom6x200: {
+    source: require('@assets/images/objects/resources/ruby_boom_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources/ruby_boom_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  objectsResourcesPlatinumBoom6x200: {
+    source: require('@assets/images/objects/resources/platinum_boom_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources/platinum_boom_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  objectsResourcesDiamondBoom6x200: {
+    source: require('@assets/images/objects/resources/diamond_boom_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources/diamond_boom_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  objectsResourcesUraniumBoom6x200: {
+    source: require('@assets/images/objects/resources/uranium_boom_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources/uranium_boom_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  objectsResourcesAbyssalBoom6x200: {
+    source: require('@assets/images/objects/resources/abyssal_boom_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources/abyssal_boom_6x200.webp'),
+      width: 780,
       height: 130,
     },
   },

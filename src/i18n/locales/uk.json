@@ -21,7 +21,18 @@
   "resources": {
     "coal": "вугілля",
     "silver": "срібла",
-    "gold": "золота"
+    "gold": "золота",
+    "copper": "міді",
+    "iron": "заліза",
+    "quartz": "кварцу",
+    "amethyst": "аметисту",
+    "emerald": "смарагду",
+    "sapphire": "сапфіру",
+    "ruby": "рубіну",
+    "platinum": "платини",
+    "diamond": "алмазу",
+    "uranium": "урану",
+    "abyssal": "кристала безодні"
   },
   "gameOver": {
     "title": "Гру закінчено",

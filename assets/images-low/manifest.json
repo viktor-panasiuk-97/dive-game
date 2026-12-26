@@ -27,8 +27,63 @@
       "height": 260
     },
     "objects/resources.webp": {
-      "sourceHash": "48c3d1702b57aa738c8abe94c4f14f030eb1ba2f",
-      "width": 390,
+      "sourceHash": "4909682f4be761e6e9b589f48a86248d454eb5d3",
+      "width": 1820,
+      "height": 130
+    },
+    "objects/resources/copper_boom_6x200.webp": {
+      "sourceHash": "7f66f8566de46ced7aaa3d17e24de5dad67fd9cb",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/iron_boom_6x200.webp": {
+      "sourceHash": "ec260e923c16f3b2a4b0e7cb3620951d7e3a8f95",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/quartz_boom_6x200.webp": {
+      "sourceHash": "239db8b8d9758eacf9212b85779226d01cc67fde",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/amethyst_boom_6x200.webp": {
+      "sourceHash": "8f75126af5ef12684a683dc536348958b7bf3ed3",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/emerald_boom_6x200.webp": {
+      "sourceHash": "3491167a926219ddefed6a033f3eef5a4999ecae",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/sapphire_boom_6x200.webp": {
+      "sourceHash": "6964a5e0153e157e582c1265684b6d0e24af8c72",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/ruby_boom_6x200.webp": {
+      "sourceHash": "6148d3fbcdd58764dcae92224859f48c193ca856",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/platinum_boom_6x200.webp": {
+      "sourceHash": "50710fecdc56748f6e5073ca591160ae10be62c8",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/diamond_boom_6x200.webp": {
+      "sourceHash": "965641beb6f257cde8a552a92090b607b31eb54a",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/uranium_boom_6x200.webp": {
+      "sourceHash": "4918404daaf72d5b7e8bdab9e18752b10d1fb28e",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/abyssal_boom_6x200.webp": {
+      "sourceHash": "d2258dccef1379f4678ddd08279a36aad0316a03",
+      "width": 780,
       "height": 130
     },
     "objects/resources/coal_boom_6x200.webp": {

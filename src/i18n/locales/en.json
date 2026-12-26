@@ -21,7 +21,18 @@
   "resources": {
     "coal": "coal",
     "silver": "silver",
-    "gold": "gold"
+    "gold": "gold",
+    "copper": "copper",
+    "iron": "iron",
+    "quartz": "quartz",
+    "amethyst": "amethyst",
+    "emerald": "emerald",
+    "sapphire": "sapphire",
+    "ruby": "ruby",
+    "platinum": "platinum",
+    "diamond": "diamond",
+    "uranium": "uranium",
+    "abyssal": "abyssal crystal"
   },
   "gameOver": {
     "title": "Game over",
