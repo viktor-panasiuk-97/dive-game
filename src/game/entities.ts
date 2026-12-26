@@ -69,6 +69,10 @@ export type GameEntities = LoopEntities & {
   trunkFullTime: number;
   /** Portions just released at the station, with the time since (ms). Replaced, not mutated, when one is added or dropped. */
   unloads: { id: number; resource: Resource; amount: number; elapsed: number }[];
+  /** Resources just taken into the trunk, with the time since (ms). Replaced, not mutated, when one is added or dropped. */
+  pickups: { id: number; resource: Resource; elapsed: number }[];
+  /** Takes so far, the source of their ids. */
+  pickupCount: number;
   /** Time until the next portion can be released (ms). */
   unloadCooldown: number;
   /** Portions released so far, the source of their ids. */
@@ -121,6 +125,8 @@ export function createGameEntities(
     trunk: mapResources(() => 0),
     trunkFullTime: 0,
     unloads: [],
+    pickups: [],
+    pickupCount: 0,
     unloadCooldown: 0,
     unloadCount: 0,
     boat: {

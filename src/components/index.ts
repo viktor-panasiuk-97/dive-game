@@ -17,6 +17,8 @@ export { GraphicsSettings } from './GraphicsSettings';
 export { Credits } from './Credits';
 export { CapacityBar } from './CapacityBar';
 export { UnloadPopups } from './UnloadPopups';
+export { PickupPopups } from './PickupPopups';
+export { WorldAnchor } from './WorldAnchor';
 export { TrunkFullNotice } from './TrunkFullNotice';
 export { RingIcon } from './RingIcon';
 export { BargeHud } from './BargeHud';

@@ -4,18 +4,19 @@ import { Animated, StyleSheet, View } from 'react-native';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import type { GameEntities } from '@/game/entities';
-import { useBargeAnchor } from './useBargeAnchor';
+import { type GetWorldPoint, useWorldAnchor } from './useWorldAnchor';
 
 const WIDTH = 240; // dp
 
-type BargeAnchorProps = {
+type WorldAnchorProps = {
   loop: GameLoop<GameEntities>;
+  getPoint: GetWorldPoint;
   children: ReactNode;
 };
 
-/** Keeps its children above the barge. */
-export function BargeAnchor({ loop, children }: BargeAnchorProps) {
-  const offset = useBargeAnchor(loop);
+/** Keeps its children above a point of the world. */
+export function WorldAnchor({ loop, getPoint, children }: WorldAnchorProps) {
+  const offset = useWorldAnchor(loop, getPoint);
 
   return (
     <Animated.View style={[styles.point, { transform: offset.getTranslateTransform() }]}>

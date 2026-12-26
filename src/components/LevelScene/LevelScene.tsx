@@ -15,6 +15,7 @@ import { DrillButton } from '@/components/DrillButton';
 import { GameOverModal } from '@/components/GameOverModal';
 import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
+import { PickupPopups } from '@/components/PickupPopups';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
 import { TrunkFullNotice } from '@/components/TrunkFullNotice';
 import { SPRITE_QUALITY } from '@/constants/graphicsQuality';
@@ -68,6 +69,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
     >
       {children}
       <BargeHud loop={loop} />
+      <PickupPopups loop={loop} />
       <TrunkFullNotice loop={loop} />
       <View style={styles.bars}>
         <GasolineBar loop={loop} />
