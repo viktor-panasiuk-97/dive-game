@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
-import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
+import { GestureDetector } from 'react-native-gesture-handler';
 
 import drillOff from '@assets/images/ui/drill_btn/drill_off.webp';
 import drillOn from '@assets/images/ui/drill_btn/drill_on.webp';
+import { useHoldButton } from '@/hooks/useHoldButton';
 
 const BUTTON_SIZE = 106; // dp
 
@@ -13,19 +13,7 @@ type DrillButtonProps = {
 
 /** Stays pressed while a finger is on it. */
 export function DrillButton({ onPressedChange }: DrillButtonProps) {
-  const [pressed, setPressed] = useState(false);
-
-  const press = (next: boolean) => {
-    setPressed(next);
-    onPressedChange(next);
-  };
-
-  const gesture = usePanGesture({
-    runOnJS: true,
-    minDistance: 0,
-    onBegin: () => press(true),
-    onFinalize: () => press(false),
-  });
+  const { pressed, gesture } = useHoldButton(onPressedChange);
 
   return (
     <GestureDetector gesture={gesture}>

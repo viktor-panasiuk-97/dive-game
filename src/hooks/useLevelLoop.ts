@@ -8,7 +8,7 @@ import { createGameEntities } from '@/game/entities';
 
 /** The level's game loop, created once per mount, and the control inputs into it. */
 export function useLevelLoop() {
-  const [{ loop, setDirection, setDrilling }] = useState(() => {
+  const [{ loop, setDirection, setDrilling, setBoosting }] = useState(() => {
     const entities = createGameEntities(level.map);
 
     return {
@@ -19,8 +19,11 @@ export function useLevelLoop() {
       setDrilling: (drilling: boolean) => {
         entities.submarine.drilling = drilling;
       },
+      setBoosting: (boosting: boolean) => {
+        entities.submarine.boosting = boosting;
+      },
     };
   });
 
-  return { loop, setDirection, setDrilling };
+  return { loop, setDirection, setDrilling, setBoosting };
 }

@@ -10,6 +10,7 @@ import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { overlapsGround } from '@/utils/overlapsGround';
 
 const SPEED = 0.4; // world px / ms
+const BOOST_SPEED_MULTIPLIER = 2;
 const INERTIA = 250; // ms
 const ALIGN_INERTIA = 120; // ms
 const ALIGN_SNAP = 0.5; // world px
@@ -139,8 +140,10 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   // Turning waits for the glide, so it has room without shifting the submarine at once.
   if (pitch !== submarine.pitch && !submarine.alignTo) mutateTurn(entities, pitch);
 
-  velocity.x += (direction.x * SPEED - velocity.x) * ease;
-  velocity.y += (direction.y * SPEED - velocity.y) * ease;
+  const speed = submarine.boosting ? SPEED * BOOST_SPEED_MULTIPLIER : SPEED;
+
+  velocity.x += (direction.x * speed - velocity.x) * ease;
+  velocity.y += (direction.y * speed - velocity.y) * ease;
 
   mutateAlign(entities, delta);
 
@@ -162,7 +165,7 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   }
 
   // Steers into a one cell passage the submarine only partly lines up with.
-  const step = SPEED * delta;
+  const step = speed * delta;
 
   if (heading.y === 0 && direction.x !== 0 && nextX !== x) {
     const slidY = slideToCell(nextY, step);

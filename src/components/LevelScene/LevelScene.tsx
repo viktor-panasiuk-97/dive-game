@@ -33,7 +33,7 @@ type LevelSceneProps = {
 };
 
 export function LevelScene({ children, onRestart }: LevelSceneProps) {
-  const { loop, setDirection, setDrilling } = useLevelLoop();
+  const { loop, setDirection, setDrilling, setBoosting } = useLevelLoop();
   useLevelSounds(loop);
   const isGameOver = useLoopValue(loop, selectGameOver);
 
@@ -63,7 +63,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
         <DirectionPad onDirectionChange={setDirection} />
       </View>
       <View style={styles.actions}>
-        <SpeedUpButton />
+        <SpeedUpButton onPressedChange={setBoosting} />
         <DrillButton onPressedChange={setDrilling} />
       </View>
       {isGameOver && <GameOverModal onRestart={onRestart} />}

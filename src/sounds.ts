@@ -11,7 +11,7 @@ const SOUNDS = {
   drillDirt: { source: drillDirt, level: 0.5 },
   drillIdle: { source: drillIdle, level: 0.085 },
   drillRock: { source: drillRock, level: 0.5 },
-  submarineSwim: { source: submarineSwim, level: 0.3 },
+  submarineSwim: { source: submarineSwim, level: 0.39 },
 } satisfies SoundTable;
 
 registerSounds(SOUNDS, (id) => id === 'deepDrone');

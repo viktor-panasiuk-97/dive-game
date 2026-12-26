@@ -23,6 +23,8 @@ export type GameEntities = LoopEntities & {
     pitch: 1 | 0 | -1;
     /** The drill spins only while this is true. */
     drilling: boolean;
+    /** Swims faster and burns more gasoline while true. */
+    boosting: boolean;
     /** Cell being drilled, the way to it and for how long (ms). Steering is off while set. */
     drillTarget: {
       column: number;
@@ -54,6 +56,7 @@ export function createGameEntities(map: readonly string[]): GameEntities {
       side: 1,
       pitch: 0,
       drilling: false,
+      boosting: false,
       drillTarget: null,
       sink: { x: 0, y: 0 },
       alignTo: null,

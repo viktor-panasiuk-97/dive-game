@@ -9,14 +9,20 @@ import { useFadedSound } from './useFadedSound';
 
 const SWIM_FADE = 0.4; // s
 const DRILL_FADE = 0.25; // s
+const BOOST_LOUDNESS = 1.3;
+// The sound's level is its boosted volume.
+const SWIM_TUNE = { volume: 1 / BOOST_LOUDNESS, rate: 1 };
+const BOOST_TUNE = { volume: 1, rate: 2 };
 
 const isSwimming = ({ direction, gasoline }: GameEntities) =>
   gasoline > 0 && (direction.x !== 0 || direction.y !== 0);
 const isDrilling = ({ submarine, gasoline }: GameEntities) => gasoline > 0 && submarine.drilling;
+const getSwimTune = ({ submarine }: GameEntities) => (submarine.boosting ? BOOST_TUNE : SWIM_TUNE);
 
 /**
  * Loops the background drone, the engine sound while the submarine is steered, and the drill
- * sound while it drills, the last two faded in and out.
+ * sound while it drills, the last two faded in and out. Boosting speeds the engine up and makes it
+ * louder.
  */
 export function useLevelSounds(loop: GameLoop<GameEntities>) {
   const drone = useSoundPlayer('deepDrone', { loop: true });
@@ -27,6 +33,6 @@ export function useLevelSounds(loop: GameLoop<GameEntities>) {
     drone.current?.play();
   }, [drone]);
 
-  useFadedSound(loop, swim, isSwimming, SWIM_FADE);
+  useFadedSound(loop, swim, isSwimming, SWIM_FADE, getSwimTune);
   useFadedSound(loop, drill, isDrilling, DRILL_FADE);
 }
