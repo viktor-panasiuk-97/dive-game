@@ -2,6 +2,7 @@ import type { WorldDrawer, WorldDrawerResources } from '@engine/EngineGameScene/
 
 import type { GameEntities } from '@/game/entities';
 import { BARGE_SHEET, createBargeDrawer } from './barge';
+import { drawBargeIndicator } from './bargeIndicator';
 import { BOOM_SHEETS, createBoomDrawer } from './boom';
 import { createSubmarineDrawer, SUBMARINE_SHEETS } from './submarine';
 import { createTileDrawer, TILE_WORLD_SHEETS } from './tiles';
@@ -14,7 +15,7 @@ export const WORLD_SHEETS = [
   ...BOOM_SHEETS,
 ];
 
-/** Draws the tiles, then the barge, the unload area, the submarine and the booms over them. */
+/** Draws the tiles, then the barge, the unload area, the submarine and the booms over them, and the barge indicator on top. */
 export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<GameEntities> {
   const tiles = createTileDrawer(resources);
   const drawBarge = createBargeDrawer(resources);
@@ -38,6 +39,7 @@ export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<
       drawInWorld(() => drawUnloadArea(canvas, now, entities));
       drawInWorld(() => drawSubmarine(canvas, now, entities));
       drawInWorld(() => drawBooms(canvas, entities));
+      drawBargeIndicator(canvas, entities, layout);
     },
     dispose: tiles.dispose,
   };

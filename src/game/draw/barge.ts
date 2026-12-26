@@ -27,6 +27,14 @@ export const BARGE_LENGTH = HULL_LENGTH * SCALE; // world px
 export const getSurfaceTop = (map: readonly string[]) =>
   (map.findIndex((row) => row.includes(LEVEL_CHARS.water)) - map.length) * CELL_SIZE;
 
+/** Frame of the barge sprite in world coordinates. */
+export const getBargeRect = (map: readonly string[]) => ({
+  x: (map[0].length * CELL_SIZE - WIDTH * SCALE) / 2,
+  y: getSurfaceTop(map) + WATERLINE_OFFSET - DRAFT_LINE * SCALE,
+  width: WIDTH * SCALE,
+  height: HEIGHT * SCALE,
+});
+
 /** Draws the barge floating in the middle of the level. */
 export function createBargeDrawer({ images, paint }: WorldDrawerResources) {
   return (canvas: SkCanvas, { map }: GameEntities) => {
@@ -37,12 +45,7 @@ export function createBargeDrawer({ images, paint }: WorldDrawerResources) {
     canvas.drawImageRect(
       sprite.image,
       { x: 0, y: 0, width: sprite.image.width(), height: sprite.image.height() },
-      {
-        x: (map[0].length * CELL_SIZE - WIDTH * SCALE) / 2,
-        y: getSurfaceTop(map) + WATERLINE_OFFSET - DRAFT_LINE * SCALE,
-        width: WIDTH * SCALE,
-        height: HEIGHT * SCALE,
-      },
+      getBargeRect(map),
       paint,
     );
   };
