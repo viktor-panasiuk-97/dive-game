@@ -5,16 +5,111 @@ import { clamp } from '@engine/math/clamp';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { getEaseFactor } from '@/utils/getEaseFactor';
+import { getHeading } from '@/utils/getHeading';
+import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { overlapsGround } from '@/utils/overlapsGround';
 
 const SPEED = 0.4; // world px / ms
 const INERTIA = 250; // ms
+const ALIGN_INERTIA = 120; // ms
+const ALIGN_SNAP = 0.5; // world px
 
-/** Start of the box moved from `from` to `to` that ends flush with the cell edge it ran into. */
-function stopAtCell(from: number, to: number) {
+type Pitch = GameEntities['submarine']['pitch'];
+
+function isBlocked(map: readonly string[], x: number, y: number, pitch: Pitch) {
+  const box = getSubmarineBox(pitch);
+
+  return overlapsGround(map, x + box.x, y + box.y, box.width, box.height);
+}
+
+/** Frame position on one axis moved from `from` to `to` that ends flush with the cell edge it ran into. */
+function stopAtCell(from: number, to: number, offset: number, size: number) {
   return to > from
-    ? Math.floor((to + SUBMARINE_SIZE) / CELL_SIZE) * CELL_SIZE - SUBMARINE_SIZE
-    : Math.ceil(to / CELL_SIZE) * CELL_SIZE;
+    ? Math.floor((to + offset + size) / CELL_SIZE) * CELL_SIZE - offset - size
+    : Math.ceil((to + offset) / CELL_SIZE) * CELL_SIZE - offset;
+}
+
+/** `position` and the two nearest ones that put a side of the box on a cell edge. */
+function getFitPositions(position: number, offset: number, size: number) {
+  return [
+    position,
+    stopAtCell(position, position + 1, offset, size),
+    stopAtCell(position + 1, position, offset, size),
+  ];
+}
+
+/** Frame positions that keep the solid part inside the level and below the surface. */
+function getLimits(map: readonly string[], pitch: Pitch) {
+  const box = getSubmarineBox(pitch);
+  const surfaceRow = map.findIndex((row) => row.includes(LEVEL_CHARS.water));
+
+  return {
+    minX: -box.x,
+    maxX: map[0].length * CELL_SIZE - box.x - box.width,
+    minY: -box.y,
+    maxY: (map.length - surfaceRow) * CELL_SIZE - SUBMARINE_SIZE,
+  };
+}
+
+/** Turns the nose, shifting the submarine if needed; stays as is when there's no room. */
+function mutateTurn({ map, submarine }: GameEntities, pitch: Pitch) {
+  const box = getSubmarineBox(pitch);
+  const { minX, maxX, minY, maxY } = getLimits(map, pitch);
+  const { x, y } = submarine;
+  let best: { x: number; y: number; shift: number } | null = null;
+
+  for (const nextX of getFitPositions(x, box.x, box.width)) {
+    for (const nextY of getFitPositions(y, box.y, box.height)) {
+      const shift = Math.abs(nextX - x) + Math.abs(nextY - y);
+      const isInside = nextX >= minX && nextX <= maxX && nextY >= minY && nextY <= maxY;
+
+      if (isInside && (!best || shift < best.shift) && !isBlocked(map, nextX, nextY, pitch)) {
+        best = { x: nextX, y: nextY, shift };
+      }
+    }
+  }
+
+  if (!best) return;
+
+  submarine.x = best.x;
+  submarine.y = best.y;
+  submarine.pitch = pitch;
+}
+
+/** `position` moved by `step` at most toward the middle of the cell holding the submarine's center. */
+function slideToCell(position: number, step: number) {
+  const half = SUBMARINE_SIZE / 2;
+  const target = (Math.floor((position + half) / CELL_SIZE) + 0.5) * CELL_SIZE - half;
+
+  return position + clamp(target - position, -step, step);
+}
+
+/** Glides toward `alignTo`; dropped on arrival, when blocked or when the pad heads across it. */
+function mutateAlign({ map, submarine, direction }: GameEntities, delta: number) {
+  const { alignTo, pitch, velocity } = submarine;
+
+  if (!alignTo) return;
+
+  const { axis } = alignTo;
+  const { minX, maxX, minY, maxY } = getLimits(map, pitch);
+  const position =
+    axis === 'x' ? clamp(alignTo.position, minX, maxX) : clamp(alignTo.position, minY, maxY);
+  const isAcross = Math.abs(direction[axis]) > Math.abs(direction[axis === 'x' ? 'y' : 'x']);
+  const left = position - submarine[axis];
+  const isDone = Math.abs(left) <= ALIGN_SNAP;
+  const next = isDone ? position : submarine[axis] + left * getEaseFactor(delta, ALIGN_INERTIA);
+  const x = axis === 'x' ? next : submarine.x;
+  const y = axis === 'y' ? next : submarine.y;
+
+  if (isAcross || isBlocked(map, x, y, pitch)) {
+    submarine.alignTo = null;
+    return;
+  }
+
+  submarine[axis] = next;
+  velocity[axis] = 0;
+
+  if (isDone) submarine.alignTo = null;
 }
 
 /** Moves the submarine with inertia toward the pad direction and turns its nose along it. */
@@ -23,42 +118,57 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   const { velocity } = submarine;
   const delta = clampFrameDelta(time.delta);
   const ease = getEaseFactor(delta, INERTIA);
-  const maxX = map[0].length * CELL_SIZE - SUBMARINE_SIZE;
-  const surfaceRow = map.findIndex((row) => row.includes(LEVEL_CHARS.water));
-  const maxY = (map.length - surfaceRow) * CELL_SIZE - SUBMARINE_SIZE;
+  if (direction.x !== 0 && Math.abs(direction.x) >= Math.abs(direction.y)) {
+    submarine.side = direction.x > 0 ? 1 : -1;
+  }
+
+  const heading = getHeading(direction, submarine.side);
+  const isAtSurface = submarine.y >= getLimits(map, submarine.pitch).maxY;
+  const pitch = isAtSurface && heading.y === 1 ? 0 : heading.y;
+
+  // Turning waits for the glide, so it has room without shifting the submarine at once.
+  if (pitch !== submarine.pitch && !submarine.alignTo) mutateTurn(entities, pitch);
 
   velocity.x += (direction.x * SPEED - velocity.x) * ease;
   velocity.y += (direction.y * SPEED - velocity.y) * ease;
 
+  mutateAlign(entities, delta);
+
+  const box = getSubmarineBox(submarine.pitch);
+  const { minX, maxX, minY, maxY } = getLimits(map, submarine.pitch);
   const x = submarine.x + velocity.x * delta;
   const y = submarine.y + velocity.y * delta;
 
-  let nextX = clamp(x, 0, maxX);
+  let nextX = clamp(x, minX, maxX);
 
-  if (overlapsGround(map, nextX, submarine.y, SUBMARINE_SIZE)) {
-    nextX = stopAtCell(submarine.x, nextX);
+  if (isBlocked(map, nextX, submarine.y, submarine.pitch)) {
+    nextX = stopAtCell(submarine.x, nextX, box.x, box.width);
   }
 
-  let nextY = clamp(y, 0, maxY);
+  let nextY = clamp(y, minY, maxY);
 
-  if (overlapsGround(map, nextX, nextY, SUBMARINE_SIZE)) {
-    nextY = stopAtCell(submarine.y, nextY);
+  if (isBlocked(map, nextX, nextY, submarine.pitch)) {
+    nextY = stopAtCell(submarine.y, nextY, box.y, box.height);
   }
 
-  submarine.x = nextX;
-  submarine.y = nextY;
+  // Steers into a one cell passage the submarine only partly lines up with.
+  const step = SPEED * delta;
+
+  if (heading.y === 0 && direction.x !== 0 && nextX !== x) {
+    const slidY = slideToCell(nextY, step);
+
+    if (!isBlocked(map, nextX + heading.x, slidY, submarine.pitch)) nextY = slidY;
+  } else if (heading.y !== 0 && nextY !== y) {
+    const slidX = slideToCell(nextX, step);
+
+    if (!isBlocked(map, slidX, nextY + heading.y, submarine.pitch)) nextX = slidX;
+  }
 
   if (nextX !== x) velocity.x = 0;
   if (nextY !== y) velocity.y = 0;
 
-  if (Math.abs(direction.y) > Math.abs(direction.x)) {
-    submarine.pitch = direction.y > 0 ? 1 : -1;
-  } else {
-    if (direction.x !== 0) submarine.side = direction.x > 0 ? 1 : -1;
-    submarine.pitch = 0;
-  }
-
-  if (submarine.y === maxY && submarine.pitch === 1) submarine.pitch = 0;
+  submarine.x = nextX;
+  submarine.y = nextY;
 
   return entities;
 };

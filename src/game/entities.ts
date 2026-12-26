@@ -2,12 +2,14 @@ import type { LoopEntities } from '@engine/loop/types';
 
 import type { Direction } from '@/components/DirectionPad';
 
-export const CELL_SIZE = 100; // world px
-export const SUBMARINE_SIZE = CELL_SIZE * 2; // world px
+export const CELL_SIZE = 130; // world px
+export const SUBMARINE_SIZE = 200; // world px
 
 export type GameEntities = LoopEntities & {
   /** Level rows from top to bottom, one `LEVEL_CHARS` char per cell. */
-  map: readonly string[];
+  map: string[];
+  /** Bottom left corners (world px) of changed cells that aren't redrawn yet. */
+  dugCells: { x: number; y: number }[];
   submarine: {
     /** Bottom left corner of the box in world px. */
     x: number;
@@ -20,6 +22,8 @@ export type GameEntities = LoopEntities & {
     pitch: 1 | 0 | -1;
     /** The drill spins only while this is true. */
     drilling: boolean;
+    /** Position it glides to on one axis to line up with the drilled cell. */
+    alignTo: { axis: 'x' | 'y'; position: number } | null;
   };
   /** Where the direction pad points. */
   direction: Direction;
@@ -29,14 +33,16 @@ export type GameEntities = LoopEntities & {
 export function createGameEntities(map: readonly string[]): GameEntities {
   return {
     camera: { x: 0, y: 0, scale: 1 },
-    map,
+    map: [...map],
+    dugCells: [],
     submarine: {
-      x: (map[0].length / 2 - 1) * CELL_SIZE,
+      x: (map[0].length * CELL_SIZE - SUBMARINE_SIZE) / 2,
       y: (map.length - 8) * CELL_SIZE,
       velocity: { x: 0, y: 0 },
       side: 1,
       pitch: 0,
       drilling: false,
+      alignTo: null,
     },
     direction: { x: 0, y: 0 },
   };

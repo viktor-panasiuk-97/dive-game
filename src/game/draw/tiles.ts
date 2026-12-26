@@ -148,6 +148,10 @@ export function createTileDrawer({
   return {
     draw: (canvas, _now, entities, layout) => {
       const { x, y, scale } = entities.camera;
+
+      for (const cell of entities.dugCells) layer.invalidateAt(cell.x, cell.y);
+      entities.dugCells.length = 0;
+
       view.left = x;
       view.right = x + layout.width / scale;
       view.bottom = y;

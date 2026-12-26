@@ -2,11 +2,10 @@ import type { GameRenderer } from '@engine/EngineGameScene/GameRenderer';
 
 import { drawSky } from './draw/sky';
 import { createWorldDrawer, WORLD_SHEETS } from './draw/world';
-import { CELL_SIZE, type GameEntities } from './entities';
+import type { GameEntities } from './entities';
 import { mutateFollowSubmarine } from './systems/camera';
 
-const VISIBLE_ROWS = 8;
-const WORLD_HEIGHT = VISIBLE_ROWS * CELL_SIZE; // world px
+const WORLD_HEIGHT = 800; // world px
 const NO_PARALLAX: never[] = [];
 
 export const GAME_RENDERER: GameRenderer<GameEntities> = {
