@@ -1,5 +1,3 @@
-import { Skia, TileMode } from '@shopify/react-native-skia';
-
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 import type { WorldSheet } from '@engine/graphics/types';
 import { createBlockPictureLayer } from '@engine/graphics/blockPictureLayer';
@@ -8,13 +6,11 @@ import water from '@assets/images/tiles/water.webp';
 import waterSurface from '@assets/images/tiles/water_surface.webp';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { createDepthShade } from './depthShade';
 import { BLOCK_SIZE, drawTile, TILE_OVERLAP, TILE_SIZE } from './tileGrid';
 
 const WATER_OPACITY = 0.7;
-const DEPTH_HEIGHT = CELL_SIZE * 40; // world px
-const DEPTH_COLORS = ['rgba(3, 18, 60, 0)', 'rgba(3, 18, 60, 0.8)'].map((color) =>
-  Skia.Color(color),
-);
+const MAX_DEPTH_OPACITY = 0.8;
 
 const createWaterSheet = (source: WorldSheet['source']): WorldSheet => ({
   source,
@@ -53,27 +49,7 @@ function getWaterSheet(map: readonly string[], surfaceRow: number, row: number, 
 export function createWaterLayer({ images, paint }: WorldDrawerResources) {
   const waterPaint = paint.copy();
   waterPaint.setAlphaf(WATER_OPACITY);
-  const depthPaint = Skia.Paint();
-  depthPaint.setAntiAlias(false);
-  let depthMap: readonly string[] | null = null;
-  let surfaceRow = 0;
-
-  const measureDepth = (map: readonly string[]) => {
-    if (map === depthMap) return;
-
-    surfaceRow = map.findIndex((row) => row.includes(LEVEL_CHARS.water));
-    const top = (surfaceRow + 1 - map.length) * CELL_SIZE;
-    const shader = Skia.Shader.MakeLinearGradient(
-      { x: 0, y: top },
-      { x: 0, y: top + DEPTH_HEIGHT },
-      DEPTH_COLORS,
-      null,
-      TileMode.Clamp,
-    );
-    depthPaint.setShader(shader);
-    shader.dispose();
-    depthMap = map;
-  };
+  const depthShade = createDepthShade(MAX_DEPTH_OPACITY);
 
   const layer = createBlockPictureLayer<GameEntities>({
     blockWidth: BLOCK_SIZE,
@@ -85,7 +61,7 @@ export function createWaterLayer({ images, paint }: WorldDrawerResources) {
       const firstRow = Math.max(0, map.length - block.top / CELL_SIZE);
       const lastRow = Math.min(map.length, map.length - block.bottom / CELL_SIZE);
 
-      measureDepth(map);
+      const surfaceRow = depthShade.measure(map);
 
       for (let row = firstRow; row < lastRow; row++) {
         for (let column = firstColumn; column < lastColumn; column++) {
@@ -115,7 +91,7 @@ export function createWaterLayer({ images, paint }: WorldDrawerResources) {
                 width: CELL_SIZE,
                 height: CELL_SIZE,
               },
-              depthPaint,
+              depthShade.paint,
             );
           }
         }
@@ -128,7 +104,7 @@ export function createWaterLayer({ images, paint }: WorldDrawerResources) {
     dispose: () => {
       layer.dispose();
       waterPaint.dispose();
-      depthPaint.dispose();
+      depthShade.dispose();
     },
   };
 }
