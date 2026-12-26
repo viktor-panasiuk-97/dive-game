@@ -11,6 +11,7 @@ import { DirectionPad } from '@/components/DirectionPad';
 import { DrillButton } from '@/components/DrillButton';
 import { GameOverModal } from '@/components/GameOverModal';
 import { GasolineBar } from '@/components/GasolineBar';
+import { HealthIcon } from '@/components/HealthIcon';
 import { ProgressBar } from '@/components/ProgressBar';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
 import type { GameEntities } from '@/game/entities';
@@ -23,6 +24,7 @@ import { isGameOver } from '@/utils/isGameOver';
 const SLOTS: SystemSlots<GameEntities> = new Map();
 const QUALITY = { scale: 1, lowCopies: false };
 const NO_VIGNETTE = { uri: '' };
+const BARS_SIDE_INSET = 98; // dp
 
 const ignore = () => {};
 const warnLoadError = (error?: unknown) => console.warn('[LevelScene] load failed', error);
@@ -61,6 +63,9 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
         <AirBar loop={loop} />
         <ProgressBar variant="capacity" progress={0} />
       </View>
+      <View style={styles.health}>
+        <HealthIcon progress={1} />
+      </View>
       <View style={styles.pad}>
         <DirectionPad onDirectionChange={setDirection} />
       </View>
@@ -77,9 +82,17 @@ const styles = StyleSheet.create({
   bars: {
     position: 'absolute',
     top: 16, // dp
-    alignSelf: 'center',
+    left: BARS_SIDE_INSET,
+    right: BARS_SIDE_INSET,
     flexDirection: 'row',
+    justifyContent: 'center',
+    opacity: 0.9,
     gap: 12, // dp
+  },
+  health: {
+    position: 'absolute',
+    top: 16, // dp
+    right: 24, // dp
   },
   pad: {
     position: 'absolute',

@@ -1,1 +1,1 @@
-export { BarIcon } from './BarIcon';
+export { BarIcon, ICON_SHEET } from './BarIcon';

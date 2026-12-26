@@ -3,11 +3,10 @@ import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
 
 import { BarIcon } from '@/components/BarIcon';
 
-const BAR_WIDTH = 140; // dp
+const ROW_MAX_WIDTH = 162; // dp
 const BAR_HEIGHT = 14; // dp
 const BAR_BORDER = 2; // dp
 const ICON_OVERLAP = 8; // dp
-const FILL_SPAN = BAR_WIDTH - BAR_BORDER * 2 - ICON_OVERLAP; // dp
 const LOW_PROGRESS = 0.15;
 
 const BLINK: CSSAnimationProperties = {
@@ -31,16 +30,24 @@ type ProgressBarProps = {
 
 export function ProgressBar({ variant, progress, blinksWhenLow }: ProgressBarProps) {
   const isBlinking = blinksWhenLow && progress <= LOW_PROGRESS;
-
-  const fillWidth = progress > 0 ? ICON_OVERLAP + Math.min(progress, 1) * FILL_SPAN : 0;
+  const emptyShare = 1 - Math.min(progress, 1);
 
   return (
     <View style={styles.row}>
       <BarIcon variant={variant} />
       <Animated.View style={[styles.track, isBlinking && BLINK]}>
-        <View style={[styles.fill, { backgroundColor: FILL_COLORS[variant], width: fillWidth }]}>
-          <View style={styles.gloss} />
-        </View>
+        {progress > 0 && (
+          <View style={styles.span}>
+            <View
+              style={[
+                styles.fill,
+                { backgroundColor: FILL_COLORS[variant], right: `${emptyShare * 100}%` },
+              ]}
+            >
+              <View style={styles.gloss} />
+            </View>
+          </View>
+        )}
       </Animated.View>
     </View>
   );
@@ -48,11 +55,13 @@ export function ProgressBar({ variant, progress, blinksWhenLow }: ProgressBarPro
 
 const styles = StyleSheet.create({
   row: {
+    flex: 1,
+    maxWidth: ROW_MAX_WIDTH,
     flexDirection: 'row',
     alignItems: 'center',
   },
   track: {
-    width: BAR_WIDTH,
+    flex: 1,
     height: BAR_HEIGHT,
     borderRadius: BAR_HEIGHT / 2,
     borderWidth: BAR_BORDER,
@@ -62,8 +71,18 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     boxShadow: '0 3px 5px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(0, 0, 0, 0.6)',
   },
+  span: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: ICON_OVERLAP,
+    right: 0,
+  },
   fill: {
-    height: '100%',
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: -ICON_OVERLAP,
     borderRadius: BAR_HEIGHT / 2,
     boxShadow: 'inset 0 -3px 3px rgba(0, 0, 0, 0.35)',
   },

@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Sprite, type SpriteSheet } from '@engine/ui/Sprite/Sprite';
 
-const ICON_SHEET: SpriteSheet = {
+export const ICON_SHEET: SpriteSheet = {
   source: require('@assets/images/ui/hud_icons.webp'),
   width: 200,
   height: 50,
