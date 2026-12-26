@@ -14,24 +14,65 @@ import { isGround } from '@/utils/isGround';
 import { overlapsGround } from '@/utils/overlapsGround';
 import { mutateClearCell } from './clearCell';
 import { mutateLoadTrunk } from './loadTrunk';
+import { findTurnPosition } from './submarine';
 
 const REACH = 1; // world px
+/** Keeps the drill on between two cells in a row. */
+const KEEP_REACH = CELL_SIZE; // world px
+const PAD_DEAD_ZONE = 0.25; // part of the knob travel
+/** Lower dead zone and a wider angle once locked, so a wobbling thumb keeps the progress. */
+const HOLD_DEAD_ZONE = 0.1; // part of the knob travel
+const HOLD_ACROSS_RATIO = 1.5;
 const HARDNESS_DURATION = 1000; // ms per hardness point
 const SINK_DEPTH = 30; // world px
 const SINK_OUT_INERTIA = 80; // ms
 
-/** Ground cell just past the submarine's solid part, where the pad or its side points. */
-function getCellAhead({ map, direction, submarine }: GameEntities) {
+/** Ground cell at `reach` past the submarine's solid part, where the pad or its side points. */
+function getCellAhead({ map, direction, submarine }: GameEntities, reach: number) {
   const box = getSubmarineBox(submarine.pitch);
   const heading = getHeading(direction, submarine.side);
-  const x = submarine.x + box.x + box.width / 2 + heading.x * (box.width / 2 + REACH);
-  const y = submarine.y + box.y + box.height / 2 + heading.y * (box.height / 2 + REACH);
+  const x = submarine.x + box.x + box.width / 2 + heading.x * (box.width / 2 + reach);
+  const y = submarine.y + box.y + box.height / 2 + heading.y * (box.height / 2 + reach);
   const column = Math.floor(x / CELL_SIZE);
   const level = Math.floor(y / CELL_SIZE);
 
   if (!isGround(map[map.length - 1 - level]?.[column])) return null;
 
   return { column, level, heading, elapsed: 0 };
+}
+
+function isPadPushed({ direction }: GameEntities) {
+  return Math.hypot(direction.x, direction.y) > PAD_DEAD_ZONE;
+}
+
+/** Whether the pad still points roughly the way the locked cell is drilled. */
+function isHeldOnTarget({ direction, submarine }: GameEntities) {
+  const { heading } = submarine.drillTarget!;
+  const along = direction.x * heading.x + direction.y * heading.y;
+  const across = Math.abs(heading.y === 0 ? direction.y : direction.x);
+
+  return along > HOLD_DEAD_ZONE && across < along * HOLD_ACROSS_RATIO;
+}
+
+/** Faces the pad's way, as steering does; it doesn't run while a cell is locked. */
+function mutateFacePad({ direction, submarine }: GameEntities) {
+  if (direction.x !== 0 && Math.abs(direction.x) >= Math.abs(direction.y)) {
+    submarine.side = direction.x > 0 ? 1 : -1;
+  }
+}
+
+/** Whether the pad still heads the way of the last broken cell, with more ground just ahead. */
+function isBetweenCells(entities: GameEntities) {
+  const { direction, submarine } = entities;
+  const { chainHeading } = submarine;
+
+  if (!chainHeading || !isPadPushed(entities)) return false;
+
+  const pad = getHeading(direction, submarine.side);
+
+  return (
+    pad.x === chainHeading.x && pad.y === chainHeading.y && !!getCellAhead(entities, KEEP_REACH)
+  );
 }
 
 /** Starts gliding to the middle of the cell across the drilling way. */
@@ -46,7 +87,7 @@ function mutateCenter({ submarine }: GameEntities) {
 /** Turns the drilled cell into water, along with the plant on it, and moves the submarine to where the drill got, if it fits. */
 function mutateBreak(entities: GameEntities) {
   const { map, submarine } = entities;
-  const { column, level } = submarine.drillTarget!;
+  const { column, level, heading } = submarine.drillTarget!;
 
   const resource = getResource(map[map.length - 1 - level][column]);
 
@@ -62,6 +103,7 @@ function mutateBreak(entities: GameEntities) {
   mutateClearCell(entities, column, level);
 
   submarine.drillTarget = null;
+  submarine.chainHeading = heading;
 
   const box = getSubmarineBox(submarine.pitch);
   const x = submarine.x + submarine.sink.x;
@@ -76,8 +118,8 @@ function mutateBreak(entities: GameEntities) {
 }
 
 /**
- * Locks on the ground cell ahead while drilling and sinks the drill into it, until the cell turns
- * into water after as long as its hardness takes.
+ * Starts the drill when the pad points into ground, locks on the cell ahead and sinks the drill into
+ * it, until the cell turns into water after as long as its hardness takes.
  */
 export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const { submarine } = entities;
@@ -94,12 +136,28 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
     submarine.drillTarget = null;
   }
 
-  if (!submarine.drilling) {
+  if (submarine.drillTarget && !isHeldOnTarget(entities)) {
     submarine.drillTarget = null;
-  } else if (!submarine.drillTarget) {
-    submarine.drillTarget = getCellAhead(entities);
+  }
 
-    if (submarine.drillTarget) mutateCenter(entities);
+  if (!submarine.drillTarget) {
+    mutateFacePad(entities);
+
+    const cell = isPadPushed(entities) ? getCellAhead(entities, REACH) : null;
+
+    if (!isBetweenCells(entities)) submarine.chainHeading = null;
+
+    submarine.drilling = !!cell || !!submarine.chainHeading;
+
+    // Waits for the nose to turn, unless there is no room for it.
+    const isNoseReady =
+      !!cell && (submarine.pitch === cell.heading.y || !findTurnPosition(entities, cell.heading.y));
+
+    if (isNoseReady) {
+      submarine.drillTarget = cell;
+      submarine.chainHeading = null;
+      mutateCenter(entities);
+    }
   }
 
   const target = submarine.drillTarget;

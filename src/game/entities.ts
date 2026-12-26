@@ -43,7 +43,7 @@ export type GameEntities = LoopEntities & {
     side: 1 | -1;
     /** 1 while the nose points up, -1 down, 0 level. */
     pitch: 1 | 0 | -1;
-    /** The drill spins only while this is true. */
+    /** Set while the pad points into ground or between two drilled cells; the drill spins only then. */
     drilling: boolean;
     /** Swims faster and burns more gasoline while true. */
     boosting: boolean;
@@ -54,6 +54,8 @@ export type GameEntities = LoopEntities & {
       heading: { x: number; y: number };
       elapsed: number;
     } | null;
+    /** Way of the cell just broken, until the next one is reached or the pad turns away. */
+    chainHeading: { x: number; y: number } | null;
     /** Drawn offset from the position (world px, y up): how deep the drill is in the ground. */
     sink: { x: number; y: number };
     /** Position it glides to on one axis to line up with the drilled cell. */
@@ -117,6 +119,7 @@ export function createGameEntities(
       drilling: false,
       boosting: false,
       drillTarget: null,
+      chainHeading: null,
       sink: { x: 0, y: 0 },
       alignTo: null,
     },

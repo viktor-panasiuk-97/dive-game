@@ -11,7 +11,6 @@ import { AirBar } from '@/components/AirBar';
 import { BargeHud } from '@/components/BargeHud';
 import { CapacityBar } from '@/components/CapacityBar';
 import { DirectionPad } from '@/components/DirectionPad';
-import { DrillButton } from '@/components/DrillButton';
 import { GameOverModal } from '@/components/GameOverModal';
 import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
@@ -44,7 +43,7 @@ type LevelSceneProps = {
 };
 
 export function LevelScene({ children, onRestart }: LevelSceneProps) {
-  const { loop, setDirection, setDrilling, setBoosting } = useLevelLoop();
+  const { loop, setDirection, setBoosting } = useLevelLoop();
   useLevelSounds(loop);
   const frameRate = useSettingsStore((state) => state.frameRate);
   const graphicsQuality = useSettingsStore((state) => state.graphicsQuality);
@@ -84,7 +83,6 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       </View>
       <View style={styles.actions}>
         <SpeedUpButton onPressedChange={setBoosting} />
-        <DrillButton onPressedChange={setDrilling} />
       </View>
       {fpsMonitor && <FpsMonitor loop={loop} top={FPS_MONITOR_TOP} right={FPS_MONITOR_RIGHT} />}
       {gameOver && <GameOverModal onRestart={onRestart} />}

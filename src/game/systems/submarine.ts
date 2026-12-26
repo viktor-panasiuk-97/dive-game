@@ -14,6 +14,9 @@ const BOOST_SPEED_MULTIPLIER = 2;
 const INERTIA = 250; // ms
 const ALIGN_INERTIA = 120; // ms
 const ALIGN_SNAP = 0.5; // world px
+const TURN_DEAD_ZONE = 0.25; // part of the knob travel
+/** How much stronger than sideways a vertical push must be to turn the nose in open water. */
+const TURN_RATIO = 2;
 
 type Pitch = GameEntities['submarine']['pitch'];
 
@@ -51,8 +54,8 @@ function getLimits(map: readonly string[], pitch: Pitch) {
   };
 }
 
-/** Turns the nose, shifting the submarine if needed; stays as is when there's no room. */
-function mutateTurn({ map, submarine }: GameEntities, pitch: Pitch) {
+/** Nearest position the submarine fits at with the nose turned to `pitch`, if there is one. */
+export function findTurnPosition({ map, submarine }: GameEntities, pitch: Pitch) {
   const box = getSubmarineBox(pitch);
   const { minX, maxX, minY, maxY } = getLimits(map, pitch);
   const { x, y } = submarine;
@@ -68,6 +71,14 @@ function mutateTurn({ map, submarine }: GameEntities, pitch: Pitch) {
       }
     }
   }
+
+  return best;
+}
+
+/** Turns the nose, shifting the submarine if needed; stays as is when there's no room. */
+function mutateTurn(entities: GameEntities, pitch: Pitch) {
+  const { submarine } = entities;
+  const best = findTurnPosition(entities, pitch);
 
   if (!best) return;
 
@@ -114,7 +125,7 @@ function mutateAlign({ map, submarine, direction }: GameEntities, delta: number)
   if (isDone) submarine.alignTo = null;
 }
 
-/** Moves the submarine with inertia toward the pad direction; its nose turns up or down to drill. */
+/** Moves the submarine with inertia toward the pad direction; its nose turns up or down with it. */
 export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const { map, submarine, direction } = entities;
   const { velocity } = submarine;
@@ -134,7 +145,13 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
 
   const heading = getHeading(direction, submarine.side);
   const isAtSurface = submarine.y >= getLimits(map, submarine.pitch).maxY;
-  const isNoseTurned = submarine.drilling && !(isAtSurface && heading.y === 1);
+  const isVerticalPush =
+    Math.abs(direction.y) > TURN_DEAD_ZONE &&
+    Math.abs(direction.y) > Math.abs(direction.x) * TURN_RATIO;
+  // A turned nose stays so until the pad heads sideways.
+  const isNoseTurned =
+    (submarine.drilling || isVerticalPush || submarine.pitch === heading.y) &&
+    !(isAtSurface && heading.y === 1);
   const pitch = isNoseTurned ? heading.y : 0;
 
   // Turning waits for the glide, so it has room without shifting the submarine at once.
