@@ -5,6 +5,7 @@ import type { Direction } from '@/components/DirectionPad';
 export const CELL_SIZE = 130; // world px
 export const SUBMARINE_SIZE = 200; // world px
 export const GASOLINE_CAPACITY = 1000; // L
+export const AIR_CAPACITY = 1000; // kg
 
 export type GameEntities = LoopEntities & {
   /** Level rows from top to bottom, one `LEVEL_CHARS` char per cell. */
@@ -39,6 +40,8 @@ export type GameEntities = LoopEntities & {
   };
   /** Left in the tank (L). The game is over at 0. */
   gasoline: number;
+  /** Left in the air tank (kg). The game is over at 0. */
+  air: number;
   /** Where the direction pad points. */
   direction: Direction;
 };
@@ -62,6 +65,7 @@ export function createGameEntities(map: readonly string[]): GameEntities {
       alignTo: null,
     },
     gasoline: GASOLINE_CAPACITY,
+    air: AIR_CAPACITY,
     direction: { x: 0, y: 0 },
   };
 }

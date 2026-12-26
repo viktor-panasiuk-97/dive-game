@@ -6,6 +6,7 @@ import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 import type { SystemSlots } from '@engine/loop/types';
 
+import { AirBar } from '@/components/AirBar';
 import { DirectionPad } from '@/components/DirectionPad';
 import { DrillButton } from '@/components/DrillButton';
 import { GameOverModal } from '@/components/GameOverModal';
@@ -17,6 +18,7 @@ import { GAME_RENDERER } from '@/game/renderer';
 import { SYSTEMS } from '@/game/systems';
 import { useLevelLoop } from '@/hooks/useLevelLoop';
 import { useLevelSounds } from '@/hooks/useLevelSounds';
+import { isGameOver } from '@/utils/isGameOver';
 
 const SLOTS: SystemSlots<GameEntities> = new Map();
 const QUALITY = { scale: 1, lowCopies: false };
@@ -25,7 +27,7 @@ const NO_VIGNETTE = { uri: '' };
 const ignore = () => {};
 const warnLoadError = (error?: unknown) => console.warn('[LevelScene] load failed', error);
 
-const selectGameOver = ({ entities }: GameLoop<GameEntities>) => entities.gasoline <= 0;
+const selectGameOver = ({ entities }: GameLoop<GameEntities>) => isGameOver(entities);
 
 type LevelSceneProps = {
   children: ReactNode;
@@ -35,14 +37,14 @@ type LevelSceneProps = {
 export function LevelScene({ children, onRestart }: LevelSceneProps) {
   const { loop, setDirection, setDrilling, setBoosting } = useLevelLoop();
   useLevelSounds(loop);
-  const isGameOver = useLoopValue(loop, selectGameOver);
+  const gameOver = useLoopValue(loop, selectGameOver);
 
   return (
     <EngineGameScene
       loop={loop}
       systems={SYSTEMS}
       slots={SLOTS}
-      running={!isGameOver}
+      running={!gameOver}
       frameRate="60"
       renderer={GAME_RENDERER}
       quality={QUALITY}
@@ -56,7 +58,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       {children}
       <View style={styles.bars}>
         <GasolineBar loop={loop} />
-        <ProgressBar variant="air" progress={1} />
+        <AirBar loop={loop} />
         <ProgressBar variant="capacity" progress={0} />
       </View>
       <View style={styles.pad}>
@@ -66,7 +68,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
         <SpeedUpButton onPressedChange={setBoosting} />
         <DrillButton onPressedChange={setDrilling} />
       </View>
-      {isGameOver && <GameOverModal onRestart={onRestart} />}
+      {gameOver && <GameOverModal onRestart={onRestart} />}
     </EngineGameScene>
   );
 }

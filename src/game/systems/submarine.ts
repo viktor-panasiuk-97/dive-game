@@ -2,11 +2,11 @@ import { clampFrameDelta } from '@engine/loop/frame';
 import type { GameSystem } from '@engine/loop/types';
 import { clamp } from '@engine/math/clamp';
 
-import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getHeading } from '@/utils/getHeading';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
+import { getSurfaceY } from '@/utils/getSurfaceY';
 import { overlapsGround } from '@/utils/overlapsGround';
 
 const SPEED = 0.4; // world px / ms
@@ -42,13 +42,12 @@ function getFitPositions(position: number, offset: number, size: number) {
 /** Frame positions that keep the solid part inside the level and below the surface. */
 function getLimits(map: readonly string[], pitch: Pitch) {
   const box = getSubmarineBox(pitch);
-  const surfaceRow = map.findIndex((row) => row.includes(LEVEL_CHARS.water));
 
   return {
     minX: -box.x,
     maxX: map[0].length * CELL_SIZE - box.x - box.width,
     minY: -box.y,
-    maxY: (map.length - surfaceRow) * CELL_SIZE - SUBMARINE_SIZE,
+    maxY: getSurfaceY(map),
   };
 }
 

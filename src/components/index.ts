@@ -7,3 +7,4 @@ export { SpeedUpButton } from './SpeedUpButton';
 export { ProgressBar } from './ProgressBar';
 export { GasolineBar } from './GasolineBar';
 export { GameOverModal } from './GameOverModal';
+export { AirBar } from './AirBar';
