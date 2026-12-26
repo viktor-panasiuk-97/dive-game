@@ -5,7 +5,7 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import drillOff from '@assets/images/ui/drill_btn/drill_off.webp';
 import drillOn from '@assets/images/ui/drill_btn/drill_on.webp';
 
-const BUTTON_SIZE = 96; // dp
+const BUTTON_SIZE = 106; // dp
 
 type DrillButtonProps = {
   onPressedChange: (pressed: boolean) => void;

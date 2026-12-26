@@ -6,6 +6,7 @@ import type { SystemSlots } from '@engine/loop/types';
 
 import { DirectionPad } from '@/components/DirectionPad';
 import { DrillButton } from '@/components/DrillButton';
+import { SpeedUpButton } from '@/components/SpeedUpButton';
 import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
 import { SYSTEMS } from '@/game/systems';
@@ -47,7 +48,8 @@ export function LevelScene({ children }: LevelSceneProps) {
       <View style={styles.pad}>
         <DirectionPad onDirectionChange={setDirection} />
       </View>
-      <View style={styles.drill}>
+      <View style={styles.actions}>
+        <SpeedUpButton />
         <DrillButton onPressedChange={setDrilling} />
       </View>
     </EngineGameScene>
@@ -60,9 +62,11 @@ const styles = StyleSheet.create({
     bottom: 24, // dp
     left: 24, // dp
   },
-  drill: {
+  actions: {
     position: 'absolute',
     bottom: 46, // dp
     right: 24, // dp
+    alignItems: 'flex-end',
+    gap: 8, // dp
   },
 });
