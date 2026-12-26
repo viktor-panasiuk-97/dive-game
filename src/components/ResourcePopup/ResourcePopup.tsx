@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text } from 'react-native';
 import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
 
@@ -5,19 +6,17 @@ import { Sprite, type SpriteSheet } from '@engine/ui/Sprite/Sprite';
 
 import { type Resource, RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
-import { PICKUP_POPUP_DURATION } from '@/game/systems/pickups';
 
 const FRAME_SIZE = 200; // sheet px
 const ICON_SCALE = 0.14;
 
-const RISE: CSSAnimationProperties = {
+const RISE: Omit<CSSAnimationProperties, 'animationDuration'> = {
   animationName: {
     '0%': { opacity: 0, transform: [{ translateY: 0 }] },
     '20%': { opacity: 1 },
     '70%': { opacity: 1 },
     '100%': { opacity: 0, transform: [{ translateY: -48 }] },
   },
-  animationDuration: PICKUP_POPUP_DURATION,
   animationFillMode: 'forwards',
 };
 
@@ -33,14 +32,18 @@ const getSheet = (resource: Resource): SpriteSheet => {
   };
 };
 
-type PickupPopupProps = {
+type ResourcePopupProps = {
   resource: Resource;
+  amount: number; // kg
+  duration: number; // ms
 };
 
-export function PickupPopup({ resource }: PickupPopupProps) {
+export function ResourcePopup({ resource, amount, duration }: ResourcePopupProps) {
+  const { t } = useTranslation();
+
   return (
-    <Animated.View style={[styles.root, RISE]}>
-      <Text style={styles.text}>+1</Text>
+    <Animated.View style={[styles.root, RISE, { animationDuration: duration }]}>
+      <Text style={styles.text}>{t('hud.resourceAmount', { value: amount })}</Text>
       <Sprite
         sheet={getSheet(resource)}
         column={RESOURCES[resource].heapColumn}

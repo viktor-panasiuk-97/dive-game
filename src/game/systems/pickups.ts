@@ -5,14 +5,16 @@ import type { GameEntities } from '@/game/entities';
 
 export const PICKUP_POPUP_DURATION = 1200; // ms
 
-/** Ages the taken resources and drops the ones whose popup is over. */
+/** Ages the oldest taken resource and drops it when its popup is over, the others wait their turn. */
 export const PickupHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const delta = clampFrameDelta(time.delta);
 
-  for (const pickup of entities.pickups) pickup.elapsed += delta;
+  const [shown] = entities.pickups;
 
-  if (entities.pickups.some(({ elapsed }) => elapsed >= PICKUP_POPUP_DURATION)) {
-    entities.pickups = entities.pickups.filter(({ elapsed }) => elapsed < PICKUP_POPUP_DURATION);
+  if (shown) {
+    shown.elapsed += delta;
+
+    if (shown.elapsed >= PICKUP_POPUP_DURATION) entities.pickups = entities.pickups.slice(1);
   }
 
   return entities;

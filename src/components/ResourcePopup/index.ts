@@ -1,0 +1,1 @@
+export { ResourcePopup } from './ResourcePopup';

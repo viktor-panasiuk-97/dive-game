@@ -92,8 +92,8 @@ export type GameEntities = LoopEntities & {
   trunkFullTime: number;
   /** Portions just released at the station, with the time since (ms). Replaced, not mutated, when one is added or dropped. */
   unloads: { id: number; resource: Resource; amount: number; elapsed: number }[];
-  /** Resources just taken into the trunk, with the time since (ms). Replaced, not mutated, when one is added or dropped. */
-  pickups: { id: number; resource: Resource; elapsed: number }[];
+  /** Resources taken into the trunk whose popups are due, shown one by one, with the time on screen (ms). Replaced, not mutated, when one is added or dropped. */
+  pickups: { id: number; resource: Resource; amount: number; elapsed: number }[];
   /** Takes so far, the source of their ids. */
   pickupCount: number;
   /** Time until the next portion can be released (ms). */

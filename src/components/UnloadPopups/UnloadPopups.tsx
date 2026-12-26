@@ -3,8 +3,9 @@ import { StyleSheet, View } from 'react-native';
 import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
+import { ResourcePopup } from '@/components/ResourcePopup';
 import type { GameEntities } from '@/game/entities';
-import { UnloadPopup } from './UnloadPopup';
+import { UNLOAD_POPUP_DURATION } from '@/game/systems/unload';
 
 type UnloadPopupsProps = {
   loop: GameLoop<GameEntities>;
@@ -18,7 +19,12 @@ export function UnloadPopups({ loop }: UnloadPopupsProps) {
   return (
     <View style={styles.root}>
       {unloads.map(({ id, resource, amount }) => (
-        <UnloadPopup key={id} resource={resource} amount={amount} />
+        <ResourcePopup
+          key={id}
+          resource={resource}
+          amount={amount}
+          duration={UNLOAD_POPUP_DURATION}
+        />
       ))}
     </View>
   );

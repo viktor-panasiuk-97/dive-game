@@ -4,9 +4,10 @@ import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import { WorldAnchor } from '@/components/WorldAnchor';
+import { ResourcePopup } from '@/components/ResourcePopup';
 import { type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import { PICKUP_POPUP_DURATION } from '@/game/systems/pickups';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
-import { PickupPopup } from './PickupPopup';
 
 type PickupPopupsProps = {
   loop: GameLoop<GameEntities>;
@@ -29,8 +30,13 @@ export function PickupPopups({ loop }: PickupPopupsProps) {
   return (
     <View style={styles.root}>
       <WorldAnchor loop={loop} getPoint={getSubmarinePoint}>
-        {pickups.map(({ id, resource }) => (
-          <PickupPopup key={id} resource={resource} />
+        {pickups.slice(0, 1).map(({ id, resource, amount }) => (
+          <ResourcePopup
+            key={id}
+            resource={resource}
+            amount={amount}
+            duration={PICKUP_POPUP_DURATION}
+          />
         ))}
       </WorldAnchor>
     </View>

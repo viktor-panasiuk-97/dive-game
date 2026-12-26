@@ -15,25 +15,9 @@
   },
   "hud": {
     "credits": "Кредити: {{value}}",
-    "unloaded": "+ {{value}} кг {{resource}}",
+    "resourceAmount": "+{{value}} кг",
     "trunkFull": "Трюм заповнений",
     "leave": "Відплисти"
-  },
-  "resources": {
-    "coal": "вугілля",
-    "silver": "срібла",
-    "gold": "золота",
-    "copper": "міді",
-    "iron": "заліза",
-    "quartz": "кварцу",
-    "amethyst": "аметисту",
-    "emerald": "смарагду",
-    "sapphire": "сапфіру",
-    "ruby": "рубіну",
-    "platinum": "платини",
-    "diamond": "алмазу",
-    "uranium": "урану",
-    "abyssal": "кристала безодні"
   },
   "leaveModal": {
     "title": "Завершити експедицію?",

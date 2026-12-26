@@ -15,25 +15,9 @@
   },
   "hud": {
     "credits": "Credits: {{value}}",
-    "unloaded": "+ {{value}} kg {{resource}}",
+    "resourceAmount": "+{{value}} kg",
     "trunkFull": "Trunk is full",
     "leave": "Leave"
-  },
-  "resources": {
-    "coal": "coal",
-    "silver": "silver",
-    "gold": "gold",
-    "copper": "copper",
-    "iron": "iron",
-    "quartz": "quartz",
-    "amethyst": "amethyst",
-    "emerald": "emerald",
-    "sapphire": "sapphire",
-    "ruby": "ruby",
-    "platinum": "platinum",
-    "diamond": "diamond",
-    "uranium": "uranium",
-    "abyssal": "abyssal crystal"
   },
   "leaveModal": {
     "title": "Leave the expedition?",

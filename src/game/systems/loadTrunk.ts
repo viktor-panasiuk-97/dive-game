@@ -14,7 +14,10 @@ export function mutateLoadTrunk(entities: GameEntities, resource: Resource, amou
   if (loaded > 0) {
     entities.sounds.push('pickup');
     entities.pickupCount += 1;
-    entities.pickups = [...entities.pickups, { id: entities.pickupCount, resource, elapsed: 0 }];
+    entities.pickups = [
+      ...entities.pickups,
+      { id: entities.pickupCount, resource, amount: loaded, elapsed: 0 },
+    ];
   }
 
   if (loaded < amount) entities.trunkFullTime = TRUNK_FULL_DURATION;

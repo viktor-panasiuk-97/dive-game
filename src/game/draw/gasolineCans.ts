@@ -8,7 +8,7 @@ import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { BLOCK_SIZE } from './tileGrid';
 
 const FRAME_SIZE = 100; // sheet px
-const SIZE = 120; // world px
+const SIZE = 60; // world px
 const INSET = (CELL_SIZE - SIZE) / 2; // world px
 
 export const GASOLINE_SHEET: WorldSheet = {
