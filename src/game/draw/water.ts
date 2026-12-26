@@ -8,7 +8,7 @@ import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { isGround } from '@/utils/isGround';
 import { createDepthShade } from './depthShade';
-import { BLOCK_SIZE, drawTile, TILE_OVERLAP, TILE_SIZE } from './tileGrid';
+import { BLOCK_SIZE, drawTile, TILE_SIZE } from './tileGrid';
 
 const WATER_OPACITY = 0.7;
 const MAX_DEPTH_OPACITY = 0.8;
@@ -55,7 +55,6 @@ export function createWaterLayer({ images, paint }: WorldDrawerResources) {
   const layer = createBlockPictureLayer<GameEntities>({
     blockWidth: BLOCK_SIZE,
     blockHeight: BLOCK_SIZE,
-    overhang: TILE_OVERLAP,
     record: (canvas, block, { map }) => {
       const firstColumn = Math.max(0, block.left / CELL_SIZE);
       const lastColumn = Math.min(map[0].length, block.right / CELL_SIZE);

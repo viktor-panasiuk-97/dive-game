@@ -8,11 +8,12 @@ import groundSheet from '@assets/images/tiles/ground_sheet.webp';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { getGroundTileIndex } from '@/utils/getGroundTileIndex';
 import { createDepthShade } from './depthShade';
-import { BLOCK_SIZE, drawTile, TILE_OVERLAP, TILE_SIZE } from './tileGrid';
+import { BLOCK_SIZE, drawTile, TILE_SIZE } from './tileGrid';
 
 const SHEET_COLUMNS = 4;
 const MAX_DEPTH_OPACITY = 0.5;
 const HALF_CELL = CELL_SIZE / 2; // world px
+const TILE_OVERLAP = 1; // world px
 
 export const GROUND_SHEET: WorldSheet = {
   source: groundSheet,
@@ -62,6 +63,7 @@ export function createGroundLayer({ images, paint }: WorldDrawerResources) {
             column * CELL_SIZE - HALF_CELL,
             -level * CELL_SIZE - HALF_CELL,
             paint,
+            CELL_SIZE + TILE_OVERLAP,
           );
         }
       }
