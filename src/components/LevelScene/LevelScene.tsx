@@ -5,6 +5,7 @@ import { EngineGameScene } from '@engine/EngineGameScene/EngineGameScene';
 import type { SystemSlots } from '@engine/loop/types';
 
 import { DirectionPad } from '@/components/DirectionPad';
+import { DrillButton } from '@/components/DrillButton';
 import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
 import { SYSTEMS } from '@/game/systems';
@@ -23,7 +24,7 @@ type LevelSceneProps = {
 };
 
 export function LevelScene({ children }: LevelSceneProps) {
-  const { loop, setDirection } = useLevelLoop();
+  const { loop, setDirection, setDrilling } = useLevelLoop();
   useLevelSounds(loop);
 
   return (
@@ -46,6 +47,9 @@ export function LevelScene({ children }: LevelSceneProps) {
       <View style={styles.pad}>
         <DirectionPad onDirectionChange={setDirection} />
       </View>
+      <View style={styles.drill}>
+        <DrillButton onPressedChange={setDrilling} />
+      </View>
     </EngineGameScene>
   );
 }
@@ -55,5 +59,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 24, // dp
     left: 24, // dp
+  },
+  drill: {
+    position: 'absolute',
+    bottom: 46, // dp
+    right: 24, // dp
   },
 });
