@@ -34,6 +34,8 @@ export const EXPLOSION_SHEETS: WorldSheet[] = Object.values(SHEETS);
 export function createExplosionDrawer({ images, paint }: WorldDrawerResources) {
   return (canvas: SkCanvas, { explosions }: GameEntities) => {
     for (const { column, level, kind, elapsed } of explosions) {
+      if (kind === 'ground') continue;
+
       const sprite = images.get(SHEETS[kind].source);
 
       if (!sprite) continue;

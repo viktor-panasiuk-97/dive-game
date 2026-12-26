@@ -5,6 +5,7 @@ import { BARGE_SHEET, createBargeDrawer } from './barge';
 import { drawBargeIndicator } from './bargeIndicator';
 import { EXPLOSION_SHEETS, createExplosionDrawer } from './explosion';
 import { createFishDrawer, FISH_SHEET } from './fish';
+import { createGroundBurstDrawer } from './groundBurst';
 import { createHeapDrawer, HEAP_SHEETS } from './heap';
 import { createMineDrawer } from './mine';
 import { createSubmarineDrawer, SUBMARINE_SHEETS } from './submarine';
@@ -20,11 +21,12 @@ export const WORLD_SHEETS = [
   FISH_SHEET,
 ];
 
-/** Draws the tiles, then the fish, the mines over them, the resource heaps, the barge, the unload area, the submarine and the explosions over them, and the barge indicator on top. */
+/** Draws the tiles, then the fish, the mines over them, the resource heaps, the barge, the unload area, the submarine, the ground bursts and the explosions over them, and the barge indicator on top. */
 export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<GameEntities> {
   const tiles = createTileDrawer(resources);
   const drawBarge = createBargeDrawer(resources);
   const drawSubmarine = createSubmarineDrawer(resources);
+  const groundBursts = createGroundBurstDrawer();
   const drawExplosions = createExplosionDrawer(resources);
   const drawHeaps = createHeapDrawer(resources);
   const drawFish = createFishDrawer(resources);
@@ -55,9 +57,13 @@ export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<
       drawInWorld(() => drawBarge(canvas, now, entities));
       drawInWorld(() => drawUnloadArea(canvas, now, entities));
       drawInWorld(() => drawSubmarine(canvas, now, entities));
+      drawInWorld(() => groundBursts.draw(canvas, entities));
       drawInWorld(() => drawExplosions(canvas, entities));
       drawBargeIndicator(canvas, entities, layout);
     },
-    dispose: tiles.dispose,
+    dispose: () => {
+      tiles.dispose();
+      groundBursts.dispose();
+    },
   };
 }
