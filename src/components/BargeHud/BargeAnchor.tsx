@@ -8,17 +8,19 @@ import { useBargeAnchor } from './useBargeAnchor';
 
 const WIDTH = 240; // dp
 
-type UnloadAnchorProps = {
+type BargeAnchorProps = {
   loop: GameLoop<GameEntities>;
   height: number; // dp
   children: ReactNode;
 };
 
 /** Keeps its children above the barge. */
-export function UnloadAnchor({ loop, height, children }: UnloadAnchorProps) {
+export function BargeAnchor({ loop, height, children }: BargeAnchorProps) {
   const { left, top } = useBargeAnchor(loop, height);
 
-  return <View style={[styles.root, { left: left - WIDTH / 2, top }]}>{children}</View>;
+  return (
+    <View style={[styles.root, { left: left - WIDTH / 2, bottom: height - top }]}>{children}</View>
+  );
 }
 
 const styles = StyleSheet.create({

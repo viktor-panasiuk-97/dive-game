@@ -13,6 +13,7 @@ const HEIGHT = 200; // sheet px
 const DRAFT_LINE = 175; // sheet px from the top, the hull below it is below the waterline
 const WATERLINE_OFFSET = CELL_SIZE * 0.2; // world px below the top of the surface cell
 const HULL_LENGTH = 232; // sheet px
+const FUNNEL_TOP = 110; // sheet px from the top, nothing is drawn above it
 
 export const BARGE_SHEET: WorldSheet = {
   ...SPRITE_SOURCES.objectsOreBarge,
@@ -34,6 +35,9 @@ export const getBargeRect = (map: readonly string[]) => ({
   width: WIDTH * SCALE,
   height: HEIGHT * SCALE,
 });
+
+/** World y of the highest drawn point of the barge. */
+export const getBargeTop = (map: readonly string[]) => getBargeRect(map).y + FUNNEL_TOP * SCALE;
 
 /** Draws the barge floating in the middle of the level. */
 export function createBargeDrawer({ images, paint }: WorldDrawerResources) {

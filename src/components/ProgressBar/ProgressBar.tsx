@@ -16,7 +16,7 @@ const BLINK: CSSAnimationProperties = {
   animationDirection: 'alternate',
 };
 
-const FILL_COLORS = {
+export const FILL_COLORS = {
   gasoline: '#e53935',
   air: '#1e88e5',
   capacity: '#fb8c00',

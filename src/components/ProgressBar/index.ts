@@ -1,1 +1,1 @@
-export { ProgressBar } from './ProgressBar';
+export { FILL_COLORS, ProgressBar } from './ProgressBar';

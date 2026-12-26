@@ -8,7 +8,7 @@ export const ICON_SHEET: SpriteSheet = {
   height: 50,
   cellWidth: 50,
 };
-const ICON_COLUMNS = { air: 1, capacity: 2, gasoline: 3 };
+export const ICON_COLUMNS = { air: 1, capacity: 2, gasoline: 3 };
 const ICON_SCALE = 0.396;
 const CIRCLE_SIZE = 30; // dp
 

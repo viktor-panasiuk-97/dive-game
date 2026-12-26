@@ -8,6 +8,7 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 import type { SystemSlots } from '@engine/loop/types';
 
 import { AirBar } from '@/components/AirBar';
+import { BargeHud } from '@/components/BargeHud';
 import { CapacityBar } from '@/components/CapacityBar';
 import { DirectionPad } from '@/components/DirectionPad';
 import { DrillButton } from '@/components/DrillButton';
@@ -16,7 +17,6 @@ import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
 import { TrunkFullNotice } from '@/components/TrunkFullNotice';
-import { UnloadPopups } from '@/components/UnloadPopups';
 import { SPRITE_QUALITY } from '@/constants/graphicsQuality';
 import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
@@ -67,7 +67,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       onReadyChange={ignore}
     >
       {children}
-      <UnloadPopups loop={loop} />
+      <BargeHud loop={loop} />
       <TrunkFullNotice loop={loop} />
       <View style={styles.bars}>
         <GasolineBar loop={loop} />

@@ -1,0 +1,1 @@
+export { RingIcon } from './RingIcon';
