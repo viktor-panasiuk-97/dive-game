@@ -1,3 +1,4 @@
+import { ImpactFeedbackStyle } from 'expo-haptics';
 import { Image, StyleSheet, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
@@ -13,7 +14,7 @@ type SpeedUpButtonProps = {
 
 /** Stays pressed while a finger is on it. */
 export function SpeedUpButton({ onPressedChange }: SpeedUpButtonProps) {
-  const { pressed, gesture } = useHoldButton(onPressedChange);
+  const { pressed, gesture } = useHoldButton(onPressedChange, ImpactFeedbackStyle.Light);
 
   return (
     <GestureDetector gesture={gesture}>

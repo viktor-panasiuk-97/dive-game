@@ -1,5 +1,9 @@
+import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { useRef } from 'react';
 import { usePanGesture } from 'react-native-gesture-handler';
 import { useDerivedValue, useSharedValue } from 'react-native-reanimated';
+
+const MIDDLE_ZONE = 0.25; // part of the knob travel
 
 export type Direction = {
   /** -1 (left) to 1 (right). */
@@ -18,12 +22,19 @@ export function useDirectionPad(
   onDirectionChange?: (direction: Direction) => void,
 ) {
   const offset = useSharedValue({ x: 0, y: 0 });
+  const isInMiddle = useRef(true);
 
   const moveKnob = (x: number, y: number) => {
     const deltaX = x - radius;
     const deltaY = y - radius;
     const limit = Math.min(1, travel / Math.hypot(deltaX, deltaY));
     const next = { x: deltaX * limit, y: deltaY * limit };
+
+    const wasInMiddle = isInMiddle.current;
+    isInMiddle.current = Math.hypot(next.x, next.y) <= travel * MIDDLE_ZONE;
+    if (wasInMiddle && !isInMiddle.current) {
+      impactAsync(ImpactFeedbackStyle.Light);
+    }
 
     offset.set(next);
     onDirectionChange?.({ x: next.x / travel, y: -next.y / travel });

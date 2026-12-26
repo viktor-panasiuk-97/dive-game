@@ -1,3 +1,4 @@
+import { ImpactFeedbackStyle } from 'expo-haptics';
 import { Image, StyleSheet, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
@@ -13,7 +14,7 @@ type DrillButtonProps = {
 
 /** Stays pressed while a finger is on it. */
 export function DrillButton({ onPressedChange }: DrillButtonProps) {
-  const { pressed, gesture } = useHoldButton(onPressedChange);
+  const { pressed, gesture } = useHoldButton(onPressedChange, ImpactFeedbackStyle.Medium);
 
   return (
     <GestureDetector gesture={gesture}>
