@@ -7,6 +7,7 @@ export { ProgressBar } from './ProgressBar';
 export { GasolineBar } from './GasolineBar';
 export { GameOverModal } from './GameOverModal';
 export { AirBar } from './AirBar';
+export { DepthMeter } from './DepthMeter';
 export { VolumeControl } from './VolumeControl';
 export { BarIcon } from './BarIcon';
 export { HealthIcon } from './HealthIcon';

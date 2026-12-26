@@ -17,7 +17,8 @@
     "credits": "Кредити: {{value}}",
     "resourceAmount": "+{{value}} кг",
     "trunkFull": "Трюм заповнений",
-    "leave": "Відплисти"
+    "leave": "Відплисти",
+    "depth": "{{value}} м"
   },
   "leaveModal": {
     "title": "Завершити експедицію?",

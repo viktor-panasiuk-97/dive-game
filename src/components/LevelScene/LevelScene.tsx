@@ -9,6 +9,7 @@ import type { SystemSlots } from '@engine/loop/types';
 import { AirBar } from '@/components/AirBar';
 import { BargeHud } from '@/components/BargeHud';
 import { CapacityBar } from '@/components/CapacityBar';
+import { DepthMeter } from '@/components/DepthMeter';
 import { DirectionPad } from '@/components/DirectionPad';
 import { GameOverModal } from '@/components/GameOverModal';
 import { GasolineBar } from '@/components/GasolineBar';
@@ -78,6 +79,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
         <CapacityBar loop={loop} />
       </View>
       <View style={styles.health}>
+        <DepthMeter loop={loop} />
         <HealthIcon progress={healthPercent / 100} />
       </View>
       <View style={styles.pad}>
@@ -108,6 +110,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 16, // dp
     right: 24, // dp
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8, // dp
   },
   pad: {
     position: 'absolute',

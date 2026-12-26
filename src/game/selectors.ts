@@ -1,5 +1,6 @@
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
+import { getDepth } from '@/utils/getDepth';
 import { getPercent } from '@/utils/getPercent';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
 import {
@@ -16,6 +17,7 @@ export const selectAirPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.air, AIR_CAPACITY);
 export const selectHealthPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.health, HEALTH_CAPACITY);
+export const selectDepth = ({ entities }: GameLoop<GameEntities>) => getDepth(entities);
 export const selectTrunkPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(getTrunkLoad(entities.trunk), TRUNK_CAPACITY);
 export const selectBoatGasolinePercent = ({ entities: { boat } }: GameLoop<GameEntities>) =>

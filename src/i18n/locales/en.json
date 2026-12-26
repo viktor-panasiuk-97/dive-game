@@ -17,7 +17,8 @@
     "credits": "Credits: {{value}}",
     "resourceAmount": "+{{value}} kg",
     "trunkFull": "Trunk is full",
-    "leave": "Leave"
+    "leave": "Leave",
+    "depth": "{{value}} m"
   },
   "leaveModal": {
     "title": "Leave the expedition?",

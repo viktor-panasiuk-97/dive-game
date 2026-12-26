@@ -3,14 +3,16 @@ import type { GameSystem } from '@engine/loop/types';
 
 import type { GameEntities } from '@/game/entities';
 import { isUsingAir } from '@/utils/isUsingAir';
-import { mutateTakeDamage } from './damage';
 
 const TICK_DURATION = 1000; // ms
 const TICK_DAMAGE = 1; // health points
 
-/** Takes health every second the submarine needs air and has none. */
+/**
+ * Takes health every second the submarine needs air and has none, or is overloaded. Grants no
+ * immortality, so other hits still land.
+ */
 export const SuffocationHandler: GameSystem<GameEntities> = (entities, { time }) => {
-  if (entities.air > 0 || !isUsingAir(entities)) {
+  if ((entities.air > 0 && !entities.overloaded) || !isUsingAir(entities)) {
     entities.suffocationTime = 0;
 
     return entities;
@@ -22,7 +24,8 @@ export const SuffocationHandler: GameSystem<GameEntities> = (entities, { time })
 
   entities.suffocationTime = 0;
 
-  if (mutateTakeDamage(entities, TICK_DAMAGE)) entities.suffocationCount += 1;
+  entities.health = Math.max(0, entities.health - TICK_DAMAGE);
+  entities.suffocationCount += 1;
 
   return entities;
 };
