@@ -1,19 +1,21 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 
-import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import { mapResources, RESOURCES } from '@/constants/resources';
 import type { GameEntities } from '@/game/entities';
-import { selectCanLeave } from '@/game/selectors';
 import { takeCargo } from '@/game/takeCargo';
 import { useProfileStore } from '@/store';
+import { getCargoRows } from '@/utils/getCargoRows';
 import { getCargoValue } from '@/utils/getCargoValue';
+import { getTrunkLoad } from '@/utils/getTrunkLoad';
 
 const RESOURCE_PRICES = mapResources((resource) => RESOURCES[resource].price);
 
+/** The boat's cargo as it will be sold, and the sale that ends the dive. */
 export function useLeaveDive(loop: GameLoop<GameEntities>) {
-  const canLeave = useLoopValue(loop, selectCanLeave);
+  const [cargo] = useState(() => ({ ...loop.entities.boat.trunk }));
   const addCredits = useProfileStore((state) => state.addCredits);
 
   const leave = () => {
@@ -21,5 +23,10 @@ export function useLeaveDive(loop: GameLoop<GameEntities>) {
     router.dismissTo('/play');
   };
 
-  return { canLeave, leave };
+  return {
+    rows: getCargoRows(cargo, RESOURCE_PRICES),
+    totalWeight: getTrunkLoad(cargo),
+    totalPrice: getCargoValue(cargo, RESOURCE_PRICES),
+    leave,
+  };
 }

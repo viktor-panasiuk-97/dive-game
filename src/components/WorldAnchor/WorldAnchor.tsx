@@ -12,11 +12,12 @@ type WorldAnchorProps = {
   loop: GameLoop<GameEntities>;
   getPoint: GetWorldPoint;
   children: ReactNode;
+  pressable?: boolean;
 };
 
 /** Keeps its children above a point of the world. */
-export function WorldAnchor({ loop, getPoint, children }: WorldAnchorProps) {
-  const offset = useWorldAnchor(loop, getPoint);
+export function WorldAnchor({ loop, getPoint, children, pressable = false }: WorldAnchorProps) {
+  const offset = useWorldAnchor(loop, getPoint, !pressable);
 
   return (
     <Animated.View style={[styles.point, { transform: offset.getTranslateTransform() }]}>

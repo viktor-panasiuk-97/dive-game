@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { EngineGameScene } from '@engine/EngineGameScene/EngineGameScene';
@@ -13,6 +13,7 @@ import { DirectionPad } from '@/components/DirectionPad';
 import { GameOverModal } from '@/components/GameOverModal';
 import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
+import { LeaveModal } from '@/components/LeaveModal';
 import { PickupPopups } from '@/components/PickupPopups';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
 import { TrunkFullNotice } from '@/components/TrunkFullNotice';
@@ -44,6 +45,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
   const { loop, setDirection, setBoosting } = useLevelLoop();
   useLevelSounds(loop);
   useSuffocationVibration(loop);
+  const [confirmsLeave, setConfirmsLeave] = useState(false);
   const frameRate = useSettingsStore((state) => state.frameRate);
   const graphicsQuality = useSettingsStore((state) => state.graphicsQuality);
   const fpsMonitor = useSettingsStore((state) => state.fpsMonitor);
@@ -55,7 +57,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       loop={loop}
       systems={systems}
       slots={SLOTS}
-      running={running}
+      running={running && !confirmsLeave}
       frameRate={frameRate}
       renderer={GAME_RENDERER}
       quality={SPRITE_QUALITY[graphicsQuality]}
@@ -67,7 +69,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       onReadyChange={ignore}
     >
       {children}
-      <BargeHud loop={loop} />
+      <BargeHud loop={loop} onLeavePress={() => setConfirmsLeave(true)} />
       <PickupPopups loop={loop} />
       <TrunkFullNotice loop={loop} />
       <View style={styles.bars}>
@@ -85,6 +87,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
         <SpeedUpButton onPressedChange={setBoosting} />
       </View>
       {fpsMonitor && <FpsMonitor loop={loop} top={FPS_MONITOR_TOP} right={FPS_MONITOR_RIGHT} />}
+      {confirmsLeave && <LeaveModal loop={loop} onCancel={() => setConfirmsLeave(false)} />}
       {showsGameOver && <GameOverModal onRestart={onRestart} />}
     </EngineGameScene>
   );

@@ -35,6 +35,32 @@
     "uranium": "uranium",
     "abyssal": "abyssal crystal"
   },
+  "leaveModal": {
+    "title": "Leave the expedition?",
+    "message": "All cargo will be sold for credits.",
+    "resource": "Resource",
+    "weight": "Weight, kg",
+    "price": "Credits",
+    "total": "Total",
+    "cancel": "Stay",
+    "confirm": "Leave"
+  },
+  "resourceNames": {
+    "coal": "Coal",
+    "silver": "Silver",
+    "gold": "Gold",
+    "copper": "Copper",
+    "iron": "Iron",
+    "quartz": "Quartz",
+    "amethyst": "Amethyst",
+    "emerald": "Emerald",
+    "sapphire": "Sapphire",
+    "ruby": "Ruby",
+    "platinum": "Platinum",
+    "diamond": "Diamond",
+    "uranium": "Uranium",
+    "abyssal": "Abyssal crystal"
+  },
   "gameOver": {
     "title": "Game over",
     "restart": "Restart"

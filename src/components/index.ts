@@ -22,6 +22,7 @@ export { TrunkFullNotice } from './TrunkFullNotice';
 export { RingIcon } from './RingIcon';
 export { BargeHud } from './BargeHud';
 export { LeaveButton } from './LeaveButton';
+export { LeaveModal } from './LeaveModal';
 export { Tabs } from './Tabs';
 export { BoatCard } from './BoatCard';
 export { BoatList } from './BoatList';

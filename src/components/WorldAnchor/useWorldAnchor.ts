@@ -11,11 +11,16 @@ const GAP = 4; // dp
 export type GetWorldPoint = (entities: GameEntities) => { x: number; y: number };
 
 /**
- * Native-driven offset (dp) from the bottom left of the game view to just above the world point.
- * Follows the camera without React renders.
+ * Offset (dp) from the bottom left of the game view to just above the world point.
+ * Follows the camera without React renders. The native driver doesn't move the touch area,
+ * so pressable content needs `useNativeDriver` off.
  */
-export function useWorldAnchor(loop: GameLoop<GameEntities>, getPoint: GetWorldPoint) {
-  const [offset] = useState(() => new Animated.ValueXY({ x: 0, y: 0 }, { useNativeDriver: true }));
+export function useWorldAnchor(
+  loop: GameLoop<GameEntities>,
+  getPoint: GetWorldPoint,
+  useNativeDriver: boolean,
+) {
+  const [offset] = useState(() => new Animated.ValueXY({ x: 0, y: 0 }, { useNativeDriver }));
 
   useEffect(() => {
     let lastX = NaN;

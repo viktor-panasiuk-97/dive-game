@@ -11,6 +11,7 @@ import { BargeGauges } from './BargeGauges';
 
 type BargeHudProps = {
   loop: GameLoop<GameEntities>;
+  onLeavePress: () => void;
 };
 
 const getBargePoint = ({ map }: GameEntities) => {
@@ -24,7 +25,7 @@ const getBargeLeftPoint = ({ map }: GameEntities) => ({
   y: getWaterlineY(map),
 });
 
-export function BargeHud({ loop }: BargeHudProps) {
+export function BargeHud({ loop, onLeavePress }: BargeHudProps) {
   return (
     <View style={styles.root}>
       <View style={styles.readouts}>
@@ -33,8 +34,8 @@ export function BargeHud({ loop }: BargeHudProps) {
           <BargeGauges loop={loop} />
         </WorldAnchor>
       </View>
-      <WorldAnchor loop={loop} getPoint={getBargeLeftPoint}>
-        <LeaveButton loop={loop} />
+      <WorldAnchor loop={loop} getPoint={getBargeLeftPoint} pressable>
+        <LeaveButton loop={loop} onPress={onLeavePress} />
       </WorldAnchor>
     </View>
   );

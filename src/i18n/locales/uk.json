@@ -35,6 +35,32 @@
     "uranium": "урану",
     "abyssal": "кристала безодні"
   },
+  "leaveModal": {
+    "title": "Завершити експедицію?",
+    "message": "Увесь вантаж буде продано за кредити.",
+    "resource": "Ресурс",
+    "weight": "Вага, кг",
+    "price": "Кредити",
+    "total": "Разом",
+    "cancel": "Залишитися",
+    "confirm": "Відплисти"
+  },
+  "resourceNames": {
+    "coal": "Вугілля",
+    "silver": "Срібло",
+    "gold": "Золото",
+    "copper": "Мідь",
+    "iron": "Залізо",
+    "quartz": "Кварц",
+    "amethyst": "Аметист",
+    "emerald": "Смарагд",
+    "sapphire": "Сапфір",
+    "ruby": "Рубін",
+    "platinum": "Платина",
+    "diamond": "Алмаз",
+    "uranium": "Уран",
+    "abyssal": "Кристал безодні"
+  },
   "gameOver": {
     "title": "Гру закінчено",
     "restart": "Почати знову"
