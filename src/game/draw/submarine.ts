@@ -4,6 +4,7 @@ import { loopFrame } from '@engine/animation/spriteFrame';
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 import type { WorldSheet } from '@engine/graphics/types';
 
+import drillEffect from '@assets/images/effects/drill_6x200.webp';
 import body from '@assets/images/submarine/body.webp';
 import drill from '@assets/images/submarine/drill_6x200.webp';
 import fan from '@assets/images/submarine/fan_6x200.webp';
@@ -12,6 +13,10 @@ import { type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 const FRAME_SIZE = 200; // sheet px
 const FRAMES = 6;
 const DRILL_DURATION = 450; // ms
+const DRILL_EFFECT_DURATION = 450; // ms
+/** Puts the star of the effect on the tip of the drill. */
+const DRILL_EFFECT_OFFSET = { x: 121, y: 34 }; // world px
+const DRILL_EFFECT_SIZE = SUBMARINE_SIZE * 0.7; // world px
 const FAN_IDLE_DURATION = 450; // ms
 const FAN_MOVING_DURATION = FAN_IDLE_DURATION / 2; // ms
 
@@ -37,6 +42,12 @@ const PARTS = [
     isDrill: true,
   },
   { sheet: createPartSheet(fan, FRAMES), frames: FRAMES, duration: FAN_IDLE_DURATION, isFan: true },
+  {
+    sheet: createPartSheet(drillEffect, FRAMES),
+    frames: FRAMES,
+    duration: DRILL_EFFECT_DURATION,
+    isDrillEffect: true,
+  },
 ];
 
 export const SUBMARINE_SHEETS = PARTS.map(({ sheet }) => sheet);
@@ -61,7 +72,9 @@ export function createSubmarineDrawer({ images, paint }: WorldDrawerResources) {
     canvas.rotate(submarine.pitch * -90 + shake, 0, 0);
     canvas.translate(-centerX, -centerY);
 
-    for (const { sheet, frames, duration, isDrill, isFan } of PARTS) {
+    for (const { sheet, frames, duration, isDrill, isFan, isDrillEffect } of PARTS) {
+      if (isDrillEffect && !submarine.drillTarget) continue;
+
       const sprite = images.get(sheet.source);
 
       if (!sprite) continue;
@@ -77,7 +90,14 @@ export function createSubmarineDrawer({ images, paint }: WorldDrawerResources) {
           width,
           height: FRAME_SIZE * sprite.scaleY,
         },
-        target,
+        isDrillEffect
+          ? {
+              width: DRILL_EFFECT_SIZE,
+              height: DRILL_EFFECT_SIZE,
+              x: target.x + DRILL_EFFECT_OFFSET.x,
+              y: target.y + DRILL_EFFECT_OFFSET.y,
+            }
+          : target,
         paint,
       );
     }
