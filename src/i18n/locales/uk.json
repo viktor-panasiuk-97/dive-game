@@ -53,5 +53,20 @@
     "low": "Низька (65%)",
     "medium": "Середня (80%)",
     "high": "Висока (100%)"
+  },
+  "shop": {
+    "tabs": {
+      "boats": "Човни",
+      "submarines": "Субмарини"
+    },
+    "stats": {
+      "gasoline": "Бензин: {{value}} л",
+      "air": "Повітря: {{value}} кг",
+      "trunk": "Трюм: {{value}} кг",
+      "gasolineRefill": "Заправка: {{value}} л/с",
+      "airRefill": "Закачування повітря: {{value}} кг/с",
+      "unload": "Розвантаження: {{value}} кг / {{seconds}} с"
+    },
+    "price": "Ціна: {{value}} кредитів"
   }
 }

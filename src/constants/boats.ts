@@ -1,0 +1,23 @@
+import boats from '@assets/boats.json';
+import type { SPRITE_SOURCES } from '@/game/spriteSources';
+
+export type Boat = keyof typeof boats;
+
+type BoatConfig = {
+  name: string;
+  sprite: keyof typeof SPRITE_SOURCES;
+  price: number; // credits
+  gasolineCapacity: number; // L
+  airCapacity: number; // kg
+  trunkCapacity: number; // kg
+  gasolineRefillRate: number; // L / s
+  airRefillRate: number; // kg / s
+  /** Kg released at once. */
+  unloadStep: number;
+  unloadInterval: number; // ms
+};
+
+/** Typed view of `assets/boats.json`, the only list of boats. */
+export const BOATS = boats as unknown as Record<Boat, BoatConfig>;
+
+export const BOAT_IDS = Object.keys(boats) as Boat[];

@@ -1,0 +1,20 @@
+import submarines from '@assets/submarines.json';
+import type { SPRITE_SOURCES } from '@/game/spriteSources';
+
+export type Submarine = keyof typeof submarines;
+
+type SubmarineConfig = {
+  name: string;
+  price: number; // credits
+  sprite: keyof typeof SPRITE_SOURCES;
+  /** Sheet of drill frames in the same box as the body. */
+  drillSprite: keyof typeof SPRITE_SOURCES;
+  gasolineCapacity: number; // L
+  airCapacity: number; // kg
+  trunkCapacity: number; // kg
+};
+
+/** Typed view of `assets/submarines.json`, the only list of submarines. */
+export const SUBMARINES = submarines as unknown as Record<Submarine, SubmarineConfig>;
+
+export const SUBMARINE_IDS = Object.keys(submarines) as Submarine[];

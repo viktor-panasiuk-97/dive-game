@@ -10,7 +10,7 @@ export default function Play() {
   return (
     <View style={styles.root}>
       <Button title={t('menu.dive')} onPress={() => router.push('/game')} />
-      <Button title={t('menu.shop')} onPress={() => {}} />
+      <Button title={t('menu.shop')} onPress={() => router.push('/shop')} />
       <Button title={t('menu.inventory')} onPress={() => {}} />
       <View style={styles.credits}>
         <Credits />

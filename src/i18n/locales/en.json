@@ -53,5 +53,20 @@
     "low": "Low (65%)",
     "medium": "Medium (80%)",
     "high": "High (100%)"
+  },
+  "shop": {
+    "tabs": {
+      "boats": "Boats",
+      "submarines": "Submarines"
+    },
+    "stats": {
+      "gasoline": "Gasoline: {{value}} L",
+      "air": "Air: {{value}} kg",
+      "trunk": "Trunk: {{value}} kg",
+      "gasolineRefill": "Refueling: {{value}} L/s",
+      "airRefill": "Air refill: {{value}} kg/s",
+      "unload": "Unloading: {{value}} kg / {{seconds}} s"
+    },
+    "price": "Price: {{value}} credits"
   }
 }
