@@ -4,7 +4,6 @@ import { StyleSheet, View } from 'react-native';
 import { EngineGameScene } from '@engine/EngineGameScene/EngineGameScene';
 import { FpsMonitor } from '@engine/EngineGameScene/components/FpsMonitor';
 import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
-import type { GameLoop } from '@engine/loop/createGameLoop';
 import type { SystemSlots } from '@engine/loop/types';
 
 import { AirBar } from '@/components/AirBar';
@@ -20,11 +19,12 @@ import { TrunkFullNotice } from '@/components/TrunkFullNotice';
 import { SPRITE_QUALITY } from '@/constants/graphicsQuality';
 import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
-import { SYSTEMS } from '@/game/systems';
+import { selectHealthPercent } from '@/game/selectors';
+import { useGameOver } from '@/hooks/useGameOver';
 import { useLevelLoop } from '@/hooks/useLevelLoop';
 import { useLevelSounds } from '@/hooks/useLevelSounds';
+import { useSuffocationVibration } from '@/hooks/useSuffocationVibration';
 import { useSettingsStore } from '@/store';
-import { isGameOver } from '@/utils/isGameOver';
 
 const SLOTS: SystemSlots<GameEntities> = new Map();
 const NO_VIGNETTE = { uri: '' };
@@ -35,8 +35,6 @@ const FPS_MONITOR_RIGHT = 24; // dp
 const ignore = () => {};
 const warnLoadError = (error?: unknown) => console.warn('[LevelScene] load failed', error);
 
-const selectGameOver = ({ entities }: GameLoop<GameEntities>) => isGameOver(entities);
-
 type LevelSceneProps = {
   children: ReactNode;
   onRestart: () => void;
@@ -45,17 +43,19 @@ type LevelSceneProps = {
 export function LevelScene({ children, onRestart }: LevelSceneProps) {
   const { loop, setDirection, setBoosting } = useLevelLoop();
   useLevelSounds(loop);
+  useSuffocationVibration(loop);
   const frameRate = useSettingsStore((state) => state.frameRate);
   const graphicsQuality = useSettingsStore((state) => state.graphicsQuality);
   const fpsMonitor = useSettingsStore((state) => state.fpsMonitor);
-  const gameOver = useLoopValue(loop, selectGameOver);
+  const { systems, running, showsGameOver } = useGameOver(loop);
+  const healthPercent = useLoopValue(loop, selectHealthPercent);
 
   return (
     <EngineGameScene
       loop={loop}
-      systems={SYSTEMS}
+      systems={systems}
       slots={SLOTS}
-      running={!gameOver}
+      running={running}
       frameRate={frameRate}
       renderer={GAME_RENDERER}
       quality={SPRITE_QUALITY[graphicsQuality]}
@@ -76,7 +76,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
         <CapacityBar loop={loop} />
       </View>
       <View style={styles.health}>
-        <HealthIcon progress={1} />
+        <HealthIcon progress={healthPercent / 100} />
       </View>
       <View style={styles.pad}>
         <DirectionPad onDirectionChange={setDirection} />
@@ -85,7 +85,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
         <SpeedUpButton onPressedChange={setBoosting} />
       </View>
       {fpsMonitor && <FpsMonitor loop={loop} top={FPS_MONITOR_TOP} right={FPS_MONITOR_RIGHT} />}
-      {gameOver && <GameOverModal onRestart={onRestart} />}
+      {showsGameOver && <GameOverModal onRestart={onRestart} />}
     </EngineGameScene>
   );
 }

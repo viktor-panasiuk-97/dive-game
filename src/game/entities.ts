@@ -11,6 +11,7 @@ export const CELL_SIZE = 180; // world px
 export const SUBMARINE_SIZE = 190; // world px
 export const GASOLINE_CAPACITY = 1000; // L
 export const AIR_CAPACITY = 1000; // kg
+export const HEALTH_CAPACITY = 100;
 export const TRUNK_CAPACITY = 100; // kg
 export const HEAP_SIZE = { width: 140, height: 105 }; // world px
 
@@ -74,10 +75,16 @@ export type GameEntities = LoopEntities & {
     /** Position it glides to on one axis to line up with the drilled cell. */
     alignTo: { axis: 'x' | 'y'; position: number } | null;
   };
-  /** Left in the tank (L). The game is over at 0. */
+  /** Left in the tank (L). */
   gasoline: number;
-  /** Left in the air tank (kg). The game is over at 0. */
+  /** Left in the air tank (kg). The submarine loses health while it's empty. */
   air: number;
+  /** Points left of `HEALTH_CAPACITY`. The game is over at 0. */
+  health: number;
+  /** Time spent without air since the last health loss (ms). */
+  suffocationTime: number;
+  /** Health losses from the lack of air so far. */
+  suffocationCount: number;
   /** Kg of each resource carried, `TRUNK_CAPACITY` in total at most. */
   trunk: Record<Resource, number>;
   /** Time left to show that the trunk had no room (ms). */
@@ -150,6 +157,9 @@ export function createGameEntities(
     },
     gasoline: GASOLINE_CAPACITY,
     air: AIR_CAPACITY,
+    health: HEALTH_CAPACITY,
+    suffocationTime: 0,
+    suffocationCount: 0,
     trunk: mapResources(() => 0),
     trunkFullTime: 0,
     unloads: [],

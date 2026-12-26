@@ -9,6 +9,7 @@ import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getHeading } from '@/utils/getHeading';
 import { getMinedAmount } from '@/utils/getMinedAmount';
 import { getResource } from '@/utils/getResource';
+import { getSteering } from '@/utils/getSteering';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { isGround } from '@/utils/isGround';
 import { overlapsGround } from '@/utils/overlapsGround';
@@ -28,9 +29,10 @@ const SINK_DEPTH = 30; // world px
 const SINK_OUT_INERTIA = 80; // ms
 
 /** Ground cell at `reach` past the submarine's solid part, where the pad or its side points. */
-function getCellAhead({ map, direction, submarine }: GameEntities, reach: number) {
+function getCellAhead(entities: GameEntities, reach: number) {
+  const { map, submarine } = entities;
   const box = getSubmarineBox(submarine.pitch);
-  const heading = getHeading(direction, submarine.side);
+  const heading = getHeading(getSteering(entities), submarine.side);
   const x = submarine.x + box.x + box.width / 2 + heading.x * (box.width / 2 + reach);
   const y = submarine.y + box.y + box.height / 2 + heading.y * (box.height / 2 + reach);
   const column = Math.floor(x / CELL_SIZE);
@@ -41,13 +43,16 @@ function getCellAhead({ map, direction, submarine }: GameEntities, reach: number
   return { column, level, heading, elapsed: 0 };
 }
 
-function isPadPushed({ direction }: GameEntities) {
+function isPadPushed(entities: GameEntities) {
+  const direction = getSteering(entities);
+
   return Math.hypot(direction.x, direction.y) > PAD_DEAD_ZONE;
 }
 
 /** Whether the pad still points roughly the way the locked cell is drilled. */
-function isHeldOnTarget({ direction, submarine }: GameEntities) {
-  const { heading } = submarine.drillTarget!;
+function isHeldOnTarget(entities: GameEntities) {
+  const direction = getSteering(entities);
+  const { heading } = entities.submarine.drillTarget!;
   const along = direction.x * heading.x + direction.y * heading.y;
   const across = Math.abs(heading.y === 0 ? direction.y : direction.x);
 
@@ -55,7 +60,10 @@ function isHeldOnTarget({ direction, submarine }: GameEntities) {
 }
 
 /** Faces the pad's way, as steering does; it doesn't run while a cell is locked. */
-function mutateFacePad({ direction, submarine }: GameEntities) {
+function mutateFacePad(entities: GameEntities) {
+  const { submarine } = entities;
+  const direction = getSteering(entities);
+
   if (direction.x !== 0 && Math.abs(direction.x) >= Math.abs(direction.y)) {
     submarine.side = direction.x > 0 ? 1 : -1;
   }
@@ -63,12 +71,12 @@ function mutateFacePad({ direction, submarine }: GameEntities) {
 
 /** Whether the pad still heads the way of the last broken cell, with more ground just ahead. */
 function isBetweenCells(entities: GameEntities) {
-  const { direction, submarine } = entities;
+  const { submarine } = entities;
   const { chainHeading } = submarine;
 
   if (!chainHeading || !isPadPushed(entities)) return false;
 
-  const pad = getHeading(direction, submarine.side);
+  const pad = getHeading(getSteering(entities), submarine.side);
 
   return (
     pad.x === chainHeading.x && pad.y === chainHeading.y && !!getCellAhead(entities, KEEP_REACH)

@@ -7,6 +7,7 @@ import type { SpriteSource } from '@engine/ui/Sprite';
 
 import { type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { getSteering } from '@/utils/getSteering';
 
 const FRAME_SIZE = 200; // sheet px
 const FRAMES = 6;
@@ -57,7 +58,9 @@ export const SUBMARINE_SHEETS = PARTS.map(({ sheet }) => sheet);
 
 /** Draws the submarine in world coordinates. */
 export function createSubmarineDrawer({ images, paint }: WorldDrawerResources) {
-  return (canvas: SkCanvas, now: number, { submarine, direction }: GameEntities) => {
+  return (canvas: SkCanvas, now: number, entities: GameEntities) => {
+    const { submarine, gasoline } = entities;
+    const direction = getSteering(entities);
     const isMoving = direction.x !== 0 || direction.y !== 0;
     const target = {
       x: submarine.x + submarine.sink.x,
@@ -84,11 +87,12 @@ export function createSubmarineDrawer({ images, paint }: WorldDrawerResources) {
 
       const width = FRAME_SIZE * sprite.scaleX;
       const loopDuration = isFan && isMoving ? FAN_MOVING_DURATION : duration;
+      const isStill = (isDrill && !submarine.drilling) || (isFan && gasoline <= 0);
 
       canvas.drawImageRect(
         sprite.image,
         {
-          x: isDrill && !submarine.drilling ? 0 : loopFrame(now, frames, loopDuration) * width,
+          x: isStill ? 0 : loopFrame(now, frames, loopDuration) * width,
           y: 0,
           width,
           height: FRAME_SIZE * sprite.scaleY,

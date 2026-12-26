@@ -5,12 +5,14 @@ import { clamp } from '@engine/math/clamp';
 import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getHeading } from '@/utils/getHeading';
+import { getSteering } from '@/utils/getSteering';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { getSurfaceY } from '@/utils/getSurfaceY';
 import { overlapsGround } from '@/utils/overlapsGround';
 
 const SPEED = 0.4; // world px / ms
 const BOOST_SPEED_MULTIPLIER = 2;
+const SINK_SPEED = 0.15; // world px / ms
 const INERTIA = 250; // ms
 const ALIGN_INERTIA = 120; // ms
 const ALIGN_SNAP = 0.5; // world px
@@ -96,7 +98,9 @@ function slideToCell(position: number, step: number) {
 }
 
 /** Glides toward `alignTo`; dropped on arrival, when blocked or when the pad heads across it. */
-function mutateAlign({ map, submarine, direction }: GameEntities, delta: number) {
+function mutateAlign(entities: GameEntities, delta: number) {
+  const { map, submarine } = entities;
+  const direction = getSteering(entities);
   const { alignTo, pitch, velocity } = submarine;
 
   if (!alignTo) return;
@@ -125,9 +129,18 @@ function mutateAlign({ map, submarine, direction }: GameEntities, delta: number)
   if (isDone) submarine.alignTo = null;
 }
 
-/** Moves the submarine with inertia toward the pad direction; its nose turns up or down with it. */
+/**
+ * Moves the submarine with inertia toward the pad direction; its nose turns up or down with it.
+ * With no gasoline the pad is ignored and the submarine sinks.
+ */
 export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) => {
-  const { map, submarine, direction } = entities;
+  const { map, submarine } = entities;
+  const isOutOfGasoline = entities.gasoline <= 0;
+
+  const direction = getSteering(entities);
+
+  if (isOutOfGasoline) submarine.alignTo = null;
+
   const { velocity } = submarine;
   const delta = clampFrameDelta(time.delta);
   const ease = getEaseFactor(delta, INERTIA);
@@ -160,7 +173,7 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   const speed = submarine.boosting ? SPEED * BOOST_SPEED_MULTIPLIER : SPEED;
 
   velocity.x += (direction.x * speed - velocity.x) * ease;
-  velocity.y += (direction.y * speed - velocity.y) * ease;
+  velocity.y += ((isOutOfGasoline ? -SINK_SPEED : direction.y * speed) - velocity.y) * ease;
 
   mutateAlign(entities, delta);
 

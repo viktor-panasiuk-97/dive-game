@@ -13,6 +13,7 @@ import { MineHandler } from './mine';
 import { PickupHandler } from './pickups';
 import { StationHandler } from './station';
 import { SubmarineHandler } from './submarine';
+import { SuffocationHandler } from './suffocation';
 import { UnloadHandler } from './unload';
 
 export const SYSTEMS: GameSystem<GameEntities>[] = [
@@ -28,5 +29,9 @@ export const SYSTEMS: GameSystem<GameEntities>[] = [
   UnloadHandler,
   GasolineHandler,
   AirHandler,
+  SuffocationHandler,
   CameraHandler,
 ];
+
+/** What still runs after the game is over: the explosions play out. */
+export const GAME_OVER_SYSTEMS: GameSystem<GameEntities>[] = [BoomHandler];

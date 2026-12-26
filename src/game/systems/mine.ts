@@ -15,6 +15,7 @@ const REACH = 1; // world px
 const FLOATING_MINE_SIZE = 80; // world px
 const FUSE_DURATION = 2000; // ms
 const BLAST_RADIUS = 1; // cells around the mine
+const BLAST_DAMAGE = 33; // health points
 
 /** Turns a ground cell with a resource into water and a heap of it. */
 function mutateDropHeap(entities: GameEntities, column: number, level: number) {
@@ -28,6 +29,21 @@ function mutateDropHeap(entities: GameEntities, column: number, level: number) {
   mutateClearCell(entities, column, level);
 }
 
+/** Takes health if the submarine's solid part is in the blast area around the cell. */
+function mutateDamageSubmarine(entities: GameEntities, column: number, level: number) {
+  const { submarine } = entities;
+  const box = getSubmarineBox(submarine.pitch);
+  const x = submarine.x + box.x;
+  const y = submarine.y + box.y;
+  const isHit =
+    x < (column + BLAST_RADIUS + 1) * CELL_SIZE &&
+    x + box.width > (column - BLAST_RADIUS) * CELL_SIZE &&
+    y < (level + BLAST_RADIUS + 1) * CELL_SIZE &&
+    y + box.height > (level - BLAST_RADIUS) * CELL_SIZE;
+
+  if (isHit) entities.health = Math.max(0, entities.health - BLAST_DAMAGE);
+}
+
 /** Blows up the mine, sets off the mines around it and destroys the ground there, dropping its resources. */
 function mutateExplodeMine(entities: GameEntities, column: number, level: number) {
   const { map, armedMines } = entities;
@@ -38,6 +54,7 @@ function mutateExplodeMine(entities: GameEntities, column: number, level: number
   entities.booms.push({ column, level, kind: 'mine', elapsed: 0 });
   entities.sounds.push('mineExplosion');
   mutateClearCell(entities, column, level);
+  mutateDamageSubmarine(entities, column, level);
 
   for (let y = level - BLAST_RADIUS; y <= level + BLAST_RADIUS; y++) {
     for (let x = column - BLAST_RADIUS; x <= column + BLAST_RADIUS; x++) {

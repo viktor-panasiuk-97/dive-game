@@ -1,4 +1,5 @@
 import type { GameEntities } from '@/game/entities';
+import { isSunk } from './isSunk';
 
-/** True once the gasoline or the air has run out. */
-export const isGameOver = ({ gasoline, air }: GameEntities) => gasoline <= 0 || air <= 0;
+/** True once the health has run out or the submarine has sunk to the ground without gasoline. */
+export const isGameOver = (entities: GameEntities) => entities.health <= 0 || isSunk(entities);

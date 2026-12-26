@@ -5,6 +5,7 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import type { GameEntities } from '@/game/entities';
 import { useSettingsStore } from '@/store';
+import { getSteering } from '@/utils/getSteering';
 import { isGameOver } from '@/utils/isGameOver';
 import { isTransferring } from '@/utils/isTransferring';
 
@@ -21,8 +22,11 @@ const BOOST_LOUDNESS = 1.3;
 const SWIM_TUNE = { volume: 1 / BOOST_LOUDNESS, rate: 1 };
 const BOOST_TUNE = { volume: 1, rate: 2 };
 
-const isSwimming = (entities: GameEntities) =>
-  !isGameOver(entities) && (entities.direction.x !== 0 || entities.direction.y !== 0);
+const isSwimming = (entities: GameEntities) => {
+  const { x, y } = getSteering(entities);
+
+  return !isGameOver(entities) && (x !== 0 || y !== 0);
+};
 const isDrilling = (entities: GameEntities) => !isGameOver(entities) && entities.submarine.drilling;
 const isConveying = (entities: GameEntities) => !isGameOver(entities) && isTransferring(entities);
 const getSwimTune = ({ submarine }: GameEntities) => (submarine.boosting ? BOOST_TUNE : SWIM_TUNE);
