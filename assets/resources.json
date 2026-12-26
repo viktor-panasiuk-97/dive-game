@@ -5,7 +5,9 @@
     "minDepth": 0,
     "price": 10,
     "regularNumberInTile": [3, 5],
-    "boomSprite": "objectsResourcesCoalBoom6x200"
+    "boomSprite": "objectsResourcesCoalBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 0
   },
   "silver": {
     "char": "S",
@@ -13,7 +15,9 @@
     "minDepth": 10,
     "price": 25,
     "regularNumberInTile": [2, 4],
-    "boomSprite": "objectsResourcesSilverBoom6x200"
+    "boomSprite": "objectsResourcesSilverBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 1
   },
   "gold": {
     "char": "G",
@@ -21,6 +25,8 @@
     "minDepth": 20,
     "price": 60,
     "regularNumberInTile": [1, 2],
-    "boomSprite": "objectsResourcesGoldBoom6x200"
+    "boomSprite": "objectsResourcesGoldBoom6x200",
+    "heapSprite": "objectsResources",
+    "heapColumn": 2
   }
 }

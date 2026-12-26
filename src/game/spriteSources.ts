@@ -37,6 +37,14 @@ export const SPRITE_SOURCES = {
       height: 260,
     },
   },
+  objectsResources: {
+    source: require('@assets/images/objects/resources.webp'),
+    low: {
+      source: require('@assets/images-low/objects/resources.webp'),
+      width: 390,
+      height: 130,
+    },
+  },
   objectsResourcesCoalBoom6x200: {
     source: require('@assets/images/objects/resources/coal_boom_6x200.webp'),
     low: {

@@ -10,6 +10,7 @@ export const SUBMARINE_SIZE = 190; // world px
 export const GASOLINE_CAPACITY = 1000; // L
 export const AIR_CAPACITY = 1000; // kg
 export const TRUNK_CAPACITY = 100; // kg
+export const HEAP_SIZE = { width: 140, height: 105 }; // world px
 
 export type DigSound = 'groundBreak' | 'pickup' | 'mineExplosion';
 
@@ -24,6 +25,8 @@ export type GameEntities = LoopEntities & {
   dugCells: { x: number; y: number }[];
   /** Explosions of the dug out resources and the mines that are still playing, with their time so far (ms). */
   booms: { column: number; level: number; kind: Resource | 'mine'; elapsed: number }[];
+  /** Resources blasted out of the ground, sinking or lying until taken. `y` is the bottom (world px). */
+  heaps: { column: number; y: number; resource: Resource; amount: number }[];
   /** Mines the submarine came near, with the time since (ms). */
   armedMines: { column: number; level: number; elapsed: number }[];
   /** True while any mine is armed. */
@@ -97,6 +100,7 @@ export function createGameEntities(
     groundTypes,
     dugCells: [],
     booms: [],
+    heaps: [],
     armedMines: [],
     danger: false,
     sounds: [],

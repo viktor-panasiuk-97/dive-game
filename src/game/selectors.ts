@@ -1,13 +1,8 @@
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
-import {
-  AIR_CAPACITY,
-  GASOLINE_CAPACITY,
-  type GameEntities,
-  TRUNK_CAPACITY,
-} from '@/game/entities';
 import { getPercent } from '@/utils/getPercent';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
+import { AIR_CAPACITY, GASOLINE_CAPACITY, type GameEntities, TRUNK_CAPACITY } from './entities';
 
 export const selectGasolinePercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.gasoline, GASOLINE_CAPACITY);

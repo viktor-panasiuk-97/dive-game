@@ -6,6 +6,7 @@
     "objects/mine_7x300.webp": { "cell": [300, 300] },
     "objects/ore_barge.webp": {},
     "objects/plants_sheet.webp": { "cell": [200, 200] },
+    "objects/resources.webp": { "cell": [200, 200] },
     "objects/resources/coal_boom_6x200.webp": { "cell": [200, 200] },
     "objects/resources/gold_boom_6x200.webp": { "cell": [200, 200] },
     "objects/resources/silver_boom_6x200.webp": { "cell": [200, 200] },

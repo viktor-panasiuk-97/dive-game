@@ -14,6 +14,9 @@ type ResourceConfig = {
   /** Min and max kg one cell usually yields. */
   regularNumberInTile: [number, number];
   boomSprite: keyof typeof SPRITE_SOURCES;
+  heapSprite: keyof typeof SPRITE_SOURCES;
+  /** Cell of the resource in `heapSprite`. */
+  heapColumn: number;
 };
 
 /** Typed view of `assets/resources.json`, the only list of resources. */

@@ -7,6 +7,7 @@ import { CameraHandler } from './camera';
 import { DangerHandler } from './danger';
 import { DrillHandler } from './drill';
 import { GasolineHandler } from './gasoline';
+import { HeapHandler } from './heap';
 import { MineHandler } from './mine';
 import { StationHandler } from './station';
 import { SubmarineHandler } from './submarine';
@@ -17,6 +18,7 @@ export const SYSTEMS: GameSystem<GameEntities>[] = [
   MineHandler,
   DangerHandler,
   DrillHandler,
+  HeapHandler,
   BoomHandler,
   StationHandler,
   UnloadHandler,

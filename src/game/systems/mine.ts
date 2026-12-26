@@ -3,6 +3,9 @@ import type { GameSystem } from '@engine/loop/types';
 
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { RESOURCES } from '@/constants/resources';
+import { getMinedAmount } from '@/utils/getMinedAmount';
+import { getResource } from '@/utils/getResource';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { isPlainGround } from '@/utils/isGround';
 import { isMine } from '@/utils/isMine';
@@ -13,7 +16,19 @@ const FLOATING_MINE_SIZE = 80; // world px
 const FUSE_DURATION = 2000; // ms
 const BLAST_RADIUS = 1; // cells around the mine
 
-/** Blows up the mine, sets off the mines around it and destroys the plain ground there. */
+/** Turns a ground cell with a resource into water and a heap of it. */
+function mutateDropHeap(entities: GameEntities, column: number, level: number) {
+  const resource = getResource(entities.map[entities.map.length - 1 - level]?.[column]);
+
+  if (!resource) return;
+
+  const amount = getMinedAmount(RESOURCES[resource].regularNumberInTile, Math.random);
+
+  entities.heaps.push({ column, y: level * CELL_SIZE, resource, amount });
+  mutateClearCell(entities, column, level);
+}
+
+/** Blows up the mine, sets off the mines around it and destroys the ground there, dropping its resources. */
 function mutateExplodeMine(entities: GameEntities, column: number, level: number) {
   const { map, armedMines } = entities;
   const armed = armedMines.findIndex((mine) => mine.column === column && mine.level === level);
@@ -30,6 +45,7 @@ function mutateExplodeMine(entities: GameEntities, column: number, level: number
 
       if (isMine(char)) mutateExplodeMine(entities, x, y);
       else if (isPlainGround(char)) mutateClearCell(entities, x, y);
+      else mutateDropHeap(entities, x, y);
     }
   }
 }
