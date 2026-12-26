@@ -13,6 +13,7 @@ export const GASOLINE_CAPACITY = 1000; // L
 export const GASOLINE_CAN_AMOUNT = 80; // L
 export const AIR_CAPACITY = 1000; // kg
 export const HEALTH_CAPACITY = 100;
+export const DAMAGE_IMMUNITY_DURATION = 1000; // ms
 export const TRUNK_CAPACITY = 100; // kg
 export const HEAP_SIZE = { width: 140, height: 105 }; // world px
 
@@ -82,6 +83,8 @@ export type GameEntities = LoopEntities & {
   air: number;
   /** Points left of `HEALTH_CAPACITY`. The game is over at 0. */
   health: number;
+  /** Time the submarine stays immortal after a hit (ms). */
+  immunityTime: number;
   /** Time spent without air since the last health loss (ms). */
   suffocationTime: number;
   /** Health losses from the lack of air so far. */
@@ -159,6 +162,7 @@ export function createGameEntities(
     gasoline: GASOLINE_CAPACITY,
     air: AIR_CAPACITY,
     health: HEALTH_CAPACITY,
+    immunityTime: 0,
     suffocationTime: 0,
     suffocationCount: 0,
     trunk: mapResources(() => 0),

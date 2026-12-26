@@ -1,11 +1,11 @@
-import type { SkCanvas } from '@shopify/react-native-skia';
+import { Skia, type SkCanvas } from '@shopify/react-native-skia';
 
 import { loopFrame } from '@engine/animation/spriteFrame';
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 import type { WorldSheet } from '@engine/graphics/types';
 import type { SpriteSource } from '@engine/ui/Sprite';
 
-import { type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import { DAMAGE_IMMUNITY_DURATION, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getSteering } from '@/utils/getSteering';
@@ -59,6 +59,9 @@ const PARTS = [
   },
 ];
 
+/** Fades the parts as one image, so they don't show through each other. */
+const fadePaint = Skia.Paint();
+
 export const SUBMARINE_SHEETS = PARTS.map(({ sheet }) => sheet);
 
 /** Draws the submarine in world coordinates. */
@@ -84,6 +87,15 @@ export function createSubmarineDrawer({ images, paint }: WorldDrawerResources) {
     };
     const centerX = target.x + SUBMARINE_SIZE / 2;
     const centerY = target.y + SUBMARINE_SIZE / 2;
+
+    const isFading = entities.immunityTime > 0;
+
+    if (isFading) {
+      const fadeProgress = 1 - entities.immunityTime / DAMAGE_IMMUNITY_DURATION;
+
+      fadePaint.setAlphaf(1 - Math.sin(fadeProgress * Math.PI));
+      canvas.saveLayer(fadePaint);
+    }
 
     canvas.save();
     canvas.translate(centerX, centerY);
@@ -124,5 +136,7 @@ export function createSubmarineDrawer({ images, paint }: WorldDrawerResources) {
     }
 
     canvas.restore();
+
+    if (isFading) canvas.restore();
   };
 }

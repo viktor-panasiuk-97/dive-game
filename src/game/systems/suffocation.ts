@@ -3,6 +3,7 @@ import type { GameSystem } from '@engine/loop/types';
 
 import type { GameEntities } from '@/game/entities';
 import { isUsingAir } from '@/utils/isUsingAir';
+import { mutateTakeDamage } from './damage';
 
 const TICK_DURATION = 1000; // ms
 const TICK_DAMAGE = 1; // health points
@@ -19,9 +20,9 @@ export const SuffocationHandler: GameSystem<GameEntities> = (entities, { time })
 
   if (entities.suffocationTime < TICK_DURATION) return entities;
 
-  entities.suffocationTime -= TICK_DURATION;
-  entities.suffocationCount += 1;
-  entities.health = Math.max(0, entities.health - TICK_DAMAGE);
+  entities.suffocationTime = 0;
+
+  if (mutateTakeDamage(entities, TICK_DAMAGE)) entities.suffocationCount += 1;
 
   return entities;
 };

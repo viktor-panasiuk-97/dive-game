@@ -4,6 +4,7 @@ import type { GameEntities } from '@/game/entities';
 import { AirHandler } from './air';
 import { ExplosionHandler } from './explosion';
 import { CameraHandler } from './camera';
+import { DamageHandler } from './damage';
 import { DangerHandler } from './danger';
 import { DrillHandler } from './drill';
 import { FishHandler } from './fish';
@@ -17,6 +18,7 @@ import { SuffocationHandler } from './suffocation';
 import { UnloadHandler } from './unload';
 
 export const SYSTEMS: GameSystem<GameEntities>[] = [
+  DamageHandler,
   SubmarineHandler,
   MineHandler,
   DangerHandler,
@@ -33,5 +35,5 @@ export const SYSTEMS: GameSystem<GameEntities>[] = [
   CameraHandler,
 ];
 
-/** What still runs after the game is over: the explosions play out. */
-export const GAME_OVER_SYSTEMS: GameSystem<GameEntities>[] = [ExplosionHandler];
+/** What still runs after the game is over: the explosions and the hit fade play out. */
+export const GAME_OVER_SYSTEMS: GameSystem<GameEntities>[] = [DamageHandler, ExplosionHandler];

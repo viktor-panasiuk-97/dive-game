@@ -10,6 +10,7 @@ import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { isPlainGround } from '@/utils/isGround';
 import { isMine } from '@/utils/isMine';
 import { mutateClearCell } from './clearCell';
+import { mutateTakeDamage } from './damage';
 
 const REACH = 1; // world px
 const FLOATING_MINE_SIZE = 80; // world px
@@ -41,7 +42,7 @@ function mutateDamageSubmarine(entities: GameEntities, column: number, level: nu
     y < (level + BLAST_RADIUS + 1) * CELL_SIZE &&
     y + box.height > (level - BLAST_RADIUS) * CELL_SIZE;
 
-  if (isHit) entities.health = Math.max(0, entities.health - BLAST_DAMAGE);
+  if (isHit) mutateTakeDamage(entities, BLAST_DAMAGE);
 }
 
 /** Blows up the mine, sets off the mines around it and destroys the ground there, dropping its resources. */
