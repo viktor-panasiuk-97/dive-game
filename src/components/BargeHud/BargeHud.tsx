@@ -2,9 +2,10 @@ import { StyleSheet, View } from 'react-native';
 
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
+import { LeaveButton } from '@/components/LeaveButton';
 import { UnloadPopups } from '@/components/UnloadPopups';
 import { WorldAnchor } from '@/components/WorldAnchor';
-import { getBargeRect, getBargeTop } from '@/game/draw/barge';
+import { getBargeRect, getBargeTop, getWaterlineY } from '@/game/draw/barge';
 import type { GameEntities } from '@/game/entities';
 import { BargeGauges } from './BargeGauges';
 
@@ -18,12 +19,22 @@ const getBargePoint = ({ map }: GameEntities) => {
   return { x: barge.x + barge.width / 2, y: getBargeTop(map) };
 };
 
+const getBargeLeftPoint = ({ map }: GameEntities) => ({
+  x: getBargeRect(map).x,
+  y: getWaterlineY(map),
+});
+
 export function BargeHud({ loop }: BargeHudProps) {
   return (
     <View style={styles.root}>
-      <WorldAnchor loop={loop} getPoint={getBargePoint}>
-        <UnloadPopups loop={loop} />
-        <BargeGauges loop={loop} />
+      <View style={styles.readouts}>
+        <WorldAnchor loop={loop} getPoint={getBargePoint}>
+          <UnloadPopups loop={loop} />
+          <BargeGauges loop={loop} />
+        </WorldAnchor>
+      </View>
+      <WorldAnchor loop={loop} getPoint={getBargeLeftPoint}>
+        <LeaveButton loop={loop} />
       </WorldAnchor>
     </View>
   );
@@ -31,6 +42,10 @@ export function BargeHud({ loop }: BargeHudProps) {
 
 const styles = StyleSheet.create({
   root: {
+    ...StyleSheet.absoluteFill,
+    pointerEvents: 'box-none',
+  },
+  readouts: {
     ...StyleSheet.absoluteFill,
     pointerEvents: 'none',
   },

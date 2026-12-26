@@ -24,3 +24,6 @@ export const selectBoatAirPercent = ({ entities: { boat } }: GameLoop<GameEntiti
   getPercent(boat.air, boat.config.airCapacity);
 export const selectBoatTrunkPercent = ({ entities: { boat } }: GameLoop<GameEntities>) =>
   getPercent(getTrunkLoad(boat.trunk), boat.config.trunkCapacity);
+/** At the station with nothing more to unload: the trunk is empty or the hold is full. */
+export const selectCanLeave = ({ entities: { station, trunk, boat } }: GameLoop<GameEntities>) =>
+  station && (getTrunkLoad(trunk) <= 0 || getTrunkLoad(boat.trunk) >= boat.config.trunkCapacity);

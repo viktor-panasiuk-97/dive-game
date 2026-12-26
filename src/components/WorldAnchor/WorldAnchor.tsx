@@ -30,6 +30,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     left: 0,
+    pointerEvents: 'box-none',
   },
   content: {
     position: 'absolute',
@@ -37,5 +38,6 @@ const styles = StyleSheet.create({
     left: -WIDTH / 2,
     width: WIDTH,
     alignItems: 'center',
+    pointerEvents: 'box-none',
   },
 });

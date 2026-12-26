@@ -16,7 +16,8 @@
   "hud": {
     "credits": "Кредити: {{value}}",
     "unloaded": "+ {{value}} кг {{resource}}",
-    "trunkFull": "Трюм заповнений"
+    "trunkFull": "Трюм заповнений",
+    "leave": "Відплисти"
   },
   "resources": {
     "coal": "вугілля",

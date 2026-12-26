@@ -16,7 +16,8 @@
   "hud": {
     "credits": "Credits: {{value}}",
     "unloaded": "+ {{value}} kg {{resource}}",
-    "trunkFull": "Trunk is full"
+    "trunkFull": "Trunk is full",
+    "leave": "Leave"
   },
   "resources": {
     "coal": "coal",

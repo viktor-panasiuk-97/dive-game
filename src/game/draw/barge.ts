@@ -28,10 +28,13 @@ export const BARGE_LENGTH = HULL_LENGTH * SCALE; // world px
 export const getSurfaceTop = (map: readonly string[]) =>
   (map.findIndex((row) => row.includes(LEVEL_CHARS.water)) - map.length) * CELL_SIZE;
 
+/** Canvas y of the line the barge floats on. */
+export const getWaterlineY = (map: readonly string[]) => getSurfaceTop(map) + WATERLINE_OFFSET;
+
 /** Frame of the barge sprite in world coordinates. */
 export const getBargeRect = (map: readonly string[]) => ({
   x: (map[0].length * CELL_SIZE - WIDTH * SCALE) / 2,
-  y: getSurfaceTop(map) + WATERLINE_OFFSET - DRAFT_LINE * SCALE,
+  y: getWaterlineY(map) - DRAFT_LINE * SCALE,
   width: WIDTH * SCALE,
   height: HEIGHT * SCALE,
 });
