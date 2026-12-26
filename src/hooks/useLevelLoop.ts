@@ -11,15 +11,17 @@ import { useInventoryStore } from '@/store';
 import { getBestBoat } from '@/utils/getBestBoat';
 import { getGroundTypes } from '@/utils/getGroundTypes';
 import { hideResources } from '@/utils/hideResources';
+import { shapeTerrain } from '@/utils/shapeTerrain';
 
 const RESOURCE_RULES = RESOURCE_NAMES.map((type) => ({ type, ...RESOURCES[type] }));
 
 /** The level's game loop, created once per mount, and the control inputs into it. */
 export function useLevelLoop() {
   const [{ loop, setDirection, setBoosting }] = useState(() => {
+    const map = shapeTerrain(level.map, Math.random);
     const entities = createGameEntities(
-      hideResources(level.map, RESOURCE_RULES, Math.random),
-      getGroundTypes(level.map),
+      hideResources(map, RESOURCE_RULES, Math.random),
+      getGroundTypes(map),
       BOATS[getBestBoat(useInventoryStore.getState().boats)],
     );
 

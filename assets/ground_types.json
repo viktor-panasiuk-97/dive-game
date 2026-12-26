@@ -1,8 +1,8 @@
 {
   "types": {
-    "ground": { "hardness": 1 },
-    "sand": { "hardness": 0.5 },
-    "clay": { "hardness": 1.5 },
-    "stone": { "hardness": 2.5 }
+    "ground": { "hardness": 1, "commonFactor": 1, "rareFactor": 1 },
+    "sand": { "hardness": 0.5, "commonFactor": 0.6, "rareFactor": 0.1 },
+    "clay": { "hardness": 1.5, "commonFactor": 1, "rareFactor": 1.5 },
+    "stone": { "hardness": 2.5, "commonFactor": 1, "rareFactor": 2 }
   }
 }

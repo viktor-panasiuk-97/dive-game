@@ -1,7 +1,7 @@
 {
   "coal": {
     "char": "C",
-    "chance": 0.08,
+    "chance": 0.16,
     "minDepth": 0,
     "price": 10,
     "regularNumberInTile": [3, 5],
@@ -11,7 +11,7 @@
   },
   "silver": {
     "char": "S",
-    "chance": 0.04,
+    "chance": 0.08,
     "minDepth": 10,
     "price": 25,
     "regularNumberInTile": [2, 4],
@@ -21,7 +21,7 @@
   },
   "gold": {
     "char": "G",
-    "chance": 0.02,
+    "chance": 0.04,
     "minDepth": 20,
     "price": 60,
     "regularNumberInTile": [1, 2],
@@ -31,7 +31,7 @@
   },
   "copper": {
     "char": "U",
-    "chance": 0.025,
+    "chance": 0.05,
     "minDepth": 5,
     "price": 15,
     "regularNumberInTile": [2, 4],
@@ -41,7 +41,7 @@
   },
   "iron": {
     "char": "I",
-    "chance": 0.025,
+    "chance": 0.05,
     "minDepth": 8,
     "price": 18,
     "regularNumberInTile": [2, 4],
@@ -51,7 +51,7 @@
   },
   "quartz": {
     "char": "Q",
-    "chance": 0.015,
+    "chance": 0.03,
     "minDepth": 12,
     "price": 30,
     "regularNumberInTile": [2, 3],
@@ -61,7 +61,7 @@
   },
   "amethyst": {
     "char": "T",
-    "chance": 0.01,
+    "chance": 0.02,
     "minDepth": 25,
     "price": 75,
     "regularNumberInTile": [1, 2],
@@ -71,7 +71,7 @@
   },
   "emerald": {
     "char": "E",
-    "chance": 0.008,
+    "chance": 0.016,
     "minDepth": 30,
     "price": 100,
     "regularNumberInTile": [1, 2],
@@ -81,7 +81,7 @@
   },
   "sapphire": {
     "char": "P",
-    "chance": 0.007,
+    "chance": 0.014,
     "minDepth": 35,
     "price": 120,
     "regularNumberInTile": [1, 2],
@@ -91,7 +91,7 @@
   },
   "ruby": {
     "char": "B",
-    "chance": 0.006,
+    "chance": 0.012,
     "minDepth": 40,
     "price": 140,
     "regularNumberInTile": [1, 2],
@@ -101,7 +101,7 @@
   },
   "platinum": {
     "char": "N",
-    "chance": 0.005,
+    "chance": 0.01,
     "minDepth": 45,
     "price": 170,
     "regularNumberInTile": [1, 2],
@@ -111,7 +111,7 @@
   },
   "diamond": {
     "char": "D",
-    "chance": 0.004,
+    "chance": 0.008,
     "minDepth": 55,
     "price": 250,
     "regularNumberInTile": [1, 1],
@@ -121,7 +121,7 @@
   },
   "uranium": {
     "char": "X",
-    "chance": 0.003,
+    "chance": 0.006,
     "minDepth": 60,
     "price": 280,
     "regularNumberInTile": [1, 1],
@@ -131,7 +131,7 @@
   },
   "abyssal": {
     "char": "Y",
-    "chance": 0.002,
+    "chance": 0.004,
     "minDepth": 80,
     "price": 500,
     "regularNumberInTile": [1, 1],
