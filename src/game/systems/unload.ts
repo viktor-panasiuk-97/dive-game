@@ -3,22 +3,24 @@ import type { GameSystem } from '@engine/loop/types';
 
 import { RESOURCE_NAMES } from '@/constants/resources';
 import type { GameEntities } from '@/game/entities';
+import { getTrunkLoad } from '@/utils/getTrunkLoad';
 
 export const UNLOAD_POPUP_DURATION = 1200; // ms
-const UNLOAD_INTERVAL = 600; // ms
-const UNLOAD_STEP = 10; // kg
 
-/** Takes the next portion of one resource out of the trunk and announces it. */
+/** Moves the next portion of one resource from the trunk to the boat, if it has room. */
 function mutateRelease(entities: GameEntities) {
-  const { trunk } = entities;
+  const { trunk, boat } = entities;
   const resource = RESOURCE_NAMES.find((name) => trunk[name] > 0);
 
-  if (!resource) return;
+  const room = boat.config.trunkCapacity - getTrunkLoad(boat.trunk);
 
-  const amount = Math.min(trunk[resource], UNLOAD_STEP);
+  if (!resource || room <= 0) return;
+
+  const amount = Math.min(trunk[resource], boat.config.unloadStep, room);
 
   trunk[resource] -= amount;
-  entities.unloadCooldown = UNLOAD_INTERVAL;
+  boat.trunk[resource] += amount;
+  entities.unloadCooldown = boat.config.unloadInterval;
   entities.unloadCount += 1;
   entities.unloads = [
     ...entities.unloads,
@@ -26,7 +28,7 @@ function mutateRelease(entities: GameEntities) {
   ];
 }
 
-/** Empties the trunk portion by portion while the submarine is at the station. */
+/** Unloads the trunk portion by portion while the submarine is at the station. */
 export const UnloadHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const delta = clampFrameDelta(time.delta);
 

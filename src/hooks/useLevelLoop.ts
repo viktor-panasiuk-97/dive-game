@@ -3,9 +3,12 @@ import { useState } from 'react';
 import { createGameLoop } from '@engine/loop/createGameLoop';
 
 import level from '@assets/levels/level_1.json';
+import { BOATS } from '@/constants/boats';
 import { RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
 import type { Direction } from '@/components/DirectionPad';
 import { createGameEntities } from '@/game/entities';
+import { useInventoryStore } from '@/store';
+import { getBestBoat } from '@/utils/getBestBoat';
 import { getGroundTypes } from '@/utils/getGroundTypes';
 import { hideResources } from '@/utils/hideResources';
 
@@ -17,6 +20,7 @@ export function useLevelLoop() {
     const entities = createGameEntities(
       hideResources(level.map, RESOURCE_RULES, Math.random),
       getGroundTypes(level.map),
+      BOATS[getBestBoat(useInventoryStore.getState().boats)],
     );
 
     return {

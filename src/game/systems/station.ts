@@ -9,9 +9,6 @@ import {
 } from '@/game/entities';
 import { getUnloadArea } from '@/utils/getUnloadArea';
 
-const GASOLINE_REFILL_RATE = 10; // L / s
-const AIR_REFILL_RATE = 10; // kg / s
-
 /** True while the submarine's center is in the area under the barge. */
 function isInArea({ map, submarine }: GameEntities) {
   const area = getUnloadArea(map);
@@ -21,14 +18,21 @@ function isInArea({ map, submarine }: GameEntities) {
   return x >= area.x && x <= area.x + area.width && y >= area.y && y <= area.y + area.height;
 }
 
+/** Moves gasoline and air from the boat into the submarine's tanks. */
 function mutateRefill(entities: GameEntities, delta: number) {
+  const { boat } = entities;
   const seconds = delta / 1000;
-
-  entities.gasoline = Math.min(
-    GASOLINE_CAPACITY,
-    entities.gasoline + GASOLINE_REFILL_RATE * seconds,
+  const gasoline = Math.min(
+    boat.config.gasolineRefillRate * seconds,
+    boat.gasoline,
+    GASOLINE_CAPACITY - entities.gasoline,
   );
-  entities.air = Math.min(AIR_CAPACITY, entities.air + AIR_REFILL_RATE * seconds);
+  const air = Math.min(boat.config.airRefillRate * seconds, boat.air, AIR_CAPACITY - entities.air);
+
+  entities.gasoline += gasoline;
+  boat.gasoline -= gasoline;
+  entities.air += air;
+  boat.air -= air;
 }
 
 /** Sets `station` while the submarine is under the barge and refills gasoline and air there. */

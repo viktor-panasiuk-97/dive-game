@@ -3,7 +3,7 @@ import type { SPRITE_SOURCES } from '@/game/spriteSources';
 
 export type Boat = keyof typeof boats;
 
-type BoatConfig = {
+export type BoatConfig = {
   name: string;
   sprite: keyof typeof SPRITE_SOURCES;
   price: number; // credits

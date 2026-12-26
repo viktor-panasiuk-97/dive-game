@@ -1,6 +1,7 @@
 import type { LoopEntities } from '@engine/loop/types';
 
 import type { Direction } from '@/components/DirectionPad';
+import type { BoatConfig } from '@/constants/boats';
 import type { GroundType } from '@/utils/getGroundTypes';
 import { mapResources, type Resource } from '@/constants/resources';
 
@@ -69,6 +70,14 @@ export type GameEntities = LoopEntities & {
   unloadCooldown: number;
   /** Portions released so far, the source of their ids. */
   unloadCount: number;
+  /** Supplies the submarine refills from and the hold it unloads into. */
+  boat: {
+    config: BoatConfig;
+    gasoline: number; // L
+    air: number; // kg
+    /** Kg of each resource delivered, `config.trunkCapacity` in total at most. */
+    trunk: Record<Resource, number>;
+  };
   /** True while the submarine is at the station under the barge. */
   station: boolean;
   /** Where the direction pad points. */
@@ -79,6 +88,7 @@ export type GameEntities = LoopEntities & {
 export function createGameEntities(
   map: readonly string[],
   groundTypes: GroundType[][],
+  boatConfig: BoatConfig,
 ): GameEntities {
   return {
     camera: { x: 0, y: 0, scale: 1 },
@@ -109,6 +119,12 @@ export function createGameEntities(
     unloads: [],
     unloadCooldown: 0,
     unloadCount: 0,
+    boat: {
+      config: boatConfig,
+      gasoline: boatConfig.gasolineCapacity,
+      air: boatConfig.airCapacity,
+      trunk: mapResources(() => 0),
+    },
     station: false,
     direction: { x: 0, y: 0 },
   };
