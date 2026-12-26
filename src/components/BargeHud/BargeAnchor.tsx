@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
@@ -10,22 +10,30 @@ const WIDTH = 240; // dp
 
 type BargeAnchorProps = {
   loop: GameLoop<GameEntities>;
-  height: number; // dp
   children: ReactNode;
 };
 
 /** Keeps its children above the barge. */
-export function BargeAnchor({ loop, height, children }: BargeAnchorProps) {
-  const { left, top } = useBargeAnchor(loop, height);
+export function BargeAnchor({ loop, children }: BargeAnchorProps) {
+  const offset = useBargeAnchor(loop);
 
   return (
-    <View style={[styles.root, { left: left - WIDTH / 2, bottom: height - top }]}>{children}</View>
+    <Animated.View style={[styles.point, { transform: offset.getTranslateTransform() }]}>
+      <View style={styles.content}>{children}</View>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: {
+  point: {
     position: 'absolute',
+    bottom: 0,
+    left: 0,
+  },
+  content: {
+    position: 'absolute',
+    bottom: 0,
+    left: -WIDTH / 2,
     width: WIDTH,
     alignItems: 'center',
   },

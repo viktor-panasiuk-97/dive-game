@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { GameLoop } from '@engine/loop/createGameLoop';
@@ -13,11 +12,9 @@ type BargeHudProps = {
 };
 
 export function BargeHud({ loop }: BargeHudProps) {
-  const [height, setHeight] = useState(0);
-
   return (
-    <View style={styles.root} onLayout={(event) => setHeight(event.nativeEvent.layout.height)}>
-      <BargeAnchor loop={loop} height={height}>
+    <View style={styles.root}>
+      <BargeAnchor loop={loop}>
         <UnloadPopups loop={loop} />
         <BargeGauges loop={loop} />
       </BargeAnchor>

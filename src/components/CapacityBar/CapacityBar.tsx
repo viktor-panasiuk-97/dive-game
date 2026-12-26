@@ -1,18 +1,16 @@
-import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import { ProgressBar } from '@/components/ProgressBar';
-import { type GameEntities, TRUNK_CAPACITY } from '@/game/entities';
-import { getTrunkLoad } from '@/utils/getTrunkLoad';
+import type { GameEntities } from '@/game/entities';
+import { useThrottledLoopValue } from '@/hooks/useThrottledLoopValue';
+import { selectTrunkPercent } from '@/game/selectors';
 
 type CapacityBarProps = {
   loop: GameLoop<GameEntities>;
 };
 
-const selectLoad = ({ entities }: GameLoop<GameEntities>) => getTrunkLoad(entities.trunk);
-
 export function CapacityBar({ loop }: CapacityBarProps) {
-  const load = useLoopValue(loop, selectLoad);
+  const percent = useThrottledLoopValue(loop, selectTrunkPercent);
 
-  return <ProgressBar variant="capacity" progress={load / TRUNK_CAPACITY} />;
+  return <ProgressBar variant="capacity" progress={percent / 100} />;
 }
