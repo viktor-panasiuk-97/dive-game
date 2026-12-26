@@ -94,7 +94,9 @@ function mutateAlign({ map, submarine, direction }: GameEntities, delta: number)
   const { minX, maxX, minY, maxY } = getLimits(map, pitch);
   const position =
     axis === 'x' ? clamp(alignTo.position, minX, maxX) : clamp(alignTo.position, minY, maxY);
-  const isAcross = Math.abs(direction[axis]) > Math.abs(direction[axis === 'x' ? 'y' : 'x']);
+  const isAcross =
+    !submarine.drillTarget &&
+    Math.abs(direction[axis]) > Math.abs(direction[axis === 'x' ? 'y' : 'x']);
   const left = position - submarine[axis];
   const isDone = Math.abs(left) <= ALIGN_SNAP;
   const next = isDone ? position : submarine[axis] + left * getEaseFactor(delta, ALIGN_INERTIA);
@@ -118,6 +120,14 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   const { velocity } = submarine;
   const delta = clampFrameDelta(time.delta);
   const ease = getEaseFactor(delta, INERTIA);
+
+  if (submarine.drillTarget) {
+    velocity.x = 0;
+    velocity.y = 0;
+    mutateAlign(entities, delta);
+    return entities;
+  }
+
   if (direction.x !== 0 && Math.abs(direction.x) >= Math.abs(direction.y)) {
     submarine.side = direction.x > 0 ? 1 : -1;
   }

@@ -22,6 +22,15 @@ export type GameEntities = LoopEntities & {
     pitch: 1 | 0 | -1;
     /** The drill spins only while this is true. */
     drilling: boolean;
+    /** Cell being drilled, the way to it and for how long (ms). Steering is off while set. */
+    drillTarget: {
+      column: number;
+      level: number;
+      heading: { x: number; y: number };
+      elapsed: number;
+    } | null;
+    /** Drawn offset from the position (world px, y up): how deep the drill is in the ground. */
+    sink: { x: number; y: number };
     /** Position it glides to on one axis to line up with the drilled cell. */
     alignTo: { axis: 'x' | 'y'; position: number } | null;
   };
@@ -42,6 +51,8 @@ export function createGameEntities(map: readonly string[]): GameEntities {
       side: 1,
       pitch: 0,
       drilling: false,
+      drillTarget: null,
+      sink: { x: 0, y: 0 },
       alignTo: null,
     },
     direction: { x: 0, y: 0 },

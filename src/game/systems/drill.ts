@@ -1,43 +1,101 @@
+import { clampFrameDelta } from '@engine/loop/frame';
 import type { GameSystem } from '@engine/loop/types';
+
+import groundTypes from '@assets/ground_types.json';
 
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getHeading } from '@/utils/getHeading';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
+import { overlapsGround } from '@/utils/overlapsGround';
 
 const REACH = 1; // world px
+const HARDNESS_DURATION = 1000; // ms per hardness point
+const SINK_DEPTH = 30; // world px
+const SINK_OUT_INERTIA = 80; // ms
 
-/** World px point just past the submarine's solid part, where the pad or its side points. */
-function getDrillPoint({ direction, submarine }: GameEntities) {
+/** Ground cell just past the submarine's solid part, where the pad or its side points. */
+function getCellAhead({ map, direction, submarine }: GameEntities) {
   const box = getSubmarineBox(submarine.pitch);
   const heading = getHeading(direction, submarine.side);
+  const x = submarine.x + box.x + box.width / 2 + heading.x * (box.width / 2 + REACH);
+  const y = submarine.y + box.y + box.height / 2 + heading.y * (box.height / 2 + REACH);
+  const column = Math.floor(x / CELL_SIZE);
+  const level = Math.floor(y / CELL_SIZE);
 
-  return {
-    heading,
-    x: submarine.x + box.x + box.width / 2 + heading.x * (box.width / 2 + REACH),
-    y: submarine.y + box.y + box.height / 2 + heading.y * (box.height / 2 + REACH),
-  };
+  if (map[map.length - 1 - level]?.[column] !== LEVEL_CHARS.ground) return null;
+
+  return { column, level, heading, elapsed: 0 };
 }
 
-/** While drilling, turns the ground cell at the nose into water. */
-export const DrillHandler: GameSystem<GameEntities> = (entities) => {
-  const { map, submarine, dugCells } = entities;
+/** Starts gliding to the middle of the cell across the drilling way. */
+function mutateCenter({ submarine }: GameEntities) {
+  const { column, level, heading } = submarine.drillTarget!;
+  const axis = heading.y === 0 ? 'y' : 'x';
+  const cell = axis === 'y' ? level : column;
 
-  if (!submarine.drilling) return entities;
+  submarine.alignTo = { axis, position: (cell + 0.5) * CELL_SIZE - SUBMARINE_SIZE / 2 };
+}
 
-  const point = getDrillPoint(entities);
-  const column = Math.floor(point.x / CELL_SIZE);
-  const level = Math.floor(point.y / CELL_SIZE);
+/** Turns the drilled cell into water and moves the submarine to where the drill got, if it fits. */
+function mutateBreak({ map, submarine, dugCells }: GameEntities) {
+  const { column, level } = submarine.drillTarget!;
   const row = map.length - 1 - level;
-
-  if (map[row]?.[column] !== LEVEL_CHARS.ground) return entities;
 
   map[row] = map[row].slice(0, column) + LEVEL_CHARS.water + map[row].slice(column + 1);
   dugCells.push({ x: column * CELL_SIZE, y: level * CELL_SIZE });
+  submarine.drillTarget = null;
 
-  const axis = point.heading.y === 0 ? 'y' : 'x';
-  const cell = axis === 'y' ? level : column;
-  submarine.alignTo = { axis, position: (cell + 0.5) * CELL_SIZE - SUBMARINE_SIZE / 2 };
+  const box = getSubmarineBox(submarine.pitch);
+  const x = submarine.x + submarine.sink.x;
+  const y = submarine.y + submarine.sink.y;
+
+  if (overlapsGround(map, x + box.x, y + box.y, box.width, box.height)) return;
+
+  submarine.x = x;
+  submarine.y = y;
+  submarine.sink.x = 0;
+  submarine.sink.y = 0;
+}
+
+/**
+ * Locks on the ground cell ahead while drilling and sinks the drill into it, until the cell turns
+ * into water after as long as its hardness takes.
+ */
+export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
+  const { submarine } = entities;
+  const { sink } = submarine;
+  const delta = clampFrameDelta(time.delta);
+
+  if (!submarine.drilling) {
+    submarine.drillTarget = null;
+  } else if (!submarine.drillTarget) {
+    submarine.drillTarget = getCellAhead(entities);
+
+    if (submarine.drillTarget) mutateCenter(entities);
+  }
+
+  const target = submarine.drillTarget;
+
+  if (!target) {
+    const ease = getEaseFactor(delta, SINK_OUT_INERTIA);
+
+    sink.x -= sink.x * ease;
+    sink.y -= sink.y * ease;
+    return entities;
+  }
+
+  const duration = groundTypes.ground.hardness * HARDNESS_DURATION;
+
+  target.elapsed += delta;
+
+  const depth = Math.min(target.elapsed / duration, 1) * SINK_DEPTH;
+
+  sink.x = target.heading.x * depth;
+  sink.y = target.heading.y * depth;
+
+  if (target.elapsed >= duration) mutateBreak(entities);
 
   return entities;
 };

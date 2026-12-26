@@ -46,8 +46,8 @@ export function createSubmarineDrawer({ images, paint }: WorldDrawerResources) {
   return (canvas: SkCanvas, now: number, { submarine, direction }: GameEntities) => {
     const isMoving = direction.x !== 0 || direction.y !== 0;
     const target = {
-      x: submarine.x,
-      y: -(submarine.y + SUBMARINE_SIZE),
+      x: submarine.x + submarine.sink.x,
+      y: -(submarine.y + submarine.sink.y + SUBMARINE_SIZE),
       width: SUBMARINE_SIZE,
       height: SUBMARINE_SIZE,
     };
