@@ -1,0 +1,49 @@
+import type { SkCanvas } from '@shopify/react-native-skia';
+
+import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
+import type { WorldSheet } from '@engine/graphics/types';
+
+import oreBarge from '@assets/images/objects/ore_barge.webp';
+import { LEVEL_CHARS } from '@/game/chars';
+import { CELL_SIZE, type GameEntities } from '@/game/entities';
+
+const SCALE = 2.4; // world px per sheet px
+const WIDTH = 240; // sheet px
+const HEIGHT = 200; // sheet px
+const DRAFT_LINE = 175; // sheet px from the top, the hull below it is below the waterline
+const WATERLINE_OFFSET = CELL_SIZE * 0.2; // world px below the top of the surface cell
+const HULL_LENGTH = 232; // sheet px
+
+export const BARGE_SHEET: WorldSheet = {
+  source: oreBarge,
+  width: WIDTH,
+  height: HEIGHT,
+  maxScale: SCALE,
+};
+
+export const BARGE_LENGTH = HULL_LENGTH * SCALE; // world px
+
+/** Canvas y of the top of the water surface cells in world coordinates. */
+export const getSurfaceTop = (map: readonly string[]) =>
+  (map.findIndex((row) => row.includes(LEVEL_CHARS.water)) - map.length) * CELL_SIZE;
+
+/** Draws the barge floating in the middle of the level. */
+export function createBargeDrawer({ images, paint }: WorldDrawerResources) {
+  return (canvas: SkCanvas, { map }: GameEntities) => {
+    const sprite = images.get(BARGE_SHEET.source);
+
+    if (!sprite) return;
+
+    canvas.drawImageRect(
+      sprite.image,
+      { x: 0, y: 0, width: sprite.image.width(), height: sprite.image.height() },
+      {
+        x: (map[0].length * CELL_SIZE - WIDTH * SCALE) / 2,
+        y: getSurfaceTop(map) + WATERLINE_OFFSET - DRAFT_LINE * SCALE,
+        width: WIDTH * SCALE,
+        height: HEIGHT * SCALE,
+      },
+      paint,
+    );
+  };
+}

@@ -1,28 +1,35 @@
 import type { WorldDrawer, WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 
 import type { GameEntities } from '@/game/entities';
+import { BARGE_SHEET, createBargeDrawer } from './barge';
 import { createSubmarineDrawer, SUBMARINE_SHEETS } from './submarine';
 import { createTileDrawer, TILE_WORLD_SHEETS } from './tiles';
+import { drawUnloadArea } from './unloadArea';
 
-export const WORLD_SHEETS = [...TILE_WORLD_SHEETS, ...SUBMARINE_SHEETS];
+export const WORLD_SHEETS = [...TILE_WORLD_SHEETS, BARGE_SHEET, ...SUBMARINE_SHEETS];
 
-/** Draws the tiles and the submarine over them. */
+/** Draws the tiles, then the barge, the unload area and the submarine over them. */
 export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<GameEntities> {
   const tiles = createTileDrawer(resources);
+  const drawBarge = createBargeDrawer(resources);
   const drawSubmarine = createSubmarineDrawer(resources);
 
   return {
     draw: (canvas, now, entities, layout) => {
-      tiles.draw(canvas, now, entities, layout);
-
       const { x, y, scale } = entities.camera;
+      const drawInWorld = (drawEntity: () => void) => {
+        canvas.save();
+        canvas.translate(0, layout.height);
+        canvas.scale(scale, scale);
+        canvas.translate(-x, y);
+        drawEntity();
+        canvas.restore();
+      };
 
-      canvas.save();
-      canvas.translate(0, layout.height);
-      canvas.scale(scale, scale);
-      canvas.translate(-x, y);
-      drawSubmarine(canvas, now, entities);
-      canvas.restore();
+      tiles.draw(canvas, now, entities, layout);
+      drawInWorld(() => drawBarge(canvas, entities));
+      drawInWorld(() => drawUnloadArea(canvas, now, entities));
+      drawInWorld(() => drawSubmarine(canvas, now, entities));
     },
     dispose: tiles.dispose,
   };
