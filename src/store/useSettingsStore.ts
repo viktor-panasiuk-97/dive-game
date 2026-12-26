@@ -24,6 +24,7 @@ type SettingsState = {
   graphicsQuality: GraphicsQuality;
   frameRate: FrameRate;
   fpsMonitor: boolean;
+  drillVibration: boolean;
   setMusicLevel: (musicLevel: number) => void;
   setSoundsLevel: (soundsLevel: number) => void;
   setBrightnessLevel: (brightnessLevel: number) => void;
@@ -31,6 +32,7 @@ type SettingsState = {
   setGraphicsQuality: (graphicsQuality: GraphicsQuality) => void;
   setFrameRate: (frameRate: FrameRate) => void;
   setFpsMonitor: (fpsMonitor: boolean) => void;
+  setDrillVibration: (drillVibration: boolean) => void;
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -42,6 +44,7 @@ export const useSettingsStore = create<SettingsState>()(
       graphicsPreset: DEFAULT_GRAPHICS_PRESET,
       ...GRAPHICS_PRESET_SETTINGS[DEFAULT_GRAPHICS_PRESET],
       fpsMonitor: false,
+      drillVibration: true,
       setMusicLevel: (musicLevel) => set({ musicLevel: clamp(musicLevel, 0, 100) }),
       setSoundsLevel: (soundsLevel) => set({ soundsLevel: clamp(soundsLevel, 0, 100) }),
       setBrightnessLevel: (brightnessLevel) =>
@@ -55,6 +58,7 @@ export const useSettingsStore = create<SettingsState>()(
       setGraphicsQuality: (graphicsQuality) => set({ graphicsQuality }),
       setFrameRate: (frameRate) => set({ frameRate }),
       setFpsMonitor: (fpsMonitor) => set({ fpsMonitor }),
+      setDrillVibration: (drillVibration) => set({ drillVibration }),
     }),
     {
       name: 'settings',
@@ -68,6 +72,7 @@ export const useSettingsStore = create<SettingsState>()(
         graphicsQuality: state.graphicsQuality,
         frameRate: state.frameRate,
         fpsMonitor: state.fpsMonitor,
+        drillVibration: state.drillVibration,
       }),
     },
   ),

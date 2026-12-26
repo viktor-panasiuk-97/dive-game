@@ -54,6 +54,7 @@
     "title": "Settings",
     "music": "Music",
     "sounds": "Sounds",
+    "drillVibration": "Drill vibration",
     "brightness": "Brightness",
     "graphicsPreset": "Preset",
     "graphicsPresetHint": "Power saver, Performance, Balanced and Ultra set the image quality and frame rate for you. Choose Custom to set them yourself.",

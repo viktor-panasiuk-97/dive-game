@@ -22,6 +22,7 @@ import { SPRITE_QUALITY } from '@/constants/graphicsQuality';
 import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
 import { selectHealthPercent } from '@/game/selectors';
+import { useDrillVibration } from '@/hooks/useDrillVibration';
 import { useGameOver } from '@/hooks/useGameOver';
 import { useLevelLoop } from '@/hooks/useLevelLoop';
 import { useLevelSounds } from '@/hooks/useLevelSounds';
@@ -46,6 +47,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
   const { loop, setDirection, setBoosting } = useLevelLoop();
   useLevelSounds(loop);
   useSuffocationVibration(loop);
+  useDrillVibration(loop);
   const [confirmsLeave, setConfirmsLeave] = useState(false);
   const frameRate = useSettingsStore((state) => state.frameRate);
   const graphicsQuality = useSettingsStore((state) => state.graphicsQuality);
