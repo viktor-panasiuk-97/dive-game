@@ -3,7 +3,7 @@ import type { WorldDrawer, WorldDrawerResources } from '@engine/EngineGameScene/
 import type { GameEntities } from '@/game/entities';
 import { BARGE_SHEET, createBargeDrawer } from './barge';
 import { drawBargeIndicator } from './bargeIndicator';
-import { BOOM_SHEETS, createBoomDrawer } from './boom';
+import { EXPLOSION_SHEETS, createExplosionDrawer } from './explosion';
 import { createFishDrawer, FISH_SHEET } from './fish';
 import { createHeapDrawer, HEAP_SHEETS } from './heap';
 import { createMineDrawer } from './mine';
@@ -15,17 +15,17 @@ export const WORLD_SHEETS = [
   ...TILE_WORLD_SHEETS,
   BARGE_SHEET,
   ...SUBMARINE_SHEETS,
-  ...BOOM_SHEETS,
+  ...EXPLOSION_SHEETS,
   ...HEAP_SHEETS,
   FISH_SHEET,
 ];
 
-/** Draws the tiles, then the fish, the mines over them, the resource heaps, the barge, the unload area, the submarine and the booms over them, and the barge indicator on top. */
+/** Draws the tiles, then the fish, the mines over them, the resource heaps, the barge, the unload area, the submarine and the explosions over them, and the barge indicator on top. */
 export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<GameEntities> {
   const tiles = createTileDrawer(resources);
   const drawBarge = createBargeDrawer(resources);
   const drawSubmarine = createSubmarineDrawer(resources);
-  const drawBooms = createBoomDrawer(resources);
+  const drawExplosions = createExplosionDrawer(resources);
   const drawHeaps = createHeapDrawer(resources);
   const drawFish = createFishDrawer(resources);
   const drawMines = createMineDrawer(resources);
@@ -55,7 +55,7 @@ export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<
       drawInWorld(() => drawBarge(canvas, entities));
       drawInWorld(() => drawUnloadArea(canvas, now, entities));
       drawInWorld(() => drawSubmarine(canvas, now, entities));
-      drawInWorld(() => drawBooms(canvas, entities));
+      drawInWorld(() => drawExplosions(canvas, entities));
       drawBargeIndicator(canvas, entities, layout);
     },
     dispose: tiles.dispose,

@@ -5,7 +5,7 @@
     "minDepth": 0,
     "price": 10,
     "regularNumberInTile": [3, 5],
-    "boomSprite": "objectsResourcesCoalBoom6x200",
+    "explosionSprite": "objectsResourcesCoalExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 0
   },
@@ -15,7 +15,7 @@
     "minDepth": 10,
     "price": 25,
     "regularNumberInTile": [2, 4],
-    "boomSprite": "objectsResourcesSilverBoom6x200",
+    "explosionSprite": "objectsResourcesSilverExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 1
   },
@@ -25,7 +25,7 @@
     "minDepth": 20,
     "price": 60,
     "regularNumberInTile": [1, 2],
-    "boomSprite": "objectsResourcesGoldBoom6x200",
+    "explosionSprite": "objectsResourcesGoldExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 2
   },
@@ -35,7 +35,7 @@
     "minDepth": 5,
     "price": 15,
     "regularNumberInTile": [2, 4],
-    "boomSprite": "objectsResourcesCopperBoom6x200",
+    "explosionSprite": "objectsResourcesCopperExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 3
   },
@@ -45,7 +45,7 @@
     "minDepth": 8,
     "price": 18,
     "regularNumberInTile": [2, 4],
-    "boomSprite": "objectsResourcesIronBoom6x200",
+    "explosionSprite": "objectsResourcesIronExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 4
   },
@@ -55,7 +55,7 @@
     "minDepth": 12,
     "price": 30,
     "regularNumberInTile": [2, 3],
-    "boomSprite": "objectsResourcesQuartzBoom6x200",
+    "explosionSprite": "objectsResourcesQuartzExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 5
   },
@@ -65,7 +65,7 @@
     "minDepth": 25,
     "price": 75,
     "regularNumberInTile": [1, 2],
-    "boomSprite": "objectsResourcesAmethystBoom6x200",
+    "explosionSprite": "objectsResourcesAmethystExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 6
   },
@@ -75,7 +75,7 @@
     "minDepth": 30,
     "price": 100,
     "regularNumberInTile": [1, 2],
-    "boomSprite": "objectsResourcesEmeraldBoom6x200",
+    "explosionSprite": "objectsResourcesEmeraldExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 7
   },
@@ -85,7 +85,7 @@
     "minDepth": 35,
     "price": 120,
     "regularNumberInTile": [1, 2],
-    "boomSprite": "objectsResourcesSapphireBoom6x200",
+    "explosionSprite": "objectsResourcesSapphireExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 8
   },
@@ -95,7 +95,7 @@
     "minDepth": 40,
     "price": 140,
     "regularNumberInTile": [1, 2],
-    "boomSprite": "objectsResourcesRubyBoom6x200",
+    "explosionSprite": "objectsResourcesRubyExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 9
   },
@@ -105,7 +105,7 @@
     "minDepth": 45,
     "price": 170,
     "regularNumberInTile": [1, 2],
-    "boomSprite": "objectsResourcesPlatinumBoom6x200",
+    "explosionSprite": "objectsResourcesPlatinumExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 10
   },
@@ -115,7 +115,7 @@
     "minDepth": 55,
     "price": 250,
     "regularNumberInTile": [1, 1],
-    "boomSprite": "objectsResourcesDiamondBoom6x200",
+    "explosionSprite": "objectsResourcesDiamondExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 11
   },
@@ -125,7 +125,7 @@
     "minDepth": 60,
     "price": 280,
     "regularNumberInTile": [1, 1],
-    "boomSprite": "objectsResourcesUraniumBoom6x200",
+    "explosionSprite": "objectsResourcesUraniumExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 12
   },
@@ -135,7 +135,7 @@
     "minDepth": 80,
     "price": 500,
     "regularNumberInTile": [1, 1],
-    "boomSprite": "objectsResourcesAbyssalBoom6x200",
+    "explosionSprite": "objectsResourcesAbyssalExplosion6x200",
     "heapSprite": "objectsResources",
     "heapColumn": 13
   }

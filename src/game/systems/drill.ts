@@ -102,7 +102,7 @@ function mutateBreak(entities: GameEntities) {
   entities.sounds.push('groundBreak');
 
   if (resource) {
-    entities.booms.push({ column, level, kind: resource, elapsed: 0 });
+    entities.explosions.push({ column, level, kind: resource, elapsed: 0 });
     const mined = getMinedAmount(RESOURCES[resource].regularNumberInTile, Math.random);
 
     mutateLoadTrunk(entities, resource, mined);

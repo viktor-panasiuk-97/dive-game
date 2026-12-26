@@ -51,7 +51,7 @@ function mutateExplodeMine(entities: GameEntities, column: number, level: number
 
   if (armed >= 0) armedMines.splice(armed, 1);
 
-  entities.booms.push({ column, level, kind: 'mine', elapsed: 0 });
+  entities.explosions.push({ column, level, kind: 'mine', elapsed: 0 });
   entities.sounds.push('mineExplosion');
   mutateClearCell(entities, column, level);
   mutateDamageSubmarine(entities, column, level);

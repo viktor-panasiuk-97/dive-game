@@ -6,7 +6,7 @@ import type { SpriteSource } from '@engine/ui/Sprite';
 
 import { mapResources, RESOURCES } from '@/constants/resources';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
-import { BOOM_DURATION } from '@/game/systems/boom';
+import { EXPLOSION_DURATION } from '@/game/systems/explosion';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { MINE_SHEET } from './mine';
 
@@ -24,23 +24,23 @@ const createResourceSheet = (source: SpriteSource): WorldSheet => ({
 });
 
 const SHEETS = {
-  ...mapResources((name) => createResourceSheet(SPRITE_SOURCES[RESOURCES[name].boomSprite])),
+  ...mapResources((name) => createResourceSheet(SPRITE_SOURCES[RESOURCES[name].explosionSprite])),
   mine: MINE_SHEET,
 };
 
-export const BOOM_SHEETS: WorldSheet[] = Object.values(SHEETS);
+export const EXPLOSION_SHEETS: WorldSheet[] = Object.values(SHEETS);
 
 /** Draws the resource and mine explosions over their cells, in world coordinates. */
-export function createBoomDrawer({ images, paint }: WorldDrawerResources) {
-  return (canvas: SkCanvas, { booms }: GameEntities) => {
-    for (const { column, level, kind, elapsed } of booms) {
+export function createExplosionDrawer({ images, paint }: WorldDrawerResources) {
+  return (canvas: SkCanvas, { explosions }: GameEntities) => {
+    for (const { column, level, kind, elapsed } of explosions) {
       const sprite = images.get(SHEETS[kind].source);
 
       if (!sprite) continue;
 
       const firstFrame = kind === 'mine' ? MINE_IDLE_FRAMES : 0;
       const width = SHEETS[kind].cellWidth! * sprite.scaleX;
-      const frame = Math.min(Math.floor((elapsed / BOOM_DURATION) * FRAMES), FRAMES - 1);
+      const frame = Math.min(Math.floor((elapsed / EXPLOSION_DURATION) * FRAMES), FRAMES - 1);
 
       canvas.drawImageRect(
         sprite.image,

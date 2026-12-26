@@ -13,7 +13,7 @@ type ResourceConfig = {
   price: number; // credits
   /** Min and max kg one cell usually yields. */
   regularNumberInTile: [number, number];
-  boomSprite: keyof typeof SPRITE_SOURCES;
+  explosionSprite: keyof typeof SPRITE_SOURCES;
   heapSprite: keyof typeof SPRITE_SOURCES;
   /** Cell of the resource in `heapSprite`. */
   heapColumn: number;

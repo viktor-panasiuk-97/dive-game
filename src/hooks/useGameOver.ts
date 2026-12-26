@@ -6,7 +6,8 @@ import { GAME_OVER_SYSTEMS, SYSTEMS } from '@/game/systems';
 import { isGameOver } from '@/utils/isGameOver';
 
 const selectGameOver = ({ entities }: GameLoop<GameEntities>) => isGameOver(entities);
-const selectExploding = ({ entities }: GameLoop<GameEntities>) => entities.booms.length > 0;
+const selectExploding = ({ entities }: GameLoop<GameEntities>) =>
+  isGameOver(entities) && entities.explosions.length > 0;
 
 /** What the loop runs; after the game is over it goes on until the explosions finish. */
 export function useGameOver(loop: GameLoop<GameEntities>) {

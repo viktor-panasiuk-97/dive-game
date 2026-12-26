@@ -27,7 +27,7 @@ export type GameEntities = LoopEntities & {
   /** Bottom left corners (world px) of changed cells that aren't redrawn yet. */
   dugCells: { x: number; y: number }[];
   /** Explosions of the dug out resources and the mines that are still playing, with their time so far (ms). */
-  booms: { column: number; level: number; kind: Resource | 'mine'; elapsed: number }[];
+  explosions: { column: number; level: number; kind: Resource | 'mine'; elapsed: number }[];
   /** Resources blasted out of the ground, sinking or lying until taken. `y` is the bottom (world px). */
   heaps: { column: number; y: number; resource: Resource; amount: number }[];
   /** Fish swimming back and forth between two columns. `x` is the center (world px). */
@@ -127,7 +127,7 @@ export function createGameEntities(
     map: level.map,
     groundTypes,
     dugCells: [],
-    booms: [],
+    explosions: [],
     heaps: [],
     fish: level.fish.map(({ kind, column, level: fishLevel, size, speed, from, to }) => ({
       kind,

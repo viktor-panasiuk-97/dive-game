@@ -2,7 +2,7 @@ import type { GameSystem } from '@engine/loop/types';
 
 import type { GameEntities } from '@/game/entities';
 import { AirHandler } from './air';
-import { BoomHandler } from './boom';
+import { ExplosionHandler } from './explosion';
 import { CameraHandler } from './camera';
 import { DangerHandler } from './danger';
 import { DrillHandler } from './drill';
@@ -24,7 +24,7 @@ export const SYSTEMS: GameSystem<GameEntities>[] = [
   DrillHandler,
   HeapHandler,
   FishHandler,
-  BoomHandler,
+  ExplosionHandler,
   StationHandler,
   UnloadHandler,
   GasolineHandler,
@@ -34,4 +34,4 @@ export const SYSTEMS: GameSystem<GameEntities>[] = [
 ];
 
 /** What still runs after the game is over: the explosions play out. */
-export const GAME_OVER_SYSTEMS: GameSystem<GameEntities>[] = [BoomHandler];
+export const GAME_OVER_SYSTEMS: GameSystem<GameEntities>[] = [ExplosionHandler];
