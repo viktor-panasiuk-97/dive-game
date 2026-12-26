@@ -114,7 +114,7 @@ function mutateAlign({ map, submarine, direction }: GameEntities, delta: number)
   if (isDone) submarine.alignTo = null;
 }
 
-/** Moves the submarine with inertia toward the pad direction and turns its nose along it. */
+/** Moves the submarine with inertia toward the pad direction; its nose turns up or down to drill. */
 export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const { map, submarine, direction } = entities;
   const { velocity } = submarine;
@@ -134,7 +134,8 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
 
   const heading = getHeading(direction, submarine.side);
   const isAtSurface = submarine.y >= getLimits(map, submarine.pitch).maxY;
-  const pitch = isAtSurface && heading.y === 1 ? 0 : heading.y;
+  const isNoseTurned = submarine.drilling && !(isAtSurface && heading.y === 1);
+  const pitch = isNoseTurned ? heading.y : 0;
 
   // Turning waits for the glide, so it has room without shifting the submarine at once.
   if (pitch !== submarine.pitch && !submarine.alignTo) mutateTurn(entities, pitch);
@@ -170,7 +171,7 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
     const slidY = slideToCell(nextY, step);
 
     if (!isBlocked(map, nextX + heading.x, slidY, submarine.pitch)) nextY = slidY;
-  } else if (heading.y !== 0 && nextY !== y) {
+  } else if (submarine.pitch !== 0 && heading.y !== 0 && nextY !== y) {
     const slidX = slideToCell(nextX, step);
 
     if (!isBlocked(map, slidX, nextY + heading.y, submarine.pitch)) nextX = slidX;
