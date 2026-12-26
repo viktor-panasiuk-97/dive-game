@@ -3,18 +3,16 @@ import type { WorldSheet } from '@engine/graphics/types';
 
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { createGroundLayer, GROUND_SHEETS } from './ground';
-import { createMineDrawer } from './mine';
 import { createPlantLayer, PLANTS_SHEET } from './plants';
 import { createWaterLayer, WATER_SHEETS } from './water';
 
 export const TILE_WORLD_SHEETS: WorldSheet[] = [...WATER_SHEETS, ...GROUND_SHEETS, PLANTS_SHEET];
 
-/** Draws the level tiles in view: the water, then the ground, the plants and the mines over it. */
+/** Draws the level tiles in view: the water, then the ground and the plants over it. */
 export function createTileDrawer(resources: WorldDrawerResources): WorldDrawer<GameEntities> {
   const water = createWaterLayer(resources);
   const ground = createGroundLayer(resources);
   const plants = createPlantLayer(resources);
-  const drawMines = createMineDrawer(resources);
   const view = { left: 0, right: 0, bottom: 0, top: 0 };
 
   return {
@@ -42,7 +40,6 @@ export function createTileDrawer(resources: WorldDrawerResources): WorldDrawer<G
       water.draw(canvas, view, entities);
       ground.draw(canvas, view, entities);
       plants.draw(canvas, view, entities);
-      drawMines(canvas, now, view, entities);
       canvas.restore();
     },
     dispose: () => {

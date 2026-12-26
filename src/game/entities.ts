@@ -2,6 +2,8 @@ import type { LoopEntities } from '@engine/loop/types';
 
 import type { Direction } from '@/components/DirectionPad';
 import type { BoatConfig } from '@/constants/boats';
+import type { FishKind } from '@/constants/fish';
+import { extractFish } from '@/utils/extractFish';
 import type { GroundType } from '@/utils/getGroundTypes';
 import { mapResources, type Resource } from '@/constants/resources';
 
@@ -27,6 +29,17 @@ export type GameEntities = LoopEntities & {
   booms: { column: number; level: number; kind: Resource | 'mine'; elapsed: number }[];
   /** Resources blasted out of the ground, sinking or lying until taken. `y` is the bottom (world px). */
   heaps: { column: number; y: number; resource: Resource; amount: number }[];
+  /** Fish swimming back and forth between two columns. `x` is the center (world px). */
+  fish: {
+    kind: FishKind;
+    x: number;
+    level: number;
+    size: number;
+    speed: number; // world px / ms
+    from: number;
+    to: number;
+    side: 1 | -1;
+  }[];
   /** Mines the submarine came near, with the time since (ms). */
   armedMines: { column: number; level: number; elapsed: number }[];
   /** True while any mine is armed. */
@@ -99,14 +112,26 @@ export function createGameEntities(
   groundTypes: GroundType[][],
   boatConfig: BoatConfig,
 ): GameEntities {
+  const level = extractFish(map, Math.random);
+
   return {
     camera: { x: 0, y: 0, scale: 1 },
     cameraShake: { x: 0, y: 0 },
-    map: [...map],
+    map: level.map,
     groundTypes,
     dugCells: [],
     booms: [],
     heaps: [],
+    fish: level.fish.map(({ kind, column, level: fishLevel, size, speed, from, to }) => ({
+      kind,
+      x: (column + 0.5) * CELL_SIZE,
+      level: fishLevel,
+      size,
+      speed,
+      from: (from + 0.5) * CELL_SIZE,
+      to: (to + 0.5) * CELL_SIZE,
+      side: Math.random() < 0.5 ? -1 : 1,
+    })),
     armedMines: [],
     danger: false,
     sounds: [],

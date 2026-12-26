@@ -4,7 +4,9 @@ import type { GameEntities } from '@/game/entities';
 import { BARGE_SHEET, createBargeDrawer } from './barge';
 import { drawBargeIndicator } from './bargeIndicator';
 import { BOOM_SHEETS, createBoomDrawer } from './boom';
+import { createFishDrawer, FISH_SHEET } from './fish';
 import { createHeapDrawer, HEAP_SHEETS } from './heap';
+import { createMineDrawer } from './mine';
 import { createSubmarineDrawer, SUBMARINE_SHEETS } from './submarine';
 import { createTileDrawer, TILE_WORLD_SHEETS } from './tiles';
 import { drawUnloadArea } from './unloadArea';
@@ -15,15 +17,19 @@ export const WORLD_SHEETS = [
   ...SUBMARINE_SHEETS,
   ...BOOM_SHEETS,
   ...HEAP_SHEETS,
+  FISH_SHEET,
 ];
 
-/** Draws the tiles, then the resource heaps, the barge, the unload area, the submarine and the booms over them, and the barge indicator on top. */
+/** Draws the tiles, then the fish, the mines over them, the resource heaps, the barge, the unload area, the submarine and the booms over them, and the barge indicator on top. */
 export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<GameEntities> {
   const tiles = createTileDrawer(resources);
   const drawBarge = createBargeDrawer(resources);
   const drawSubmarine = createSubmarineDrawer(resources);
   const drawBooms = createBoomDrawer(resources);
   const drawHeaps = createHeapDrawer(resources);
+  const drawFish = createFishDrawer(resources);
+  const drawMines = createMineDrawer(resources);
+  const view = { left: 0, right: 0, bottom: 0, top: 0 };
 
   return {
     draw: (canvas, now, entities, layout) => {
@@ -37,7 +43,14 @@ export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<
         canvas.restore();
       };
 
+      view.left = x;
+      view.right = x + layout.width / scale;
+      view.bottom = y;
+      view.top = y + layout.height / scale;
+
       tiles.draw(canvas, now, entities, layout);
+      drawInWorld(() => drawFish(canvas, now, view, entities));
+      drawInWorld(() => drawMines(canvas, now, view, entities));
       drawInWorld(() => drawHeaps(canvas, entities));
       drawInWorld(() => drawBarge(canvas, entities));
       drawInWorld(() => drawUnloadArea(canvas, now, entities));

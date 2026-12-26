@@ -13,6 +13,14 @@ export const SPRITE_SOURCES = {
       height: 130,
     },
   },
+  objectsFishSheet: {
+    source: require('@assets/images/objects/fish_sheet.webp'),
+    low: {
+      source: require('@assets/images-low/objects/fish_sheet.webp'),
+      width: 1170,
+      height: 780,
+    },
+  },
   objectsMine7x300: {
     source: require('@assets/images/objects/mine_7x300.webp'),
     low: {

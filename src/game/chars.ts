@@ -1,3 +1,4 @@
+import { FISH } from '@/constants/fish';
 import { mapResources, RESOURCES } from '@/constants/resources';
 
 /** The only list of level map chars (name → letter). */
@@ -16,6 +17,13 @@ export const LEVEL_CHARS = {
   stone: 'R',
   /** Ground with a resource hidden inside, chars from `assets/resources.json`. */
   ...mapResources((resource) => RESOURCES[resource].char),
+  /** Water with a fish starting its patrol there, chars from `FISH`. */
+  mackerel: FISH.mackerel.char,
+  pufferfish: FISH.pufferfish.char,
+  manta: FISH.manta.char,
+  anglerfish: FISH.anglerfish.char,
+  swordfish: FISH.swordfish.char,
+  shark: FISH.shark.char,
   /** Water with a mine floating in it. */
   mine: 'M',
   /** Ground with a mine hidden inside. */

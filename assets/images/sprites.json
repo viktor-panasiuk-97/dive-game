@@ -3,6 +3,7 @@
   "webp": { "quality": 80, "alphaQuality": 80, "effort": 6, "smartSubsample": true },
   "sprites": {
     "effects/drill_6x200.webp": { "cell": [200, 200] },
+    "objects/fish_sheet.webp": { "cell": [300, 200] },
     "objects/mine_7x300.webp": { "cell": [300, 300] },
     "objects/ore_barge.webp": {},
     "objects/plants_sheet.webp": { "cell": [200, 200] },
