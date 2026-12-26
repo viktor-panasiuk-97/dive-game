@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": ["SendFeedback", "ScheduleWakeup", "ReportFindings", "ListAgents", "Artifact", "PowerShell"]
+  },
+  "enabledPlugins": {
+    "expo@claude-plugins-official": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Deep Dive",
+    "slug": "deep-dive",
+    "scheme": "deepdive",
+    "version": "1.0.0",
+    "platforms": ["android"],
+    "orientation": "landscape",
+    "android": {
+      "package": "com.deepdive.app"
+    },
+    "plugins": ["expo-router", "expo-localization", "expo-status-bar"]
+  }
+}

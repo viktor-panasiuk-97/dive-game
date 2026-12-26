@@ -1,0 +1,30 @@
+import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { BackHandler, StyleSheet, Text, View } from 'react-native';
+
+import { Button } from '@/components';
+
+export default function Home() {
+  const { t } = useTranslation();
+
+  return (
+    <View style={styles.root}>
+      <Text style={styles.title}>{t('title')}</Text>
+      <Button title={t('menu.play')} onPress={() => router.push('/game')} />
+      <Button title={t('menu.about')} onPress={() => router.push('/about')} />
+      <Button title={t('menu.exit')} onPress={() => BackHandler.exitApp()} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  title: {
+    fontSize: 32,
+  },
+});

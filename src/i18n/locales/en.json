@@ -1,0 +1,12 @@
+{
+  "title": "Deep Dive",
+  "menu": {
+    "play": "Play",
+    "about": "About",
+    "exit": "Exit"
+  },
+  "nav": {
+    "back": "Back",
+    "home": "Home"
+  }
+}

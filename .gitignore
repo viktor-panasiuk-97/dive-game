@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+expo-env.d.ts
+/android
+/ios
+*.log
+.env*.local
+.aider*
+!.aider.conf.yml
