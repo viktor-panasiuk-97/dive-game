@@ -11,6 +11,7 @@ import { useInventoryStore } from '@/store';
 import { getBestBoat } from '@/utils/getBestBoat';
 import { getGroundTypes } from '@/utils/getGroundTypes';
 import { hideResources } from '@/utils/hideResources';
+import { placeGasoline } from '@/utils/placeGasoline';
 import { shapeTerrain } from '@/utils/shapeTerrain';
 
 const RESOURCE_RULES = RESOURCE_NAMES.map((type) => ({ type, ...RESOURCES[type] }));
@@ -20,7 +21,7 @@ export function useLevelLoop() {
   const [{ loop, setDirection, setBoosting }] = useState(() => {
     const map = shapeTerrain(level.map, Math.random);
     const entities = createGameEntities(
-      hideResources(map, RESOURCE_RULES, Math.random),
+      placeGasoline(hideResources(map, RESOURCE_RULES, Math.random), Math.random),
       getGroundTypes(map),
       BOATS[getBestBoat(useInventoryStore.getState().boats)],
     );

@@ -10,6 +10,7 @@ import { mapResources, type Resource } from '@/constants/resources';
 export const CELL_SIZE = 180; // world px
 export const SUBMARINE_SIZE = 190; // world px
 export const GASOLINE_CAPACITY = 1000; // L
+export const GASOLINE_CAN_AMOUNT = 40; // L
 export const AIR_CAPACITY = 1000; // kg
 export const HEALTH_CAPACITY = 100;
 export const TRUNK_CAPACITY = 100; // kg

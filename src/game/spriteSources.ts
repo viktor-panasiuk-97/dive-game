@@ -21,6 +21,14 @@ export const SPRITE_SOURCES = {
       height: 780,
     },
   },
+  objectsGasoline: {
+    source: require('@assets/images/objects/gasoline.webp'),
+    low: {
+      source: require('@assets/images-low/objects/gasoline.webp'),
+      width: 65,
+      height: 65,
+    },
+  },
   objectsMine7x300: {
     source: require('@assets/images/objects/mine_7x300.webp'),
     low: {

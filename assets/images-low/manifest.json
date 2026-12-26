@@ -11,6 +11,11 @@
       "width": 1170,
       "height": 780
     },
+    "objects/gasoline.webp": {
+      "sourceHash": "375732b157682eecab053de146c306828dd14039",
+      "width": 65,
+      "height": 65
+    },
     "objects/mine_7x300.webp": {
       "sourceHash": "da9fe8a8450c29dda7412523dd0c7096af2b9f16",
       "width": 1365,

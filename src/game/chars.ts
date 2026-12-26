@@ -17,6 +17,8 @@ export const LEVEL_CHARS = {
   stone: 'R',
   /** Ground with a resource hidden inside, chars from `assets/resources.json`. */
   ...mapResources((resource) => RESOURCES[resource].char),
+  /** Ground with a gasoline can in it. */
+  gasoline: 'F',
   /** Water with a fish starting its patrol there, chars from `FISH`. */
   mackerel: FISH.mackerel.char,
   pufferfish: FISH.pufferfish.char,

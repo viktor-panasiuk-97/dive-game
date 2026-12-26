@@ -4,7 +4,14 @@ import type { GameSystem } from '@engine/loop/types';
 import groundTypes from '@assets/ground_types.json';
 
 import { RESOURCES } from '@/constants/resources';
-import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import { LEVEL_CHARS } from '@/game/chars';
+import {
+  CELL_SIZE,
+  GASOLINE_CAN_AMOUNT,
+  GASOLINE_CAPACITY,
+  type GameEntities,
+  SUBMARINE_SIZE,
+} from '@/game/entities';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getHeading } from '@/utils/getHeading';
 import { getMinedAmount } from '@/utils/getMinedAmount';
@@ -97,7 +104,8 @@ function mutateBreak(entities: GameEntities) {
   const { map, submarine } = entities;
   const { column, level, heading } = submarine.drillTarget!;
 
-  const resource = getResource(map[map.length - 1 - level][column]);
+  const char = map[map.length - 1 - level][column];
+  const resource = getResource(char);
 
   entities.sounds.push('groundBreak');
 
@@ -106,6 +114,11 @@ function mutateBreak(entities: GameEntities) {
     const mined = getMinedAmount(RESOURCES[resource].regularNumberInTile, Math.random);
 
     mutateLoadTrunk(entities, resource, mined);
+  }
+
+  if (char === LEVEL_CHARS.gasoline) {
+    entities.gasoline = Math.min(GASOLINE_CAPACITY, entities.gasoline + GASOLINE_CAN_AMOUNT);
+    entities.sounds.push('pickup');
   }
 
   mutateClearCell(entities, column, level);
