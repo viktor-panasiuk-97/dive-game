@@ -2,6 +2,7 @@
   "title": "Deep Dive",
   "menu": {
     "play": "Play",
+    "settings": "Settings",
     "about": "About",
     "exit": "Exit"
   },
@@ -12,5 +13,10 @@
   "gameOver": {
     "title": "Game over",
     "restart": "Restart"
+  },
+  "settings": {
+    "title": "Settings",
+    "music": "Music",
+    "sounds": "Sounds"
   }
 }

@@ -2,6 +2,7 @@
   "title": "Deep Dive",
   "menu": {
     "play": "Грати",
+    "settings": "Налаштування",
     "about": "Про гру",
     "exit": "Вийти"
   },
@@ -12,5 +13,10 @@
   "gameOver": {
     "title": "Гру закінчено",
     "restart": "Почати знову"
+  },
+  "settings": {
+    "title": "Налаштування",
+    "music": "Музика",
+    "sounds": "Звуки"
   }
 }

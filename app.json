@@ -9,6 +9,6 @@
     "android": {
       "package": "com.deepdive.app"
     },
-    "plugins": ["expo-router", "expo-localization", "expo-status-bar"]
+    "plugins": ["expo-router", "expo-localization", "expo-status-bar", "expo-sqlite"]
   }
 }

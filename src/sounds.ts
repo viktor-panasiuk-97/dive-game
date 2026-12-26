@@ -1,6 +1,7 @@
 import { registerSounds, type SoundTable } from '@engine/audio/soundRegistry';
 
 import deepDrone from '@assets/sounds/background/deep_4_loop.mp3';
+import clickThud from '@assets/sounds/effects/click_thud.mp3';
 import mineBeep from '@assets/sounds/effects/beep_3.mp3';
 import mineExplosion from '@assets/sounds/effects/crack_3.mp3';
 import drillDirt from '@assets/sounds/effects/drill_dirt_2.mp3';
@@ -12,6 +13,7 @@ import pickup from '@assets/sounds/effects/pickup_gem.mp3';
 import submarineSwim from '@assets/sounds/effects/sub_engine_propfan_1.wav';
 
 const SOUNDS = {
+  clickThud: { source: clickThud, level: 0.8 },
   deepDrone: { source: deepDrone, level: 0.2 },
   drillDirt: { source: drillDirt, level: 0.5 },
   drillIdle: { source: drillIdle, level: 0.085 },

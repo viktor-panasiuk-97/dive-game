@@ -2,17 +2,20 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
+import { useClickSound } from '@/hooks/useClickSound';
+
 type NavButtonProps = {
   variant?: 'back' | 'home';
 };
 
 export function NavButton({ variant = 'back' }: NavButtonProps) {
   const { t } = useTranslation();
+  const withClickSound = useClickSound();
 
   return (
     <Pressable
       accessibilityRole="button"
-      onPress={() => (variant === 'home' ? router.dismissTo('/') : router.back())}
+      onPress={withClickSound(() => (variant === 'home' ? router.dismissTo('/') : router.back()))}
       style={({ pressed }) => [styles.root, pressed && styles.pressed]}
     >
       <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>

@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 
 import { useSoundPlayer } from '@engine/audio/hooks';
+import { playEffect } from '@engine/audio/soundEffect';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import type { GameEntities } from '@/game/entities';
+import { getSoundsLevel } from '@/store';
 import { getAlarmPeriod } from '@/utils/getAlarmPeriod';
 import { isGameOver } from '@/utils/isGameOver';
 
@@ -25,8 +27,7 @@ export function useLowSupplyAlarm(loop: GameLoop<GameEntities>) {
       if (isSilent || period === null || now - playedAt < period) return;
 
       playedAt = now;
-      klaxon.current?.seekTo(0);
-      klaxon.current?.play();
+      if (klaxon.current) playEffect(klaxon.current, getSoundsLevel());
     });
   }, [loop, klaxon]);
 }

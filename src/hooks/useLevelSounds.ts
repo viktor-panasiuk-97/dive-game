@@ -4,6 +4,7 @@ import { useSoundPlayer } from '@engine/audio/hooks';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import type { GameEntities } from '@/game/entities';
+import { useSettingsStore } from '@/store';
 import { isGameOver } from '@/utils/isGameOver';
 
 import { useDangerBeep } from './useDangerBeep';
@@ -34,9 +35,12 @@ export function useLevelSounds(loop: GameLoop<GameEntities>) {
   const swim = useSoundPlayer('submarineSwim', { loop: true });
   const drill = useSoundPlayer('drillIdle', { loop: true });
 
+  const musicLevel = useSettingsStore((state) => state.musicLevel);
+
   useEffect(() => {
+    drone.current?.setVolume(musicLevel / 100);
     drone.current?.play();
-  }, [drone]);
+  }, [drone, musicLevel]);
 
   useDigSounds(loop);
   useLowSupplyAlarm(loop);

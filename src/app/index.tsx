@@ -11,6 +11,7 @@ export default function Home() {
     <View style={styles.root}>
       <Text style={styles.title}>{t('title')}</Text>
       <Button title={t('menu.play')} onPress={() => router.push('/game')} />
+      <Button title={t('menu.settings')} onPress={() => router.push('/settings')} />
       <Button title={t('menu.about')} onPress={() => router.push('/about')} />
       <Button title={t('menu.exit')} onPress={() => BackHandler.exitApp()} />
     </View>

@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 
 import { useSoundEffects } from '@engine/audio/hooks/useSoundEffects';
-import type { SoundLevelSource } from '@engine/audio/types';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import type { DigSound, GameEntities } from '@/game/entities';
+import { SOUNDS_LEVEL } from '@/store';
 
 const EFFECTS: Record<DigSound, string> = {
   groundBreak: 'groundBreak',
@@ -12,11 +12,10 @@ const EFFECTS: Record<DigSound, string> = {
   mineExplosion: 'mineExplosion',
 };
 const LOOPED: DigSound[] = [];
-const FULL_LEVEL: SoundLevelSource = { getLevel: () => 100, subscribe: () => () => {} };
 
 /** Plays the sounds the systems queued while digging or hitting mines. */
 export function useDigSounds(loop: GameLoop<GameEntities>) {
-  const { playSound } = useSoundEffects(EFFECTS, LOOPED, FULL_LEVEL);
+  const { playSound } = useSoundEffects(EFFECTS, LOOPED, SOUNDS_LEVEL);
 
   useEffect(
     () =>

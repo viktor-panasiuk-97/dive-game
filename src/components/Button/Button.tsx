@@ -1,15 +1,19 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 
+import { useClickSound } from '@/hooks/useClickSound';
+
 type ButtonProps = {
   title: string;
   onPress: () => void;
 };
 
 export function Button({ title, onPress }: ButtonProps) {
+  const withClickSound = useClickSound();
+
   return (
     <Pressable
       accessibilityRole="button"
-      onPress={onPress}
+      onPress={withClickSound(onPress)}
       style={({ pressed }) => [styles.root, pressed && styles.pressed]}
     >
       <Text style={styles.title}>{title}</Text>

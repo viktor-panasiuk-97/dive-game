@@ -4,6 +4,7 @@ import type { SoundPlayer } from '@engine/audio/soundPlayer';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import type { GameEntities } from '@/game/entities';
+import { getSoundsLevel } from '@/store';
 
 type SoundTune = {
   /** 0–1 of the sound's level. */
@@ -47,7 +48,7 @@ export function useFadedSound(
       if (active) {
         clearTimeout(pauseTimeout);
         player.current?.play();
-        player.current?.setVolume(tune.volume, fade);
+        player.current?.setVolume((tune.volume * getSoundsLevel()) / 100, fade);
       } else if (isToggled) {
         player.current?.setVolume(0, fade);
         pauseTimeout = setTimeout(() => player.current?.pause(), fade * 1000);
