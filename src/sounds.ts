@@ -11,9 +11,11 @@ import groundBreak from '@assets/sounds/effects/snowman_die.mp3';
 import klaxon from '@assets/sounds/effects/klaxon_3.mp3';
 import pickup from '@assets/sounds/effects/pickup_gem.mp3';
 import submarineSwim from '@assets/sounds/effects/sub_engine_propfan_1.wav';
+import conveyor from '@assets/sounds/effects/unloading_conveyor.mp3';
 
 const SOUNDS = {
   clickThud: { source: clickThud, level: 0.8 },
+  conveyor: { source: conveyor, level: 0.4 },
   deepDrone: { source: deepDrone, level: 0.2 },
   drillDirt: { source: drillDirt, level: 0.5 },
   drillIdle: { source: drillIdle, level: 0.085 },
