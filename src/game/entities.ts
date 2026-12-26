@@ -8,6 +8,8 @@ export const GASOLINE_CAPACITY = 1000; // L
 export const AIR_CAPACITY = 1000; // kg
 
 export type GameEntities = LoopEntities & {
+  /** Offset (world px) the camera was shaken by on the last frame. */
+  cameraShake: { x: number; y: number };
   /** Level rows from top to bottom, one `LEVEL_CHARS` char per cell. */
   map: string[];
   /** Bottom left corners (world px) of changed cells that aren't redrawn yet. */
@@ -52,6 +54,7 @@ export type GameEntities = LoopEntities & {
 export function createGameEntities(map: readonly string[]): GameEntities {
   return {
     camera: { x: 0, y: 0, scale: 1 },
+    cameraShake: { x: 0, y: 0 },
     map: [...map],
     dugCells: [],
     submarine: {

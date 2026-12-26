@@ -1,12 +1,16 @@
 import { clampFrameDelta } from '@engine/loop/frame';
 import type { GameSystem } from '@engine/loop/types';
 import { clamp } from '@engine/math/clamp';
+import { getRandomShakeOffset } from '@engine/motion/shake';
 import type { LayoutRectangle } from 'react-native';
+
+import groundTypes from '@assets/ground_types.json';
 
 import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 
 const INERTIA = 200; // ms
+const SHAKE_PER_HARDNESS = 2; // world px
 
 /** View start on one axis: centered on `target`, stopped at the level edges. */
 function followAxis(target: number, view: number, level: number) {
@@ -36,11 +40,24 @@ export function mutateFollowSubmarine(
   camera.y += (y - camera.y) * ease;
 }
 
+/** Jitters the camera while a cell is drilled, the harder the ground the stronger. */
+function mutateShake({ camera, cameraShake, submarine }: GameEntities) {
+  const maxOffset = submarine.drillTarget ? groundTypes.ground.hardness * SHAKE_PER_HARDNESS : 0;
+
+  cameraShake.x = getRandomShakeOffset(1, maxOffset);
+  cameraShake.y = getRandomShakeOffset(1, maxOffset);
+  camera.x += cameraShake.x;
+  camera.y += cameraShake.y;
+}
+
 export const CameraHandler: GameSystem<GameEntities> = (entities, { layout, time }) => {
   if (layout) {
     const ease = getEaseFactor(clampFrameDelta(time.delta), INERTIA);
 
+    entities.camera.x -= entities.cameraShake.x;
+    entities.camera.y -= entities.cameraShake.y;
     mutateFollowSubmarine(entities, layout, ease);
+    mutateShake(entities);
   }
 
   return entities;
