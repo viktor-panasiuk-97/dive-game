@@ -1,0 +1,47 @@
+import { clampFrameDelta } from '@engine/loop/frame';
+import type { GameSystem } from '@engine/loop/types';
+import { clamp } from '@engine/math/clamp';
+import type { LayoutRectangle } from 'react-native';
+
+import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import { getEaseFactor } from '@/utils/getEaseFactor';
+
+const INERTIA = 200; // ms
+
+/** View start on one axis: centered on `target`, stopped at the level edges. */
+function followAxis(target: number, view: number, level: number) {
+  if (view >= level) return (level - view) / 2;
+
+  return clamp(target - view / 2, 0, level - view);
+}
+
+/** Moves the camera `ease` (0–1) of the way to centering the submarine. */
+export function mutateFollowSubmarine(
+  { camera, map, submarine }: GameEntities,
+  layout: LayoutRectangle,
+  ease = 1,
+) {
+  const x = followAxis(
+    submarine.x + SUBMARINE_SIZE / 2,
+    layout.width / camera.scale,
+    map[0].length * CELL_SIZE,
+  );
+  const y = followAxis(
+    submarine.y + SUBMARINE_SIZE / 2,
+    layout.height / camera.scale,
+    map.length * CELL_SIZE,
+  );
+
+  camera.x += (x - camera.x) * ease;
+  camera.y += (y - camera.y) * ease;
+}
+
+export const CameraHandler: GameSystem<GameEntities> = (entities, { layout, time }) => {
+  if (layout) {
+    const ease = getEaseFactor(clampFrameDelta(time.delta), INERTIA);
+
+    mutateFollowSubmarine(entities, layout, ease);
+  }
+
+  return entities;
+};

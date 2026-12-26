@@ -5,6 +5,7 @@
     "types": ["jest"],
     "paths": {
       "@/*": ["./src/*"],
+      "@assets/*": ["./assets/*"],
       "@engine/*": ["./node_modules/@viktor-panasiuk-97/react-game-engine/dist/*"]
     }
   }

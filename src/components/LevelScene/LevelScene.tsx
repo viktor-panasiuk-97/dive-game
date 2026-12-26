@@ -1,0 +1,57 @@
+import type { ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { EngineGameScene } from '@engine/EngineGameScene/EngineGameScene';
+import type { SystemSlots } from '@engine/loop/types';
+
+import { DirectionPad } from '@/components/DirectionPad';
+import type { GameEntities } from '@/game/entities';
+import { GAME_RENDERER } from '@/game/renderer';
+import { SYSTEMS } from '@/game/systems';
+import { useLevelLoop } from '@/hooks/useLevelLoop';
+
+const SLOTS: SystemSlots<GameEntities> = new Map();
+const QUALITY = { scale: 1, lowCopies: false };
+const NO_VIGNETTE = { uri: '' };
+
+const ignore = () => {};
+const warnLoadError = (error?: unknown) => console.warn('[LevelScene] load failed', error);
+
+type LevelSceneProps = {
+  children: ReactNode;
+};
+
+export function LevelScene({ children }: LevelSceneProps) {
+  const { loop, setDirection } = useLevelLoop();
+
+  return (
+    <EngineGameScene
+      loop={loop}
+      systems={SYSTEMS}
+      slots={SLOTS}
+      running
+      frameRate="60"
+      renderer={GAME_RENDERER}
+      quality={QUALITY}
+      loadAttempt={0}
+      cutscene={false}
+      vignette={NO_VIGNETTE}
+      onLoaded={ignore}
+      onLoadError={warnLoadError}
+      onReadyChange={ignore}
+    >
+      {children}
+      <View style={styles.pad}>
+        <DirectionPad onDirectionChange={setDirection} />
+      </View>
+    </EngineGameScene>
+  );
+}
+
+const styles = StyleSheet.create({
+  pad: {
+    position: 'absolute',
+    bottom: 24, // dp
+    left: 24, // dp
+  },
+});

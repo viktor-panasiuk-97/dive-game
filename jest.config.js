@@ -9,6 +9,7 @@ module.exports = {
   moduleNameMapper: {
     ...preset.moduleNameMapper,
     '^@/(.*)$': '<rootDir>/src/$1',
+    '^@assets/(.*)$': '<rootDir>/assets/$1',
     '^@engine/(.*)$': '<rootDir>/node_modules/@viktor-panasiuk-97/react-game-engine/dist/$1',
   },
 };
