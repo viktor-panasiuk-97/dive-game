@@ -5,3 +5,5 @@ export { DirectionPad } from './DirectionPad';
 export { DrillButton } from './DrillButton';
 export { SpeedUpButton } from './SpeedUpButton';
 export { ProgressBar } from './ProgressBar';
+export { GasolineBar } from './GasolineBar';
+export { GameOverModal } from './GameOverModal';

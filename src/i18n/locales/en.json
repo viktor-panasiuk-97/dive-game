@@ -8,5 +8,9 @@
   "nav": {
     "back": "Back",
     "home": "Home"
+  },
+  "gameOver": {
+    "title": "Game over",
+    "restart": "Restart"
   }
 }

@@ -2,10 +2,14 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { EngineGameScene } from '@engine/EngineGameScene/EngineGameScene';
+import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
+import type { GameLoop } from '@engine/loop/createGameLoop';
 import type { SystemSlots } from '@engine/loop/types';
 
 import { DirectionPad } from '@/components/DirectionPad';
 import { DrillButton } from '@/components/DrillButton';
+import { GameOverModal } from '@/components/GameOverModal';
+import { GasolineBar } from '@/components/GasolineBar';
 import { ProgressBar } from '@/components/ProgressBar';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
 import type { GameEntities } from '@/game/entities';
@@ -21,20 +25,24 @@ const NO_VIGNETTE = { uri: '' };
 const ignore = () => {};
 const warnLoadError = (error?: unknown) => console.warn('[LevelScene] load failed', error);
 
+const selectGameOver = ({ entities }: GameLoop<GameEntities>) => entities.gasoline <= 0;
+
 type LevelSceneProps = {
   children: ReactNode;
+  onRestart: () => void;
 };
 
-export function LevelScene({ children }: LevelSceneProps) {
+export function LevelScene({ children, onRestart }: LevelSceneProps) {
   const { loop, setDirection, setDrilling } = useLevelLoop();
   useLevelSounds(loop);
+  const isGameOver = useLoopValue(loop, selectGameOver);
 
   return (
     <EngineGameScene
       loop={loop}
       systems={SYSTEMS}
       slots={SLOTS}
-      running
+      running={!isGameOver}
       frameRate="60"
       renderer={GAME_RENDERER}
       quality={QUALITY}
@@ -47,7 +55,7 @@ export function LevelScene({ children }: LevelSceneProps) {
     >
       {children}
       <View style={styles.bars}>
-        <ProgressBar variant="gasoline" progress={1} />
+        <GasolineBar loop={loop} />
         <ProgressBar variant="air" progress={1} />
         <ProgressBar variant="capacity" progress={0} />
       </View>
@@ -58,6 +66,7 @@ export function LevelScene({ children }: LevelSceneProps) {
         <SpeedUpButton />
         <DrillButton onPressedChange={setDrilling} />
       </View>
+      {isGameOver && <GameOverModal onRestart={onRestart} />}
     </EngineGameScene>
   );
 }

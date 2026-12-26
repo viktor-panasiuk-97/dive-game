@@ -10,8 +10,9 @@ import { useFadedSound } from './useFadedSound';
 const SWIM_FADE = 0.4; // s
 const DRILL_FADE = 0.25; // s
 
-const isSwimming = ({ direction }: GameEntities) => direction.x !== 0 || direction.y !== 0;
-const isDrilling = ({ submarine }: GameEntities) => submarine.drilling;
+const isSwimming = ({ direction, gasoline }: GameEntities) =>
+  gasoline > 0 && (direction.x !== 0 || direction.y !== 0);
+const isDrilling = ({ submarine, gasoline }: GameEntities) => gasoline > 0 && submarine.drilling;
 
 /**
  * Loops the background drone, the engine sound while the submarine is steered, and the drill
