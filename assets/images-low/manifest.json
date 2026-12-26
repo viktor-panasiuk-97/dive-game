@@ -1,0 +1,85 @@
+{
+  "settingsHash": "ba358170b49bf353a09144d30f56aa73939afe62",
+  "sprites": {
+    "effects/drill_6x200.webp": {
+      "sourceHash": "f30ef3a2dcb4dc2afcb1bbe4898d68f46e2a65fa",
+      "width": 780,
+      "height": 130
+    },
+    "objects/mine_7x300.webp": {
+      "sourceHash": "da9fe8a8450c29dda7412523dd0c7096af2b9f16",
+      "width": 1365,
+      "height": 195
+    },
+    "objects/ore_barge.webp": {
+      "sourceHash": "8e3739e8cde18111febb18aee5cc6d3cdea633a4",
+      "width": 156,
+      "height": 130
+    },
+    "objects/plants_sheet.webp": {
+      "sourceHash": "30123735991393ea64871c72a2581ce8fc74a36a",
+      "width": 650,
+      "height": 260
+    },
+    "objects/resources/coal_boom_6x200.webp": {
+      "sourceHash": "9abc998507ca67f093cc0520352e15215309af09",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/gold_boom_6x200.webp": {
+      "sourceHash": "9cae632117c8cb1c59e7703d7d3aed61814bb4e9",
+      "width": 780,
+      "height": 130
+    },
+    "objects/resources/silver_boom_6x200.webp": {
+      "sourceHash": "48f4bb07f73aaa9fb45a6d317f50bf35cc8db349",
+      "width": 780,
+      "height": 130
+    },
+    "submarine/body.webp": {
+      "sourceHash": "ce82015286703eea6d5d1c10308e7347e5a3fcae",
+      "width": 130,
+      "height": 130
+    },
+    "submarine/drill_6x200.webp": {
+      "sourceHash": "81928b5777fc8a052b0bddbce1320bf6b7537a80",
+      "width": 780,
+      "height": 130
+    },
+    "submarine/fan_6x200.webp": {
+      "sourceHash": "f8460eafaafc38c9dea8adfeadf43b35c267d513",
+      "width": 780,
+      "height": 130
+    },
+    "tiles/clay_sheet.webp": {
+      "sourceHash": "3e853c882b06ed0333eaa01e24a4823bd45bd08f",
+      "width": 520,
+      "height": 520
+    },
+    "tiles/ground_sheet.webp": {
+      "sourceHash": "2fa2bced2acfd4de7cb60256cf0e85e2aa2ea910",
+      "width": 520,
+      "height": 520
+    },
+    "tiles/sand_sheet.webp": {
+      "sourceHash": "8ac548b3a5e3b5614901990b6c57320f78ac823d",
+      "width": 520,
+      "height": 520
+    },
+    "tiles/stone_sheet.webp": {
+      "sourceHash": "a8362c2907c8bd5896e023d87f44e253dc177634",
+      "width": 520,
+      "height": 520
+    },
+    "tiles/water.webp": {
+      "sourceHash": "6029d0a9963c05eedcb509cef5eaa98d0138acd5",
+      "width": 130,
+      "height": 130
+    },
+    "tiles/water_surface.webp": {
+      "sourceHash": "bd67b35f795f893b4f3eba7aa9c7407ab1797f22",
+      "width": 130,
+      "height": 130
+    }
+  }
+}

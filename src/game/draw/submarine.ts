@@ -3,12 +3,10 @@ import type { SkCanvas } from '@shopify/react-native-skia';
 import { loopFrame } from '@engine/animation/spriteFrame';
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 import type { WorldSheet } from '@engine/graphics/types';
+import type { SpriteSource } from '@engine/ui/Sprite';
 
-import drillEffect from '@assets/images/effects/drill_6x200.webp';
-import body from '@assets/images/submarine/body.webp';
-import drill from '@assets/images/submarine/drill_6x200.webp';
-import fan from '@assets/images/submarine/fan_6x200.webp';
 import { type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import { SPRITE_SOURCES } from '@/game/spriteSources';
 
 const FRAME_SIZE = 200; // sheet px
 const FRAMES = 6;
@@ -20,8 +18,8 @@ const DRILL_EFFECT_SIZE = SUBMARINE_SIZE * 0.7; // world px
 const FAN_IDLE_DURATION = 450; // ms
 const FAN_MOVING_DURATION = FAN_IDLE_DURATION / 2; // ms
 
-const createPartSheet = (source: WorldSheet['source'], columns: number): WorldSheet => ({
-  source,
+const createPartSheet = (source: SpriteSource, columns: number): WorldSheet => ({
+  ...source,
   width: FRAME_SIZE * columns,
   height: FRAME_SIZE,
   cellWidth: FRAME_SIZE,
@@ -34,16 +32,21 @@ const SHAKE_PERIOD = 250; // ms
 
 /** The parts share one frame box, so they're drawn over each other in this order. */
 const PARTS = [
-  { sheet: createPartSheet(body, 1), frames: 1, duration: 1 },
+  { sheet: createPartSheet(SPRITE_SOURCES.submarineBody, 1), frames: 1, duration: 1 },
   {
-    sheet: createPartSheet(drill, FRAMES),
+    sheet: createPartSheet(SPRITE_SOURCES.submarineDrill6x200, FRAMES),
     frames: FRAMES,
     duration: DRILL_DURATION,
     isDrill: true,
   },
-  { sheet: createPartSheet(fan, FRAMES), frames: FRAMES, duration: FAN_IDLE_DURATION, isFan: true },
   {
-    sheet: createPartSheet(drillEffect, FRAMES),
+    sheet: createPartSheet(SPRITE_SOURCES.submarineFan6x200, FRAMES),
+    frames: FRAMES,
+    duration: FAN_IDLE_DURATION,
+    isFan: true,
+  },
+  {
+    sheet: createPartSheet(SPRITE_SOURCES.effectsDrill6x200, FRAMES),
     frames: FRAMES,
     duration: DRILL_EFFECT_DURATION,
     isDrillEffect: true,

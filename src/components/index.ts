@@ -11,3 +11,6 @@ export { AirBar } from './AirBar';
 export { VolumeControl } from './VolumeControl';
 export { BarIcon } from './BarIcon';
 export { HealthIcon } from './HealthIcon';
+export { Select } from './Select';
+export { Checkbox } from './Checkbox';
+export { GraphicsSettings } from './GraphicsSettings';

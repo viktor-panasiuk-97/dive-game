@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:changed": "jest --onlyChanged",
-    "check": "npm run lint && npm run typecheck && npm test"
+    "check": "npm run lint && npm run typecheck && npm run check:sprites && npm test",
+    "build:sprites": "node dev-tool/buildSpriteSources.js",
+    "check:sprites": "node dev-tool/buildSpriteSources.js --check"
   },
   "dependencies": {
     "@sentry/react-native": "~8.28.0",
@@ -21,6 +23,7 @@
     "expo-brightness": "~58.0.3",
     "expo-constants": "~58.0.13",
     "expo-dev-client": "~58.0.21",
+    "expo-device": "~58.0.5",
     "expo-file-system": "~58.0.18",
     "expo-haptics": "~58.0.8",
     "expo-keep-awake": "~58.0.4",
@@ -56,6 +59,7 @@
     "jest": "~30.5.2",
     "jest-expo": "~58.0.14",
     "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.3"
   }
 }

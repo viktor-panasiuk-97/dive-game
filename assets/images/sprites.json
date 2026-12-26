@@ -1,0 +1,22 @@
+{
+  "lowScale": 0.65,
+  "webp": { "quality": 80, "alphaQuality": 80, "effort": 6, "smartSubsample": true },
+  "sprites": {
+    "effects/drill_6x200.webp": { "cell": [200, 200] },
+    "objects/mine_7x300.webp": { "cell": [300, 300] },
+    "objects/ore_barge.webp": {},
+    "objects/plants_sheet.webp": { "cell": [200, 200] },
+    "objects/resources/coal_boom_6x200.webp": { "cell": [200, 200] },
+    "objects/resources/gold_boom_6x200.webp": { "cell": [200, 200] },
+    "objects/resources/silver_boom_6x200.webp": { "cell": [200, 200] },
+    "submarine/body.webp": {},
+    "submarine/drill_6x200.webp": { "cell": [200, 200] },
+    "submarine/fan_6x200.webp": { "cell": [200, 200] },
+    "tiles/clay_sheet.webp": { "cell": [200, 200] },
+    "tiles/ground_sheet.webp": { "cell": [200, 200] },
+    "tiles/sand_sheet.webp": { "cell": [200, 200] },
+    "tiles/stone_sheet.webp": { "cell": [200, 200] },
+    "tiles/water.webp": {},
+    "tiles/water_surface.webp": {}
+  }
+}

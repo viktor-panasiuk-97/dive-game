@@ -2,9 +2,9 @@ import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer'
 import type { WorldSheet } from '@engine/graphics/types';
 import { createBlockPictureLayer } from '@engine/graphics/blockPictureLayer';
 
-import plantsSheet from '@assets/images/objects/plants_sheet.webp';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { getPlantVariant } from '@/utils/getPlantVariant';
 import { BLOCK_SIZE } from './tileGrid';
 
@@ -16,7 +16,7 @@ const ROOT_DEPTH = 8; // world px
 const MAX_SIZE = Math.max(...SIZES);
 
 export const PLANTS_SHEET: WorldSheet = {
-  source: plantsSheet,
+  ...SPRITE_SOURCES.objectsPlantsSheet,
   width: FRAME_SIZE * SHEET_COLUMNS,
   height: FRAME_SIZE * SHEET_ROWS,
   cellWidth: FRAME_SIZE,

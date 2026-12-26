@@ -11,7 +11,7 @@ const NO_PARALLAX: never[] = [];
 export const GAME_RENDERER: GameRenderer<GameEntities> = {
   highAssets: {
     version: '',
-    getVersion: () => null,
+    getVersion: () => '',
     clearVersion: () => {},
     getUri: async () => null,
   },

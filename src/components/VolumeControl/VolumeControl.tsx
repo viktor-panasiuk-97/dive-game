@@ -7,14 +7,15 @@ const VOLUME_STEP = 10; // %
 type VolumeControlProps = {
   label: string;
   value: number;
+  min?: number;
   onChange: (value: number) => void;
 };
 
-export function VolumeControl({ label, value, onChange }: VolumeControlProps) {
+export function VolumeControl({ label, value, min = 0, onChange }: VolumeControlProps) {
   const withClickSound = useClickSound();
   const playClick = withClickSound();
   // The click plays after the change, so it sounds at the new level.
-  const isMin = value <= 0;
+  const isMin = value <= min;
   const isMax = value >= 100;
   const changeBy = (delta: number) => () => {
     onChange(value + delta);

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { NavButton, VolumeControl } from '@/components';
+import { GraphicsSettings, NavButton, VolumeControl } from '@/components';
 import { useSettingsStore } from '@/store';
 
 export default function Settings() {
@@ -13,12 +13,15 @@ export default function Settings() {
 
   return (
     <View style={styles.root}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.title}>{t('settings.title')}</Text>
+        <VolumeControl label={t('settings.music')} value={musicLevel} onChange={setMusicLevel} />
+        <VolumeControl label={t('settings.sounds')} value={soundsLevel} onChange={setSoundsLevel} />
+        <GraphicsSettings />
+      </ScrollView>
       <View style={styles.nav}>
         <NavButton />
       </View>
-      <Text style={styles.title}>{t('settings.title')}</Text>
-      <VolumeControl label={t('settings.music')} value={musicLevel} onChange={setMusicLevel} />
-      <VolumeControl label={t('settings.sounds')} value={soundsLevel} onChange={setSoundsLevel} />
     </View>
   );
 }
@@ -26,9 +29,13 @@ export default function Settings() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+  },
+  content: {
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 16, // dp
+    paddingVertical: 16, // dp
   },
   nav: {
     position: 'absolute',

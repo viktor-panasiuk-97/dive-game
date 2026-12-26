@@ -17,6 +17,28 @@
   "settings": {
     "title": "Settings",
     "music": "Music",
-    "sounds": "Sounds"
+    "sounds": "Sounds",
+    "brightness": "Brightness",
+    "graphicsPreset": "Preset",
+    "graphicsPresetHint": "Power saver, Performance, Balanced and Ultra set the image quality and frame rate for you. Choose Custom to set them yourself.",
+    "graphicsQuality": "Graphics",
+    "graphicsQualityHint": "Lower quality makes the game less pretty but more stable. Higher quality makes it look better.",
+    "frameRate": "Frame rate",
+    "frameRateHint": "A lower frame rate makes the game less smooth but more stable. A higher one makes it smoother.",
+    "fps": "{{value}} FPS",
+    "fpsMonitor": "FPS monitor"
+  },
+  "graphicsPresets": {
+    "powerSaver": "Power saver",
+    "performance": "Performance",
+    "balanced": "Balanced",
+    "ultra": "Ultra",
+    "custom": "Custom"
+  },
+  "graphicsQualities": {
+    "veryLow": "Very low (50%)",
+    "low": "Low (65%)",
+    "medium": "Medium (80%)",
+    "high": "High (100%)"
   }
 }

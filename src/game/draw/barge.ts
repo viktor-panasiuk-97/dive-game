@@ -3,9 +3,9 @@ import type { SkCanvas } from '@shopify/react-native-skia';
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 import type { WorldSheet } from '@engine/graphics/types';
 
-import oreBarge from '@assets/images/objects/ore_barge.webp';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { SPRITE_SOURCES } from '@/game/spriteSources';
 
 const SCALE = 2.4; // world px per sheet px
 const WIDTH = 240; // sheet px
@@ -15,7 +15,7 @@ const WATERLINE_OFFSET = CELL_SIZE * 0.2; // world px below the top of the surfa
 const HULL_LENGTH = 232; // sheet px
 
 export const BARGE_SHEET: WorldSheet = {
-  source: oreBarge,
+  ...SPRITE_SOURCES.objectsOreBarge,
   width: WIDTH,
   height: HEIGHT,
   maxScale: SCALE,

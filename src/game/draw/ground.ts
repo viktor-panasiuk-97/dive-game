@@ -2,13 +2,11 @@ import { BlendMode } from '@shopify/react-native-skia';
 
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 import type { WorldSheet } from '@engine/graphics/types';
+import type { SpriteSource } from '@engine/ui/Sprite';
 import { createBlockPictureLayer } from '@engine/graphics/blockPictureLayer';
 
-import claySheet from '@assets/images/tiles/clay_sheet.webp';
-import groundSheet from '@assets/images/tiles/ground_sheet.webp';
-import sandSheet from '@assets/images/tiles/sand_sheet.webp';
-import stoneSheet from '@assets/images/tiles/stone_sheet.webp';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { SPRITE_SOURCES } from '@/game/spriteSources';
 import type { GroundType } from '@/utils/getGroundTypes';
 import { createDepthShade } from './depthShade';
 import { forEachGroundTypeTile } from './groundTypeTiles';
@@ -19,18 +17,18 @@ const MAX_DEPTH_OPACITY = 0.5;
 const HALF_CELL = CELL_SIZE / 2; // world px
 const TILE_OVERLAP = 2; // world px
 
-const createGroundSheet = (source: WorldSheet['source']): WorldSheet => ({
-  source,
+const createGroundSheet = (source: SpriteSource): WorldSheet => ({
+  ...source,
   width: TILE_SIZE * SHEET_COLUMNS,
   height: TILE_SIZE * SHEET_COLUMNS,
   maxScale: CELL_SIZE / TILE_SIZE,
 });
 
 const SHEETS: Record<GroundType, WorldSheet> = {
-  ground: createGroundSheet(groundSheet),
-  sand: createGroundSheet(sandSheet),
-  clay: createGroundSheet(claySheet),
-  stone: createGroundSheet(stoneSheet),
+  ground: createGroundSheet(SPRITE_SOURCES.tilesGroundSheet),
+  sand: createGroundSheet(SPRITE_SOURCES.tilesSandSheet),
+  clay: createGroundSheet(SPRITE_SOURCES.tilesClaySheet),
+  stone: createGroundSheet(SPRITE_SOURCES.tilesStoneSheet),
 };
 
 export const GROUND_SHEETS: WorldSheet[] = Object.values(SHEETS);

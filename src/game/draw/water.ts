@@ -1,11 +1,11 @@
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 import type { WorldSheet } from '@engine/graphics/types';
+import type { SpriteSource } from '@engine/ui/Sprite';
 import { createBlockPictureLayer } from '@engine/graphics/blockPictureLayer';
 
-import water from '@assets/images/tiles/water.webp';
-import waterSurface from '@assets/images/tiles/water_surface.webp';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { isGround } from '@/utils/isGround';
 import { createDepthShade } from './depthShade';
 import { BLOCK_SIZE, drawTile, TILE_SIZE } from './tileGrid';
@@ -13,16 +13,16 @@ import { BLOCK_SIZE, drawTile, TILE_SIZE } from './tileGrid';
 const WATER_OPACITY = 0.7;
 const MAX_DEPTH_OPACITY = 0.8;
 
-const createWaterSheet = (source: WorldSheet['source']): WorldSheet => ({
-  source,
+const createWaterSheet = (source: SpriteSource): WorldSheet => ({
+  ...source,
   width: TILE_SIZE,
   height: TILE_SIZE,
   maxScale: CELL_SIZE / TILE_SIZE,
 });
 
 const SHEETS = {
-  water: createWaterSheet(water),
-  waterSurface: createWaterSheet(waterSurface),
+  water: createWaterSheet(SPRITE_SOURCES.tilesWater),
+  waterSurface: createWaterSheet(SPRITE_SOURCES.tilesWaterSurface),
 };
 
 export const WATER_SHEETS: WorldSheet[] = Object.values(SHEETS);

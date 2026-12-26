@@ -3,9 +3,9 @@ import type { SkCanvas } from '@shopify/react-native-skia';
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 import type { WorldSheet } from '@engine/graphics/types';
 
-import mineSheet from '@assets/images/objects/mine_7x300.webp';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { isMine } from '@/utils/isMine';
 
 const FRAME_SIZE = 300; // sheet px
@@ -22,7 +22,7 @@ type View = { left: number; right: number; bottom: number; top: number };
 
 /** The intact mine, then the frames of its explosion. */
 export const MINE_SHEET: WorldSheet = {
-  source: mineSheet,
+  ...SPRITE_SOURCES.objectsMine7x300,
   width: FRAME_SIZE * FRAMES,
   height: FRAME_SIZE,
   cellWidth: FRAME_SIZE,

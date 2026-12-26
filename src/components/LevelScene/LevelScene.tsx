@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { EngineGameScene } from '@engine/EngineGameScene/EngineGameScene';
+import { FpsMonitor } from '@engine/EngineGameScene/components/FpsMonitor';
 import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 import type { SystemSlots } from '@engine/loop/types';
@@ -14,17 +15,20 @@ import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
 import { ProgressBar } from '@/components/ProgressBar';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
+import { SPRITE_QUALITY } from '@/constants/graphicsQuality';
 import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
 import { SYSTEMS } from '@/game/systems';
 import { useLevelLoop } from '@/hooks/useLevelLoop';
 import { useLevelSounds } from '@/hooks/useLevelSounds';
+import { useSettingsStore } from '@/store';
 import { isGameOver } from '@/utils/isGameOver';
 
 const SLOTS: SystemSlots<GameEntities> = new Map();
-const QUALITY = { scale: 1, lowCopies: false };
 const NO_VIGNETTE = { uri: '' };
 const BARS_SIDE_INSET = 98; // dp
+const FPS_MONITOR_TOP = 88; // dp
+const FPS_MONITOR_RIGHT = 24; // dp
 
 const ignore = () => {};
 const warnLoadError = (error?: unknown) => console.warn('[LevelScene] load failed', error);
@@ -39,6 +43,9 @@ type LevelSceneProps = {
 export function LevelScene({ children, onRestart }: LevelSceneProps) {
   const { loop, setDirection, setDrilling, setBoosting } = useLevelLoop();
   useLevelSounds(loop);
+  const frameRate = useSettingsStore((state) => state.frameRate);
+  const graphicsQuality = useSettingsStore((state) => state.graphicsQuality);
+  const fpsMonitor = useSettingsStore((state) => state.fpsMonitor);
   const gameOver = useLoopValue(loop, selectGameOver);
 
   return (
@@ -47,9 +54,9 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       systems={SYSTEMS}
       slots={SLOTS}
       running={!gameOver}
-      frameRate="60"
+      frameRate={frameRate}
       renderer={GAME_RENDERER}
-      quality={QUALITY}
+      quality={SPRITE_QUALITY[graphicsQuality]}
       loadAttempt={0}
       cutscene={false}
       vignette={NO_VIGNETTE}
@@ -73,6 +80,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
         <SpeedUpButton onPressedChange={setBoosting} />
         <DrillButton onPressedChange={setDrilling} />
       </View>
+      {fpsMonitor && <FpsMonitor loop={loop} top={FPS_MONITOR_TOP} right={FPS_MONITOR_RIGHT} />}
       {gameOver && <GameOverModal onRestart={onRestart} />}
     </EngineGameScene>
   );

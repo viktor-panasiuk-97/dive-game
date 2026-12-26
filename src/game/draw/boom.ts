@@ -2,20 +2,19 @@ import type { SkCanvas } from '@shopify/react-native-skia';
 
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 import type { WorldSheet } from '@engine/graphics/types';
+import type { SpriteSource } from '@engine/ui/Sprite';
 
-import coalBoom from '@assets/images/objects/resources/coal_boom_6x200.webp';
-import goldBoom from '@assets/images/objects/resources/gold_boom_6x200.webp';
-import silverBoom from '@assets/images/objects/resources/silver_boom_6x200.webp';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { BOOM_DURATION } from '@/game/systems/boom';
+import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { MINE_SHEET } from './mine';
 
 const FRAMES = 6;
 const MINE_IDLE_FRAMES = 1;
 const SIZE = CELL_SIZE * 1.4; // world px
 
-const createResourceSheet = (source: WorldSheet['source']): WorldSheet => ({
-  source,
+const createResourceSheet = (source: SpriteSource): WorldSheet => ({
+  ...source,
   width: 200 * FRAMES,
   height: 200,
   cellWidth: 200,
@@ -24,9 +23,9 @@ const createResourceSheet = (source: WorldSheet['source']): WorldSheet => ({
 });
 
 const SHEETS = {
-  coal: createResourceSheet(coalBoom),
-  silver: createResourceSheet(silverBoom),
-  gold: createResourceSheet(goldBoom),
+  coal: createResourceSheet(SPRITE_SOURCES.objectsResourcesCoalBoom6x200),
+  silver: createResourceSheet(SPRITE_SOURCES.objectsResourcesSilverBoom6x200),
+  gold: createResourceSheet(SPRITE_SOURCES.objectsResourcesGoldBoom6x200),
   mine: MINE_SHEET,
 };
 

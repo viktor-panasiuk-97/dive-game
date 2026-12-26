@@ -1,1 +1,1 @@
-export { getSoundsLevel, SOUNDS_LEVEL, useSettingsStore } from './useSettingsStore';
+export { getSoundsLevel, SOUNDS_LEVEL, useSettingsStore, MIN_BRIGHTNESS } from './useSettingsStore';

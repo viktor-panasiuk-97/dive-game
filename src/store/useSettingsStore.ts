@@ -2,15 +2,35 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import type { SoundLevelSource } from '@engine/audio/types';
+import type { FrameRate } from '@engine/constants/frameRates';
 import { clamp } from '@engine/math/clamp';
 
+import {
+  getDefaultGraphicsPreset,
+  GRAPHICS_PRESET_SETTINGS,
+  type GraphicsPreset,
+} from '@/constants/graphicsPresets';
+import type { GraphicsQuality } from '@/constants/graphicsQuality';
 import { persistStorage } from './storage';
+
+export const MIN_BRIGHTNESS = 10;
+const DEFAULT_GRAPHICS_PRESET = getDefaultGraphicsPreset();
 
 type SettingsState = {
   musicLevel: number; // 0–100
   soundsLevel: number; // 0–100
+  brightnessLevel: number | null; // 10–100, null until read from the system
+  graphicsPreset: GraphicsPreset;
+  graphicsQuality: GraphicsQuality;
+  frameRate: FrameRate;
+  fpsMonitor: boolean;
   setMusicLevel: (musicLevel: number) => void;
   setSoundsLevel: (soundsLevel: number) => void;
+  setBrightnessLevel: (brightnessLevel: number) => void;
+  setGraphicsPreset: (graphicsPreset: GraphicsPreset) => void;
+  setGraphicsQuality: (graphicsQuality: GraphicsQuality) => void;
+  setFrameRate: (frameRate: FrameRate) => void;
+  setFpsMonitor: (fpsMonitor: boolean) => void;
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -18,14 +38,37 @@ export const useSettingsStore = create<SettingsState>()(
     (set) => ({
       musicLevel: 100,
       soundsLevel: 100,
+      brightnessLevel: null,
+      graphicsPreset: DEFAULT_GRAPHICS_PRESET,
+      ...GRAPHICS_PRESET_SETTINGS[DEFAULT_GRAPHICS_PRESET],
+      fpsMonitor: false,
       setMusicLevel: (musicLevel) => set({ musicLevel: clamp(musicLevel, 0, 100) }),
       setSoundsLevel: (soundsLevel) => set({ soundsLevel: clamp(soundsLevel, 0, 100) }),
+      setBrightnessLevel: (brightnessLevel) =>
+        set({ brightnessLevel: clamp(brightnessLevel, MIN_BRIGHTNESS, 100) }),
+      setGraphicsPreset: (graphicsPreset) =>
+        set(
+          graphicsPreset === 'custom'
+            ? { graphicsPreset }
+            : { graphicsPreset, ...GRAPHICS_PRESET_SETTINGS[graphicsPreset] },
+        ),
+      setGraphicsQuality: (graphicsQuality) => set({ graphicsQuality }),
+      setFrameRate: (frameRate) => set({ frameRate }),
+      setFpsMonitor: (fpsMonitor) => set({ fpsMonitor }),
     }),
     {
       name: 'settings',
       storage: persistStorage,
       version: 1,
-      partialize: ({ musicLevel, soundsLevel }) => ({ musicLevel, soundsLevel }),
+      partialize: (state) => ({
+        musicLevel: state.musicLevel,
+        soundsLevel: state.soundsLevel,
+        brightnessLevel: state.brightnessLevel,
+        graphicsPreset: state.graphicsPreset,
+        graphicsQuality: state.graphicsQuality,
+        frameRate: state.frameRate,
+        fpsMonitor: state.fpsMonitor,
+      }),
     },
   ),
 );
