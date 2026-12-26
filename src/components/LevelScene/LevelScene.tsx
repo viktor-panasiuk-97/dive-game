@@ -6,6 +6,7 @@ import type { SystemSlots } from '@engine/loop/types';
 
 import { DirectionPad } from '@/components/DirectionPad';
 import { DrillButton } from '@/components/DrillButton';
+import { ProgressBar } from '@/components/ProgressBar';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
 import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
@@ -45,6 +46,11 @@ export function LevelScene({ children }: LevelSceneProps) {
       onReadyChange={ignore}
     >
       {children}
+      <View style={styles.bars}>
+        <ProgressBar variant="gasoline" progress={1} />
+        <ProgressBar variant="air" progress={1} />
+        <ProgressBar variant="capacity" progress={0} />
+      </View>
       <View style={styles.pad}>
         <DirectionPad onDirectionChange={setDirection} />
       </View>
@@ -57,6 +63,13 @@ export function LevelScene({ children }: LevelSceneProps) {
 }
 
 const styles = StyleSheet.create({
+  bars: {
+    position: 'absolute',
+    top: 16, // dp
+    alignSelf: 'center',
+    flexDirection: 'row',
+    gap: 12, // dp
+  },
   pad: {
     position: 'absolute',
     bottom: 24, // dp
