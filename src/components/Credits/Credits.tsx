@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
+import coin from '@assets/images/ui/credits.webp';
 import { useProfileStore } from '@/store';
 
 export function Credits() {
@@ -8,24 +9,34 @@ export function Credits() {
   const credits = useProfileStore((state) => state.credits);
 
   return (
-    <View style={styles.root}>
+    <View style={styles.root} accessible accessibilityLabel={t('hud.credits', { value: credits })}>
       <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>
-        {t('hud.credits', { value: credits })}
+        {credits}
       </Text>
+      <Image source={coin} style={styles.icon} fadeDuration={0} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4, // dp
     maxWidth: 90, // dp
     paddingVertical: 2, // dp
     paddingHorizontal: 8, // dp
     borderRadius: 12, // dp
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
+  icon: {
+    width: 20, // dp
+    height: 20, // dp
+  },
   title: {
-    fontSize: 14,
+    flexShrink: 1,
+    fontSize: 16,
+    fontWeight: '900',
     color: '#ffffff',
   },
 });

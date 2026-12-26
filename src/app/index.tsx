@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { BackHandler, StyleSheet, Text, View } from 'react-native';
 
-import { Button, MenuPanel } from '@/components';
+import { Button, Credits, MenuPanel } from '@/components';
 
 export default function Home() {
   const { t } = useTranslation();
@@ -16,6 +16,9 @@ export default function Home() {
         <Button title={t('menu.about')} onPress={() => router.push('/about')} />
         <Button title={t('menu.exit')} onPress={() => BackHandler.exitApp()} />
       </MenuPanel>
+      <View style={styles.credits}>
+        <Credits />
+      </View>
     </View>
   );
 }
@@ -25,6 +28,11 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  credits: {
+    position: 'absolute',
+    top: 16, // dp
+    right: 24, // dp
   },
   title: {
     fontSize: 32,

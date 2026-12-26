@@ -9,7 +9,7 @@ export default function Game() {
   return (
     <LevelScene key={attempt} onRestart={() => setAttempt(attempt + 1)}>
       <View style={styles.nav}>
-        <NavButton variant="home" />
+        <NavButton />
       </View>
     </LevelScene>
   );
