@@ -6,8 +6,8 @@
     "gasolineCapacity": 3000,
     "airCapacity": 3000,
     "trunkCapacity": 100,
-    "gasolineRefillRate": 10,
-    "airRefillRate": 10,
+    "gasolineRefillRate": 80,
+    "airRefillRate": 80,
     "unloadStep": 10,
     "unloadInterval": 600
   },
@@ -18,8 +18,8 @@
     "gasolineCapacity": 4800,
     "airCapacity": 4200,
     "trunkCapacity": 180,
-    "gasolineRefillRate": 20,
-    "airRefillRate": 18,
+    "gasolineRefillRate": 160,
+    "airRefillRate": 144,
     "unloadStep": 15,
     "unloadInterval": 500
   },
@@ -30,8 +30,8 @@
     "gasolineCapacity": 7500,
     "airCapacity": 6000,
     "trunkCapacity": 300,
-    "gasolineRefillRate": 35,
-    "airRefillRate": 30,
+    "gasolineRefillRate": 280,
+    "airRefillRate": 240,
     "unloadStep": 25,
     "unloadInterval": 400
   }
