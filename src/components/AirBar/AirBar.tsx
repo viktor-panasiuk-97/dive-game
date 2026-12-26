@@ -13,5 +13,5 @@ const selectKilograms = ({ entities }: GameLoop<GameEntities>) => Math.ceil(enti
 export function AirBar({ loop }: AirBarProps) {
   const kilograms = useLoopValue(loop, selectKilograms);
 
-  return <ProgressBar variant="air" progress={kilograms / AIR_CAPACITY} />;
+  return <ProgressBar variant="air" progress={kilograms / AIR_CAPACITY} blinksWhenLow />;
 }

@@ -1,9 +1,18 @@
 import { StyleSheet, View } from 'react-native';
+import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
 
 import { clamp } from '@engine/math/clamp';
 
 const BAR_WIDTH = 140; // dp
 const BAR_HEIGHT = 14; // dp
+const LOW_PROGRESS = 0.15;
+
+const BLINK: CSSAnimationProperties = {
+  animationName: { from: { opacity: 1 }, to: { opacity: 0.2 } },
+  animationDuration: 400, // ms
+  animationIterationCount: 'infinite',
+  animationDirection: 'alternate',
+};
 
 const FILL_COLORS = {
   gasoline: '#e53935',
@@ -14,11 +23,14 @@ const FILL_COLORS = {
 type ProgressBarProps = {
   variant: keyof typeof FILL_COLORS;
   progress: number; // 0–1
+  blinksWhenLow?: boolean;
 };
 
-export function ProgressBar({ variant, progress }: ProgressBarProps) {
+export function ProgressBar({ variant, progress, blinksWhenLow }: ProgressBarProps) {
+  const isBlinking = blinksWhenLow && progress <= LOW_PROGRESS;
+
   return (
-    <View style={styles.track}>
+    <Animated.View style={[styles.track, isBlinking && BLINK]}>
       <View
         style={[
           styles.fill,
@@ -27,7 +39,7 @@ export function ProgressBar({ variant, progress }: ProgressBarProps) {
       >
         <View style={styles.gloss} />
       </View>
-    </View>
+    </Animated.View>
   );
 }
 

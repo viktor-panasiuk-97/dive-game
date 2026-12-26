@@ -13,5 +13,5 @@ const selectLitres = ({ entities }: GameLoop<GameEntities>) => Math.ceil(entitie
 export function GasolineBar({ loop }: GasolineBarProps) {
   const litres = useLoopValue(loop, selectLitres);
 
-  return <ProgressBar variant="gasoline" progress={litres / GASOLINE_CAPACITY} />;
+  return <ProgressBar variant="gasoline" progress={litres / GASOLINE_CAPACITY} blinksWhenLow />;
 }
