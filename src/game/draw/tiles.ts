@@ -2,12 +2,12 @@ import type { WorldDrawer, WorldDrawerResources } from '@engine/EngineGameScene/
 import type { WorldSheet } from '@engine/graphics/types';
 
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
-import { createGroundLayer, GROUND_SHEET } from './ground';
+import { createGroundLayer, GROUND_SHEETS } from './ground';
 import { createMineDrawer } from './mine';
 import { createPlantLayer, PLANTS_SHEET } from './plants';
 import { createWaterLayer, WATER_SHEETS } from './water';
 
-export const TILE_WORLD_SHEETS: WorldSheet[] = [...WATER_SHEETS, GROUND_SHEET, PLANTS_SHEET];
+export const TILE_WORLD_SHEETS: WorldSheet[] = [...WATER_SHEETS, ...GROUND_SHEETS, PLANTS_SHEET];
 
 /** Draws the level tiles in view: the water, then the ground, the plants and the mines over it. */
 export function createTileDrawer(resources: WorldDrawerResources): WorldDrawer<GameEntities> {

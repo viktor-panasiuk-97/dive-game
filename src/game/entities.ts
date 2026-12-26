@@ -1,6 +1,7 @@
 import type { LoopEntities } from '@engine/loop/types';
 
 import type { Direction } from '@/components/DirectionPad';
+import type { GroundType } from '@/utils/getGroundTypes';
 import type { Resource } from '@/utils/getResource';
 
 export const CELL_SIZE = 180; // world px
@@ -15,6 +16,8 @@ export type GameEntities = LoopEntities & {
   cameraShake: { x: number; y: number };
   /** Level rows from top to bottom, one `LEVEL_CHARS` char per cell. */
   map: string[];
+  /** Ground type per cell, rows like `map`. */
+  groundTypes: GroundType[][];
   /** Bottom left corners (world px) of changed cells that aren't redrawn yet. */
   dugCells: { x: number; y: number }[];
   /** Explosions of the dug out resources and the mines that are still playing, with their time so far (ms). */
@@ -62,11 +65,15 @@ export type GameEntities = LoopEntities & {
 };
 
 /** Entities at the start of a level. */
-export function createGameEntities(map: readonly string[]): GameEntities {
+export function createGameEntities(
+  map: readonly string[],
+  groundTypes: GroundType[][],
+): GameEntities {
   return {
     camera: { x: 0, y: 0, scale: 1 },
     cameraShake: { x: 0, y: 0 },
     map: [...map],
+    groundTypes,
     dugCells: [],
     booms: [],
     armedMines: [],

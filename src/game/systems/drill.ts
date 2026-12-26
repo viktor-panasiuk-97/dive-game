@@ -105,7 +105,8 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
     return entities;
   }
 
-  const duration = groundTypes.ground.hardness * HARDNESS_DURATION;
+  const type = entities.groundTypes[map.length - 1 - target.level][target.column];
+  const duration = groundTypes.types[type].hardness * HARDNESS_DURATION;
 
   target.elapsed += delta;
 

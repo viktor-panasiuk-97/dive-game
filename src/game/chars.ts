@@ -6,6 +6,12 @@ export const LEVEL_CHARS = {
   water: '~',
   /** Ground tile. */
   ground: '#',
+  /** Sand tile. */
+  sand: 'A',
+  /** Clay tile. */
+  clay: 'L',
+  /** Stone tile. */
+  stone: 'R',
   /** Ground with coal hidden inside. */
   coal: 'C',
   /** Ground with silver hidden inside. */

@@ -4,6 +4,7 @@ import type { GameSystem } from '@engine/loop/types';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
+import { isPlainGround } from '@/utils/isGround';
 import { isMine } from '@/utils/isMine';
 import { mutateClearCell } from './clearCell';
 
@@ -28,7 +29,7 @@ function mutateExplodeMine(entities: GameEntities, column: number, level: number
       const char = map[map.length - 1 - y]?.[x];
 
       if (isMine(char)) mutateExplodeMine(entities, x, y);
-      else if (char === LEVEL_CHARS.ground) mutateClearCell(entities, x, y);
+      else if (isPlainGround(char)) mutateClearCell(entities, x, y);
     }
   }
 }

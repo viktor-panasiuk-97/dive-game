@@ -1,12 +1,24 @@
 import { LEVEL_CHARS } from '@/game/chars';
 
-const GROUND_CHARS: ReadonlySet<string> = new Set([
+const PLAIN_GROUND_CHARS: ReadonlySet<string> = new Set([
   LEVEL_CHARS.ground,
+  LEVEL_CHARS.sand,
+  LEVEL_CHARS.clay,
+  LEVEL_CHARS.stone,
+]);
+
+const GROUND_CHARS: ReadonlySet<string> = new Set([
+  ...PLAIN_GROUND_CHARS,
   LEVEL_CHARS.coal,
   LEVEL_CHARS.silver,
   LEVEL_CHARS.gold,
   LEVEL_CHARS.groundMine,
 ]);
+
+/** Whether the map char is ground of any type with nothing hidden inside. */
+export function isPlainGround(char: string | undefined) {
+  return char !== undefined && PLAIN_GROUND_CHARS.has(char);
+}
 
 /** Whether the map char is ground, with or without a resource hidden inside. */
 export function isGround(char: string | undefined) {

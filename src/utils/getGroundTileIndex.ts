@@ -2,14 +2,20 @@ import { isGround } from './isGround';
 
 /**
  * Ground sheet tile of the grid corner (column, level from the bottom), picked by the four cells
- * around it: TL * 8 + TR * 4 + BL * 2 + BR. Cells past the map repeat the edge ones.
+ * around it: TL * 8 + TR * 4 + BL * 2 + BR. Cells past the map repeat the edge ones. `isFilled`
+ * narrows which cells count.
  */
-export function getGroundTileIndex(map: readonly string[], column: number, level: number) {
+export function getGroundTileIndex(
+  map: readonly string[],
+  column: number,
+  level: number,
+  isFilled = (row: number, cellColumn: number) => isGround(map[row][cellColumn]),
+) {
   const getCorner = (cellColumn: number, cellLevel: number) => {
     const row = Math.min(Math.max(map.length - 1 - cellLevel, 0), map.length - 1);
     const clampedColumn = Math.min(Math.max(cellColumn, 0), map[row].length - 1);
 
-    return isGround(map[row][clampedColumn]) ? 1 : 0;
+    return isFilled(row, clampedColumn) ? 1 : 0;
   };
 
   return (

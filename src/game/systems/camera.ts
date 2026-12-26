@@ -41,8 +41,10 @@ export function mutateFollowSubmarine(
 }
 
 /** Jitters the camera while a cell is drilled, the harder the ground the stronger. */
-function mutateShake({ camera, cameraShake, submarine }: GameEntities) {
-  const maxOffset = submarine.drillTarget ? groundTypes.ground.hardness * SHAKE_PER_HARDNESS : 0;
+function mutateShake({ camera, cameraShake, groundTypes: cellTypes, submarine }: GameEntities) {
+  const target = submarine.drillTarget;
+  const type = target && cellTypes[cellTypes.length - 1 - target.level][target.column];
+  const maxOffset = type ? groundTypes.types[type].hardness * SHAKE_PER_HARDNESS : 0;
 
   cameraShake.x = getRandomShakeOffset(1, maxOffset);
   cameraShake.y = getRandomShakeOffset(1, maxOffset);

@@ -1,5 +1,6 @@
 import { LEVEL_CHARS } from '@/game/chars';
 import type { Resource } from './getResource';
+import { isPlainGround } from './isGround';
 
 export type ResourceRule = {
   type: Resource;
@@ -15,11 +16,11 @@ export function hideResources(
   rules: readonly ResourceRule[],
   random: () => number,
 ) {
-  const surfaceRow = map.findIndex((row) => row.includes(LEVEL_CHARS.ground));
+  const surfaceRow = map.findIndex((row) => Array.from(row).some(isPlainGround));
 
   return map.map((row, rowIndex) =>
     Array.from(row, (char) => {
-      if (char !== LEVEL_CHARS.ground) return char;
+      if (!isPlainGround(char)) return char;
 
       let roll = random();
 
