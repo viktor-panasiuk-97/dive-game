@@ -5,7 +5,7 @@ import { createWorldDrawer, WORLD_SHEETS } from './draw/world';
 import type { GameEntities } from './entities';
 import { mutateFollowSubmarine } from './systems/camera';
 
-const WORLD_HEIGHT = 800; // world px
+const WORLD_HEIGHT = 990; // world px
 const NO_PARALLAX: never[] = [];
 
 export const GAME_RENDERER: GameRenderer<GameEntities> = {

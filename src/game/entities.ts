@@ -2,8 +2,8 @@ import type { LoopEntities } from '@engine/loop/types';
 
 import type { Direction } from '@/components/DirectionPad';
 
-export const CELL_SIZE = 130; // world px
-export const SUBMARINE_SIZE = 200; // world px
+export const CELL_SIZE = 180; // world px
+export const SUBMARINE_SIZE = 190; // world px
 export const GASOLINE_CAPACITY = 1000; // L
 export const AIR_CAPACITY = 1000; // kg
 

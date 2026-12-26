@@ -15,7 +15,7 @@ const FRAMES = 6;
 const DRILL_DURATION = 450; // ms
 const DRILL_EFFECT_DURATION = 450; // ms
 /** Puts the star of the effect on the tip of the drill. */
-const DRILL_EFFECT_OFFSET = { x: 121, y: 34 }; // world px
+const DRILL_EFFECT_OFFSET = { x: 115, y: 32 }; // world px
 const DRILL_EFFECT_SIZE = SUBMARINE_SIZE * 0.7; // world px
 const FAN_IDLE_DURATION = 450; // ms
 const FAN_MOVING_DURATION = FAN_IDLE_DURATION / 2; // ms

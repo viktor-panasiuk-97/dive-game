@@ -1,7 +1,7 @@
 import { SUBMARINE_SIZE } from '@/game/entities';
 
-const LENGTH = 190; // world px
-const THICKNESS = 66; // world px
+const LENGTH = 180; // world px
+const THICKNESS = 63; // world px
 const LONG_INSET = (SUBMARINE_SIZE - LENGTH) / 2; // world px
 const SHORT_INSET = (SUBMARINE_SIZE - THICKNESS) / 2; // world px
 
