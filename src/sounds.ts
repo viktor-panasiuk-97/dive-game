@@ -1,13 +1,13 @@
 import { registerSounds, type SoundTable } from '@engine/audio/soundRegistry';
 
-import deepDrone from '@assets/sounds/background/deep_drone.mp3';
+import deepDrone from '@assets/sounds/background/deep_4_loop.mp3';
 import drillDirt from '@assets/sounds/effects/drill_dirt_2.mp3';
 import drillIdle from '@assets/sounds/effects/drill_idle.mp3';
 import drillRock from '@assets/sounds/effects/drill_rock_1.mp3';
 import submarineSwim from '@assets/sounds/effects/sub_engine_propfan_1.wav';
 
 const SOUNDS = {
-  deepDrone: { source: deepDrone, level: 0.6 },
+  deepDrone: { source: deepDrone, level: 0.2 },
   drillDirt: { source: drillDirt, level: 0.5 },
   drillIdle: { source: drillIdle, level: 0.085 },
   drillRock: { source: drillRock, level: 0.5 },
