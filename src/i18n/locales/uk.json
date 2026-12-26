@@ -2,6 +2,9 @@
   "title": "Deep Dive",
   "menu": {
     "play": "Грати",
+    "dive": "Пірнути",
+    "shop": "Крамниця",
+    "inventory": "Інвентар",
     "settings": "Налаштування",
     "about": "Про гру",
     "exit": "Вийти"
@@ -9,6 +12,16 @@
   "nav": {
     "back": "Назад",
     "home": "Додому"
+  },
+  "hud": {
+    "credits": "Кредити: {{value}}",
+    "unloaded": "+ {{value}} кг {{resource}}",
+    "trunkFull": "Трюм заповнений"
+  },
+  "resources": {
+    "coal": "вугілля",
+    "silver": "срібла",
+    "gold": "золота"
   },
   "gameOver": {
     "title": "Гру закінчено",

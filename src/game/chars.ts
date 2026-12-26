@@ -1,3 +1,5 @@
+import { mapResources, RESOURCES } from '@/constants/resources';
+
 /** The only list of level map chars (name → letter). */
 export const LEVEL_CHARS = {
   /** Nothing in the cell. */
@@ -12,12 +14,8 @@ export const LEVEL_CHARS = {
   clay: 'L',
   /** Stone tile. */
   stone: 'R',
-  /** Ground with coal hidden inside. */
-  coal: 'C',
-  /** Ground with silver hidden inside. */
-  silver: 'S',
-  /** Ground with gold hidden inside. */
-  gold: 'G',
+  /** Ground with a resource hidden inside, chars from `assets/resources.json`. */
+  ...mapResources((resource) => RESOURCES[resource].char),
   /** Water with a mine floating in it. */
   mine: 'M',
   /** Ground with a mine hidden inside. */

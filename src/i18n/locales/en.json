@@ -2,6 +2,9 @@
   "title": "Deep Dive",
   "menu": {
     "play": "Play",
+    "dive": "Dive",
+    "shop": "Shop",
+    "inventory": "Inventory",
     "settings": "Settings",
     "about": "About",
     "exit": "Exit"
@@ -9,6 +12,16 @@
   "nav": {
     "back": "Back",
     "home": "Home"
+  },
+  "hud": {
+    "credits": "Credits: {{value}}",
+    "unloaded": "+ {{value}} kg {{resource}}",
+    "trunkFull": "Trunk is full"
+  },
+  "resources": {
+    "coal": "coal",
+    "silver": "silver",
+    "gold": "gold"
   },
   "gameOver": {
     "title": "Game over",

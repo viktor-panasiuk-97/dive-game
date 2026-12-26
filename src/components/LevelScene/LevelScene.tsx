@@ -8,13 +8,15 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 import type { SystemSlots } from '@engine/loop/types';
 
 import { AirBar } from '@/components/AirBar';
+import { CapacityBar } from '@/components/CapacityBar';
 import { DirectionPad } from '@/components/DirectionPad';
 import { DrillButton } from '@/components/DrillButton';
 import { GameOverModal } from '@/components/GameOverModal';
 import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
-import { ProgressBar } from '@/components/ProgressBar';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
+import { TrunkFullNotice } from '@/components/TrunkFullNotice';
+import { UnloadPopups } from '@/components/UnloadPopups';
 import { SPRITE_QUALITY } from '@/constants/graphicsQuality';
 import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
@@ -65,10 +67,12 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       onReadyChange={ignore}
     >
       {children}
+      <UnloadPopups loop={loop} />
+      <TrunkFullNotice loop={loop} />
       <View style={styles.bars}>
         <GasolineBar loop={loop} />
         <AirBar loop={loop} />
-        <ProgressBar variant="capacity" progress={0} />
+        <CapacityBar loop={loop} />
       </View>
       <View style={styles.health}>
         <HealthIcon progress={1} />

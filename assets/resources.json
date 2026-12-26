@@ -1,0 +1,26 @@
+{
+  "coal": {
+    "char": "C",
+    "chance": 0.08,
+    "minDepth": 0,
+    "price": 10,
+    "regularNumberInTile": [3, 5],
+    "boomSprite": "objectsResourcesCoalBoom6x200"
+  },
+  "silver": {
+    "char": "S",
+    "chance": 0.04,
+    "minDepth": 10,
+    "price": 25,
+    "regularNumberInTile": [2, 4],
+    "boomSprite": "objectsResourcesSilverBoom6x200"
+  },
+  "gold": {
+    "char": "G",
+    "chance": 0.02,
+    "minDepth": 20,
+    "price": 60,
+    "regularNumberInTile": [1, 2],
+    "boomSprite": "objectsResourcesGoldBoom6x200"
+  }
+}

@@ -4,6 +4,7 @@ import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer'
 import type { WorldSheet } from '@engine/graphics/types';
 import type { SpriteSource } from '@engine/ui/Sprite';
 
+import { mapResources, RESOURCES } from '@/constants/resources';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { BOOM_DURATION } from '@/game/systems/boom';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
@@ -23,9 +24,7 @@ const createResourceSheet = (source: SpriteSource): WorldSheet => ({
 });
 
 const SHEETS = {
-  coal: createResourceSheet(SPRITE_SOURCES.objectsResourcesCoalBoom6x200),
-  silver: createResourceSheet(SPRITE_SOURCES.objectsResourcesSilverBoom6x200),
-  gold: createResourceSheet(SPRITE_SOURCES.objectsResourcesGoldBoom6x200),
+  ...mapResources((name) => createResourceSheet(SPRITE_SOURCES[RESOURCES[name].boomSprite])),
   mine: MINE_SHEET,
 };
 

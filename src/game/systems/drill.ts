@@ -3,11 +3,14 @@ import type { GameSystem } from '@engine/loop/types';
 
 import groundTypes from '@assets/ground_types.json';
 
-import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import { RESOURCES, type Resource } from '@/constants/resources';
+import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE, TRUNK_CAPACITY } from '@/game/entities';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getHeading } from '@/utils/getHeading';
+import { getMinedAmount } from '@/utils/getMinedAmount';
 import { getResource } from '@/utils/getResource';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
+import { getTrunkLoad } from '@/utils/getTrunkLoad';
 import { isGround } from '@/utils/isGround';
 import { overlapsGround } from '@/utils/overlapsGround';
 import { mutateClearCell } from './clearCell';
@@ -16,6 +19,7 @@ const REACH = 1; // world px
 const HARDNESS_DURATION = 1000; // ms per hardness point
 const SINK_DEPTH = 30; // world px
 const SINK_OUT_INERTIA = 80; // ms
+const TRUNK_FULL_DURATION = 1500; // ms
 
 /** Ground cell just past the submarine's solid part, where the pad or its side points. */
 function getCellAhead({ map, direction, submarine }: GameEntities) {
@@ -40,6 +44,18 @@ function mutateCenter({ submarine }: GameEntities) {
   submarine.alignTo = { axis, position: (cell + 0.5) * CELL_SIZE - SUBMARINE_SIZE / 2 };
 }
 
+/** Puts what the cell yields into the trunk; what doesn't fit is lost and reported. */
+function mutateLoadTrunk(entities: GameEntities, resource: Resource) {
+  const { trunk } = entities;
+  const mined = getMinedAmount(RESOURCES[resource].regularNumberInTile, Math.random);
+  const loaded = Math.min(mined, TRUNK_CAPACITY - getTrunkLoad(trunk));
+
+  trunk[resource] += loaded;
+
+  if (loaded > 0) entities.sounds.push('pickup');
+  if (loaded < mined) entities.trunkFullTime = TRUNK_FULL_DURATION;
+}
+
 /** Turns the drilled cell into water, along with the plant on it, and moves the submarine to where the drill got, if it fits. */
 function mutateBreak(entities: GameEntities) {
   const { map, submarine } = entities;
@@ -51,7 +67,7 @@ function mutateBreak(entities: GameEntities) {
 
   if (resource) {
     entities.booms.push({ column, level, kind: resource, elapsed: 0 });
-    entities.sounds.push('pickup');
+    mutateLoadTrunk(entities, resource);
   }
 
   mutateClearCell(entities, column, level);
@@ -78,6 +94,8 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const { submarine } = entities;
   const { sink } = submarine;
   const delta = clampFrameDelta(time.delta);
+
+  entities.trunkFullTime = Math.max(0, entities.trunkFullTime - delta);
 
   const { map } = entities;
   const locked = submarine.drillTarget;

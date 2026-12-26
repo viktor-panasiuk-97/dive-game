@@ -1,0 +1,1 @@
+export { TrunkFullNotice } from './TrunkFullNotice';

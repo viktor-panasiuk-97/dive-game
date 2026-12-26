@@ -1,3 +1,4 @@
+import { RESOURCE_NAMES } from '@/constants/resources';
 import { LEVEL_CHARS } from '@/game/chars';
 
 const PLAIN_GROUND_CHARS: ReadonlySet<string> = new Set([
@@ -9,9 +10,7 @@ const PLAIN_GROUND_CHARS: ReadonlySet<string> = new Set([
 
 const GROUND_CHARS: ReadonlySet<string> = new Set([
   ...PLAIN_GROUND_CHARS,
-  LEVEL_CHARS.coal,
-  LEVEL_CHARS.silver,
-  LEVEL_CHARS.gold,
+  ...RESOURCE_NAMES.map((resource) => LEVEL_CHARS[resource]),
   LEVEL_CHARS.groundMine,
 ]);
 

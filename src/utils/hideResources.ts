@@ -1,5 +1,5 @@
 import { LEVEL_CHARS } from '@/game/chars';
-import type { Resource } from './getResource';
+import type { Resource } from '@/constants/resources';
 import { isPlainGround } from './isGround';
 
 export type ResourceRule = {

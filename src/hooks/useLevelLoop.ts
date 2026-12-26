@@ -2,19 +2,20 @@ import { useState } from 'react';
 
 import { createGameLoop } from '@engine/loop/createGameLoop';
 
-import groundTypes from '@assets/ground_types.json';
 import level from '@assets/levels/level_1.json';
+import { RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
 import type { Direction } from '@/components/DirectionPad';
 import { createGameEntities } from '@/game/entities';
 import { getGroundTypes } from '@/utils/getGroundTypes';
-import { hideResources, type ResourceRule } from '@/utils/hideResources';
+import { hideResources } from '@/utils/hideResources';
+
+const RESOURCE_RULES = RESOURCE_NAMES.map((type) => ({ type, ...RESOURCES[type] }));
 
 /** The level's game loop, created once per mount, and the control inputs into it. */
 export function useLevelLoop() {
   const [{ loop, setDirection, setDrilling, setBoosting }] = useState(() => {
-    const rules = groundTypes.resources as ResourceRule[];
     const entities = createGameEntities(
-      hideResources(level.map, rules, Math.random),
+      hideResources(level.map, RESOURCE_RULES, Math.random),
       getGroundTypes(level.map),
     );
 

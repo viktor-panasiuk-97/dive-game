@@ -2,12 +2,13 @@ import type { LoopEntities } from '@engine/loop/types';
 
 import type { Direction } from '@/components/DirectionPad';
 import type { GroundType } from '@/utils/getGroundTypes';
-import type { Resource } from '@/utils/getResource';
+import { mapResources, type Resource } from '@/constants/resources';
 
 export const CELL_SIZE = 180; // world px
 export const SUBMARINE_SIZE = 190; // world px
 export const GASOLINE_CAPACITY = 1000; // L
 export const AIR_CAPACITY = 1000; // kg
+export const TRUNK_CAPACITY = 100; // kg
 
 export type DigSound = 'groundBreak' | 'pickup' | 'mineExplosion';
 
@@ -58,6 +59,16 @@ export type GameEntities = LoopEntities & {
   gasoline: number;
   /** Left in the air tank (kg). The game is over at 0. */
   air: number;
+  /** Kg of each resource carried, `TRUNK_CAPACITY` in total at most. */
+  trunk: Record<Resource, number>;
+  /** Time left to show that the trunk had no room (ms). */
+  trunkFullTime: number;
+  /** Portions just released at the station, with the time since (ms). Replaced, not mutated, when one is added or dropped. */
+  unloads: { id: number; resource: Resource; amount: number; elapsed: number }[];
+  /** Time until the next portion can be released (ms). */
+  unloadCooldown: number;
+  /** Portions released so far, the source of their ids. */
+  unloadCount: number;
   /** True while the submarine is at the station under the barge. */
   station: boolean;
   /** Where the direction pad points. */
@@ -93,6 +104,11 @@ export function createGameEntities(
     },
     gasoline: GASOLINE_CAPACITY,
     air: AIR_CAPACITY,
+    trunk: mapResources(() => 0),
+    trunkFullTime: 0,
+    unloads: [],
+    unloadCooldown: 0,
+    unloadCount: 0,
     station: false,
     direction: { x: 0, y: 0 },
   };
