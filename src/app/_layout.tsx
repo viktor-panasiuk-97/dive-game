@@ -3,6 +3,7 @@ import { useScreenBrightness } from '@engine/hooks/useScreenBrightness';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { ScreenBackground } from '@/components';
 import { useSettingsStore } from '@/store';
 
 export default function RootLayout() {
@@ -14,7 +15,10 @@ export default function RootLayout() {
   return (
     <>
       <StatusBar hidden />
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack
+        screenOptions={{ headerShown: false }}
+        screenLayout={({ children }) => <ScreenBackground>{children}</ScreenBackground>}
+      />
     </>
   );
 }

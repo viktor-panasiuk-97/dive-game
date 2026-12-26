@@ -2,16 +2,18 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Credits, NavButton } from '@/components';
+import { Button, Credits, MenuPanel, NavButton } from '@/components';
 
 export default function Play() {
   const { t } = useTranslation();
 
   return (
     <View style={styles.root}>
-      <Button title={t('menu.dive')} onPress={() => router.push('/game')} />
-      <Button title={t('menu.shop')} onPress={() => router.push('/shop')} />
-      <Button title={t('menu.inventory')} onPress={() => {}} />
+      <MenuPanel>
+        <Button title={t('menu.dive')} onPress={() => router.push('/game')} />
+        <Button title={t('menu.shop')} onPress={() => router.push('/shop')} />
+        <Button title={t('menu.inventory')} onPress={() => {}} />
+      </MenuPanel>
       <View style={styles.credits}>
         <Credits />
       </View>
@@ -27,7 +29,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8, // dp
   },
   credits: {
     position: 'absolute',

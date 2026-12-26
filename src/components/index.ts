@@ -28,3 +28,5 @@ export { ShopCard } from './ShopCard';
 export { ShopList } from './ShopList';
 export { SubmarineCard } from './SubmarineCard';
 export { SubmarineList } from './SubmarineList';
+export { ScreenBackground } from './ScreenBackground';
+export { MenuPanel } from './MenuPanel';
