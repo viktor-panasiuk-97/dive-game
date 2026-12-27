@@ -6,8 +6,13 @@
     "version": "1.0.0",
     "platforms": ["android"],
     "orientation": "landscape",
+    "icon": "./assets/images/app/icon.png",
     "android": {
-      "package": "com.deepdive.app"
+      "package": "com.deepdive.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/app/adaptive_icon.png",
+        "backgroundColor": "#ffffff"
+      }
     },
     "plugins": ["expo-router", "expo-localization", "expo-status-bar", "expo-sqlite"]
   }
