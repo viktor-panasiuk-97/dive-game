@@ -1,6 +1,6 @@
 const SEGMENTS = 32;
 
-type TaperedArc = {
+export type TaperedArc = {
   center: number;
   innerRadius: number;
   startWidth: number;
@@ -16,6 +16,8 @@ export function getTaperedArcPath({
   endWidth,
   progress,
 }: TaperedArc) {
+  'worklet';
+
   const getWidth = (position: number) => startWidth + (endWidth - startWidth) * position;
   const getPoint = (position: number, radius: number) => {
     const angle = Math.PI / 2 + Math.PI * position;

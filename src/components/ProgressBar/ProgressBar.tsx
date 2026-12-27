@@ -1,19 +1,21 @@
 import { StyleSheet, View } from 'react-native';
-import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
+import Animated, { type CSSTransitionProperties } from 'react-native-reanimated';
 
 import { BarIcon } from '@/components/BarIcon';
+import { BLINK } from '@/constants/blink';
+import { UPDATE_INTERVAL } from '@/hooks/useThrottledLoopValue';
+import { type AlertLevels, isAlertLevel } from '@/utils/isAlertLevel';
 
 const ROW_MAX_WIDTH = 162; // dp
 const BAR_HEIGHT = 14; // dp
 const BAR_BORDER = 2; // dp
 const ICON_OVERLAP = 8; // dp
-const LOW_PROGRESS = 0.15;
 
-const BLINK: CSSAnimationProperties = {
-  animationName: { from: { opacity: 1 }, to: { opacity: 0.2 } },
-  animationDuration: 400, // ms
-  animationIterationCount: 'infinite',
-  animationDirection: 'alternate',
+// As long as the loop values are throttled, so a steady drain moves without stops.
+const SLIDE: CSSTransitionProperties = {
+  transitionProperty: 'transform',
+  transitionDuration: UPDATE_INTERVAL,
+  transitionTimingFunction: 'linear',
 };
 
 export const FILL_COLORS = {
@@ -22,32 +24,35 @@ export const FILL_COLORS = {
   capacity: '#fb8c00',
 };
 
-type ProgressBarProps = {
+type ProgressBarProps = AlertLevels & {
   variant: keyof typeof FILL_COLORS;
   progress: number; // 0–1
-  blinksWhenLow?: boolean;
+  isDropping?: boolean;
 };
 
-export function ProgressBar({ variant, progress, blinksWhenLow }: ProgressBarProps) {
-  const isBlinking = blinksWhenLow && progress <= LOW_PROGRESS;
-  const emptyShare = 1 - Math.min(progress, 1);
+export function ProgressBar({ variant, progress, isDropping, ...levels }: ProgressBarProps) {
+  const isBlinking = isAlertLevel(progress, levels);
+  const offset = `${(Math.min(progress, 1) - 1) * 100}%` as const;
+  // An empty fill still reaches past the icon, so it slides further under it.
+  const hide = progress > 0 ? 0 : -ICON_OVERLAP;
 
   return (
     <View style={styles.row}>
-      <BarIcon variant={variant} />
+      <BarIcon variant={variant} isBlinking={isDropping} />
       <Animated.View style={[styles.track, isBlinking && BLINK]}>
-        {progress > 0 && (
-          <View style={styles.span}>
-            <View
-              style={[
-                styles.fill,
-                { backgroundColor: FILL_COLORS[variant], right: `${emptyShare * 100}%` },
-              ]}
-            >
+        <View style={styles.span}>
+          <Animated.View
+            style={[
+              StyleSheet.absoluteFill,
+              SLIDE,
+              { transform: [{ translateX: offset }, { translateX: hide }] },
+            ]}
+          >
+            <View style={[styles.fill, { backgroundColor: FILL_COLORS[variant] }]}>
               <View style={styles.gloss} />
             </View>
-          </View>
-        )}
+          </Animated.View>
+        </View>
       </Animated.View>
     </View>
   );
@@ -83,6 +88,7 @@ const styles = StyleSheet.create({
     top: 0,
     bottom: 0,
     left: -ICON_OVERLAP,
+    right: 0,
     borderRadius: BAR_HEIGHT / 2,
     boxShadow: 'inset 0 -3px 3px rgba(0, 0, 0, 0.35)',
   },

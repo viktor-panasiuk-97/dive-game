@@ -1,6 +1,9 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import { Sprite, type SpriteSheet } from '@engine/ui/Sprite/Sprite';
+
+import { BLINK } from '@/constants/blink';
 
 export const ICON_SHEET: SpriteSheet = {
   source: require('@assets/images/ui/hud_icons.webp'),
@@ -14,13 +17,14 @@ const CIRCLE_SIZE = 30; // dp
 
 type BarIconProps = {
   variant: keyof typeof ICON_COLUMNS;
+  isBlinking?: boolean;
 };
 
-export function BarIcon({ variant }: BarIconProps) {
+export function BarIcon({ variant, isBlinking }: BarIconProps) {
   return (
-    <View style={styles.circle}>
+    <Animated.View style={[styles.circle, isBlinking && BLINK]}>
       <Sprite sheet={ICON_SHEET} column={ICON_COLUMNS[variant]} scale={ICON_SCALE} />
-    </View>
+    </Animated.View>
   );
 }
 

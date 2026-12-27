@@ -3,6 +3,7 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 import { getDepth } from '@/utils/getDepth';
 import { getPercent } from '@/utils/getPercent';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
+import { isGameOver } from '@/utils/isGameOver';
 import {
   AIR_CAPACITY,
   GASOLINE_CAPACITY,
@@ -17,6 +18,9 @@ export const selectAirPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.air, AIR_CAPACITY);
 export const selectHealthPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.health, HEALTH_CAPACITY);
+export const selectOverloaded = ({ entities }: GameLoop<GameEntities>) => entities.overloaded;
+export const selectLosingAirFast = ({ entities }: GameLoop<GameEntities>) =>
+  entities.overloaded && entities.air > 0 && !isGameOver(entities);
 export const selectDepth = ({ entities }: GameLoop<GameEntities>) => getDepth(entities);
 export const selectTrunkPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(getTrunkLoad(entities.trunk), TRUNK_CAPACITY);
