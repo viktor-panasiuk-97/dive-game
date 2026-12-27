@@ -16,6 +16,7 @@ import { GameOverModal } from '@/components/GameOverModal';
 import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
 import { LeaveModal } from '@/components/LeaveModal';
+import { Loader } from '@/components/Loader';
 import { ModuleIcons } from '@/components/ModuleIcons';
 import { OverloadWarning } from '@/components/OverloadWarning';
 import { PickupPopups } from '@/components/PickupPopups';
@@ -31,6 +32,7 @@ import { useGameOver } from '@/hooks/useGameOver';
 import { useGameSave } from '@/hooks/useGameSave';
 import { useLevelLoop } from '@/hooks/useLevelLoop';
 import { useLevelSounds } from '@/hooks/useLevelSounds';
+import { useSceneLoader } from '@/hooks/useSceneLoader';
 import { useSuffocationVibration } from '@/hooks/useSuffocationVibration';
 import { useSettingsStore } from '@/store';
 
@@ -41,7 +43,6 @@ const FPS_MONITOR_TOP = 88; // dp
 const FPS_MONITOR_RIGHT = 24; // dp
 
 const ignore = () => {};
-const warnLoadError = (error?: unknown) => console.warn('[LevelScene] load failed', error);
 
 type LevelSceneProps = {
   children: ReactNode;
@@ -59,6 +60,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
   const fpsMonitor = useSettingsStore((state) => state.fpsMonitor);
   const { systems, running, showsGameOver } = useGameOver(loop);
   const { save, endSave } = useGameSave(loop, boat);
+  const { showsLoader, setReady, fail } = useSceneLoader();
 
   const restart = () => {
     save();
@@ -71,7 +73,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       loop={loop}
       systems={systems}
       slots={SLOTS}
-      running={running && !confirmsLeave}
+      running={running && !confirmsLeave && !showsLoader}
       frameRate={frameRate}
       renderer={GAME_RENDERER}
       quality={SPRITE_QUALITY[graphicsQuality]}
@@ -79,8 +81,8 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       cutscene={false}
       vignette={NO_VIGNETTE}
       onLoaded={ignore}
-      onLoadError={warnLoadError}
-      onReadyChange={ignore}
+      onLoadError={fail}
+      onReadyChange={setReady}
     >
       {children}
       <BargeHud loop={loop} onLeavePress={() => setConfirmsLeave(true)} />
@@ -114,6 +116,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
         <LeaveModal loop={loop} onLeave={endSave} onCancel={() => setConfirmsLeave(false)} />
       )}
       {showsGameOver && <GameOverModal onRestart={restart} />}
+      {showsLoader && <Loader />}
     </EngineGameScene>
   );
 }

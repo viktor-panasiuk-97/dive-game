@@ -36,6 +36,7 @@ export { ShopList } from './ShopList';
 export { SubmarineCard } from './SubmarineCard';
 export { SubmarineList } from './SubmarineList';
 export { ScreenBackground } from './ScreenBackground';
+export { Loader } from './Loader';
 export { MenuPanel } from './MenuPanel';
 export { SubmarineDrill } from './SubmarineDrill';
 export { UpgradePreview } from './UpgradePreview';
