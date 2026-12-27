@@ -17,6 +17,7 @@ import { HealthIcon } from '@/components/HealthIcon';
 import { LeaveModal } from '@/components/LeaveModal';
 import { OverloadWarning } from '@/components/OverloadWarning';
 import { PickupPopups } from '@/components/PickupPopups';
+import { RadarButton } from '@/components/RadarButton';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
 import { TrunkFullNotice } from '@/components/TrunkFullNotice';
 import { SPRITE_QUALITY } from '@/constants/graphicsQuality';
@@ -45,7 +46,7 @@ type LevelSceneProps = {
 };
 
 export function LevelScene({ children, onRestart }: LevelSceneProps) {
-  const { loop, setDirection, setBoosting } = useLevelLoop();
+  const { loop, setDirection, setBoosting, startRadar } = useLevelLoop();
   useLevelSounds(loop);
   useSuffocationVibration(loop);
   useDrillVibration(loop);
@@ -92,6 +93,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
         <DirectionPad onDirectionChange={setDirection} />
       </View>
       <View style={styles.actions}>
+        <RadarButton onPress={startRadar} />
         <SpeedUpButton onPressedChange={setBoosting} />
       </View>
       {fpsMonitor && <FpsMonitor loop={loop} top={FPS_MONITOR_TOP} right={FPS_MONITOR_RIGHT} />}

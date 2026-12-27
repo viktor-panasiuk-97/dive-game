@@ -12,6 +12,7 @@ import { GasolineHandler } from './gasoline';
 import { HeapHandler } from './heap';
 import { MineHandler } from './mine';
 import { PickupHandler } from './pickups';
+import { RadarHandler } from './radar';
 import { StationHandler } from './station';
 import { SubmarineHandler } from './submarine';
 import { SuffocationHandler } from './suffocation';
@@ -26,6 +27,7 @@ export const SYSTEMS: GameSystem<GameEntities>[] = [
   DrillHandler,
   HeapHandler,
   FishHandler,
+  RadarHandler,
   ExplosionHandler,
   StationHandler,
   UnloadHandler,
@@ -35,5 +37,9 @@ export const SYSTEMS: GameSystem<GameEntities>[] = [
   CameraHandler,
 ];
 
-/** What still runs after the game is over: the explosions and the hit fade play out. */
-export const GAME_OVER_SYSTEMS: GameSystem<GameEntities>[] = [DamageHandler, ExplosionHandler];
+/** What still runs after the game is over: the explosions, the radar wave and the hit fade play out. */
+export const GAME_OVER_SYSTEMS: GameSystem<GameEntities>[] = [
+  DamageHandler,
+  RadarHandler,
+  ExplosionHandler,
+];

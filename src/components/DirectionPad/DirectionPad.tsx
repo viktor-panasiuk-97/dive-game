@@ -1,39 +1,38 @@
-import { Canvas, Group, ImageSVG, useSVG } from '@shopify/react-native-skia';
 import { StyleSheet, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
+import Animated from 'react-native-reanimated';
 
-import sonarBase from '@assets/images/ui/direction_pad/sonar_base.svg';
-import sonarKnob from '@assets/images/ui/direction_pad/sonar_knob.svg';
+import { Sprite } from '@engine/ui/Sprite/Sprite';
+
+import { CONTROLS_COLUMNS, CONTROLS_SHEET } from '@/constants/controlsSheet';
 import { type Direction, useDirectionPad } from './useDirectionPad';
 
 const PAD_SIZE = 140; // dp
-const BASE_VIEW_BOX = 512; // svg units
-const KNOB_VIEW_BOX = 224; // svg units
-const KNOB_OFFSET = (BASE_VIEW_BOX - KNOB_VIEW_BOX) / 2; // svg units
-const KNOB_TRAVEL = (KNOB_OFFSET * PAD_SIZE) / BASE_VIEW_BOX; // dp
+const KNOB_SIZE = PAD_SIZE * (224 / 512); // dp
+const KNOB_TRAVEL = (PAD_SIZE - KNOB_SIZE) / 2; // dp
 
 type DirectionPadProps = {
   onDirectionChange?: (direction: Direction) => void;
 };
 
 export function DirectionPad({ onDirectionChange }: DirectionPadProps) {
-  const base = useSVG(sonarBase);
-  const knob = useSVG(sonarKnob);
-  const { gesture, knobTransform } = useDirectionPad(PAD_SIZE / 2, KNOB_TRAVEL, onDirectionChange);
+  const { gesture, knobStyle } = useDirectionPad(PAD_SIZE / 2, KNOB_TRAVEL, onDirectionChange);
 
   return (
     <GestureDetector gesture={gesture}>
       <View style={styles.pad} collapsable={false}>
-        <Canvas style={styles.canvas}>
-          <Group transform={[{ scale: PAD_SIZE / BASE_VIEW_BOX }]}>
-            {base && <ImageSVG svg={base} />}
-          </Group>
-          <Group transform={knobTransform}>
-            <Group transform={[{ scale: PAD_SIZE / BASE_VIEW_BOX }]}>
-              {knob && <ImageSVG svg={knob} x={KNOB_OFFSET} y={KNOB_OFFSET} />}
-            </Group>
-          </Group>
-        </Canvas>
+        <Sprite
+          sheet={CONTROLS_SHEET}
+          column={CONTROLS_COLUMNS.padBase}
+          scale={PAD_SIZE / CONTROLS_SHEET.cellWidth!}
+        />
+        <Animated.View style={[styles.knob, knobStyle]}>
+          <Sprite
+            sheet={CONTROLS_SHEET}
+            column={CONTROLS_COLUMNS.padKnob}
+            scale={KNOB_SIZE / CONTROLS_SHEET.cellWidth!}
+          />
+        </Animated.View>
       </View>
     </GestureDetector>
   );
@@ -44,7 +43,9 @@ const styles = StyleSheet.create({
     width: PAD_SIZE,
     height: PAD_SIZE,
   },
-  canvas: {
-    flex: 1,
+  knob: {
+    position: 'absolute',
+    top: KNOB_TRAVEL,
+    left: KNOB_TRAVEL,
   },
 });

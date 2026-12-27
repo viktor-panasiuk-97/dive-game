@@ -1,7 +1,7 @@
 import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
 import { useRef } from 'react';
 import { usePanGesture } from 'react-native-gesture-handler';
-import { useDerivedValue, useSharedValue } from 'react-native-reanimated';
+import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
 const MIDDLE_ZONE = 0.25; // part of the knob travel
 
@@ -48,10 +48,9 @@ export function useDirectionPad(
     onFinalize: () => moveKnob(radius, radius),
   });
 
-  const knobTransform = useDerivedValue(() => [
-    { translateX: offset.get().x },
-    { translateY: offset.get().y },
-  ]);
+  const knobStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: offset.get().x }, { translateY: offset.get().y }],
+  }));
 
-  return { gesture, knobTransform };
+  return { gesture, knobStyle };
 }

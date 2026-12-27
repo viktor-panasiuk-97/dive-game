@@ -6,7 +6,7 @@ import level from '@assets/levels/level_1.json';
 import { BOATS } from '@/constants/boats';
 import { RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
 import type { Direction } from '@/components/DirectionPad';
-import { createGameEntities } from '@/game/entities';
+import { CELL_SIZE, createGameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { useInventoryStore } from '@/store';
 import { getBestBoat } from '@/utils/getBestBoat';
 import { getModuleValue } from '@/utils/getModuleValue';
@@ -19,7 +19,7 @@ const RESOURCE_RULES = RESOURCE_NAMES.map((type) => ({ type, ...RESOURCES[type] 
 
 /** The level's game loop, created once per mount, and the control inputs into it. */
 export function useLevelLoop() {
-  const [{ loop, setDirection, setBoosting }] = useState(() => {
+  const [{ loop, setDirection, setBoosting, startRadar }] = useState(() => {
     const map = shapeTerrain(level.map, Math.random);
     const { boats, selectedSubmarine, upgrades } = useInventoryStore.getState();
     const entities = createGameEntities(
@@ -37,8 +37,20 @@ export function useLevelLoop() {
       setBoosting: (boosting: boolean) => {
         entities.submarine.boosting = boosting;
       },
+      startRadar: () => {
+        const { x, y } = entities.submarine;
+
+        const column = Math.floor((x + SUBMARINE_SIZE / 2) / CELL_SIZE);
+        const row = Math.floor((y + SUBMARINE_SIZE / 2) / CELL_SIZE);
+
+        entities.radar = {
+          x: (column + 0.5) * CELL_SIZE,
+          y: (row + 0.5) * CELL_SIZE,
+          radius: 0,
+        };
+      },
     };
   });
 
-  return { loop, setDirection, setBoosting };
+  return { loop, setDirection, setBoosting, startRadar };
 }

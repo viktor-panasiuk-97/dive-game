@@ -9,6 +9,8 @@ import { mapResources, type Resource } from '@/constants/resources';
 
 export const CELL_SIZE = 180; // world px
 export const SUBMARINE_SIZE = 190; // world px
+/** Reaches the 3×3 cells around the wave's center cell. */
+export const RADAR_RADIUS = CELL_SIZE * 1.5; // world px
 export const GASOLINE_CAPACITY = 1000; // L
 export const GASOLINE_CAN_AMOUNT = 80; // L
 export const AIR_CAPACITY = 1000; // kg
@@ -51,6 +53,8 @@ export type GameEntities = LoopEntities & {
   }[];
   /** Mines the submarine came near, with the time since (ms). */
   armedMines: { column: number; level: number; elapsed: number }[];
+  /** Last radar wave: its center and how far it got (world px). */
+  radar: { x: number; y: number; radius: number } | null;
   /** True while any mine is armed. */
   danger: boolean;
   /** Sounds the systems asked for that aren't played yet. */
@@ -155,6 +159,7 @@ export function createGameEntities(
       side: Math.random() < 0.5 ? -1 : 1,
     })),
     armedMines: [],
+    radar: null,
     danger: false,
     sounds: [],
     submarine: {
