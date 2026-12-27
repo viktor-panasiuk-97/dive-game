@@ -8,7 +8,7 @@ import type { Direction } from '@/components/DirectionPad';
 import { CELL_SIZE, createGameEntities, RADAR_PULSE_WEAR, SUBMARINE_SIZE } from '@/game/entities';
 import { useInventoryStore } from '@/store';
 import { getBoatConfig } from '@/utils/getBoatConfig';
-import { getModuleValue } from '@/utils/getModuleValue';
+import { getSubmarineModules } from '@/utils/getSubmarineModules';
 import { getGroundTypes } from '@/utils/getGroundTypes';
 import { hideResources } from '@/utils/hideResources';
 import { placeGasoline } from '@/utils/placeGasoline';
@@ -26,8 +26,7 @@ export function useLevelLoop() {
       placeGasoline(hideResources(map, RESOURCE_RULES, Math.random), Math.random),
       getGroundTypes(map),
       getBoatConfig(selectedBoat, boatUpgrades[selectedBoat]),
-      getModuleValue(selectedSubmarine, 'drill', upgrades[selectedSubmarine]?.drill ?? 0),
-      getModuleValue(selectedSubmarine, 'burr', upgrades[selectedSubmarine]?.burr ?? 0),
+      getSubmarineModules(selectedSubmarine, upgrades[selectedSubmarine]),
     );
 
     return {

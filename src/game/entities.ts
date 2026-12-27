@@ -6,6 +6,7 @@ import type { FishKind } from '@/constants/fish';
 import { extractFish } from '@/utils/extractFish';
 import type { GroundType } from '@/utils/getGroundTypes';
 import { mapResources, type Resource } from '@/constants/resources';
+import type { UpgradeModule } from '@/constants/upgrades';
 
 export const CELL_SIZE = 180; // world px
 export const SUBMARINE_SIZE = 190; // world px
@@ -19,7 +20,6 @@ export const HEALTH_CAPACITY = 100;
 export const MODULE_HEALTH_CAPACITY = 100;
 export const RADAR_PULSE_WEAR = 33; // health points
 export const DAMAGE_IMMUNITY_DURATION = 1000; // ms
-export const TRUNK_CAPACITY = 100; // kg
 export const HEAP_SIZE = { width: 140, height: 105 }; // world px
 
 export type DigSound = 'groundBreak' | 'pickup' | 'mineExplosion';
@@ -69,6 +69,8 @@ export type GameEntities = LoopEntities & {
     velocity: { x: number; y: number };
     /** Last horizontal heading: 1 right, -1 left. */
     side: 1 | -1;
+    /** Swim speed multiplier, 1 being the normal one. */
+    engine: number;
     /** 1 while the nose points up, -1 down, 0 level. */
     pitch: 1 | 0 | -1;
     /** Drilling speed, 100 being the normal one. */
@@ -93,13 +95,20 @@ export type GameEntities = LoopEntities & {
     /** Position it glides to on one axis to line up with the drilled cell. */
     alignTo: { axis: 'x' | 'y'; position: number } | null;
   };
+  /** Most the submarine can hold of each, with its upgrades. */
+  capacity: {
+    gasoline: number; // L
+    air: number; // kg
+    health: number; // points
+    trunk: number; // kg
+  };
   /** Left in the tank (L). */
   gasoline: number;
   /** Left in the air tank (kg). The submarine loses health while it's empty. */
   air: number;
   /** True while the submarine is deeper than `MAX_DIVE_DEPTH`. It uses air faster and loses health then. */
   overloaded: boolean;
-  /** Points left of `HEALTH_CAPACITY`. The game is over at 0. */
+  /** Points left of `capacity.health`. The game is over at 0. */
   health: number;
   /** Points left of `MODULE_HEALTH_CAPACITY`. The burr can't drill at 0. */
   burrHealth: number;
@@ -115,7 +124,7 @@ export type GameEntities = LoopEntities & {
   suffocationTime: number;
   /** Health losses from the lack of air or the overload so far. */
   suffocationCount: number;
-  /** Kg of each resource carried, `TRUNK_CAPACITY` in total at most. */
+  /** Kg of each resource carried, `capacity.trunk` in total at most. */
   trunk: Record<Resource, number>;
   /** Time left to show that the trunk had no room (ms). */
   trunkFullTime: number;
@@ -148,8 +157,7 @@ export function createGameEntities(
   map: readonly string[],
   groundTypes: GroundType[][],
   boatConfig: BoatConfig,
-  drillSpeed: number,
-  burrHardness: number,
+  modules: Record<UpgradeModule, number>,
 ): GameEntities {
   const level = extractFish(map, Math.random);
 
@@ -180,9 +188,10 @@ export function createGameEntities(
       y: (map.length - 8) * CELL_SIZE,
       velocity: { x: 0, y: 0 },
       side: 1,
+      engine: modules.engine,
       pitch: 0,
-      drillSpeed,
-      burrHardness,
+      drillSpeed: modules.drill,
+      burrHardness: modules.burr,
       drilling: false,
       boosting: false,
       drillTarget: null,
@@ -190,10 +199,16 @@ export function createGameEntities(
       sink: { x: 0, y: 0 },
       alignTo: null,
     },
-    gasoline: GASOLINE_CAPACITY,
-    air: AIR_CAPACITY,
+    capacity: {
+      gasoline: modules.gasoline,
+      air: modules.air,
+      health: modules.body,
+      trunk: modules.trunk,
+    },
+    gasoline: modules.gasoline,
+    air: modules.air,
     overloaded: false,
-    health: HEALTH_CAPACITY,
+    health: modules.body,
     burrHealth: MODULE_HEALTH_CAPACITY,
     burrHeat: 0,
     burrWasOverheated: false,

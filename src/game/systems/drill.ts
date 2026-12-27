@@ -5,13 +5,7 @@ import groundTypes from '@assets/ground_types.json';
 
 import { RESOURCES } from '@/constants/resources';
 import { LEVEL_CHARS } from '@/game/chars';
-import {
-  CELL_SIZE,
-  GASOLINE_CAN_AMOUNT,
-  GASOLINE_CAPACITY,
-  type GameEntities,
-  SUBMARINE_SIZE,
-} from '@/game/entities';
+import { CELL_SIZE, GASOLINE_CAN_AMOUNT, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getHeading } from '@/utils/getHeading';
 import { getMinedAmount } from '@/utils/getMinedAmount';
@@ -120,7 +114,10 @@ function mutateBreak(entities: GameEntities) {
   }
 
   if (char === LEVEL_CHARS.gasoline) {
-    entities.gasoline = Math.min(GASOLINE_CAPACITY, entities.gasoline + GASOLINE_CAN_AMOUNT);
+    entities.gasoline = Math.min(
+      entities.capacity.gasoline,
+      entities.gasoline + GASOLINE_CAN_AMOUNT,
+    );
     entities.sounds.push('pickup');
   }
 

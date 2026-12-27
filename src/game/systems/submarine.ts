@@ -170,7 +170,8 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   // Turning waits for the glide, so it has room without shifting the submarine at once.
   if (pitch !== submarine.pitch && !submarine.alignTo) mutateTurn(entities, pitch);
 
-  const speed = submarine.boosting ? SPEED * BOOST_SPEED_MULTIPLIER : SPEED;
+  const cruiseSpeed = SPEED * submarine.engine;
+  const speed = submarine.boosting ? cruiseSpeed * BOOST_SPEED_MULTIPLIER : cruiseSpeed;
 
   velocity.x += (direction.x * speed - velocity.x) * ease;
   velocity.y += ((isOutOfGasoline ? -SINK_SPEED : direction.y * speed) - velocity.y) * ease;

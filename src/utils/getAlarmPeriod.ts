@@ -1,4 +1,4 @@
-import { AIR_CAPACITY, GASOLINE_CAPACITY, type GameEntities } from '@/game/entities';
+import type { GameEntities } from '@/game/entities';
 
 // From the most urgent level.
 const ALARM_LEVELS = [
@@ -8,8 +8,8 @@ const ALARM_LEVELS = [
 ];
 
 /** Ms between alarms for the lower of gasoline and air, or null while both are above 20%. */
-export const getAlarmPeriod = ({ gasoline, air }: GameEntities) => {
-  const progress = Math.min(gasoline / GASOLINE_CAPACITY, air / AIR_CAPACITY);
+export const getAlarmPeriod = ({ gasoline, air, capacity }: GameEntities) => {
+  const progress = Math.min(gasoline / capacity.gasoline, air / capacity.air);
 
   return ALARM_LEVELS.find((level) => progress <= level.progress)?.period ?? null;
 };
