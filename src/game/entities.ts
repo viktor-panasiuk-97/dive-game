@@ -19,6 +19,7 @@ export const MAX_DIVE_DEPTH = 100; // m
 export const HEALTH_CAPACITY = 100;
 export const MODULE_HEALTH_CAPACITY = 100;
 export const RADAR_PULSE_WEAR = 33; // health points
+export const STATION_MODULE_HEALTH = 10; // health points
 export const DAMAGE_IMMUNITY_DURATION = 1000; // ms
 export const HEAP_SIZE = { width: 140, height: 105 }; // world px
 
@@ -116,7 +117,7 @@ export type GameEntities = LoopEntities & {
   burrHeat: number;
   /** True from full heat until the burr is cold again; it cools slower meanwhile. */
   burrWasOverheated: boolean;
-  /** Points left of `MODULE_HEALTH_CAPACITY`. A pulse needs `RADAR_PULSE_WEAR` of them. */
+  /** Points left of `MODULE_HEALTH_CAPACITY`. A pulse takes up to `RADAR_PULSE_WEAR` of them. */
   radarHealth: number;
   /** Time the submarine stays immortal after a hit (ms). */
   immunityTime: number;

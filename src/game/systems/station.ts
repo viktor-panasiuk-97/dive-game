@@ -1,7 +1,7 @@
 import { clampFrameDelta } from '@engine/loop/frame';
 import type { GameSystem } from '@engine/loop/types';
 
-import { type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import { type GameEntities, STATION_MODULE_HEALTH, SUBMARINE_SIZE } from '@/game/entities';
 import { getUnloadArea } from '@/utils/getUnloadArea';
 
 /** True while the submarine's center is in the area under the barge. */
@@ -30,11 +30,20 @@ function mutateRefill(entities: GameEntities, delta: number) {
   boat.air -= air;
 }
 
-/** Sets `station` while the submarine is under the barge and refills gasoline and air there. */
+/** Patches up a nearly worn out burr and radar. */
+function mutateRepair(entities: GameEntities) {
+  entities.burrHealth = Math.max(entities.burrHealth, STATION_MODULE_HEALTH);
+  entities.radarHealth = Math.max(entities.radarHealth, STATION_MODULE_HEALTH);
+}
+
+/** Sets `station` while the submarine is under the barge and refills and repairs there. */
 export const StationHandler: GameSystem<GameEntities> = (entities, { time }) => {
   entities.station = isInArea(entities);
 
-  if (entities.station) mutateRefill(entities, clampFrameDelta(time.delta));
+  if (entities.station) {
+    mutateRefill(entities, clampFrameDelta(time.delta));
+    mutateRepair(entities);
+  }
 
   return entities;
 };

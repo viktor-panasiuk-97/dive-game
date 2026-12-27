@@ -38,9 +38,9 @@ export function useLevelLoop() {
         entities.submarine.boosting = boosting;
       },
       startRadar: () => {
-        if (entities.radarHealth < RADAR_PULSE_WEAR) return;
+        if (entities.radarHealth <= 0) return;
 
-        entities.radarHealth -= RADAR_PULSE_WEAR;
+        entities.radarHealth = Math.max(0, entities.radarHealth - RADAR_PULSE_WEAR);
 
         const { x, y } = entities.submarine;
 

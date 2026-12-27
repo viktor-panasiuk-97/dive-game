@@ -4,7 +4,7 @@ import { getDepth } from '@/utils/getDepth';
 import { getPercent } from '@/utils/getPercent';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
 import { isGameOver } from '@/utils/isGameOver';
-import { type GameEntities, MODULE_HEALTH_CAPACITY, RADAR_PULSE_WEAR } from './entities';
+import { type GameEntities, MODULE_HEALTH_CAPACITY } from './entities';
 
 export const selectGasolinePercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.gasoline, entities.capacity.gasoline);
@@ -21,8 +21,7 @@ export const selectBurrOverheated = ({ entities }: GameLoop<GameEntities>) =>
   entities.burrHeat === 1 && !isGameOver(entities);
 export const selectRadarPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.radarHealth, MODULE_HEALTH_CAPACITY);
-export const selectRadarWorn = ({ entities }: GameLoop<GameEntities>) =>
-  entities.radarHealth < RADAR_PULSE_WEAR;
+export const selectRadarWorn = ({ entities }: GameLoop<GameEntities>) => entities.radarHealth <= 0;
 export const selectOverloaded = ({ entities }: GameLoop<GameEntities>) => entities.overloaded;
 export const selectLosingAirFast = ({ entities }: GameLoop<GameEntities>) =>
   entities.overloaded && entities.air > 0 && !isGameOver(entities);
