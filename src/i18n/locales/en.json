@@ -13,6 +13,9 @@
   "about": {
     "developedBy": "Developed by Viktor Panasiuk"
   },
+  "rotateDevice": {
+    "message": "Turn your device sideways to play"
+  },
   "nav": {
     "back": "Back",
     "home": "Home"

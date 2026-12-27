@@ -1,9 +1,10 @@
 import { useAudioContextLifecycle } from '@engine/audio/hooks';
+import { useIsPortraitWindow } from '@engine/hooks/useIsPortraitWindow';
 import { useScreenBrightness } from '@engine/hooks/useScreenBrightness';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
-import { ScreenBackground } from '@/components';
+import { RotateDeviceOverlay, ScreenBackground } from '@/components';
 import { useSettingsStore } from '@/store';
 
 export default function RootLayout() {
@@ -11,6 +12,7 @@ export default function RootLayout() {
   const setBrightnessLevel = useSettingsStore((state) => state.setBrightnessLevel);
   useScreenBrightness(brightnessLevel, setBrightnessLevel);
   useAudioContextLifecycle();
+  const isPortrait = useIsPortraitWindow();
 
   return (
     <>
@@ -19,6 +21,7 @@ export default function RootLayout() {
         screenOptions={{ headerShown: false }}
         screenLayout={({ children }) => <ScreenBackground>{children}</ScreenBackground>}
       />
+      {isPortrait && <RotateDeviceOverlay />}
     </>
   );
 }

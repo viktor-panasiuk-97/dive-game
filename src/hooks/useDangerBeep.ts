@@ -10,9 +10,9 @@ const FADE = 0.05; // s
 
 const isInDanger = (entities: GameEntities) => !isGameOver(entities) && entities.danger;
 
-/** Loops the beep while a mine is armed. */
-export function useDangerBeep(loop: GameLoop<GameEntities>) {
+/** Loops the beep while a mine is armed and the game isn't paused. */
+export function useDangerBeep(loop: GameLoop<GameEntities>, paused: boolean) {
   const beep = useSoundPlayer('mineBeep', { loop: true });
 
-  useFadedSound(loop, beep, isInDanger, FADE);
+  useFadedSound(loop, beep, isInDanger, FADE, paused);
 }

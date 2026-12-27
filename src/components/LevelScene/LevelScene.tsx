@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { EngineGameScene } from '@engine/EngineGameScene/EngineGameScene';
 import { FpsMonitor } from '@engine/EngineGameScene/components/FpsMonitor';
 import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
+import { useIsPortraitWindow } from '@engine/hooks/useIsPortraitWindow';
 import type { SystemSlots } from '@engine/loop/types';
 
 import { AirBar } from '@/components/AirBar';
@@ -54,11 +55,13 @@ type LevelSceneProps = {
 
 export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
   const { loop, boat, setDirection, setBoosting, startRadar, repair } = useLevelLoop(levelId);
-  useLevelSounds(loop);
   useSuffocationVibration(loop);
   useDrillVibration(loop);
   useFoundCredits(loop);
   const [confirmsLeave, setConfirmsLeave] = useState(false);
+  const isPortrait = useIsPortraitWindow();
+  const isPaused = confirmsLeave || isPortrait;
+  useLevelSounds(loop, isPaused);
   const frameRate = useSettingsStore((state) => state.frameRate);
   const graphicsQuality = useSettingsStore((state) => state.graphicsQuality);
   const fpsMonitor = useSettingsStore((state) => state.fpsMonitor);
@@ -77,7 +80,7 @@ export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
       loop={loop}
       systems={systems}
       slots={SLOTS}
-      running={running && !confirmsLeave && !showsLoader}
+      running={running && !isPaused && !showsLoader}
       frameRate={frameRate}
       renderer={GAME_RENDERER}
       quality={SPRITE_QUALITY[graphicsQuality]}

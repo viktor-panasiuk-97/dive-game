@@ -35,9 +35,10 @@ const getSwimTune = ({ submarine }: GameEntities) => (submarine.boosting ? BOOST
  * Loops the background drone, the engine sound while the submarine is steered, and the drill
  * sound while it drills, the last two faded in and out. Boosting speeds the engine up and makes it
  * louder. The conveyor sounds while the station loads or unloads the submarine. The klaxon
- * sounds while gasoline or air is low, the beep while a mine is armed.
+ * sounds while gasoline or air is low, the beep while a mine is armed. All loops but the drone
+ * stop while the game is `paused`.
  */
-export function useLevelSounds(loop: GameLoop<GameEntities>) {
+export function useLevelSounds(loop: GameLoop<GameEntities>, paused: boolean) {
   const drone = useSoundPlayer('deepDrone', { loop: true });
   const swim = useSoundPlayer('submarineSwim', { loop: true });
   const drill = useSoundPlayer('drillIdle', { loop: true });
@@ -52,8 +53,8 @@ export function useLevelSounds(loop: GameLoop<GameEntities>) {
 
   useQueuedSounds(loop);
   useLowSupplyAlarm(loop);
-  useDangerBeep(loop);
-  useFadedSound(loop, swim, isSwimming, SWIM_FADE, getSwimTune);
-  useFadedSound(loop, drill, isDrilling, DRILL_FADE);
-  useFadedSound(loop, conveyor, isConveying, CONVEYOR_FADE);
+  useDangerBeep(loop, paused);
+  useFadedSound(loop, swim, isSwimming, SWIM_FADE, paused, getSwimTune);
+  useFadedSound(loop, drill, isDrilling, DRILL_FADE, paused);
+  useFadedSound(loop, conveyor, isConveying, CONVEYOR_FADE, paused);
 }

@@ -18,16 +18,20 @@ const getDefaultTune = () => DEFAULT_TUNE;
 
 /**
  * Plays the sound, faded in and out, while `isActive` returns true, at the volume and rate of
- * `getTune`, which must return the same object while they don't change.
+ * `getTune`, which must return the same object while they don't change. Stops while `paused`.
  */
 export function useFadedSound(
   loop: GameLoop<GameEntities>,
   player: RefObject<SoundPlayer | null>,
   isActive: (entities: GameEntities) => boolean,
   fade: number, // s
+  paused: boolean,
   getTune: (entities: GameEntities) => SoundTune = getDefaultTune,
 ) {
   useEffect(() => {
+    if (paused) return;
+
+    const sound = player.current;
     let active = false;
     let tune: SoundTune | undefined;
     let pauseTimeout: ReturnType<typeof setTimeout> | undefined;
@@ -58,6 +62,7 @@ export function useFadedSound(
     return () => {
       clearTimeout(pauseTimeout);
       unsubscribe();
+      sound?.pause();
     };
-  }, [loop, player, isActive, fade, getTune]);
+  }, [loop, player, isActive, fade, getTune, paused]);
 }
