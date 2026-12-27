@@ -18,7 +18,8 @@
     "resourceAmount": "+{{value}} кг",
     "trunkFull": "Трюм заповнений",
     "leave": "Відплисти",
-    "depth": "{{value}} м"
+    "depth": "{{value}} м",
+    "overload": "Перевантаження! Тиск занадто високий"
   },
   "leaveModal": {
     "title": "Завершити експедицію?",

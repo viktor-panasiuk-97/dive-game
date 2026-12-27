@@ -18,7 +18,8 @@
     "resourceAmount": "+{{value}} kg",
     "trunkFull": "Trunk is full",
     "leave": "Leave",
-    "depth": "{{value}} m"
+    "depth": "{{value}} m",
+    "overload": "Overload! Pressure is too high"
   },
   "leaveModal": {
     "title": "Leave the expedition?",

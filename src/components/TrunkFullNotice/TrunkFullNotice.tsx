@@ -23,9 +23,6 @@ export function TrunkFullNotice({ loop }: TrunkFullNoticeProps) {
 
 const styles = StyleSheet.create({
   text: {
-    position: 'absolute',
-    top: 56, // dp
-    alignSelf: 'center',
     fontSize: 18,
     fontWeight: '700',
     color: '#fb8c00',

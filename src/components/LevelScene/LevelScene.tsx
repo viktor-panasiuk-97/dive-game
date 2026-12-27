@@ -15,6 +15,7 @@ import { GameOverModal } from '@/components/GameOverModal';
 import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
 import { LeaveModal } from '@/components/LeaveModal';
+import { OverloadWarning } from '@/components/OverloadWarning';
 import { PickupPopups } from '@/components/PickupPopups';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
 import { TrunkFullNotice } from '@/components/TrunkFullNotice';
@@ -74,11 +75,14 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       {children}
       <BargeHud loop={loop} onLeavePress={() => setConfirmsLeave(true)} />
       <PickupPopups loop={loop} />
-      <TrunkFullNotice loop={loop} />
       <View style={styles.bars}>
         <GasolineBar loop={loop} />
         <AirBar loop={loop} />
         <CapacityBar loop={loop} />
+      </View>
+      <View style={styles.notices}>
+        <OverloadWarning loop={loop} />
+        <TrunkFullNotice loop={loop} />
       </View>
       <View style={styles.health}>
         <DepthMeter loop={loop} />
@@ -107,6 +111,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     opacity: 0.9,
     gap: 12, // dp
+  },
+  notices: {
+    position: 'absolute',
+    top: 52, // dp
+    alignSelf: 'center',
+    alignItems: 'center',
+    gap: 6, // dp
   },
   health: {
     position: 'absolute',
