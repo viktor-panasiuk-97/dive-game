@@ -1,7 +1,7 @@
 import type { WorldDrawer, WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 
 import type { GameEntities } from '@/game/entities';
-import { BARGE_SHEET, createBargeDrawer } from './barge';
+import { BARGE_SHEETS, createBargeDrawer } from './barge';
 import { drawBargeIndicator } from './bargeIndicator';
 import { EXPLOSION_SHEETS, createExplosionDrawer } from './explosion';
 import { createFishDrawer, FISH_SHEET } from './fish';
@@ -13,9 +13,10 @@ import { createSubmarineDrawer, SUBMARINE_SHEETS } from './submarine';
 import { createTileDrawer, TILE_WORLD_SHEETS } from './tiles';
 import { drawUnloadArea } from './unloadArea';
 
-export const WORLD_SHEETS = [
+/** The sheets the level draws, with only the selected boat's. */
+export const getWorldSheets = ({ boat }: GameEntities) => [
   ...TILE_WORLD_SHEETS,
-  BARGE_SHEET,
+  BARGE_SHEETS[boat.config.sprite],
   ...SUBMARINE_SHEETS,
   ...EXPLOSION_SHEETS,
   ...HEAP_SHEETS,

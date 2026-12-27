@@ -2,7 +2,9 @@
   "minnow": {
     "name": "Minnow",
     "price": 1000,
-    "sprite": "objectsOreBarge",
+    "sprite": "boatsMinnow",
+    "size": 1,
+    "artTop": 48,
     "gasolineCapacity": 3000,
     "airCapacity": 3000,
     "trunkCapacity": 1000,
@@ -14,7 +16,9 @@
   "walrus": {
     "name": "Walrus",
     "price": 5000,
-    "sprite": "objectsOreBarge",
+    "sprite": "boatsWalrus",
+    "size": 1.1,
+    "artTop": 49,
     "gasolineCapacity": 4800,
     "airCapacity": 4200,
     "trunkCapacity": 1800,
@@ -26,7 +30,9 @@
   "leviathan": {
     "name": "Leviathan",
     "price": 15000,
-    "sprite": "objectsOreBarge",
+    "sprite": "boatsLeviathan",
+    "size": 1.3,
+    "artTop": 9,
     "gasolineCapacity": 7500,
     "airCapacity": 6000,
     "trunkCapacity": 3000,

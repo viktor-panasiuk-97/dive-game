@@ -15,9 +15,9 @@ paint.setStrokeWidth(STROKE_WIDTH);
 paint.setPathEffect(Skia.PathEffect.MakeDash(DASH, 0));
 
 /** Outlines the area at the barge, from the water surface down, where resources are unloaded. */
-export function drawUnloadArea(canvas: SkCanvas, now: number, { map }: GameEntities) {
+export function drawUnloadArea(canvas: SkCanvas, now: number, { map, boat }: GameEntities) {
   const wave = (1 + Math.sin((now / FADE_PERIOD) * Math.PI * 2)) / 2;
   paint.setAlphaf(MIN_OPACITY + (1 - MIN_OPACITY) * wave);
 
-  canvas.drawRect(getUnloadArea(map), paint);
+  canvas.drawRect(getUnloadArea(map, boat.config.size), paint);
 }

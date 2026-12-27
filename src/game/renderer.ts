@@ -1,7 +1,7 @@
 import type { GameRenderer } from '@engine/EngineGameScene/GameRenderer';
 
 import { drawSky } from './draw/sky';
-import { createWorldDrawer, WORLD_SHEETS } from './draw/world';
+import { createWorldDrawer, getWorldSheets } from './draw/world';
 import type { GameEntities } from './entities';
 import { mutateFollowSubmarine } from './systems/camera';
 
@@ -26,7 +26,7 @@ export const GAME_RENDERER: GameRenderer<GameEntities> = {
   getParallaxMaxScale: () => 1,
   drawParallax: (canvas, _images, _paint, _variant, _entities, layout) => drawSky(canvas, layout),
   parallaxFadeDuration: 0,
-  getInitialSheets: () => ({ sheets: WORLD_SHEETS, resident: null }),
+  getInitialSheets: (entities) => ({ sheets: getWorldSheets(entities), resident: null }),
   createSheetStreamer: () => ({ update: () => {}, dispose: () => {} }),
   createWorldDrawer,
 };

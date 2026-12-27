@@ -24,8 +24,8 @@ export function drawBargeIndicator(
   entities: GameEntities,
   { width, height }: LayoutRectangle,
 ) {
-  const { camera, map } = entities;
-  const barge = getBargeRect(map);
+  const { camera, map, boat } = entities;
+  const barge = getBargeRect(map, boat.config.size);
   const left = (barge.x - camera.x) * camera.scale;
   const top = height + (barge.y + camera.y) * camera.scale;
   const right = left + barge.width * camera.scale;

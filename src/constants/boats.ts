@@ -6,6 +6,10 @@ export type Boat = keyof typeof boats;
 export type BoatConfig = {
   name: string;
   sprite: keyof typeof SPRITE_SOURCES;
+  /** Drawn size in the dive, 1 is the smallest boat. */
+  size: number;
+  /** Sheet px from the top of the sprite, nothing is drawn above it. */
+  artTop: number;
   price: number; // credits
   gasolineCapacity: number; // L
   airCapacity: number; // kg

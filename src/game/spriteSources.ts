@@ -5,6 +5,30 @@ import type { SpriteSource } from '@engine/ui/Sprite';
 export const LOW_SPRITE_SCALE = 0.65;
 
 export const SPRITE_SOURCES = {
+  boatsLeviathan: {
+    source: require('@assets/images/boats/leviathan.webp'),
+    low: {
+      source: require('@assets/images-low/boats/leviathan.webp'),
+      width: 455,
+      height: 195,
+    },
+  },
+  boatsMinnow: {
+    source: require('@assets/images/boats/minnow.webp'),
+    low: {
+      source: require('@assets/images-low/boats/minnow.webp'),
+      width: 455,
+      height: 195,
+    },
+  },
+  boatsWalrus: {
+    source: require('@assets/images/boats/walrus.webp'),
+    low: {
+      source: require('@assets/images-low/boats/walrus.webp'),
+      width: 455,
+      height: 195,
+    },
+  },
   effectsDrill6x200: {
     source: require('@assets/images/effects/drill_6x200.webp'),
     low: {
@@ -35,14 +59,6 @@ export const SPRITE_SOURCES = {
       source: require('@assets/images-low/objects/mine_7x300.webp'),
       width: 1365,
       height: 195,
-    },
-  },
-  objectsOreBarge: {
-    source: require('@assets/images/objects/ore_barge.webp'),
-    low: {
-      source: require('@assets/images-low/objects/ore_barge.webp'),
-      width: 156,
-      height: 130,
     },
   },
   objectsPlantsSheet: {
