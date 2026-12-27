@@ -19,7 +19,8 @@
     "trunkFull": "Trunk is full",
     "leave": "Leave",
     "depth": "{{value}} m",
-    "overload": "Overload! Pressure is too high"
+    "overload": "Overload! Pressure is too high",
+    "burrOverheat": "Burr overheating!"
   },
   "leaveModal": {
     "title": "Leave the expedition?",

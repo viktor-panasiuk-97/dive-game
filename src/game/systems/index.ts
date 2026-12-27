@@ -2,6 +2,7 @@ import type { GameSystem } from '@engine/loop/types';
 
 import type { GameEntities } from '@/game/entities';
 import { AirHandler } from './air';
+import { BurrHeatHandler } from './burrHeat';
 import { ExplosionHandler } from './explosion';
 import { CameraHandler } from './camera';
 import { DamageHandler } from './damage';
@@ -25,6 +26,7 @@ export const SYSTEMS: GameSystem<GameEntities>[] = [
   DangerHandler,
   PickupHandler,
   DrillHandler,
+  BurrHeatHandler,
   HeapHandler,
   FishHandler,
   RadarHandler,

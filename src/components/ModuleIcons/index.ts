@@ -1,0 +1,1 @@
+export { ModuleIcons } from './ModuleIcons';

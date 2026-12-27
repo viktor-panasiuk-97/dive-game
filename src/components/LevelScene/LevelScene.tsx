@@ -8,6 +8,7 @@ import type { SystemSlots } from '@engine/loop/types';
 
 import { AirBar } from '@/components/AirBar';
 import { BargeHud } from '@/components/BargeHud';
+import { BurrOverheatWarning } from '@/components/BurrOverheatWarning';
 import { CapacityBar } from '@/components/CapacityBar';
 import { DepthMeter } from '@/components/DepthMeter';
 import { DirectionPad } from '@/components/DirectionPad';
@@ -15,6 +16,7 @@ import { GameOverModal } from '@/components/GameOverModal';
 import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
 import { LeaveModal } from '@/components/LeaveModal';
+import { ModuleIcons } from '@/components/ModuleIcons';
 import { OverloadWarning } from '@/components/OverloadWarning';
 import { PickupPopups } from '@/components/PickupPopups';
 import { RadarButton } from '@/components/RadarButton';
@@ -83,11 +85,15 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       </View>
       <View style={styles.notices}>
         <OverloadWarning loop={loop} />
+        <BurrOverheatWarning loop={loop} />
         <TrunkFullNotice loop={loop} />
       </View>
       <View style={styles.health}>
-        <DepthMeter loop={loop} />
-        <HealthIcon progress={healthPercent / 100} />
+        <View style={styles.healthRow}>
+          <DepthMeter loop={loop} />
+          <HealthIcon progress={healthPercent / 100} />
+        </View>
+        <ModuleIcons loop={loop} />
       </View>
       <View style={styles.pad}>
         <DirectionPad onDirectionChange={setDirection} />
@@ -125,6 +131,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 16, // dp
     right: 24, // dp
+    alignItems: 'flex-end',
+    gap: 4, // dp
+  },
+  healthRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8, // dp

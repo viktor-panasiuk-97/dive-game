@@ -6,7 +6,7 @@ import level from '@assets/levels/level_1.json';
 import { BOATS } from '@/constants/boats';
 import { RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
 import type { Direction } from '@/components/DirectionPad';
-import { CELL_SIZE, createGameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import { CELL_SIZE, createGameEntities, RADAR_PULSE_WEAR, SUBMARINE_SIZE } from '@/game/entities';
 import { useInventoryStore } from '@/store';
 import { getBestBoat } from '@/utils/getBestBoat';
 import { getModuleValue } from '@/utils/getModuleValue';
@@ -38,6 +38,10 @@ export function useLevelLoop() {
         entities.submarine.boosting = boosting;
       },
       startRadar: () => {
+        if (entities.radarHealth < RADAR_PULSE_WEAR) return;
+
+        entities.radarHealth -= RADAR_PULSE_WEAR;
+
         const { x, y } = entities.submarine;
 
         const column = Math.floor((x + SUBMARINE_SIZE / 2) / CELL_SIZE);

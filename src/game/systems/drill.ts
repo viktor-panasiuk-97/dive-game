@@ -35,6 +35,7 @@ const HARDNESS_DURATION = 1000; // ms per ground hardness point
 const NORMAL_DRILL_HARDNESS = 100;
 const SINK_DEPTH = 30; // world px
 const SINK_OUT_INERTIA = 80; // ms
+const TILE_WEAR = 1; // burr health points
 
 /** Ground cell at `reach` past the submarine's solid part, where the pad or its side points. */
 function getCellAhead(entities: GameEntities, reach: number) {
@@ -109,6 +110,7 @@ function mutateBreak(entities: GameEntities) {
   const resource = getResource(char);
 
   entities.sounds.push('groundBreak');
+  entities.burrHealth = Math.max(0, entities.burrHealth - TILE_WEAR);
 
   if (resource) {
     entities.explosions.push({ column, level, kind: resource, elapsed: 0 });
@@ -158,16 +160,17 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
     submarine.drillTarget = null;
   }
 
-  if (submarine.drillTarget && !isHeldOnTarget(entities)) {
+  if (submarine.drillTarget && (entities.burrHealth <= 0 || !isHeldOnTarget(entities))) {
     submarine.drillTarget = null;
   }
 
   if (!submarine.drillTarget) {
     mutateFacePad(entities);
 
-    const cell = isPadPushed(entities) ? getCellAhead(entities, REACH) : null;
+    const isWorn = entities.burrHealth <= 0;
+    const cell = !isWorn && isPadPushed(entities) ? getCellAhead(entities, REACH) : null;
 
-    if (!isBetweenCells(entities)) submarine.chainHeading = null;
+    if (isWorn || !isBetweenCells(entities)) submarine.chainHeading = null;
 
     submarine.drilling = !!cell || !!submarine.chainHeading;
 

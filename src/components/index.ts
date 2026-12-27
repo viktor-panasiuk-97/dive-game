@@ -44,3 +44,6 @@ export { UpgradeList } from './UpgradeList';
 export { InventoryCard } from './InventoryCard';
 export { OwnedSubmarines } from './OwnedSubmarines';
 export { OwnedBoats } from './OwnedBoats';
+export { ModuleIcons } from './ModuleIcons';
+export { WarningBanner } from './WarningBanner';
+export { BurrOverheatWarning } from './BurrOverheatWarning';
