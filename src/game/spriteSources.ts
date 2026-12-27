@@ -237,6 +237,14 @@ export const SPRITE_SOURCES = {
       height: 130,
     },
   },
+  tilesBlockedRock: {
+    source: require('@assets/images/tiles/blocked_rock.webp'),
+    low: {
+      source: require('@assets/images-low/tiles/blocked_rock.webp'),
+      width: 130,
+      height: 130,
+    },
+  },
   tilesBasaltSheet: {
     source: require('@assets/images/tiles/basalt_sheet.webp'),
     low: {

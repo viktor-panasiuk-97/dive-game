@@ -30,6 +30,7 @@ const NORMAL_DRILL_SPEED = 100;
 const SINK_DEPTH = 30; // world px
 const SINK_OUT_INERTIA = 80; // ms
 const TILE_WEAR = 1; // burr health points
+const ROCK_REVEAL_DELAY = 1000; // ms
 
 /** Ground cell at `reach` past the submarine's solid part, where the pad or its side points. */
 function getCellAhead(entities: GameEntities, reach: number) {
@@ -41,7 +42,9 @@ function getCellAhead(entities: GameEntities, reach: number) {
   const column = Math.floor(x / CELL_SIZE);
   const level = Math.floor(y / CELL_SIZE);
 
-  if (!isGround(map[map.length - 1 - level]?.[column])) return null;
+  const char = map[map.length - 1 - level]?.[column];
+
+  if (!isGround(char) || char === LEVEL_CHARS.shownRock) return null;
 
   return { column, level, heading, elapsed: 0 };
 }
@@ -95,6 +98,48 @@ function mutateCenter({ submarine }: GameEntities) {
   submarine.alignTo = { axis, position: (cell + 0.5) * CELL_SIZE - SUBMARINE_SIZE / 2 };
 }
 
+function getCellChar({ map }: GameEntities, column: number, level: number) {
+  return map[map.length - 1 - level]?.[column];
+}
+
+/** Lets go of the drilled cell; a hidden rock there gets queued to show up. */
+function mutateReleaseTarget(entities: GameEntities) {
+  const { submarine, rockReveals } = entities;
+  const { column, level } = submarine.drillTarget!;
+  const queued = rockReveals.find((rock) => rock.column === column && rock.level === level);
+
+  if (queued) queued.elapsed = 0;
+  else if (getCellChar(entities, column, level) === LEVEL_CHARS.rock) {
+    rockReveals.push({ column, level, elapsed: 0 });
+  }
+
+  submarine.drillTarget = null;
+}
+
+/** Shows the rocks whose delay has passed. */
+function mutateRevealRocks(entities: GameEntities, delta: number) {
+  const { map, rockReveals, dugCells, submarine } = entities;
+  const drilled = submarine.drillTarget;
+
+  for (let index = rockReveals.length - 1; index >= 0; index--) {
+    const rock = rockReveals[index];
+
+    // The delay runs only while the drill is off the rock.
+    if (drilled?.column === rock.column && drilled.level === rock.level) continue;
+
+    rock.elapsed += delta;
+
+    if (rock.elapsed < ROCK_REVEAL_DELAY) continue;
+
+    const { column, level } = rock;
+    const row = map.length - 1 - level;
+
+    map[row] = map[row].slice(0, column) + LEVEL_CHARS.shownRock + map[row].slice(column + 1);
+    dugCells.push({ x: column * CELL_SIZE, y: level * CELL_SIZE });
+    rockReveals.splice(index, 1);
+  }
+}
+
 /** Turns the drilled cell into water, along with the plant on it, and moves the submarine to where the drill got, if it fits. */
 function mutateBreak(entities: GameEntities) {
   const { map, submarine } = entities;
@@ -140,7 +185,7 @@ function mutateBreak(entities: GameEntities) {
 
 /**
  * Starts the drill when the pad points into ground, locks on the cell ahead and sinks the drill into
- * it, until the cell turns into water after as long as its hardness takes.
+ * it, until the cell turns into water after as long as its hardness takes. A rock gives no progress.
  */
 export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const { submarine } = entities;
@@ -149,16 +194,20 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
 
   entities.trunkFullTime = Math.max(0, entities.trunkFullTime - delta);
 
+  mutateRevealRocks(entities, delta);
+
   const { map } = entities;
   const locked = submarine.drillTarget;
 
-  // A mine blast can destroy the cell being drilled.
-  if (locked && !isGround(map[map.length - 1 - locked.level][locked.column])) {
+  // A mine blast can destroy the cell being drilled, and a rock can show up in it.
+  const lockedChar = locked && getCellChar(entities, locked.column, locked.level);
+
+  if (locked && (!isGround(lockedChar!) || lockedChar === LEVEL_CHARS.shownRock)) {
     submarine.drillTarget = null;
   }
 
   if (submarine.drillTarget && (entities.burrHealth <= 0 || !isHeldOnTarget(entities))) {
-    submarine.drillTarget = null;
+    mutateReleaseTarget(entities);
   }
 
   if (!submarine.drillTarget) {
@@ -196,7 +245,9 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const speed = submarine.drillSpeed / NORMAL_DRILL_SPEED;
   const duration = (groundTypes.types[type].hardness * HARDNESS_DURATION) / speed;
 
-  target.elapsed += delta;
+  if (getCellChar(entities, target.column, target.level) !== LEVEL_CHARS.rock) {
+    target.elapsed += delta;
+  }
 
   const depth = Math.min(target.elapsed / duration, 1) * SINK_DEPTH;
 

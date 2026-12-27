@@ -17,6 +17,7 @@ import { getRadarMarks } from '@/utils/getRadarMarks';
 import { hideResources } from '@/utils/hideResources';
 import { isGameOver } from '@/utils/isGameOver';
 import { placeGasoline } from '@/utils/placeGasoline';
+import { placeRocks } from '@/utils/placeRocks';
 import { shapeTerrain } from '@/utils/shapeTerrain';
 
 const RESOURCE_RULES = RESOURCE_NAMES.map((type) => ({ type, ...RESOURCES[type] }));
@@ -32,7 +33,10 @@ export function useLevelLoop() {
     const terrain = snapshot ? null : shapeTerrain(level.map, Math.random);
     const entities = createGameEntities(
       snapshot?.map ??
-        placeGasoline(hideResources(terrain!, RESOURCE_RULES, Math.random), Math.random),
+        placeRocks(
+          placeGasoline(hideResources(terrain!, RESOURCE_RULES, Math.random), Math.random),
+          Math.random,
+        ),
       getGroundTypes(snapshot?.ground ?? terrain!),
       getBoatConfig(boatId, boatUpgrades[boatId]),
       submarineId,

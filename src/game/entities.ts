@@ -58,6 +58,8 @@ export type GameEntities = LoopEntities & {
   }[];
   /** Mines the submarine came near, with the time since (ms). */
   armedMines: { column: number; level: number; elapsed: number }[];
+  /** Hidden rocks the drill has left, with the time since (ms). */
+  rockReveals: { column: number; level: number; elapsed: number }[];
   /** Running radar scan: the wave's center and radius (world px), the cells it found and the time they blinked (ms). */
   radar: {
     x: number;
@@ -194,6 +196,7 @@ export function createGameEntities(
       side: Math.random() < 0.5 ? -1 : 1,
     })),
     armedMines: [],
+    rockReveals: [],
     radar: null,
     danger: false,
     sounds: [],

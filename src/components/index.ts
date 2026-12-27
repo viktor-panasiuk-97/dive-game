@@ -56,3 +56,4 @@ export { ShopItemCard } from './ShopItemCard';
 export { ShopItemList } from './ShopItemList';
 export { TrunkLoader } from './TrunkLoader';
 export { ContinueDiveModal } from './ContinueDiveModal';
+export { ResourcesGuide, GroundGuide } from './GuideTabs';

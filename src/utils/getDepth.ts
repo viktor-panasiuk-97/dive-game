@@ -1,7 +1,7 @@
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { getSurfaceY } from './getSurfaceY';
 
-const CELL_DEPTH = 5; // m
+export const CELL_DEPTH = 5; // m
 
 /** Whole meters of the submarine below the water surface, one map cell being `CELL_DEPTH`. */
 export const getDepth = ({ map, submarine }: GameEntities) =>

@@ -146,6 +146,11 @@
       "width": 780,
       "height": 130
     },
+    "tiles/blocked_rock.webp": {
+      "sourceHash": "fb733ba235234d44295605d2efeadd77f9a0b25c",
+      "width": 130,
+      "height": 130
+    },
     "tiles/basalt_sheet.webp": {
       "sourceHash": "2bc501f9e6065fca21d05e9085164d5f81d3e54c",
       "width": 520,

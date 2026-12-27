@@ -13,6 +13,7 @@ export default function Home() {
         <Text style={styles.title}>{t('title')}</Text>
         <Button title={t('menu.play')} onPress={() => router.push('/play')} />
         <Button title={t('menu.settings')} onPress={() => router.push('/settings')} />
+        <Button title={t('menu.guide')} onPress={() => router.push('/guide')} />
         <Button title={t('menu.about')} onPress={() => router.push('/about')} />
         <Button title={t('menu.exit')} onPress={() => BackHandler.exitApp()} />
       </MenuPanel>

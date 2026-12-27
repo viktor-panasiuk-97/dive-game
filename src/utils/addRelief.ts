@@ -3,7 +3,7 @@ import { LEVEL_CHARS } from '@/game/chars';
 import { isPlainGround } from './isGround';
 
 const HILL_SPACING = 8; // columns between the random heights
-const MAX_HILL = 3; // cells above the flat seabed
+export const MAX_HILL = 3; // cells above the flat seabed
 const MAX_VALLEY = 2; // cells below it
 const FISH_REACH = 15; // columns to each side a fish may patrol
 

@@ -31,6 +31,7 @@
     "submarines/shrimp/body.webp": {},
     "submarines/shrimp/drill_6x200.webp": { "cell": [200, 200] },
     "submarines/shrimp/fan_6x200.webp": { "cell": [200, 200] },
+    "tiles/blocked_rock.webp": {},
     "tiles/basalt_sheet.webp": { "cell": [200, 200] },
     "tiles/clay_sheet.webp": { "cell": [200, 200] },
     "tiles/gravel_sheet.webp": { "cell": [200, 200] },

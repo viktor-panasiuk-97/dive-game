@@ -19,6 +19,10 @@ export const LEVEL_CHARS = {
   basalt: 'K',
   /** Gravel tile. */
   gravel: 'V',
+  /** Ground with a hidden rock that can't be drilled or blown up. */
+  rock: 'Z',
+  /** Rock the drill has already hit, so it shows. */
+  shownRock: 'W',
   /** Ground with a resource hidden inside, chars from `assets/resources.json`. */
   ...mapResources((resource) => RESOURCES[resource].char),
   /** Ground with a gasoline can in it. */

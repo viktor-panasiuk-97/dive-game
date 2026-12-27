@@ -15,6 +15,8 @@ const GROUND_CHARS: ReadonlySet<string> = new Set([
   ...RESOURCE_NAMES.map((resource) => LEVEL_CHARS[resource]),
   LEVEL_CHARS.groundMine,
   LEVEL_CHARS.gasoline,
+  LEVEL_CHARS.rock,
+  LEVEL_CHARS.shownRock,
 ]);
 
 /** Whether the map char is ground of any type with nothing hidden inside. */

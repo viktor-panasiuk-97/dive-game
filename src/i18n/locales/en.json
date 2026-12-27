@@ -6,6 +6,7 @@
     "shop": "Shop",
     "inventory": "Garage",
     "settings": "Settings",
+    "guide": "How to play",
     "about": "About",
     "exit": "Exit"
   },
@@ -183,5 +184,35 @@
     "trunkLoad": "Trunk: {{load}} / {{capacity}} kg",
     "toTrunk": "Move to trunk",
     "toInventory": "Move to inventory"
+  },
+  "guide": {
+    "tabs": {
+      "resources": "Resources",
+      "ground": "Ground types"
+    },
+    "price": "Credits per kg: {{value, number}}",
+    "minDepth": "Found from about {{value}} m",
+    "hardness": "Hardness: {{value, number}}",
+    "rock": {
+      "name": "Boulder",
+      "stat": "Can't be drilled",
+      "description": "Hides in the ground: the drill gets nowhere, and it shows up once you stop. Mines can't break it either."
+    }
+  },
+  "groundNames": {
+    "ground": "Soil",
+    "sand": "Sand",
+    "clay": "Clay",
+    "stone": "Stone",
+    "basalt": "Basalt",
+    "gravel": "Gravel"
+  },
+  "groundDescriptions": {
+    "ground": "Ordinary soil with an average share of all resources.",
+    "sand": "Very easy to drill, but poor. Rare finds almost never happen.",
+    "clay": "A bit denser than soil and more likely to hide rare resources.",
+    "stone": "Slow to drill and heats the drill, but good for rare resources.",
+    "basalt": "The hardest ground and the best place to look for rare resources.",
+    "gravel": "Loose and quick to drill. Full of common resources, few rare ones."
   }
 }
