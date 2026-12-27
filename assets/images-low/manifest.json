@@ -116,17 +116,32 @@
       "width": 780,
       "height": 130
     },
-    "submarine/body.webp": {
+    "submarines/manta/body.webp": {
+      "sourceHash": "68433c1a61cd5747e1d05c232a55b962e0b9f41f",
+      "width": 130,
+      "height": 130
+    },
+    "submarines/manta/drill_6x200.webp": {
+      "sourceHash": "8f2feaf02937c1c7fd294545a63e22ce55418de5",
+      "width": 780,
+      "height": 130
+    },
+    "submarines/manta/fan_6x200.webp": {
+      "sourceHash": "4b86a89cef89bed32c2eb562ba57832e15ec5316",
+      "width": 780,
+      "height": 130
+    },
+    "submarines/shrimp/body.webp": {
       "sourceHash": "ce82015286703eea6d5d1c10308e7347e5a3fcae",
       "width": 130,
       "height": 130
     },
-    "submarine/drill_6x200.webp": {
+    "submarines/shrimp/drill_6x200.webp": {
       "sourceHash": "81928b5777fc8a052b0bddbce1320bf6b7537a80",
       "width": 780,
       "height": 130
     },
-    "submarine/fan_6x200.webp": {
+    "submarines/shrimp/fan_6x200.webp": {
       "sourceHash": "f8460eafaafc38c9dea8adfeadf43b35c267d513",
       "width": 780,
       "height": 130

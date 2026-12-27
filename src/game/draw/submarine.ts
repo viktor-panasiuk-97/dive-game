@@ -5,6 +5,7 @@ import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer'
 import type { WorldSheet } from '@engine/graphics/types';
 import type { SpriteSource } from '@engine/ui/Sprite';
 
+import { SUBMARINE_IDS, SUBMARINES, type Submarine } from '@/constants/submarines';
 import { DAMAGE_IMMUNITY_DURATION, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { getEaseFactor } from '@/utils/getEaseFactor';
@@ -36,33 +37,44 @@ const BOB_PERIOD = 2000; // ms
 /** How fast the bobbing starts and stops, so the submarine doesn't jump. */
 const BOB_INERTIA = 200; // ms
 
+const DRILL_EFFECT_SHEET = createPartSheet(SPRITE_SOURCES.effectsDrill6x200, FRAMES);
+
 /** The parts share one frame box, so they're drawn over each other in this order. */
-const PARTS = [
-  { sheet: createPartSheet(SPRITE_SOURCES.submarineBody, 1), frames: 1, duration: 1 },
-  {
-    sheet: createPartSheet(SPRITE_SOURCES.submarineDrill6x200, FRAMES),
-    frames: FRAMES,
-    duration: DRILL_DURATION,
-    isDrill: true,
-  },
-  {
-    sheet: createPartSheet(SPRITE_SOURCES.submarineFan6x200, FRAMES),
-    frames: FRAMES,
-    duration: FAN_IDLE_DURATION,
-    isFan: true,
-  },
-  {
-    sheet: createPartSheet(SPRITE_SOURCES.effectsDrill6x200, FRAMES),
-    frames: FRAMES,
-    duration: DRILL_EFFECT_DURATION,
-    isDrillEffect: true,
-  },
-];
+const createParts = (id: Submarine) => {
+  const { sprite, drillSprite, fanSprite } = SUBMARINES[id];
+
+  return [
+    { sheet: createPartSheet(SPRITE_SOURCES[sprite], 1), frames: 1, duration: 1 },
+    {
+      sheet: createPartSheet(SPRITE_SOURCES[drillSprite], FRAMES),
+      frames: FRAMES,
+      duration: DRILL_DURATION,
+      isDrill: true,
+    },
+    {
+      sheet: createPartSheet(SPRITE_SOURCES[fanSprite], FRAMES),
+      frames: FRAMES,
+      duration: FAN_IDLE_DURATION,
+      isFan: true,
+    },
+    {
+      sheet: DRILL_EFFECT_SHEET,
+      frames: FRAMES,
+      duration: DRILL_EFFECT_DURATION,
+      isDrillEffect: true,
+    },
+  ];
+};
+
+const PARTS = Object.fromEntries(SUBMARINE_IDS.map((id) => [id, createParts(id)])) as Record<
+  Submarine,
+  ReturnType<typeof createParts>
+>;
 
 /** Fades the parts as one image, so they don't show through each other. */
 const fadePaint = Skia.Paint();
 
-export const SUBMARINE_SHEETS = PARTS.map(({ sheet }) => sheet);
+export const getSubmarineSheets = (id: Submarine) => PARTS[id].map(({ sheet }) => sheet);
 
 /** Draws the submarine in world coordinates. */
 export function createSubmarineDrawer({ images, paint }: WorldDrawerResources) {
@@ -104,7 +116,7 @@ export function createSubmarineDrawer({ images, paint }: WorldDrawerResources) {
     canvas.rotate(submarine.pitch * -90 + shake, 0, 0);
     canvas.translate(-centerX, -centerY);
 
-    for (const { sheet, frames, duration, isDrill, isFan, isDrillEffect } of PARTS) {
+    for (const { sheet, frames, duration, isDrill, isFan, isDrillEffect } of PARTS[submarine.id]) {
       if (isDrillEffect && !submarine.drillTarget) continue;
 
       const sprite = images.get(sheet.source);

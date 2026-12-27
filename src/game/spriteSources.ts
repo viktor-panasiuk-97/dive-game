@@ -189,26 +189,50 @@ export const SPRITE_SOURCES = {
       height: 130,
     },
   },
-  submarineBody: {
-    source: require('@assets/images/submarine/body.webp'),
+  submarinesMantaBody: {
+    source: require('@assets/images/submarines/manta/body.webp'),
     low: {
-      source: require('@assets/images-low/submarine/body.webp'),
+      source: require('@assets/images-low/submarines/manta/body.webp'),
       width: 130,
       height: 130,
     },
   },
-  submarineDrill6x200: {
-    source: require('@assets/images/submarine/drill_6x200.webp'),
+  submarinesMantaDrill6x200: {
+    source: require('@assets/images/submarines/manta/drill_6x200.webp'),
     low: {
-      source: require('@assets/images-low/submarine/drill_6x200.webp'),
+      source: require('@assets/images-low/submarines/manta/drill_6x200.webp'),
       width: 780,
       height: 130,
     },
   },
-  submarineFan6x200: {
-    source: require('@assets/images/submarine/fan_6x200.webp'),
+  submarinesMantaFan6x200: {
+    source: require('@assets/images/submarines/manta/fan_6x200.webp'),
     low: {
-      source: require('@assets/images-low/submarine/fan_6x200.webp'),
+      source: require('@assets/images-low/submarines/manta/fan_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  submarinesShrimpBody: {
+    source: require('@assets/images/submarines/shrimp/body.webp'),
+    low: {
+      source: require('@assets/images-low/submarines/shrimp/body.webp'),
+      width: 130,
+      height: 130,
+    },
+  },
+  submarinesShrimpDrill6x200: {
+    source: require('@assets/images/submarines/shrimp/drill_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/submarines/shrimp/drill_6x200.webp'),
+      width: 780,
+      height: 130,
+    },
+  },
+  submarinesShrimpFan6x200: {
+    source: require('@assets/images/submarines/shrimp/fan_6x200.webp'),
+    low: {
+      source: require('@assets/images-low/submarines/shrimp/fan_6x200.webp'),
       width: 780,
       height: 130,
     },

@@ -2,8 +2,9 @@
   "shrimp": {
     "name": "Shrimp",
     "price": 2000,
-    "sprite": "submarineBody",
-    "drillSprite": "submarineDrill6x200",
+    "sprite": "submarinesShrimpBody",
+    "drillSprite": "submarinesShrimpDrill6x200",
+    "fanSprite": "submarinesShrimpFan6x200",
     "gasolineCapacity": 1000,
     "airCapacity": 1000,
     "drillSpeed": 100,
@@ -13,23 +14,13 @@
   "manta": {
     "name": "Manta",
     "price": 8000,
-    "sprite": "submarineBody",
-    "drillSprite": "submarineDrill6x200",
+    "sprite": "submarinesMantaBody",
+    "drillSprite": "submarinesMantaDrill6x200",
+    "fanSprite": "submarinesMantaFan6x200",
     "gasolineCapacity": 1500,
     "airCapacity": 1400,
     "drillSpeed": 100,
     "burrHardness": 1,
     "trunkCapacity": 1800
-  },
-  "kraken": {
-    "name": "Kraken",
-    "price": 20000,
-    "sprite": "submarineBody",
-    "drillSprite": "submarineDrill6x200",
-    "gasolineCapacity": 2000,
-    "airCapacity": 2000,
-    "drillSpeed": 100,
-    "burrHardness": 1,
-    "trunkCapacity": 3000
   }
 }

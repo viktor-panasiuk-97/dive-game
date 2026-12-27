@@ -9,6 +9,8 @@ type SubmarineConfig = {
   sprite: keyof typeof SPRITE_SOURCES;
   /** Sheet of drill frames in the same box as the body. */
   drillSprite: keyof typeof SPRITE_SOURCES;
+  /** Sheet of propeller frames in the same box as the body. */
+  fanSprite: keyof typeof SPRITE_SOURCES;
   gasolineCapacity: number; // L
   airCapacity: number; // kg
   trunkCapacity: number; // kg

@@ -28,6 +28,7 @@ export function useLevelLoop() {
       placeGasoline(hideResources(map, RESOURCE_RULES, Math.random), Math.random),
       getGroundTypes(map),
       getBoatConfig(selectedBoat, boatUpgrades[selectedBoat]),
+      selectedSubmarine,
       getSubmarineModules(selectedSubmarine, upgrades[selectedSubmarine]),
       boatItems[selectedBoat] ?? {},
     );

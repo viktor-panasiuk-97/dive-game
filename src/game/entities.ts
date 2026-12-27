@@ -2,6 +2,7 @@ import type { LoopEntities } from '@engine/loop/types';
 
 import type { Direction } from '@/components/DirectionPad';
 import type { BoatConfig } from '@/constants/boats';
+import type { Submarine } from '@/constants/submarines';
 import type { FishKind } from '@/constants/fish';
 import { extractFish } from '@/utils/extractFish';
 import type { GroundType } from '@/utils/getGroundTypes';
@@ -64,6 +65,7 @@ export type GameEntities = LoopEntities & {
   /** Sounds the systems asked for that aren't played yet. */
   sounds: DigSound[];
   submarine: {
+    id: Submarine;
     /** Bottom left corner of the box in world px. */
     x: number;
     y: number;
@@ -161,6 +163,7 @@ export function createGameEntities(
   map: readonly string[],
   groundTypes: GroundType[][],
   boatConfig: BoatConfig,
+  submarine: Submarine,
   modules: Record<UpgradeModule, number>,
   items: Partial<Record<ShopItem, number>>,
 ): GameEntities {
@@ -189,6 +192,7 @@ export function createGameEntities(
     danger: false,
     sounds: [],
     submarine: {
+      id: submarine,
       x: (map[0].length * CELL_SIZE - SUBMARINE_SIZE) / 2,
       y: (map.length - 8) * CELL_SIZE,
       velocity: { x: 0, y: 0 },

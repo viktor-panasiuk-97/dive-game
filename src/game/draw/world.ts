@@ -9,15 +9,15 @@ import { createGroundBurstDrawer } from './groundBurst';
 import { createHeapDrawer, HEAP_SHEETS } from './heap';
 import { createMineDrawer } from './mine';
 import { drawRadar } from './radar';
-import { createSubmarineDrawer, SUBMARINE_SHEETS } from './submarine';
+import { createSubmarineDrawer, getSubmarineSheets } from './submarine';
 import { createTileDrawer, TILE_WORLD_SHEETS } from './tiles';
 import { drawUnloadArea } from './unloadArea';
 
-/** The sheets the level draws, with only the selected boat's. */
-export const getWorldSheets = ({ boat }: GameEntities) => [
+/** The sheets the level draws, with only the selected boat's and submarine's. */
+export const getWorldSheets = ({ boat, submarine }: GameEntities) => [
   ...TILE_WORLD_SHEETS,
   BARGE_SHEETS[boat.config.sprite],
-  ...SUBMARINE_SHEETS,
+  ...getSubmarineSheets(submarine.id),
   ...EXPLOSION_SHEETS,
   ...HEAP_SHEETS,
   FISH_SHEET,
