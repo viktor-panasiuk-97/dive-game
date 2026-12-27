@@ -7,6 +7,7 @@
     "fanSprite": "submarinesShrimpFan6x200",
     "gasolineCapacity": 1000,
     "airCapacity": 1000,
+    "engine": 1,
     "drillSpeed": 100,
     "burrHardness": 1,
     "trunkCapacity": 1000
@@ -19,8 +20,9 @@
     "fanSprite": "submarinesMantaFan6x200",
     "gasolineCapacity": 1500,
     "airCapacity": 1400,
-    "drillSpeed": 100,
-    "burrHardness": 1,
+    "engine": 1.2,
+    "drillSpeed": 120,
+    "burrHardness": 1.25,
     "trunkCapacity": 1800
   }
 }

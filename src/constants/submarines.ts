@@ -14,6 +14,8 @@ type SubmarineConfig = {
   gasolineCapacity: number; // L
   airCapacity: number; // kg
   trunkCapacity: number; // kg
+  /** Swim speed multiplier, 1 being the normal one. */
+  engine: number;
   /** Drilling speed, 100 being the normal one. */
   drillSpeed: number;
   /** Compared to the ground hardness to set how fast the burr heats. */

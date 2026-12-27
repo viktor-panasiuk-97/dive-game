@@ -4,6 +4,7 @@ import { UpgradeRow } from '@/components/UpgradeRow';
 import type { Submarine } from '@/constants/submarines';
 import type { UpgradeModule } from '@/constants/upgrades';
 import { useUpgrade } from '@/hooks/useUpgrade';
+import { getEnginePower } from '@/utils/getEnginePower';
 
 type SubmarineUpgradeRowProps = {
   submarine: Submarine;
@@ -14,6 +15,11 @@ export function SubmarineUpgradeRow({ submarine, module }: SubmarineUpgradeRowPr
   const { t } = useTranslation();
   const { level, maxLevel, value, next, affordable, upgrade } = useUpgrade(submarine, module);
 
+  const format = (amount: number) =>
+    t(`inventory.values.${module}`, {
+      value: module === 'engine' ? getEnginePower(amount) : amount,
+    });
+
   return (
     <UpgradeRow
       icon={module}
@@ -21,8 +27,8 @@ export function SubmarineUpgradeRow({ submarine, module }: SubmarineUpgradeRowPr
       description={t(`inventory.descriptions.${module}`)}
       level={level}
       maxLevel={maxLevel}
-      current={t(`inventory.values.${module}`, { value })}
-      next={next ? t(`inventory.values.${module}`, { value: next.value }) : undefined}
+      current={format(value)}
+      next={next ? format(next.value) : undefined}
       price={next?.price}
       affordable={affordable}
       onUpgrade={upgrade}

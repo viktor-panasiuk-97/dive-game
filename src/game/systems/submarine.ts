@@ -5,9 +5,11 @@ import { clamp } from '@engine/math/clamp';
 import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getHeading } from '@/utils/getHeading';
+import { getLoadSpeedFactor } from '@/utils/getLoadSpeedFactor';
 import { getSteering } from '@/utils/getSteering';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { getSurfaceY } from '@/utils/getSurfaceY';
+import { getTrunkLoad } from '@/utils/getTrunkLoad';
 import { overlapsGround } from '@/utils/overlapsGround';
 
 const SPEED = 0.4; // world px / ms
@@ -170,7 +172,8 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   // Turning waits for the glide, so it has room without shifting the submarine at once.
   if (pitch !== submarine.pitch && !submarine.alignTo) mutateTurn(entities, pitch);
 
-  const cruiseSpeed = SPEED * submarine.engine;
+  const loadFactor = getLoadSpeedFactor(getTrunkLoad(entities.trunk));
+  const cruiseSpeed = SPEED * submarine.engine * loadFactor;
   const speed = submarine.boosting ? cruiseSpeed * BOOST_SPEED_MULTIPLIER : cruiseSpeed;
 
   velocity.x += (direction.x * speed - velocity.x) * ease;

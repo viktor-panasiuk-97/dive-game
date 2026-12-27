@@ -97,9 +97,12 @@
       "items": "Items"
     },
     "stats": {
+      "engine": "Engine: {{value}} kW",
       "gasoline": "Gasoline: {{value}} L",
       "air": "Air: {{value}} kg",
       "trunk": "Trunk: {{value}} kg",
+      "drillSpeed": "Drill speed: {{value}}",
+      "burrHardness": "Drill hardness: {{value}}",
       "gasolineRefill": "Refueling: {{value}} L/s",
       "airRefill": "Air refill: {{value}} kg/s",
       "unload": "Unloading: {{value}} kg / {{seconds}} s"
@@ -142,7 +145,7 @@
       "burr": "Heats up less in hard ground"
     },
     "values": {
-      "engine": "Speed ×{{value}}",
+      "engine": "{{value}} kW",
       "body": "Health: {{value}}",
       "trunk": "{{value}} kg",
       "gasoline": "{{value}} L",

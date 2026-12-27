@@ -97,9 +97,12 @@
       "items": "Предмети"
     },
     "stats": {
+      "engine": "Двигун: {{value}} кВт",
       "gasoline": "Бензин: {{value}} л",
       "air": "Повітря: {{value}} кг",
       "trunk": "Трюм: {{value}} кг",
+      "drillSpeed": "Швидкість буріння: {{value}}",
+      "burrHardness": "Твердість бура: {{value}}",
       "gasolineRefill": "Заправка: {{value}} л/с",
       "airRefill": "Закачування повітря: {{value}} кг/с",
       "unload": "Розвантаження: {{value}} кг / {{seconds}} с"
@@ -142,7 +145,7 @@
       "burr": "Менше гріється у твердому ґрунті"
     },
     "values": {
-      "engine": "Швидкість ×{{value}}",
+      "engine": "{{value}} кВт",
       "body": "Міцність: {{value}}",
       "trunk": "{{value}} кг",
       "gasoline": "{{value}} л",

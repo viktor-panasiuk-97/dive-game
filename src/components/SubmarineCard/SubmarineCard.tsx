@@ -4,6 +4,7 @@ import { ShopCard } from '@/components/ShopCard';
 import { SubmarineDrill } from '@/components/SubmarineDrill';
 import { SUBMARINES, type Submarine } from '@/constants/submarines';
 import { useInventoryStore } from '@/store';
+import { getEnginePower } from '@/utils/getEnginePower';
 
 const DRILL_SCALE = 0.5; // dp per sheet px, as the body image is 100 dp high
 
@@ -17,9 +18,12 @@ export function SubmarineCard({ submarine }: SubmarineCardProps) {
   const owned = useInventoryStore((state) => state.submarines.includes(submarine));
   const addSubmarine = useInventoryStore((state) => state.addSubmarine);
   const stats = [
+    t('shop.stats.engine', { value: getEnginePower(config.engine) }),
     t('shop.stats.gasoline', { value: config.gasolineCapacity }),
     t('shop.stats.air', { value: config.airCapacity }),
     t('shop.stats.trunk', { value: config.trunkCapacity }),
+    t('shop.stats.drillSpeed', { value: config.drillSpeed }),
+    t('shop.stats.burrHardness', { value: config.burrHardness }),
   ];
 
   return (
