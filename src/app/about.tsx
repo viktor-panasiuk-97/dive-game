@@ -12,6 +12,7 @@ export default function About() {
         <NavButton />
       </View>
       <Text style={styles.title}>{t('menu.about')}</Text>
+      <Text style={styles.developer}>{t('about.developedBy')}</Text>
     </View>
   );
 }
@@ -29,5 +30,9 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 32,
+  },
+  developer: {
+    marginTop: 12, // dp
+    fontSize: 16,
   },
 });

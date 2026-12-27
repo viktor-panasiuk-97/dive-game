@@ -10,6 +10,9 @@
     "about": "About",
     "exit": "Exit"
   },
+  "about": {
+    "developedBy": "Developed by Viktor Panasiuk"
+  },
   "nav": {
     "back": "Back",
     "home": "Home"
