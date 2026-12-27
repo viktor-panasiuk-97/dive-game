@@ -1,19 +1,14 @@
+import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 
-import { UpgradeRow } from '@/components/UpgradeRow';
-import type { Submarine } from '@/constants/submarines';
-import { UPGRADE_MODULES } from '@/constants/upgrades';
-
 type UpgradeListProps = {
-  submarine: Submarine;
+  children: ReactNode;
 };
 
-export function UpgradeList({ submarine }: UpgradeListProps) {
+export function UpgradeList({ children }: UpgradeListProps) {
   return (
     <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      {UPGRADE_MODULES.map((module) => (
-        <UpgradeRow key={module} submarine={submarine} module={module} />
-      ))}
+      {children}
     </ScrollView>
   );
 }

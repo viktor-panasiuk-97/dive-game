@@ -1,50 +1,68 @@
 import { Sprite } from '@engine/ui/Sprite/Sprite';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
 import coin from '@assets/images/ui/credits.webp';
+import timer from '@assets/images/ui/timer.webp';
 import { Button } from '@/components/Button';
 import { PlusSign } from '@/components/PlusSign';
 import { UpgradeProgress } from '@/components/UpgradeProgress';
 import { ValueChange } from '@/components/ValueChange';
 import { MODULE_COLUMNS, MODULE_SHEET } from '@/constants/moduleSheet';
-import type { Submarine } from '@/constants/submarines';
 import type { UpgradeModule } from '@/constants/upgrades';
-import { useUpgrade } from '@/hooks/useUpgrade';
 
 const ICON_SCALE = 0.88; // dp per sheet px
 
 type UpgradeRowProps = {
-  submarine: Submarine;
-  module: UpgradeModule;
+  icon: UpgradeModule;
+  /** Puts a timer over the icon. */
+  timed?: boolean;
+  name: string;
+  description: string;
+  level: number;
+  maxLevel: number;
+  current: string;
+  /** Absent at the max level, like `price`. */
+  next?: string;
+  price?: number; // credits
+  affordable: boolean;
+  onUpgrade: () => void;
 };
 
-export function UpgradeRow({ submarine, module }: UpgradeRowProps) {
+export function UpgradeRow({
+  icon,
+  timed,
+  name,
+  description,
+  level,
+  maxLevel,
+  current,
+  next,
+  price,
+  affordable,
+  onUpgrade,
+}: UpgradeRowProps) {
   const { t } = useTranslation();
-  const { level, maxLevel, value, next, affordable, upgrade } = useUpgrade(submarine, module);
-  const current = t(`inventory.values.${module}`, { value });
 
   return (
     <View style={styles.root}>
       <UpgradeProgress level={level} maxLevel={maxLevel} />
       <View style={styles.icon}>
-        <Sprite sheet={MODULE_SHEET} column={MODULE_COLUMNS[module]} scale={ICON_SCALE} />
+        <Sprite sheet={MODULE_SHEET} column={MODULE_COLUMNS[icon]} scale={ICON_SCALE} />
+        {timed && <Image source={timer} style={styles.timer} />}
       </View>
       <View style={styles.info}>
-        <Text style={styles.name}>{t(`inventory.modules.${module}`)}</Text>
-        <Text style={styles.description}>{t(`inventory.descriptions.${module}`)}</Text>
-        <ValueChange
-          current={current}
-          next={next ? t(`inventory.values.${module}`, { value: next.value }) : undefined}
-        />
+        <Text style={styles.name}>{name}</Text>
+        <Text style={styles.description}>{description}</Text>
+        <ValueChange current={current} next={next} />
       </View>
-      {next ? (
+      {price !== undefined ? (
         <Button
-          title={String(next.price)}
+          title={String(price)}
           leading={<PlusSign />}
           icon={coin}
-          accessibilityLabel={t('inventory.upgradeLabel', { price: next.price })}
-          onPress={upgrade}
+          accessibilityLabel={t('inventory.upgradeLabel', { price })}
+          onPress={onUpgrade}
           disabled={!affordable}
           variant="filled"
           size="small"
@@ -67,6 +85,13 @@ const styles = StyleSheet.create({
   },
   icon: {
     padding: 4, // dp
+  },
+  timer: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    width: 32, // dp
+    height: 32, // dp
   },
   info: {
     flex: 1,

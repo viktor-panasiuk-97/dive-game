@@ -1,11 +1,9 @@
+import type { ReactNode } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
 
-import { SubmarineDrill } from '@/components/SubmarineDrill';
-import { SUBMARINES, type Submarine } from '@/constants/submarines';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 
-const DRILL_SCALE = 1; // dp per sheet px, as the body image is 200 dp high
 const WAVE_HEIGHT = 4; // dp each way
 
 const FLOAT: CSSAnimationProperties = {
@@ -19,20 +17,19 @@ const FLOAT: CSSAnimationProperties = {
   animationDirection: 'alternate',
 };
 
-type SubmarinePreviewProps = {
-  submarine: Submarine;
+type UpgradePreviewProps = {
+  name: string;
+  sprite: keyof typeof SPRITE_SOURCES;
+  /** Drawn centered over the image. */
+  overlay?: ReactNode;
 };
 
-export function SubmarinePreview({ submarine }: SubmarinePreviewProps) {
-  const { name, sprite } = SUBMARINES[submarine];
-
+export function UpgradePreview({ name, sprite, overlay }: UpgradePreviewProps) {
   return (
     <View style={styles.root}>
       <Animated.View style={FLOAT}>
         <Image source={SPRITE_SOURCES[sprite].source} style={styles.image} resizeMode="contain" />
-        <View style={styles.overlay}>
-          <SubmarineDrill submarine={submarine} scale={DRILL_SCALE} />
-        </View>
+        <View style={styles.overlay}>{overlay}</View>
       </Animated.View>
       <Text style={styles.name}>{name}</Text>
     </View>

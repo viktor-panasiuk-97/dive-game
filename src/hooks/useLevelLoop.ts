@@ -3,12 +3,11 @@ import { useState } from 'react';
 import { createGameLoop } from '@engine/loop/createGameLoop';
 
 import level from '@assets/levels/level_1.json';
-import { BOATS } from '@/constants/boats';
 import { RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
 import type { Direction } from '@/components/DirectionPad';
 import { CELL_SIZE, createGameEntities, RADAR_PULSE_WEAR, SUBMARINE_SIZE } from '@/game/entities';
 import { useInventoryStore } from '@/store';
-import { getBestBoat } from '@/utils/getBestBoat';
+import { getBoatConfig } from '@/utils/getBoatConfig';
 import { getModuleValue } from '@/utils/getModuleValue';
 import { getGroundTypes } from '@/utils/getGroundTypes';
 import { hideResources } from '@/utils/hideResources';
@@ -21,11 +20,12 @@ const RESOURCE_RULES = RESOURCE_NAMES.map((type) => ({ type, ...RESOURCES[type] 
 export function useLevelLoop() {
   const [{ loop, setDirection, setBoosting, startRadar }] = useState(() => {
     const map = shapeTerrain(level.map, Math.random);
-    const { boats, selectedSubmarine, upgrades } = useInventoryStore.getState();
+    const { selectedBoat, selectedSubmarine, upgrades, boatUpgrades } =
+      useInventoryStore.getState();
     const entities = createGameEntities(
       placeGasoline(hideResources(map, RESOURCE_RULES, Math.random), Math.random),
       getGroundTypes(map),
-      BOATS[getBestBoat(boats)],
+      getBoatConfig(selectedBoat, boatUpgrades[selectedBoat]),
       getModuleValue(selectedSubmarine, 'drill', upgrades[selectedSubmarine]?.drill ?? 0),
       getModuleValue(selectedSubmarine, 'burr', upgrades[selectedSubmarine]?.burr ?? 0),
     );

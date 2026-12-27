@@ -4,7 +4,7 @@ import type { Submarine } from '@/constants/submarines';
 
 export type UpgradeModule = keyof (typeof upgrades)[Submarine];
 
-type UpgradeLevel = {
+export type UpgradeLevel = {
   price: number; // credits
   value: number; // total at this level, in the module's unit
   step: number; // gain over the previous level

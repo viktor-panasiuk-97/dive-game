@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Checkbox } from '@/components/Checkbox';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { useClickSound } from '@/hooks/useClickSound';
 
@@ -40,6 +41,9 @@ export function InventoryCard({
         <Text style={styles.name}>{name}</Text>
       </Pressable>
       {children}
+      <View style={styles.checkbox}>
+        <Checkbox checked={selected} label={name} onChange={onSelect} compact />
+      </View>
     </View>
   );
 }
@@ -50,9 +54,17 @@ const styles = StyleSheet.create({
     padding: 12, // dp
     gap: 8, // dp
     backgroundColor: 'rgba(36, 112, 163, 0.4)',
+    borderWidth: 1,
+    borderColor: 'transparent',
   },
   selected: {
     backgroundColor: 'rgba(36, 112, 163, 0.8)',
+    borderColor: '#ffffff',
+  },
+  checkbox: {
+    position: 'absolute',
+    top: 8, // dp
+    right: 8, // dp
   },
   select: {
     alignItems: 'center',

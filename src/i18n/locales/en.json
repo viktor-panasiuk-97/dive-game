@@ -4,7 +4,7 @@
     "play": "Play",
     "dive": "Dive",
     "shop": "Shop",
-    "inventory": "Inventory",
+    "inventory": "Garage",
     "settings": "Settings",
     "about": "About",
     "exit": "Exit"
@@ -129,6 +129,30 @@
       "burr": "Hardness: {{value}}"
     },
     "upgradeLabel": "Upgrade: {{price}} credits",
-    "improve": "Upgrade"
+    "improve": "Upgrade",
+    "boatModules": {
+      "gasoline": "Gasoline tank",
+      "air": "Air tank",
+      "trunk": "Hold",
+      "gasolineRefill": "Fuel pump",
+      "airRefill": "Air compressor",
+      "unload": "Crane"
+    },
+    "boatDescriptions": {
+      "gasoline": "Carries more fuel for the submarine",
+      "air": "Carries more air for the submarine",
+      "trunk": "Stores more resources",
+      "gasolineRefill": "Refuels the submarine faster",
+      "airRefill": "Refills the air faster",
+      "unload": "Unloads more at once"
+    },
+    "boatValues": {
+      "gasoline": "{{value}} L",
+      "air": "{{value}} kg",
+      "trunk": "{{value}} kg",
+      "gasolineRefill": "{{value}} L/s",
+      "airRefill": "{{value}} kg/s",
+      "unload": "{{value}} kg / {{seconds}} s"
+    }
   }
 }

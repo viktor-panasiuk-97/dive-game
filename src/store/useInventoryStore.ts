@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import type { Boat } from '@/constants/boats';
+import type { BoatModule } from '@/constants/boatUpgrades';
 import type { Submarine } from '@/constants/submarines';
 import type { UpgradeModule } from '@/constants/upgrades';
 import { persistStorage } from './storage';
@@ -13,11 +14,14 @@ type InventoryState = {
   selectedSubmarine: Submarine;
   /** Upgrade level of each module, 0 if absent. */
   upgrades: Partial<Record<Submarine, Partial<Record<UpgradeModule, number>>>>;
+  /** Upgrade level of each boat module, 0 if absent. */
+  boatUpgrades: Partial<Record<Boat, Partial<Record<BoatModule, number>>>>;
   addBoat: (boat: Boat) => void;
   addSubmarine: (submarine: Submarine) => void;
   selectBoat: (boat: Boat) => void;
   selectSubmarine: (submarine: Submarine) => void;
   upgradeModule: (submarine: Submarine, module: UpgradeModule) => void;
+  upgradeBoatModule: (boat: Boat, module: BoatModule) => void;
 };
 
 export const useInventoryStore = create<InventoryState>()(
@@ -28,6 +32,7 @@ export const useInventoryStore = create<InventoryState>()(
       selectedBoat: 'minnow',
       selectedSubmarine: 'shrimp',
       upgrades: {},
+      boatUpgrades: {},
       addBoat: (boat) => set((state) => ({ boats: [...state.boats, boat] })),
       addSubmarine: (submarine) =>
         set((state) => ({ submarines: [...state.submarines, submarine] })),
@@ -42,6 +47,15 @@ export const useInventoryStore = create<InventoryState>()(
             upgrades: { ...state.upgrades, [submarine]: { ...levels, [module]: level } },
           };
         }),
+      upgradeBoatModule: (boat, module) =>
+        set((state) => {
+          const levels = state.boatUpgrades[boat];
+          const level = (levels?.[module] ?? 0) + 1;
+
+          return {
+            boatUpgrades: { ...state.boatUpgrades, [boat]: { ...levels, [module]: level } },
+          };
+        }),
     }),
     {
       name: 'inventory',
@@ -53,6 +67,7 @@ export const useInventoryStore = create<InventoryState>()(
         selectedBoat: state.selectedBoat,
         selectedSubmarine: state.selectedSubmarine,
         upgrades: state.upgrades,
+        boatUpgrades: state.boatUpgrades,
       }),
     },
   ),

@@ -5,12 +5,14 @@ import { useClickSound } from '@/hooks/useClickSound';
 type CheckboxProps = {
   checked: boolean;
   label: string;
+  /** Box only, in white for dark backgrounds; `label` stays for screen readers. */
+  compact?: boolean;
   onChange: (checked: boolean) => void;
 };
 
 const BOX_SIZE = 24; // dp
 
-export function Checkbox({ checked, label, onChange }: CheckboxProps) {
+export function Checkbox({ checked, label, compact, onChange }: CheckboxProps) {
   const withClickSound = useClickSound();
 
   return (
@@ -19,12 +21,13 @@ export function Checkbox({ checked, label, onChange }: CheckboxProps) {
       accessibilityState={{ checked }}
       accessibilityLabel={label}
       style={({ pressed }) => [styles.container, pressed && styles.pressed]}
+      hitSlop={compact ? 12 : undefined}
       onPress={withClickSound(() => onChange(!checked))}
     >
-      <View style={[styles.box, checked && styles.boxChecked]}>
+      <View style={[styles.box, checked && styles.boxChecked, compact && styles.boxCompact]}>
         {checked && <Text style={styles.mark}>✓</Text>}
       </View>
-      <Text style={styles.label}>{label}</Text>
+      {!compact && <Text style={styles.label}>{label}</Text>}
     </Pressable>
   );
 }
@@ -49,6 +52,9 @@ const styles = StyleSheet.create({
   },
   boxChecked: {
     backgroundColor: '#1e6091',
+  },
+  boxCompact: {
+    borderColor: '#ffffff',
   },
   mark: {
     fontSize: 14,

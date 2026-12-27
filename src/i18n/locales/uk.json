@@ -4,7 +4,7 @@
     "play": "Грати",
     "dive": "Пірнути",
     "shop": "Крамниця",
-    "inventory": "Інвентар",
+    "inventory": "Гараж",
     "settings": "Налаштування",
     "about": "Про гру",
     "exit": "Вийти"
@@ -129,6 +129,30 @@
       "burr": "Твердість: {{value}}"
     },
     "upgradeLabel": "Покращити: {{price}} кредитів",
-    "improve": "Покращити"
+    "improve": "Покращити",
+    "boatModules": {
+      "gasoline": "Бак пального",
+      "air": "Балон повітря",
+      "trunk": "Трюм",
+      "gasolineRefill": "Паливний насос",
+      "airRefill": "Повітряний компресор",
+      "unload": "Кран"
+    },
+    "boatDescriptions": {
+      "gasoline": "Возить більше пального для субмарини",
+      "air": "Возить більше повітря для субмарини",
+      "trunk": "Вміщує більше ресурсів",
+      "gasolineRefill": "Швидше заправляє субмарину",
+      "airRefill": "Швидше поповнює повітря",
+      "unload": "Розвантажує більше за раз"
+    },
+    "boatValues": {
+      "gasoline": "{{value}} л",
+      "air": "{{value}} кг",
+      "trunk": "{{value}} кг",
+      "gasolineRefill": "{{value}} л/с",
+      "airRefill": "{{value}} кг/с",
+      "unload": "{{value}} кг / {{seconds}} с"
+    }
   }
 }
