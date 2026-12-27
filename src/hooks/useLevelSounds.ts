@@ -7,6 +7,7 @@ import type { GameEntities } from '@/game/entities';
 import { useSettingsStore } from '@/store';
 import { getSteering } from '@/utils/getSteering';
 import { isGameOver } from '@/utils/isGameOver';
+import { isTransferring } from '@/utils/isTransferring';
 
 import { useDangerBeep } from './useDangerBeep';
 import { useDigSounds } from './useDigSounds';
@@ -15,6 +16,7 @@ import { useLowSupplyAlarm } from './useLowSupplyAlarm';
 
 const SWIM_FADE = 0.4; // s
 const DRILL_FADE = 0.25; // s
+const CONVEYOR_FADE = 0.2; // s
 const BOOST_LOUDNESS = 1.3;
 // The sound's level is its boosted volume.
 const SWIM_TUNE = { volume: 1 / BOOST_LOUDNESS, rate: 1 };
@@ -26,17 +28,20 @@ const isSwimming = (entities: GameEntities) => {
   return !isGameOver(entities) && (x !== 0 || y !== 0);
 };
 const isDrilling = (entities: GameEntities) => !isGameOver(entities) && entities.submarine.drilling;
+const isConveying = (entities: GameEntities) => !isGameOver(entities) && isTransferring(entities);
 const getSwimTune = ({ submarine }: GameEntities) => (submarine.boosting ? BOOST_TUNE : SWIM_TUNE);
 
 /**
  * Loops the background drone, the engine sound while the submarine is steered, and the drill
  * sound while it drills, the last two faded in and out. Boosting speeds the engine up and makes it
- * louder. The klaxon sounds while gasoline or air is low, the beep while a mine is armed.
+ * louder. The conveyor sounds while the station loads or unloads the submarine. The klaxon
+ * sounds while gasoline or air is low, the beep while a mine is armed.
  */
 export function useLevelSounds(loop: GameLoop<GameEntities>) {
   const drone = useSoundPlayer('deepDrone', { loop: true });
   const swim = useSoundPlayer('submarineSwim', { loop: true });
   const drill = useSoundPlayer('drillIdle', { loop: true });
+  const conveyor = useSoundPlayer('conveyor', { loop: true });
 
   const musicLevel = useSettingsStore((state) => state.musicLevel);
 
@@ -50,4 +55,5 @@ export function useLevelSounds(loop: GameLoop<GameEntities>) {
   useDangerBeep(loop);
   useFadedSound(loop, swim, isSwimming, SWIM_FADE, getSwimTune);
   useFadedSound(loop, drill, isDrilling, DRILL_FADE);
+  useFadedSound(loop, conveyor, isConveying, CONVEYOR_FADE);
 }
