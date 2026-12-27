@@ -146,8 +146,18 @@
       "width": 780,
       "height": 130
     },
+    "tiles/basalt_sheet.webp": {
+      "sourceHash": "2bc501f9e6065fca21d05e9085164d5f81d3e54c",
+      "width": 520,
+      "height": 520
+    },
     "tiles/clay_sheet.webp": {
       "sourceHash": "3e853c882b06ed0333eaa01e24a4823bd45bd08f",
+      "width": 520,
+      "height": 520
+    },
+    "tiles/gravel_sheet.webp": {
+      "sourceHash": "6a7e3e5d693cd9bbb943d9b5ab0273ff8bd17b88",
       "width": 520,
       "height": 520
     },

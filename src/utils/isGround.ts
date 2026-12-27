@@ -6,6 +6,8 @@ const PLAIN_GROUND_CHARS: ReadonlySet<string> = new Set([
   LEVEL_CHARS.sand,
   LEVEL_CHARS.clay,
   LEVEL_CHARS.stone,
+  LEVEL_CHARS.basalt,
+  LEVEL_CHARS.gravel,
 ]);
 
 const GROUND_CHARS: ReadonlySet<string> = new Set([

@@ -237,10 +237,26 @@ export const SPRITE_SOURCES = {
       height: 130,
     },
   },
+  tilesBasaltSheet: {
+    source: require('@assets/images/tiles/basalt_sheet.webp'),
+    low: {
+      source: require('@assets/images-low/tiles/basalt_sheet.webp'),
+      width: 520,
+      height: 520,
+    },
+  },
   tilesClaySheet: {
     source: require('@assets/images/tiles/clay_sheet.webp'),
     low: {
       source: require('@assets/images-low/tiles/clay_sheet.webp'),
+      width: 520,
+      height: 520,
+    },
+  },
+  tilesGravelSheet: {
+    source: require('@assets/images/tiles/gravel_sheet.webp'),
+    low: {
+      source: require('@assets/images-low/tiles/gravel_sheet.webp'),
       width: 520,
       height: 520,
     },

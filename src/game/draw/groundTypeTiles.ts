@@ -4,7 +4,7 @@ import type { GroundType } from '@/utils/getGroundTypes';
 import { isGround } from '@/utils/isGround';
 
 /** Bottom to top: each type lays its ragged edge over the ones before it. */
-const LAYERS: GroundType[] = ['stone', 'clay', 'ground', 'sand'];
+const LAYERS: GroundType[] = ['basalt', 'stone', 'clay', 'gravel', 'ground', 'sand'];
 
 /**
  * Calls `draw` for each tile to stack at the grid corner (column, level from the bottom), in order:

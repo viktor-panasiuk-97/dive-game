@@ -29,6 +29,8 @@ const SHEETS: Record<GroundType, WorldSheet> = {
   sand: createGroundSheet(SPRITE_SOURCES.tilesSandSheet),
   clay: createGroundSheet(SPRITE_SOURCES.tilesClaySheet),
   stone: createGroundSheet(SPRITE_SOURCES.tilesStoneSheet),
+  basalt: createGroundSheet(SPRITE_SOURCES.tilesBasaltSheet),
+  gravel: createGroundSheet(SPRITE_SOURCES.tilesGravelSheet),
 };
 
 export const GROUND_SHEETS: WorldSheet[] = Object.values(SHEETS);

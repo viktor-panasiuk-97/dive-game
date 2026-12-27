@@ -15,6 +15,10 @@ export const LEVEL_CHARS = {
   clay: 'L',
   /** Stone tile. */
   stone: 'R',
+  /** Basalt tile. */
+  basalt: 'K',
+  /** Gravel tile. */
+  gravel: 'V',
   /** Ground with a resource hidden inside, chars from `assets/resources.json`. */
   ...mapResources((resource) => RESOURCES[resource].char),
   /** Ground with a gasoline can in it. */
