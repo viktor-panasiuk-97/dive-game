@@ -11,12 +11,14 @@ import {
   type GraphicsPreset,
 } from '@/constants/graphicsPresets';
 import type { GraphicsQuality } from '@/constants/graphicsQuality';
+import type { Language } from '@/constants/languages';
 import { persistStorage } from './storage';
 
 export const MIN_BRIGHTNESS = 10;
 const DEFAULT_GRAPHICS_PRESET = getDefaultGraphicsPreset();
 
 type SettingsState = {
+  language: Language | null; // null follows the device language
   musicLevel: number; // 0–100
   soundsLevel: number; // 0–100
   brightnessLevel: number | null; // 10–100, null until read from the system
@@ -25,6 +27,7 @@ type SettingsState = {
   frameRate: FrameRate;
   fpsMonitor: boolean;
   drillVibration: boolean;
+  setLanguage: (language: Language) => void;
   setMusicLevel: (musicLevel: number) => void;
   setSoundsLevel: (soundsLevel: number) => void;
   setBrightnessLevel: (brightnessLevel: number) => void;
@@ -38,6 +41,7 @@ type SettingsState = {
 export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
+      language: null,
       musicLevel: 100,
       soundsLevel: 100,
       brightnessLevel: null,
@@ -45,6 +49,7 @@ export const useSettingsStore = create<SettingsState>()(
       ...GRAPHICS_PRESET_SETTINGS[DEFAULT_GRAPHICS_PRESET],
       fpsMonitor: false,
       drillVibration: true,
+      setLanguage: (language) => set({ language }),
       setMusicLevel: (musicLevel) => set({ musicLevel: clamp(musicLevel, 0, 100) }),
       setSoundsLevel: (soundsLevel) => set({ soundsLevel: clamp(soundsLevel, 0, 100) }),
       setBrightnessLevel: (brightnessLevel) =>
@@ -65,6 +70,7 @@ export const useSettingsStore = create<SettingsState>()(
       storage: persistStorage,
       version: 1,
       partialize: (state) => ({
+        language: state.language,
         musicLevel: state.musicLevel,
         soundsLevel: state.soundsLevel,
         brightnessLevel: state.brightnessLevel,

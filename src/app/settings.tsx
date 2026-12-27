@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Checkbox, GraphicsSettings, NavButton, VolumeControl } from '@/components';
+import { Checkbox, GraphicsSettings, LanguageSelect, NavButton, VolumeControl } from '@/components';
 import { useSettingsStore } from '@/store';
 
 export default function Settings() {
@@ -17,6 +17,7 @@ export default function Settings() {
     <View style={styles.root}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>{t('settings.title')}</Text>
+        <LanguageSelect />
         <VolumeControl label={t('settings.music')} value={musicLevel} onChange={setMusicLevel} />
         <VolumeControl label={t('settings.sounds')} value={soundsLevel} onChange={setSoundsLevel} />
         <Checkbox

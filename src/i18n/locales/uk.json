@@ -93,6 +93,7 @@
   },
   "settings": {
     "title": "Налаштування",
+    "language": "Мова",
     "music": "Музика",
     "sounds": "Звуки",
     "drillVibration": "Вібрація під час буріння",

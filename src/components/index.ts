@@ -17,6 +17,7 @@ export { BarIcon } from './BarIcon';
 export { HealthIcon } from './HealthIcon';
 export { Select } from './Select';
 export { Checkbox } from './Checkbox';
+export { LanguageSelect } from './LanguageSelect';
 export { GraphicsSettings } from './GraphicsSettings';
 export { Credits } from './Credits';
 export { CapacityBar } from './CapacityBar';
