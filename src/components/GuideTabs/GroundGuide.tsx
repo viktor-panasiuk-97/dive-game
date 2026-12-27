@@ -9,6 +9,7 @@ import { GuideEntry } from './GuideEntry';
 import { GuideList } from './GuideList';
 
 const TILE_SIZE = 200; // sheet px
+const CHEST_SIZE = 150; // sheet px
 const SHEET_COLUMNS = 4;
 /** Column and row of the tile surrounded by ground on all sides. */
 const FULL_TILE = 3;
@@ -28,6 +29,12 @@ const ROCK_SHEET: SpriteSheet = {
   source: SPRITE_SOURCES.tilesBlockedRock.source,
   width: TILE_SIZE,
   height: TILE_SIZE,
+};
+
+const CHEST_SHEET: SpriteSheet = {
+  source: SPRITE_SOURCES.tilesChest.source,
+  width: CHEST_SIZE,
+  height: CHEST_SIZE,
 };
 
 export function GroundGuide() {
@@ -59,6 +66,12 @@ export function GroundGuide() {
         name={t('guide.rock.name')}
         description={t('guide.rock.description')}
         stats={[t('guide.rock.stat')]}
+      />
+      <GuideEntry
+        icon={{ sheet: CHEST_SHEET }}
+        name={t('guide.chest.name')}
+        description={t('guide.chest.description')}
+        stats={[t('guide.chest.stat')]}
       />
     </GuideList>
   );

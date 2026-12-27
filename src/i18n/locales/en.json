@@ -197,6 +197,11 @@
       "name": "Boulder",
       "stat": "Can't be drilled",
       "description": "Hides in the ground: the drill gets nowhere, and it shows up once you stop. Mines can't break it either."
+    },
+    "chest": {
+      "name": "Chest",
+      "stat": "Gives credits",
+      "description": "Hides in the ground and shows up when you start drilling it. Drill it through to get credits at once: the deeper it lies, the more. Mines destroy it."
     }
   },
   "groundNames": {

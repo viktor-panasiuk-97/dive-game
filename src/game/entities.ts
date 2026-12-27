@@ -60,6 +60,8 @@ export type GameEntities = LoopEntities & {
   armedMines: { column: number; level: number; elapsed: number }[];
   /** Hidden rocks the drill has left, with the time since (ms). */
   rockReveals: { column: number; level: number; elapsed: number }[];
+  /** Credits from the opened chests that aren't added to the profile yet. */
+  foundCredits: number;
   /** Running radar scan: the wave's center and radius (world px), the cells it found and the time they blinked (ms). */
   radar: {
     x: number;
@@ -142,8 +144,8 @@ export type GameEntities = LoopEntities & {
   trunkFullTime: number;
   /** Portions just released at the station, with the time since (ms). Replaced, not mutated, when one is added or dropped. */
   unloads: { id: number; resource: Resource; amount: number; elapsed: number }[];
-  /** Resources taken into the trunk whose popups are due, shown one by one, with the time on screen (ms). Replaced, not mutated, when one is added or dropped. */
-  pickups: { id: number; resource: Resource; amount: number; elapsed: number }[];
+  /** Resources taken into the trunk and credits found in chests whose popups are due, shown one by one, with the time on screen (ms). Replaced, not mutated, when one is added or dropped. */
+  pickups: { id: number; resource: Resource | 'credits'; amount: number; elapsed: number }[];
   /** Takes so far, the source of their ids. */
   pickupCount: number;
   /** Time until the next portion can be released (ms). */
@@ -197,6 +199,7 @@ export function createGameEntities(
     })),
     armedMines: [],
     rockReveals: [],
+    foundCredits: 0,
     radar: null,
     danger: false,
     sounds: [],

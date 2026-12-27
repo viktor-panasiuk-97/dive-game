@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text } from 'react-native';
+import { Image, StyleSheet, Text } from 'react-native';
 import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
 
 import { Sprite } from '@engine/ui/Sprite/Sprite';
 
+import coin from '@assets/images/ui/credits.webp';
 import { type Resource, RESOURCES } from '@/constants/resources';
 import { getResourceSheet } from '@/utils/getResourceSheet';
 
@@ -20,8 +21,8 @@ const RISE: Omit<CSSAnimationProperties, 'animationDuration'> = {
 };
 
 type ResourcePopupProps = {
-  resource: Resource;
-  amount: number; // kg
+  resource: Resource | 'credits';
+  amount: number; // kg, or credits
   duration: number; // ms
 };
 
@@ -30,12 +31,18 @@ export function ResourcePopup({ resource, amount, duration }: ResourcePopupProps
 
   return (
     <Animated.View style={[styles.root, RISE, { animationDuration: duration }]}>
-      <Text style={styles.text}>{t('hud.resourceAmount', { value: amount })}</Text>
-      <Sprite
-        sheet={getResourceSheet(resource)}
-        column={RESOURCES[resource].heapColumn}
-        scale={ICON_SCALE}
-      />
+      <Text style={styles.text}>
+        {resource === 'credits' ? `+${amount}` : t('hud.resourceAmount', { value: amount })}
+      </Text>
+      {resource === 'credits' ? (
+        <Image source={coin} style={styles.coin} fadeDuration={0} />
+      ) : (
+        <Sprite
+          sheet={getResourceSheet(resource)}
+          column={RESOURCES[resource].heapColumn}
+          scale={ICON_SCALE}
+        />
+      )}
     </Animated.View>
   );
 }
@@ -47,6 +54,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 2, // dp
+  },
+  coin: {
+    width: 24, // dp
+    height: 24, // dp
   },
   text: {
     fontSize: 18,

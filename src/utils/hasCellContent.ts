@@ -3,7 +3,7 @@ import { CELL_SIZE, type GameEntities, HEAP_SIZE } from '@/game/entities';
 import { getResource } from './getResource';
 import { isMine } from './isMine';
 
-/** Whether the cell holds a resource, a gasoline can, a mine, a plant, a fallen heap or a fish. */
+/** Whether the cell holds a resource, a gasoline can, a chest, a mine, a plant, a fallen heap or a fish. */
 export function hasCellContent(
   { map, heaps, fish }: Pick<GameEntities, 'map' | 'heaps' | 'fish'>,
   column: number,
@@ -15,6 +15,8 @@ export function hasCellContent(
     !!getResource(char) ||
     isMine(char) ||
     char === LEVEL_CHARS.gasoline ||
+    char === LEVEL_CHARS.chest ||
+    char === LEVEL_CHARS.shownChest ||
     char === LEVEL_CHARS.plant ||
     heaps.some(
       (heap) =>

@@ -28,6 +28,7 @@ import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
 import { selectHealthPercent } from '@/game/selectors';
 import { useDrillVibration } from '@/hooks/useDrillVibration';
+import { useFoundCredits } from '@/hooks/useFoundCredits';
 import { useGameOver } from '@/hooks/useGameOver';
 import { useGameSave } from '@/hooks/useGameSave';
 import { useLevelLoop } from '@/hooks/useLevelLoop';
@@ -54,6 +55,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
   useLevelSounds(loop);
   useSuffocationVibration(loop);
   useDrillVibration(loop);
+  useFoundCredits(loop);
   const [confirmsLeave, setConfirmsLeave] = useState(false);
   const frameRate = useSettingsStore((state) => state.frameRate);
   const graphicsQuality = useSettingsStore((state) => state.graphicsQuality);

@@ -245,6 +245,14 @@ export const SPRITE_SOURCES = {
       height: 130,
     },
   },
+  tilesChest: {
+    source: require('@assets/images/tiles/chest.webp'),
+    low: {
+      source: require('@assets/images-low/tiles/chest.webp'),
+      width: 98,
+      height: 98,
+    },
+  },
   tilesBasaltSheet: {
     source: require('@assets/images/tiles/basalt_sheet.webp'),
     low: {

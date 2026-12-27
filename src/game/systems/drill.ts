@@ -6,6 +6,8 @@ import groundTypes from '@assets/ground_types.json';
 import { RESOURCES } from '@/constants/resources';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, GASOLINE_CAN_AMOUNT, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import { getChestCredits } from '@/utils/getChestCredits';
+import { getDepthAt } from '@/utils/getDepth';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getHeading } from '@/utils/getHeading';
 import { getMinedAmount } from '@/utils/getMinedAmount';
@@ -14,7 +16,7 @@ import { getSteering } from '@/utils/getSteering';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { isGround } from '@/utils/isGround';
 import { overlapsGround } from '@/utils/overlapsGround';
-import { mutateClearCell } from './clearCell';
+import { mutateClearCell, mutateSetCell } from './clearCell';
 import { mutateLoadTrunk } from './loadTrunk';
 import { findTurnPosition } from './submarine';
 
@@ -118,7 +120,7 @@ function mutateReleaseTarget(entities: GameEntities) {
 
 /** Shows the rocks whose delay has passed. */
 function mutateRevealRocks(entities: GameEntities, delta: number) {
-  const { map, rockReveals, dugCells, submarine } = entities;
+  const { rockReveals, submarine } = entities;
   const drilled = submarine.drillTarget;
 
   for (let index = rockReveals.length - 1; index >= 0; index--) {
@@ -131,13 +133,16 @@ function mutateRevealRocks(entities: GameEntities, delta: number) {
 
     if (rock.elapsed < ROCK_REVEAL_DELAY) continue;
 
-    const { column, level } = rock;
-    const row = map.length - 1 - level;
-
-    map[row] = map[row].slice(0, column) + LEVEL_CHARS.shownRock + map[row].slice(column + 1);
-    dugCells.push({ x: column * CELL_SIZE, y: level * CELL_SIZE });
+    mutateSetCell(entities, rock.column, rock.level, LEVEL_CHARS.shownRock);
     rockReveals.splice(index, 1);
   }
+}
+
+/** Shows the chest hidden in the cell. */
+function mutateRevealChest(entities: GameEntities, column: number, level: number) {
+  if (getCellChar(entities, column, level) !== LEVEL_CHARS.chest) return;
+
+  mutateSetCell(entities, column, level, LEVEL_CHARS.shownChest);
 }
 
 /** Turns the drilled cell into water, along with the plant on it, and moves the submarine to where the drill got, if it fits. */
@@ -163,6 +168,20 @@ function mutateBreak(entities: GameEntities) {
       entities.capacity.gasoline,
       entities.gasoline + GASOLINE_CAN_AMOUNT,
     );
+    entities.sounds.push('pickup');
+  }
+
+  if (char === LEVEL_CHARS.shownChest) {
+    const depth = getDepthAt(map, level * CELL_SIZE);
+
+    const credits = getChestCredits(depth, Math.random);
+
+    entities.foundCredits += credits;
+    entities.pickupCount += 1;
+    entities.pickups = [
+      ...entities.pickups,
+      { id: entities.pickupCount, resource: 'credits', amount: credits, elapsed: 0 },
+    ];
     entities.sounds.push('pickup');
   }
 
@@ -228,6 +247,7 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
       submarine.drillTarget = cell;
       submarine.chainHeading = null;
       mutateCenter(entities);
+      mutateRevealChest(entities, cell.column, cell.level);
     }
   }
 

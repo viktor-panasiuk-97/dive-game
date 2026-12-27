@@ -2,10 +2,16 @@ import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { isGround } from '@/utils/isGround';
 
-function mutateSetWater({ map, dugCells }: GameEntities, column: number, level: number) {
+/** Changes the cell's char and queues its redraw. */
+export function mutateSetCell(
+  { map, dugCells }: GameEntities,
+  column: number,
+  level: number,
+  char: string,
+) {
   const row = map.length - 1 - level;
 
-  map[row] = map[row].slice(0, column) + LEVEL_CHARS.water + map[row].slice(column + 1);
+  map[row] = map[row].slice(0, column) + char + map[row].slice(column + 1);
   dugCells.push({ x: column * CELL_SIZE, y: level * CELL_SIZE });
 }
 
@@ -17,9 +23,9 @@ export function mutateClearCell(entities: GameEntities, column: number, level: n
     explosions.push({ column, level, kind: 'ground', elapsed: 0 });
   }
 
-  mutateSetWater(entities, column, level);
+  mutateSetCell(entities, column, level, LEVEL_CHARS.water);
 
   if (map[map.length - 2 - level]?.[column] === LEVEL_CHARS.plant) {
-    mutateSetWater(entities, column, level + 1);
+    mutateSetCell(entities, column, level + 1, LEVEL_CHARS.water);
   }
 }

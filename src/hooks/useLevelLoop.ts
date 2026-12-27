@@ -6,6 +6,7 @@ import level from '@assets/levels/level_1.json';
 import { RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
 import type { Direction } from '@/components/DirectionPad';
 import type { ShopItem } from '@/constants/shopItems';
+import { LEVEL_CHARS } from '@/game/chars';
 import { canRepair, mutateRepairModule } from '@/game/repairModule';
 import { CELL_SIZE, createGameEntities, RADAR_PULSE_WEAR, SUBMARINE_SIZE } from '@/game/entities';
 import { mutateResumeSnapshot } from '@/game/snapshot';
@@ -16,10 +17,15 @@ import { getGroundTypes } from '@/utils/getGroundTypes';
 import { getRadarMarks } from '@/utils/getRadarMarks';
 import { hideResources } from '@/utils/hideResources';
 import { isGameOver } from '@/utils/isGameOver';
-import { placeGasoline } from '@/utils/placeGasoline';
-import { placeRocks } from '@/utils/placeRocks';
+import { placeInGround } from '@/utils/placeInGround';
 import { shapeTerrain } from '@/utils/shapeTerrain';
 
+/** Put in the ground after the resources, in this order; `chance` is per plain ground cell. */
+const GROUND_FINDS = [
+  { char: LEVEL_CHARS.gasoline, chance: 0.01 },
+  { char: LEVEL_CHARS.rock, chance: 0.03, underSurface: true },
+  { char: LEVEL_CHARS.chest, chance: 0.005, underSurface: true },
+];
 const RESOURCE_RULES = RESOURCE_NAMES.map((type) => ({ type, ...RESOURCES[type] }));
 
 /** The level's game loop, created once per mount, and the control inputs into it. */
@@ -33,9 +39,9 @@ export function useLevelLoop() {
     const terrain = snapshot ? null : shapeTerrain(level.map, Math.random);
     const entities = createGameEntities(
       snapshot?.map ??
-        placeRocks(
-          placeGasoline(hideResources(terrain!, RESOURCE_RULES, Math.random), Math.random),
-          Math.random,
+        GROUND_FINDS.reduce(
+          (map, find) => placeInGround(map, find, Math.random),
+          hideResources(terrain!, RESOURCE_RULES, Math.random),
         ),
       getGroundTypes(snapshot?.ground ?? terrain!),
       getBoatConfig(boatId, boatUpgrades[boatId]),

@@ -62,7 +62,12 @@ function mutateExplodeMine(entities: GameEntities, column: number, level: number
       const char = map[map.length - 1 - y]?.[x];
 
       if (isMine(char)) mutateExplodeMine(entities, x, y);
-      else if (isPlainGround(char) || char === LEVEL_CHARS.gasoline)
+      else if (
+        isPlainGround(char) ||
+        char === LEVEL_CHARS.gasoline ||
+        char === LEVEL_CHARS.chest ||
+        char === LEVEL_CHARS.shownChest
+      )
         mutateClearCell(entities, x, y);
       else mutateDropHeap(entities, x, y);
     }

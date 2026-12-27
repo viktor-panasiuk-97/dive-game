@@ -151,6 +151,11 @@
       "width": 130,
       "height": 130
     },
+    "tiles/chest.webp": {
+      "sourceHash": "e631aeec4ea21d2e948961118e8d3e4ce705e4d5",
+      "width": 98,
+      "height": 98
+    },
     "tiles/basalt_sheet.webp": {
       "sourceHash": "2bc501f9e6065fca21d05e9085164d5f81d3e54c",
       "width": 520,

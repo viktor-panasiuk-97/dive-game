@@ -23,6 +23,10 @@ export const LEVEL_CHARS = {
   rock: 'Z',
   /** Rock the drill has already hit, so it shows. */
   shownRock: 'W',
+  /** Ground with a hidden chest of credits. */
+  chest: 'H',
+  /** Chest the drill has started on, so it shows. */
+  shownChest: 'J',
   /** Ground with a resource hidden inside, chars from `assets/resources.json`. */
   ...mapResources((resource) => RESOURCES[resource].char),
   /** Ground with a gasoline can in it. */
