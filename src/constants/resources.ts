@@ -10,7 +10,7 @@ type ResourceConfig = {
   chance: number;
   /** Cells below the first ground row where it starts to appear. */
   minDepth: number;
-  price: number; // credits
+  price: number; // credits per kg
   /** Min and max kg one cell usually yields. */
   regularNumberInTile: [number, number];
   explosionSprite: keyof typeof SPRITE_SOURCES;

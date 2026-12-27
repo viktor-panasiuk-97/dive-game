@@ -10,11 +10,11 @@ export type ResourceRule = {
   chance: number;
   /** Cells below the first ground row where it starts to appear. */
   minDepth: number;
-  price: number; // credits
+  price: number; // credits per kg
 };
 
 const GROUND_TYPE_NAMES = Object.keys(groundTypes.types) as GroundType[];
-const RARE_PRICE = 30; // credits
+const RARE_PRICE = 3; // credits per kg
 const SURFACE_DEPTH_FACTOR = 1;
 const BOTTOM_DEPTH_FACTOR = 1.25;
 const MAX_TOTAL_CHANCE = 0.75;

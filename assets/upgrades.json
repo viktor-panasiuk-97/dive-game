@@ -29,18 +29,18 @@
       { "price": 2300, "value": 220, "step": 10 }
     ],
     "trunk": [
-      { "price": 250, "value": 110, "step": 10 },
-      { "price": 300, "value": 120, "step": 10 },
-      { "price": 400, "value": 130, "step": 10 },
-      { "price": 500, "value": 140, "step": 10 },
-      { "price": 650, "value": 150, "step": 10 },
-      { "price": 750, "value": 160, "step": 10 },
-      { "price": 950, "value": 170, "step": 10 },
-      { "price": 1200, "value": 180, "step": 10 },
-      { "price": 1500, "value": 190, "step": 10 },
-      { "price": 1900, "value": 200, "step": 10 },
-      { "price": 2300, "value": 210, "step": 10 },
-      { "price": 2900, "value": 220, "step": 10 }
+      { "price": 250, "value": 1100, "step": 100 },
+      { "price": 300, "value": 1200, "step": 100 },
+      { "price": 400, "value": 1300, "step": 100 },
+      { "price": 500, "value": 1400, "step": 100 },
+      { "price": 650, "value": 1500, "step": 100 },
+      { "price": 750, "value": 1600, "step": 100 },
+      { "price": 950, "value": 1700, "step": 100 },
+      { "price": 1200, "value": 1800, "step": 100 },
+      { "price": 1500, "value": 1900, "step": 100 },
+      { "price": 1900, "value": 2000, "step": 100 },
+      { "price": 2300, "value": 2100, "step": 100 },
+      { "price": 2900, "value": 2200, "step": 100 }
     ],
     "gasoline": [
       { "price": 200, "value": 1100, "step": 100 },
@@ -129,18 +129,18 @@
       { "price": 6900, "value": 280, "step": 15 }
     ],
     "trunk": [
-      { "price": 750, "value": 195, "step": 15 },
-      { "price": 950, "value": 210, "step": 15 },
-      { "price": 1150, "value": 225, "step": 15 },
-      { "price": 1500, "value": 240, "step": 15 },
-      { "price": 1900, "value": 255, "step": 15 },
-      { "price": 2250, "value": 270, "step": 15 },
-      { "price": 2800, "value": 285, "step": 15 },
-      { "price": 3550, "value": 300, "step": 15 },
-      { "price": 4500, "value": 315, "step": 15 },
-      { "price": 5650, "value": 330, "step": 15 },
-      { "price": 6950, "value": 345, "step": 15 },
-      { "price": 8650, "value": 360, "step": 15 }
+      { "price": 750, "value": 1950, "step": 150 },
+      { "price": 950, "value": 2100, "step": 150 },
+      { "price": 1150, "value": 2250, "step": 150 },
+      { "price": 1500, "value": 2400, "step": 150 },
+      { "price": 1900, "value": 2550, "step": 150 },
+      { "price": 2250, "value": 2700, "step": 150 },
+      { "price": 2800, "value": 2850, "step": 150 },
+      { "price": 3550, "value": 3000, "step": 150 },
+      { "price": 4500, "value": 3150, "step": 150 },
+      { "price": 5650, "value": 3300, "step": 150 },
+      { "price": 6950, "value": 3450, "step": 150 },
+      { "price": 8650, "value": 3600, "step": 150 }
     ],
     "gasoline": [
       { "price": 600, "value": 1650, "step": 150 },
@@ -229,18 +229,18 @@
       { "price": 16100, "value": 340, "step": 20 }
     ],
     "trunk": [
-      { "price": 1750, "value": 325, "step": 25 },
-      { "price": 2200, "value": 350, "step": 25 },
-      { "price": 2650, "value": 375, "step": 25 },
-      { "price": 3500, "value": 400, "step": 25 },
-      { "price": 4400, "value": 425, "step": 25 },
-      { "price": 5250, "value": 450, "step": 25 },
-      { "price": 6550, "value": 475, "step": 25 },
-      { "price": 8300, "value": 500, "step": 25 },
-      { "price": 10500, "value": 525, "step": 25 },
-      { "price": 13150, "value": 550, "step": 25 },
-      { "price": 16200, "value": 575, "step": 25 },
-      { "price": 20150, "value": 600, "step": 25 }
+      { "price": 1750, "value": 3250, "step": 250 },
+      { "price": 2200, "value": 3500, "step": 250 },
+      { "price": 2650, "value": 3750, "step": 250 },
+      { "price": 3500, "value": 4000, "step": 250 },
+      { "price": 4400, "value": 4250, "step": 250 },
+      { "price": 5250, "value": 4500, "step": 250 },
+      { "price": 6550, "value": 4750, "step": 250 },
+      { "price": 8300, "value": 5000, "step": 250 },
+      { "price": 10500, "value": 5250, "step": 250 },
+      { "price": 13150, "value": 5500, "step": 250 },
+      { "price": 16200, "value": 5750, "step": 250 },
+      { "price": 20150, "value": 6000, "step": 250 }
     ],
     "gasoline": [
       { "price": 1400, "value": 2200, "step": 200 },

@@ -5,10 +5,10 @@
     "sprite": "objectsOreBarge",
     "gasolineCapacity": 3000,
     "airCapacity": 3000,
-    "trunkCapacity": 100,
+    "trunkCapacity": 1000,
     "gasolineRefillRate": 80,
     "airRefillRate": 80,
-    "unloadStep": 10,
+    "unloadStep": 100,
     "unloadInterval": 600
   },
   "walrus": {
@@ -17,10 +17,10 @@
     "sprite": "objectsOreBarge",
     "gasolineCapacity": 4800,
     "airCapacity": 4200,
-    "trunkCapacity": 180,
+    "trunkCapacity": 1800,
     "gasolineRefillRate": 160,
     "airRefillRate": 144,
-    "unloadStep": 15,
+    "unloadStep": 150,
     "unloadInterval": 500
   },
   "leviathan": {
@@ -29,10 +29,10 @@
     "sprite": "objectsOreBarge",
     "gasolineCapacity": 7500,
     "airCapacity": 6000,
-    "trunkCapacity": 300,
+    "trunkCapacity": 3000,
     "gasolineRefillRate": 280,
     "airRefillRate": 240,
-    "unloadStep": 25,
+    "unloadStep": 250,
     "unloadInterval": 400
   }
 }

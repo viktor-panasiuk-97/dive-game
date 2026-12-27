@@ -7,5 +7,5 @@ export function getCargoRows<K extends string>(
 
   return names
     .filter((name) => cargo[name] > 0)
-    .map((name) => ({ name, weight: cargo[name], price: cargo[name] * prices[name] }));
+    .map((name) => ({ name, weight: cargo[name], price: Math.round(cargo[name] * prices[name]) }));
 }
