@@ -27,3 +27,5 @@ export const RESOURCE_NAMES = Object.keys(resources) as Resource[];
 /** A value for every resource, made by `getValue`. */
 export const mapResources = <T>(getValue: (resource: Resource) => T) =>
   Object.fromEntries(RESOURCE_NAMES.map((name) => [name, getValue(name)])) as Record<Resource, T>;
+
+export const RESOURCE_PRICES = mapResources((resource) => RESOURCES[resource].price);

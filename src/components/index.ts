@@ -55,3 +55,4 @@ export { UpgradeProgress } from './UpgradeProgress';
 export { ShopItemCard } from './ShopItemCard';
 export { ShopItemList } from './ShopItemList';
 export { TrunkLoader } from './TrunkLoader';
+export { ContinueDiveModal } from './ContinueDiveModal';

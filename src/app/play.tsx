@@ -2,15 +2,17 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Credits, MenuPanel, NavButton } from '@/components';
+import { Button, ContinueDiveModal, Credits, MenuPanel, NavButton } from '@/components';
+import { useDiveStart } from '@/hooks/useDiveStart';
 
 export default function Play() {
   const { t } = useTranslation();
+  const dive = useDiveStart();
 
   return (
     <View style={styles.root}>
       <MenuPanel>
-        <Button title={t('menu.dive')} onPress={() => router.push('/game')} />
+        <Button title={t('menu.dive')} onPress={dive.start} />
         <Button title={t('menu.shop')} onPress={() => router.push('/shop')} />
         <Button title={t('menu.inventory')} onPress={() => router.push('/inventory')} />
       </MenuPanel>
@@ -20,6 +22,14 @@ export default function Play() {
       <View style={styles.nav}>
         <NavButton />
       </View>
+      {dive.asks && (
+        <ContinueDiveModal
+          cargoValue={dive.cargoValue}
+          onContinue={dive.resume}
+          onDiscard={dive.discard}
+          onCancel={dive.cancel}
+        />
+      )}
     </View>
   );
 }

@@ -28,6 +28,7 @@ import { GAME_RENDERER } from '@/game/renderer';
 import { selectHealthPercent } from '@/game/selectors';
 import { useDrillVibration } from '@/hooks/useDrillVibration';
 import { useGameOver } from '@/hooks/useGameOver';
+import { useGameSave } from '@/hooks/useGameSave';
 import { useLevelLoop } from '@/hooks/useLevelLoop';
 import { useLevelSounds } from '@/hooks/useLevelSounds';
 import { useSuffocationVibration } from '@/hooks/useSuffocationVibration';
@@ -48,7 +49,7 @@ type LevelSceneProps = {
 };
 
 export function LevelScene({ children, onRestart }: LevelSceneProps) {
-  const { loop, setDirection, setBoosting, startRadar, repair } = useLevelLoop();
+  const { loop, boat, setDirection, setBoosting, startRadar, repair } = useLevelLoop();
   useLevelSounds(loop);
   useSuffocationVibration(loop);
   useDrillVibration(loop);
@@ -57,6 +58,12 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
   const graphicsQuality = useSettingsStore((state) => state.graphicsQuality);
   const fpsMonitor = useSettingsStore((state) => state.fpsMonitor);
   const { systems, running, showsGameOver } = useGameOver(loop);
+  const { save, endSave } = useGameSave(loop, boat);
+
+  const restart = () => {
+    save();
+    onRestart();
+  };
   const healthPercent = useLoopValue(loop, selectHealthPercent);
 
   return (
@@ -103,8 +110,10 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
         <SpeedUpButton onPressedChange={setBoosting} />
       </View>
       {fpsMonitor && <FpsMonitor loop={loop} top={FPS_MONITOR_TOP} right={FPS_MONITOR_RIGHT} />}
-      {confirmsLeave && <LeaveModal loop={loop} onCancel={() => setConfirmsLeave(false)} />}
-      {showsGameOver && <GameOverModal onRestart={onRestart} />}
+      {confirmsLeave && (
+        <LeaveModal loop={loop} onLeave={endSave} onCancel={() => setConfirmsLeave(false)} />
+      )}
+      {showsGameOver && <GameOverModal onRestart={restart} />}
     </EngineGameScene>
   );
 }

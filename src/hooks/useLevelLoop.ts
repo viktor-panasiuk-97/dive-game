@@ -8,7 +8,8 @@ import type { Direction } from '@/components/DirectionPad';
 import type { ShopItem } from '@/constants/shopItems';
 import { canRepair, mutateRepairModule } from '@/game/repairModule';
 import { CELL_SIZE, createGameEntities, RADAR_PULSE_WEAR, SUBMARINE_SIZE } from '@/game/entities';
-import { useInventoryStore } from '@/store';
+import { mutateResumeSnapshot } from '@/game/snapshot';
+import { useInventoryStore, useSaveStore } from '@/store';
 import { getBoatConfig } from '@/utils/getBoatConfig';
 import { getSubmarineModules } from '@/utils/getSubmarineModules';
 import { getGroundTypes } from '@/utils/getGroundTypes';
@@ -20,21 +21,28 @@ const RESOURCE_RULES = RESOURCE_NAMES.map((type) => ({ type, ...RESOURCES[type] 
 
 /** The level's game loop, created once per mount, and the control inputs into it. */
 export function useLevelLoop() {
-  const [{ loop, setDirection, setBoosting, startRadar, repair }] = useState(() => {
-    const map = shapeTerrain(level.map, Math.random);
+  const [{ loop, boat, setDirection, setBoosting, startRadar, repair }] = useState(() => {
+    const snapshot = useSaveStore.getState().snapshots.regular;
     const { selectedBoat, selectedSubmarine, upgrades, boatUpgrades, boatItems } =
       useInventoryStore.getState();
+    const boatId = snapshot?.boat ?? selectedBoat;
+    const submarineId = snapshot?.submarine ?? selectedSubmarine;
+    const terrain = snapshot ? null : shapeTerrain(level.map, Math.random);
     const entities = createGameEntities(
-      placeGasoline(hideResources(map, RESOURCE_RULES, Math.random), Math.random),
-      getGroundTypes(map),
-      getBoatConfig(selectedBoat, boatUpgrades[selectedBoat]),
-      selectedSubmarine,
-      getSubmarineModules(selectedSubmarine, upgrades[selectedSubmarine]),
-      boatItems[selectedBoat] ?? {},
+      snapshot?.map ??
+        placeGasoline(hideResources(terrain!, RESOURCE_RULES, Math.random), Math.random),
+      getGroundTypes(snapshot?.ground ?? terrain!),
+      getBoatConfig(boatId, boatUpgrades[boatId]),
+      submarineId,
+      getSubmarineModules(submarineId, upgrades[submarineId]),
+      boatItems[boatId] ?? {},
     );
+
+    if (snapshot) mutateResumeSnapshot(entities, snapshot);
 
     return {
       loop: createGameLoop(entities),
+      boat: boatId,
       setDirection: (direction: Direction) => {
         entities.direction = direction;
       },
@@ -45,7 +53,6 @@ export function useLevelLoop() {
         if (!canRepair(entities, item)) return;
 
         mutateRepairModule(entities, item);
-        useInventoryStore.getState().consumeItem(selectedBoat, item);
       },
       startRadar: () => {
         if (entities.radarHealth <= 0) return;
@@ -66,5 +73,5 @@ export function useLevelLoop() {
     };
   });
 
-  return { loop, setDirection, setBoosting, startRadar, repair };
+  return { loop, boat, setDirection, setBoosting, startRadar, repair };
 }

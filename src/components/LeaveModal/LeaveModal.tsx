@@ -12,11 +12,12 @@ import { CargoList } from './CargoList';
 type LeaveModalProps = {
   loop: GameLoop<GameEntities>;
   onCancel: () => void;
+  onLeave: () => void;
 };
 
-export function LeaveModal({ loop, onCancel }: LeaveModalProps) {
+export function LeaveModal({ loop, onCancel, onLeave }: LeaveModalProps) {
   const { t } = useTranslation();
-  const { rows, totalWeight, totalPrice, leave } = useLeaveDive(loop);
+  const { rows, totalWeight, totalPrice, leave } = useLeaveDive(loop, onLeave);
   useBackPress(onCancel);
 
   return (

@@ -24,8 +24,8 @@ type InventoryState = {
   boatItems: Partial<Record<Boat, Partial<Record<ShopItem, number>>>>;
   loadItem: (boat: Boat, item: ShopItem) => void;
   unloadItem: (boat: Boat, item: ShopItem) => void;
-  /** Removes one item from the boat's trunk for good. */
-  consumeItem: (boat: Boat, item: ShopItem) => void;
+  /** Replaces the boat's trunk with what is left in it after a dive. */
+  setBoatItems: (boat: Boat, items: Partial<Record<ShopItem, number>>) => void;
   addBoat: (boat: Boat) => void;
   addSubmarine: (submarine: Submarine) => void;
   selectBoat: (boat: Boat) => void;
@@ -65,13 +65,8 @@ export const useInventoryStore = create<InventoryState>()(
       boatItems: {},
       loadItem: (boat, item) => set((state) => moveItem(state, boat, item, 1)),
       unloadItem: (boat, item) => set((state) => moveItem(state, boat, item, -1)),
-      consumeItem: (boat, item) =>
-        set((state) => {
-          const loaded = state.boatItems[boat];
-          const count = Math.max(0, (loaded?.[item] ?? 0) - 1);
-
-          return { boatItems: { ...state.boatItems, [boat]: { ...loaded, [item]: count } } };
-        }),
+      setBoatItems: (boat, items) =>
+        set((state) => ({ boatItems: { ...state.boatItems, [boat]: items } })),
       addItems: (item, count) =>
         set((state) => ({ items: { ...state.items, [item]: (state.items[item] ?? 0) + count } })),
       addBoat: (boat) => set((state) => ({ boats: [...state.boats, boat] })),

@@ -24,6 +24,12 @@
     "repairBurr": "Repair the drill",
     "repairRadar": "Repair the radar"
   },
+  "continueDive": {
+    "title": "Continue the dive?",
+    "message": "Cargo on the boat: {{value}} credits. A new dive sells it.",
+    "discard": "New dive",
+    "confirm": "Continue"
+  },
   "leaveModal": {
     "title": "Leave the expedition?",
     "message": "All cargo will be sold for credits.",
