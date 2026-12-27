@@ -1,0 +1,1 @@
+export { OwnedBoats } from './OwnedBoats';

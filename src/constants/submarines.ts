@@ -12,6 +12,8 @@ type SubmarineConfig = {
   gasolineCapacity: number; // L
   airCapacity: number; // kg
   trunkCapacity: number; // kg
+  /** Drilling speed, 100 being the normal one. */
+  drillHardness: number;
 };
 
 /** Typed view of `assets/submarines.json`, the only list of submarines. */

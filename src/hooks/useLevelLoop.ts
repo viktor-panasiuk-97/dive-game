@@ -9,6 +9,7 @@ import type { Direction } from '@/components/DirectionPad';
 import { createGameEntities } from '@/game/entities';
 import { useInventoryStore } from '@/store';
 import { getBestBoat } from '@/utils/getBestBoat';
+import { getModuleValue } from '@/utils/getModuleValue';
 import { getGroundTypes } from '@/utils/getGroundTypes';
 import { hideResources } from '@/utils/hideResources';
 import { placeGasoline } from '@/utils/placeGasoline';
@@ -20,10 +21,12 @@ const RESOURCE_RULES = RESOURCE_NAMES.map((type) => ({ type, ...RESOURCES[type] 
 export function useLevelLoop() {
   const [{ loop, setDirection, setBoosting }] = useState(() => {
     const map = shapeTerrain(level.map, Math.random);
+    const { boats, selectedSubmarine, upgrades } = useInventoryStore.getState();
     const entities = createGameEntities(
       placeGasoline(hideResources(map, RESOURCE_RULES, Math.random), Math.random),
       getGroundTypes(map),
-      BOATS[getBestBoat(useInventoryStore.getState().boats)],
+      BOATS[getBestBoat(boats)],
+      getModuleValue(selectedSubmarine, 'drill', upgrades[selectedSubmarine]?.drill ?? 0),
     );
 
     return {

@@ -65,6 +65,8 @@ export type GameEntities = LoopEntities & {
     side: 1 | -1;
     /** 1 while the nose points up, -1 down, 0 level. */
     pitch: 1 | 0 | -1;
+    /** Drilling speed, 100 being the normal one. */
+    drillHardness: number;
     /** Set while the pad points into ground or between two drilled cells; the drill spins only then. */
     drilling: boolean;
     /** Swims faster and burns more gasoline while true. */
@@ -130,6 +132,7 @@ export function createGameEntities(
   map: readonly string[],
   groundTypes: GroundType[][],
   boatConfig: BoatConfig,
+  drillHardness: number,
 ): GameEntities {
   const level = extractFish(map, Math.random);
 
@@ -160,6 +163,7 @@ export function createGameEntities(
       velocity: { x: 0, y: 0 },
       side: 1,
       pitch: 0,
+      drillHardness,
       drilling: false,
       boosting: false,
       drillTarget: null,

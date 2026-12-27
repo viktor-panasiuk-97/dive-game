@@ -1,0 +1,30 @@
+import type { Submarine } from '@/constants/submarines';
+import { UPGRADES, type UpgradeModule } from '@/constants/upgrades';
+import { useInventoryStore, useProfileStore } from '@/store';
+import { getModuleValue } from '@/utils/getModuleValue';
+
+/** State of one module of a submarine and buying its next level. */
+export function useUpgrade(submarine: Submarine, module: UpgradeModule) {
+  const level = useInventoryStore((state) => state.upgrades[submarine]?.[module] ?? 0);
+  const upgradeModule = useInventoryStore((state) => state.upgradeModule);
+  const credits = useProfileStore((state) => state.credits);
+  const spendCredits = useProfileStore((state) => state.spendCredits);
+  const levels = UPGRADES[submarine][module];
+  const next = level < levels.length ? levels[level] : null;
+
+  const upgrade = () => {
+    if (!next) return;
+
+    spendCredits(next.price);
+    upgradeModule(submarine, module);
+  };
+
+  return {
+    level,
+    maxLevel: levels.length,
+    value: getModuleValue(submarine, module, level),
+    next,
+    affordable: !!next && credits >= next.price,
+    upgrade,
+  };
+}

@@ -12,7 +12,7 @@ export default function Play() {
       <MenuPanel>
         <Button title={t('menu.dive')} onPress={() => router.push('/game')} />
         <Button title={t('menu.shop')} onPress={() => router.push('/shop')} />
-        <Button title={t('menu.inventory')} onPress={() => {}} />
+        <Button title={t('menu.inventory')} onPress={() => router.push('/inventory')} />
       </MenuPanel>
       <View style={styles.credits}>
         <Credits />

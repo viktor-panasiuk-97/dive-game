@@ -95,5 +95,28 @@
       "unload": "Розвантаження: {{value}} кг / {{seconds}} с"
     },
     "price": "Ціна: {{value}} кредитів"
+  },
+  "inventory": {
+    "level": "Рівень {{level}} / {{maxLevel}}",
+    "upgrade": "Покращити: {{price}}",
+    "maxLevel": "Макс. рівень",
+    "modules": {
+      "engine": "Двигун",
+      "body": "Корпус",
+      "trunk": "Трюм",
+      "gasoline": "Паливний бак",
+      "air": "Повітряний бак",
+      "drill": "Бур"
+    },
+    "values": {
+      "engine": "Швидкість ×{{value}}",
+      "body": "Міцність: {{value}}",
+      "trunk": "{{value}} кг",
+      "gasoline": "{{value}} л",
+      "air": "{{value}} кг",
+      "drill": "Твердість: {{value}}"
+    },
+    "upgradeLabel": "Покращити: {{price}} кредитів",
+    "improve": "Покращити"
   }
 }

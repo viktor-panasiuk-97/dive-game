@@ -95,5 +95,28 @@
       "unload": "Unloading: {{value}} kg / {{seconds}} s"
     },
     "price": "Price: {{value}} credits"
+  },
+  "inventory": {
+    "level": "Level {{level}} / {{maxLevel}}",
+    "upgrade": "Upgrade: {{price}}",
+    "maxLevel": "Max level",
+    "modules": {
+      "engine": "Engine",
+      "body": "Body",
+      "trunk": "Trunk",
+      "gasoline": "Gasoline tank",
+      "air": "Air tank",
+      "drill": "Drill"
+    },
+    "values": {
+      "engine": "Speed ×{{value}}",
+      "body": "Health: {{value}}",
+      "trunk": "{{value}} kg",
+      "gasoline": "{{value}} L",
+      "air": "{{value}} kg",
+      "drill": "Hardness: {{value}}"
+    },
+    "upgradeLabel": "Upgrade: {{price}} credits",
+    "improve": "Upgrade"
   }
 }

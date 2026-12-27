@@ -1,21 +1,33 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text } from 'react-native';
 
 import { useClickSound } from '@/hooks/useClickSound';
 
 type ButtonProps = {
   title: string;
+  /** Drawn after the title. */
+  icon?: ImageSourcePropType;
+  /** Read instead of the title, for what the icon says. */
+  accessibilityLabel?: string;
   onPress: () => void;
   disabled?: boolean;
   /** `filled` is for light backgrounds. */
   variant?: 'outline' | 'filled';
 };
 
-export function Button({ title, onPress, disabled = false, variant = 'outline' }: ButtonProps) {
+export function Button({
+  title,
+  icon,
+  accessibilityLabel,
+  onPress,
+  disabled = false,
+  variant = 'outline',
+}: ButtonProps) {
   const withClickSound = useClickSound();
 
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       disabled={disabled}
       onPress={withClickSound(onPress)}
       style={({ pressed }) => [
@@ -26,12 +38,16 @@ export function Button({ title, onPress, disabled = false, variant = 'outline' }
       ]}
     >
       <Text style={styles.title}>{title}</Text>
+      {icon && <Image source={icon} style={styles.icon} fadeDuration={0} />}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 6, // dp
     paddingVertical: 12, // dp
     paddingHorizontal: 24, // dp
     alignItems: 'center',
@@ -54,6 +70,10 @@ const styles = StyleSheet.create({
   },
   disabled: {
     opacity: 0.4,
+  },
+  icon: {
+    width: 20, // dp
+    height: 20, // dp
   },
   title: {
     fontSize: 18,

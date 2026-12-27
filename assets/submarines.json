@@ -6,6 +6,7 @@
     "drillSprite": "submarineDrill6x200",
     "gasolineCapacity": 1000,
     "airCapacity": 1000,
+    "drillHardness": 100,
     "trunkCapacity": 100
   },
   "manta": {
@@ -15,6 +16,7 @@
     "drillSprite": "submarineDrill6x200",
     "gasolineCapacity": 1500,
     "airCapacity": 1400,
+    "drillHardness": 100,
     "trunkCapacity": 180
   },
   "kraken": {
@@ -24,6 +26,7 @@
     "drillSprite": "submarineDrill6x200",
     "gasolineCapacity": 2000,
     "airCapacity": 2000,
+    "drillHardness": 100,
     "trunkCapacity": 300
   }
 }

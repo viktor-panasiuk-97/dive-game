@@ -31,7 +31,8 @@ const PAD_DEAD_ZONE = 0.25; // part of the knob travel
 /** Lower dead zone and a wider angle once locked, so a wobbling thumb keeps the progress. */
 const HOLD_DEAD_ZONE = 0.1; // part of the knob travel
 const HOLD_ACROSS_RATIO = 1.5;
-const HARDNESS_DURATION = 1000; // ms per hardness point
+const HARDNESS_DURATION = 1000; // ms per ground hardness point
+const NORMAL_DRILL_HARDNESS = 100;
 const SINK_DEPTH = 30; // world px
 const SINK_OUT_INERTIA = 80; // ms
 
@@ -192,7 +193,8 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
   }
 
   const type = entities.groundTypes[map.length - 1 - target.level][target.column];
-  const duration = groundTypes.types[type].hardness * HARDNESS_DURATION;
+  const speed = submarine.drillHardness / NORMAL_DRILL_HARDNESS;
+  const duration = (groundTypes.types[type].hardness * HARDNESS_DURATION) / speed;
 
   target.elapsed += delta;
 

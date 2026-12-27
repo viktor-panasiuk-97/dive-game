@@ -1,0 +1,20 @@
+import { SUBMARINES, type Submarine } from '@/constants/submarines';
+import { UPGRADES, type UpgradeModule } from '@/constants/upgrades';
+import { HEALTH_CAPACITY } from '@/game/entities';
+
+/** Value of a submarine's module at the upgrade level, 0 being the one it's bought with. */
+export function getModuleValue(submarine: Submarine, module: UpgradeModule, level: number) {
+  if (level > 0) return UPGRADES[submarine][module][level - 1].value;
+
+  const { gasolineCapacity, airCapacity, trunkCapacity, drillHardness } = SUBMARINES[submarine];
+  const baseValues: Record<UpgradeModule, number> = {
+    engine: 1,
+    body: HEALTH_CAPACITY,
+    trunk: trunkCapacity,
+    gasoline: gasolineCapacity,
+    air: airCapacity,
+    drill: drillHardness,
+  };
+
+  return baseValues[module];
+}
