@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { Credits, NavButton, OwnedBoats, OwnedSubmarines, Tabs } from '@/components';
+import { Credits, NavButton, OwnedBoats, OwnedSubmarines, Tabs, TrunkLoader } from '@/components';
 
-const INVENTORY_TABS = ['submarines', 'boats'] as const;
+const INVENTORY_TABS = ['submarines', 'boats', 'items'] as const;
 
 export default function Inventory() {
   const { t } = useTranslation();
@@ -14,10 +14,14 @@ export default function Inventory() {
   return (
     <View style={styles.root}>
       <Tabs options={options} value={tab} onChange={setTab} />
-      <ScrollView contentContainerStyle={styles.content}>
-        {tab === 'submarines' && <OwnedSubmarines />}
-        {tab === 'boats' && <OwnedBoats />}
-      </ScrollView>
+      {tab === 'items' ? (
+        <TrunkLoader />
+      ) : (
+        <ScrollView contentContainerStyle={styles.content}>
+          {tab === 'submarines' && <OwnedSubmarines />}
+          {tab === 'boats' && <OwnedBoats />}
+        </ScrollView>
+      )}
       <View style={styles.credits}>
         <Credits />
       </View>

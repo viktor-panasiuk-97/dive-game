@@ -3,7 +3,7 @@ import type { GameSystem } from '@engine/loop/types';
 
 import { RESOURCE_NAMES } from '@/constants/resources';
 import type { GameEntities } from '@/game/entities';
-import { getTrunkLoad } from '@/utils/getTrunkLoad';
+import { getBoatLoad } from '@/utils/getBoatLoad';
 
 export const UNLOAD_POPUP_DURATION = 1200; // ms
 
@@ -12,7 +12,7 @@ function mutateRelease(entities: GameEntities) {
   const { trunk, boat } = entities;
   const resource = RESOURCE_NAMES.find((name) => trunk[name] > 0);
 
-  const room = boat.config.trunkCapacity - getTrunkLoad(boat.trunk);
+  const room = boat.config.trunkCapacity - getBoatLoad(boat);
 
   if (!resource || room <= 0) return;
 

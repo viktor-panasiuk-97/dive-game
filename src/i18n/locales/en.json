@@ -20,7 +20,9 @@
     "leave": "Leave",
     "depth": "{{value}} m",
     "overload": "Overload! Pressure is too high",
-    "burrOverheat": "Burr overheating!"
+    "burrOverheat": "Burr overheating!",
+    "repairBurr": "Repair the drill",
+    "repairRadar": "Repair the radar"
   },
   "leaveModal": {
     "title": "Leave the expedition?",
@@ -85,7 +87,8 @@
     "own": "Own",
     "tabs": {
       "boats": "Boats",
-      "submarines": "Submarines"
+      "submarines": "Submarines",
+      "items": "Items"
     },
     "stats": {
       "gasoline": "Gasoline: {{value}} L",
@@ -95,7 +98,20 @@
       "airRefill": "Air refill: {{value}} kg/s",
       "unload": "Unloading: {{value}} kg / {{seconds}} s"
     },
-    "price": "Price: {{value}} credits"
+    "price": "Price: {{value}} credits",
+    "weight": "Weight: {{value}} kg",
+    "quantity": "Quantity",
+    "total": "Total: {{value}} credits",
+    "items": {
+      "radarRepairBox": {
+        "title": "Radar repair box",
+        "description": "Spare parts to fix a broken radar"
+      },
+      "burrRepairBox": {
+        "title": "Drill repair box",
+        "description": "Spare parts to fix a broken drill"
+      }
+    }
   },
   "inventory": {
     "level": "Level {{level}} / {{maxLevel}}",
@@ -153,6 +169,10 @@
       "gasolineRefill": "{{value}} L/s",
       "airRefill": "{{value}} kg/s",
       "unload": "{{value}} kg / {{seconds}} s"
-    }
+    },
+    "title": "Inventory",
+    "trunkLoad": "Trunk: {{load}} / {{capacity}} kg",
+    "toTrunk": "Move to trunk",
+    "toInventory": "Move to inventory"
   }
 }

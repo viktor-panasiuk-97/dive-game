@@ -1,10 +1,12 @@
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
+import { getBoatLoad } from '@/utils/getBoatLoad';
 import { getDepth } from '@/utils/getDepth';
 import { getPercent } from '@/utils/getPercent';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
 import { isGameOver } from '@/utils/isGameOver';
 import { type GameEntities, MODULE_HEALTH_CAPACITY } from './entities';
+import { canRepair } from './repairModule';
 
 export const selectGasolinePercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.gasoline, entities.capacity.gasoline);
@@ -22,6 +24,10 @@ export const selectBurrOverheated = ({ entities }: GameLoop<GameEntities>) =>
 export const selectRadarPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.radarHealth, MODULE_HEALTH_CAPACITY);
 export const selectRadarWorn = ({ entities }: GameLoop<GameEntities>) => entities.radarHealth <= 0;
+export const selectCanRepairBurr = ({ entities }: GameLoop<GameEntities>) =>
+  canRepair(entities, 'burrRepairBox');
+export const selectCanRepairRadar = ({ entities }: GameLoop<GameEntities>) =>
+  canRepair(entities, 'radarRepairBox');
 export const selectOverloaded = ({ entities }: GameLoop<GameEntities>) => entities.overloaded;
 export const selectLosingAirFast = ({ entities }: GameLoop<GameEntities>) =>
   entities.overloaded && entities.air > 0 && !isGameOver(entities);
@@ -33,7 +39,7 @@ export const selectBoatGasolinePercent = ({ entities: { boat } }: GameLoop<GameE
 export const selectBoatAirPercent = ({ entities: { boat } }: GameLoop<GameEntities>) =>
   getPercent(boat.air, boat.config.airCapacity);
 export const selectBoatTrunkPercent = ({ entities: { boat } }: GameLoop<GameEntities>) =>
-  getPercent(getTrunkLoad(boat.trunk), boat.config.trunkCapacity);
+  getPercent(getBoatLoad(boat), boat.config.trunkCapacity);
 /** At the station with nothing more to unload: the trunk is empty or the hold is full. */
 export const selectCanLeave = ({ entities: { station, trunk, boat } }: GameLoop<GameEntities>) =>
-  station && (getTrunkLoad(trunk) <= 0 || getTrunkLoad(boat.trunk) >= boat.config.trunkCapacity);
+  station && (getTrunkLoad(trunk) <= 0 || getBoatLoad(boat) >= boat.config.trunkCapacity);

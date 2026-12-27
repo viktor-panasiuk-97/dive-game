@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 
-import { BoatList, Credits, NavButton, SubmarineList, Tabs } from '@/components';
+import { BoatList, Credits, NavButton, ShopItemList, SubmarineList, Tabs } from '@/components';
 
-const SHOP_TABS = ['boats', 'submarines'] as const;
+const SHOP_TABS = ['boats', 'submarines', 'items'] as const;
 
 export default function Shop() {
   const { t } = useTranslation();
@@ -14,10 +14,13 @@ export default function Shop() {
   return (
     <View style={styles.root}>
       <Tabs options={options} value={tab} onChange={setTab} />
-      <ScrollView contentContainerStyle={styles.content}>
-        {tab === 'boats' && <BoatList />}
-        {tab === 'submarines' && <SubmarineList />}
-      </ScrollView>
+      <KeyboardAvoidingView behavior="padding" style={styles.body}>
+        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          {tab === 'boats' && <BoatList />}
+          {tab === 'submarines' && <SubmarineList />}
+          {tab === 'items' && <ShopItemList />}
+        </ScrollView>
+      </KeyboardAvoidingView>
       <View style={styles.credits}>
         <Credits />
       </View>
@@ -34,6 +37,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 16, // dp
     paddingTop: 16, // dp
+  },
+  body: {
+    flex: 1,
+    alignSelf: 'stretch',
   },
   content: {
     paddingBottom: 16, // dp

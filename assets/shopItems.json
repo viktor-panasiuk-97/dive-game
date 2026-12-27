@@ -1,0 +1,10 @@
+{
+  "radarRepairBox": {
+    "price": 300,
+    "weight": 50
+  },
+  "burrRepairBox": {
+    "price": 500,
+    "weight": 80
+  }
+}

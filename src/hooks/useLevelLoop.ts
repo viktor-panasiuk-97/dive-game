@@ -5,6 +5,8 @@ import { createGameLoop } from '@engine/loop/createGameLoop';
 import level from '@assets/levels/level_1.json';
 import { RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
 import type { Direction } from '@/components/DirectionPad';
+import type { ShopItem } from '@/constants/shopItems';
+import { canRepair, mutateRepairModule } from '@/game/repairModule';
 import { CELL_SIZE, createGameEntities, RADAR_PULSE_WEAR, SUBMARINE_SIZE } from '@/game/entities';
 import { useInventoryStore } from '@/store';
 import { getBoatConfig } from '@/utils/getBoatConfig';
@@ -18,15 +20,16 @@ const RESOURCE_RULES = RESOURCE_NAMES.map((type) => ({ type, ...RESOURCES[type] 
 
 /** The level's game loop, created once per mount, and the control inputs into it. */
 export function useLevelLoop() {
-  const [{ loop, setDirection, setBoosting, startRadar }] = useState(() => {
+  const [{ loop, setDirection, setBoosting, startRadar, repair }] = useState(() => {
     const map = shapeTerrain(level.map, Math.random);
-    const { selectedBoat, selectedSubmarine, upgrades, boatUpgrades } =
+    const { selectedBoat, selectedSubmarine, upgrades, boatUpgrades, boatItems } =
       useInventoryStore.getState();
     const entities = createGameEntities(
       placeGasoline(hideResources(map, RESOURCE_RULES, Math.random), Math.random),
       getGroundTypes(map),
       getBoatConfig(selectedBoat, boatUpgrades[selectedBoat]),
       getSubmarineModules(selectedSubmarine, upgrades[selectedSubmarine]),
+      boatItems[selectedBoat] ?? {},
     );
 
     return {
@@ -36,6 +39,12 @@ export function useLevelLoop() {
       },
       setBoosting: (boosting: boolean) => {
         entities.submarine.boosting = boosting;
+      },
+      repair: (item: ShopItem) => {
+        if (!canRepair(entities, item)) return;
+
+        mutateRepairModule(entities, item);
+        useInventoryStore.getState().consumeItem(selectedBoat, item);
       },
       startRadar: () => {
         if (entities.radarHealth <= 0) return;
@@ -56,5 +65,5 @@ export function useLevelLoop() {
     };
   });
 
-  return { loop, setDirection, setBoosting, startRadar };
+  return { loop, setDirection, setBoosting, startRadar, repair };
 }

@@ -48,7 +48,7 @@ type LevelSceneProps = {
 };
 
 export function LevelScene({ children, onRestart }: LevelSceneProps) {
-  const { loop, setDirection, setBoosting, startRadar } = useLevelLoop();
+  const { loop, setDirection, setBoosting, startRadar, repair } = useLevelLoop();
   useLevelSounds(loop);
   useSuffocationVibration(loop);
   useDrillVibration(loop);
@@ -93,7 +93,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
           <DepthMeter loop={loop} />
           <HealthIcon progress={healthPercent / 100} />
         </View>
-        <ModuleIcons loop={loop} />
+        <ModuleIcons loop={loop} onRepair={repair} />
       </View>
       <View style={styles.pad}>
         <DirectionPad onDirectionChange={setDirection} />

@@ -6,6 +6,7 @@ import type { FishKind } from '@/constants/fish';
 import { extractFish } from '@/utils/extractFish';
 import type { GroundType } from '@/utils/getGroundTypes';
 import { mapResources, type Resource } from '@/constants/resources';
+import type { ShopItem } from '@/constants/shopItems';
 import type { UpgradeModule } from '@/constants/upgrades';
 
 export const CELL_SIZE = 180; // world px
@@ -144,8 +145,10 @@ export type GameEntities = LoopEntities & {
     config: BoatConfig;
     gasoline: number; // L
     air: number; // kg
-    /** Kg of each resource delivered, `config.trunkCapacity` in total at most. */
+    /** Kg of each resource delivered, `config.trunkCapacity` with the items' weight in total at most. */
     trunk: Record<Resource, number>;
+    /** Items loaded in the garage and not used up yet. Replaced, not mutated. */
+    items: Partial<Record<ShopItem, number>>;
   };
   /** True while the submarine is at the station under the barge. */
   station: boolean;
@@ -159,6 +162,7 @@ export function createGameEntities(
   groundTypes: GroundType[][],
   boatConfig: BoatConfig,
   modules: Record<UpgradeModule, number>,
+  items: Partial<Record<ShopItem, number>>,
 ): GameEntities {
   const level = extractFish(map, Math.random);
 
@@ -229,6 +233,7 @@ export function createGameEntities(
       gasoline: boatConfig.gasolineCapacity,
       air: boatConfig.airCapacity,
       trunk: mapResources(() => 0),
+      items,
     },
     station: false,
     direction: { x: 0, y: 0 },

@@ -20,7 +20,9 @@
     "leave": "Відплисти",
     "depth": "{{value}} м",
     "overload": "Перевантаження! Тиск занадто високий",
-    "burrOverheat": "Бур перегрівається!"
+    "burrOverheat": "Бур перегрівається!",
+    "repairBurr": "Відремонтувати бур",
+    "repairRadar": "Відремонтувати радар"
   },
   "leaveModal": {
     "title": "Завершити експедицію?",
@@ -85,7 +87,8 @@
     "own": "Придбано",
     "tabs": {
       "boats": "Човни",
-      "submarines": "Субмарини"
+      "submarines": "Субмарини",
+      "items": "Предмети"
     },
     "stats": {
       "gasoline": "Бензин: {{value}} л",
@@ -95,7 +98,20 @@
       "airRefill": "Закачування повітря: {{value}} кг/с",
       "unload": "Розвантаження: {{value}} кг / {{seconds}} с"
     },
-    "price": "Ціна: {{value}} кредитів"
+    "price": "Ціна: {{value}} кредитів",
+    "weight": "Вага: {{value}} кг",
+    "quantity": "Кількість",
+    "total": "Разом: {{value}} кредитів",
+    "items": {
+      "radarRepairBox": {
+        "title": "Ремкомплект радара",
+        "description": "Запчастини для ремонту зламаного радара"
+      },
+      "burrRepairBox": {
+        "title": "Ремкомплект бура",
+        "description": "Запчастини для ремонту зламаного бура"
+      }
+    }
   },
   "inventory": {
     "level": "Рівень {{level}} / {{maxLevel}}",
@@ -153,6 +169,10 @@
       "gasolineRefill": "{{value}} л/с",
       "airRefill": "{{value}} кг/с",
       "unload": "{{value}} кг / {{seconds}} с"
-    }
+    },
+    "title": "Інвентар",
+    "trunkLoad": "Трюм: {{load}} / {{capacity}} кг",
+    "toTrunk": "Перекласти в трюм",
+    "toInventory": "Перекласти в інвентар"
   }
 }

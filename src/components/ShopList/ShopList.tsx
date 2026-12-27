@@ -7,7 +7,11 @@ type ShopListProps = {
 
 export function ShopList({ children }: ShopListProps) {
   return (
-    <ScrollView horizontal contentContainerStyle={styles.content}>
+    <ScrollView
+      horizontal
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+    >
       {children}
     </ScrollView>
   );

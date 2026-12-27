@@ -52,3 +52,6 @@ export { BurrOverheatWarning } from './BurrOverheatWarning';
 export { PlusSign } from './PlusSign';
 export { ValueChange } from './ValueChange';
 export { UpgradeProgress } from './UpgradeProgress';
+export { ShopItemCard } from './ShopItemCard';
+export { ShopItemList } from './ShopItemList';
+export { TrunkLoader } from './TrunkLoader';
