@@ -10,7 +10,7 @@ import { isGameOver } from '@/utils/isGameOver';
 import { isTransferring } from '@/utils/isTransferring';
 
 import { useDangerBeep } from './useDangerBeep';
-import { useDigSounds } from './useDigSounds';
+import { useQueuedSounds } from './useQueuedSounds';
 import { useFadedSound } from './useFadedSound';
 import { useLowSupplyAlarm } from './useLowSupplyAlarm';
 
@@ -50,7 +50,7 @@ export function useLevelSounds(loop: GameLoop<GameEntities>) {
     drone.current?.play();
   }, [drone, musicLevel]);
 
-  useDigSounds(loop);
+  useQueuedSounds(loop);
   useLowSupplyAlarm(loop);
   useDangerBeep(loop);
   useFadedSound(loop, swim, isSwimming, SWIM_FADE, getSwimTune);

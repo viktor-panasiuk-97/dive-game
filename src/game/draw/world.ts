@@ -61,7 +61,7 @@ export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<
       drawInWorld(() => drawSubmarine(canvas, now, entities));
       drawInWorld(() => groundBursts.draw(canvas, entities));
       drawInWorld(() => drawExplosions(canvas, entities));
-      drawInWorld(() => drawRadar(canvas, view, entities));
+      drawInWorld(() => drawRadar(canvas, entities));
       drawBargeIndicator(canvas, entities, layout);
     },
     dispose: () => {

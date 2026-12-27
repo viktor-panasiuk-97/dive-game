@@ -25,7 +25,7 @@ export const STATION_MODULE_HEALTH = 10; // health points
 export const DAMAGE_IMMUNITY_DURATION = 1000; // ms
 export const HEAP_SIZE = { width: 140, height: 105 }; // world px
 
-export type DigSound = 'groundBreak' | 'pickup' | 'mineExplosion';
+export type LevelSound = 'groundBreak' | 'pickup' | 'mineExplosion' | 'radarPing';
 
 export type GameEntities = LoopEntities & {
   /** Offset (world px) the camera was shaken by on the last frame. */
@@ -58,12 +58,18 @@ export type GameEntities = LoopEntities & {
   }[];
   /** Mines the submarine came near, with the time since (ms). */
   armedMines: { column: number; level: number; elapsed: number }[];
-  /** Last radar wave: its center and how far it got (world px). */
-  radar: { x: number; y: number; radius: number } | null;
+  /** Running radar scan: the wave's center and radius (world px), the cells it found and the time they blinked (ms). */
+  radar: {
+    x: number;
+    y: number;
+    radius: number;
+    marks: { column: number; level: number }[];
+    blinkTime: number;
+  } | null;
   /** True while any mine is armed. */
   danger: boolean;
   /** Sounds the systems asked for that aren't played yet. */
-  sounds: DigSound[];
+  sounds: LevelSound[];
   submarine: {
     id: Submarine;
     /** Bottom left corner of the box in world px. */

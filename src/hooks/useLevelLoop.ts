@@ -13,7 +13,9 @@ import { useInventoryStore, useSaveStore } from '@/store';
 import { getBoatConfig } from '@/utils/getBoatConfig';
 import { getSubmarineModules } from '@/utils/getSubmarineModules';
 import { getGroundTypes } from '@/utils/getGroundTypes';
+import { getRadarMarks } from '@/utils/getRadarMarks';
 import { hideResources } from '@/utils/hideResources';
+import { isGameOver } from '@/utils/isGameOver';
 import { placeGasoline } from '@/utils/placeGasoline';
 import { shapeTerrain } from '@/utils/shapeTerrain';
 
@@ -55,7 +57,7 @@ export function useLevelLoop() {
         mutateRepairModule(entities, item);
       },
       startRadar: () => {
-        if (entities.radarHealth <= 0) return;
+        if (entities.radarHealth <= 0 || isGameOver(entities)) return;
 
         entities.radarHealth = Math.max(0, entities.radarHealth - RADAR_PULSE_WEAR);
 
@@ -64,11 +66,15 @@ export function useLevelLoop() {
         const column = Math.floor((x + SUBMARINE_SIZE / 2) / CELL_SIZE);
         const row = Math.floor((y + SUBMARINE_SIZE / 2) / CELL_SIZE);
 
+        const center = { x: (column + 0.5) * CELL_SIZE, y: (row + 0.5) * CELL_SIZE };
+
         entities.radar = {
-          x: (column + 0.5) * CELL_SIZE,
-          y: (row + 0.5) * CELL_SIZE,
+          ...center,
           radius: 0,
+          marks: getRadarMarks(entities, center.x, center.y),
+          blinkTime: 0,
         };
+        entities.sounds.push('radarPing');
       },
     };
   });
