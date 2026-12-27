@@ -17,6 +17,8 @@ type ButtonProps = {
   variant?: 'outline' | 'filled';
   /** `small` sits in the bottom right corner of its row. */
   size?: 'regular' | 'small';
+  /** Makes the button a tab, outlined while `true`. */
+  selected?: boolean;
 };
 
 export function Button({
@@ -28,12 +30,14 @@ export function Button({
   disabled = false,
   variant = 'outline',
   size = 'regular',
+  selected,
 }: ButtonProps) {
   const withClickSound = useClickSound();
 
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={selected === undefined ? 'button' : 'tab'}
+      accessibilityState={{ disabled, selected }}
       accessibilityLabel={accessibilityLabel}
       disabled={disabled}
       onPress={withClickSound(onPress)}
@@ -41,6 +45,9 @@ export function Button({
         styles.root,
         styles[variant],
         size === 'small' && styles.small,
+        selected !== undefined && styles.tab,
+        selected && styles.selected,
+        selected === false && styles.unselected,
         pressed && styles.pressed,
       ]}
     >
@@ -78,6 +85,16 @@ const styles = StyleSheet.create({
     marginBottom: 8, // dp
     paddingVertical: 4, // dp
     paddingHorizontal: 8, // dp
+  },
+  tab: {
+    borderBottomWidth: 2, // dp
+    borderColor: 'transparent',
+  },
+  selected: {
+    borderColor: '#ffffff',
+  },
+  unselected: {
+    opacity: 0.8,
   },
   pressed: {
     transform: [{ translateY: 2 }], // dp

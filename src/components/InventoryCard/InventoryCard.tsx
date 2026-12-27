@@ -48,14 +48,11 @@ const styles = StyleSheet.create({
   root: {
     width: 232, // dp
     padding: 12, // dp
-    borderRadius: 12, // dp
-    borderWidth: 4, // dp
-    borderColor: 'transparent',
     gap: 8, // dp
-    backgroundColor: '#d9e6f2',
+    backgroundColor: 'rgba(36, 112, 163, 0.4)',
   },
   selected: {
-    borderColor: '#fb8c00',
+    backgroundColor: 'rgba(36, 112, 163, 0.8)',
   },
   select: {
     alignItems: 'center',
@@ -71,6 +68,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   name: {
-    fontSize: 20,
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#ffffff',
   },
 });
