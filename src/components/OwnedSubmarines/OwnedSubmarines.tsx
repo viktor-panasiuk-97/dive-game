@@ -24,6 +24,7 @@ export function OwnedSubmarines() {
           name={SUBMARINES[submarine].name}
           sprite={SUBMARINES[submarine].sprite}
           selected={submarine === selected}
+          showCheckbox={submarines.length > 1}
           onSelect={() => selectSubmarine(submarine)}
           overlay={<SubmarineDrill submarine={submarine} scale={DRILL_SCALE} />}
         >

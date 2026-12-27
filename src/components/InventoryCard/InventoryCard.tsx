@@ -10,6 +10,8 @@ type InventoryCardProps = {
   sprite: keyof typeof SPRITE_SOURCES;
   selected: boolean;
   onSelect: () => void;
+  /** False when there is nothing else to select. */
+  showCheckbox: boolean;
   /** Drawn centered over the image. */
   overlay?: ReactNode;
   /** Controls under the selectable area. */
@@ -21,6 +23,7 @@ export function InventoryCard({
   sprite,
   selected,
   onSelect,
+  showCheckbox,
   overlay,
   children,
 }: InventoryCardProps) {
@@ -41,9 +44,11 @@ export function InventoryCard({
         <Text style={styles.name}>{name}</Text>
       </Pressable>
       {children}
-      <View style={styles.checkbox}>
-        <Checkbox checked={selected} label={name} onChange={onSelect} compact />
-      </View>
+      {showCheckbox && (
+        <View style={styles.checkbox}>
+          <Checkbox checked={selected} label={name} onChange={onSelect} compact />
+        </View>
+      )}
     </View>
   );
 }

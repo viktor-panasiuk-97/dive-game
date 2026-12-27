@@ -21,6 +21,7 @@ export function OwnedBoats() {
           name={BOATS[boat].name}
           sprite={BOATS[boat].sprite}
           selected={boat === selected}
+          showCheckbox={boats.length > 1}
           onSelect={() => selectBoat(boat)}
         >
           <Button
