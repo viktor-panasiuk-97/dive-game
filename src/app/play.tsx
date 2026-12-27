@@ -26,7 +26,7 @@ export default function Play() {
         <ContinueDiveModal
           cargoValue={dive.cargoValue}
           onContinue={dive.resume}
-          onDiscard={dive.discard}
+          onDiscard={dive.chooseLevel}
           onCancel={dive.cancel}
         />
       )}

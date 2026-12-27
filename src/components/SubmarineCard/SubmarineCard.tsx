@@ -19,11 +19,13 @@ export function SubmarineCard({ submarine }: SubmarineCardProps) {
   const addSubmarine = useInventoryStore((state) => state.addSubmarine);
   const stats = [
     t('shop.stats.engine', { value: getEnginePower(config.engine) }),
+    t('inventory.values.body', { value: config.health, depth: config.maxDepth }),
     t('shop.stats.gasoline', { value: config.gasolineCapacity }),
     t('shop.stats.air', { value: config.airCapacity }),
     t('shop.stats.trunk', { value: config.trunkCapacity }),
     t('shop.stats.drillSpeed', { value: config.drillSpeed }),
     t('shop.stats.burrHardness', { value: config.burrHardness }),
+    t('shop.stats.radar', { value: config.radarRange }),
   ];
 
   return (

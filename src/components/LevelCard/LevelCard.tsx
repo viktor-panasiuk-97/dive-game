@@ -1,0 +1,58 @@
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, Text, View } from 'react-native';
+
+import { Button } from '@/components/Button';
+import { type LevelId, LEVELS } from '@/constants/levels';
+import { LevelResources } from './LevelResources';
+
+type LevelCardProps = {
+  levelId: LevelId;
+  affordable: boolean;
+  onEnter: () => void;
+};
+
+export function LevelCard({ levelId, affordable, onEnter }: LevelCardProps) {
+  const { t } = useTranslation();
+  const { price } = LEVELS[levelId];
+
+  return (
+    <View style={styles.root}>
+      <Text style={styles.name}>{t(`levels.${levelId}.name`)}</Text>
+      <Text style={styles.description}>{t(`levels.${levelId}.description`)}</Text>
+      <LevelResources levelId={levelId} />
+      <Text style={styles.price}>
+        {price > 0 ? t('levels.price', { value: price }) : t('levels.free')}
+      </Text>
+      <View style={styles.action}>
+        <Button title={t('menu.dive')} onPress={onEnter} disabled={!affordable} variant="filled" />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: {
+    width: 240, // dp
+    padding: 12, // dp
+    borderRadius: 12, // dp
+    alignItems: 'center',
+    gap: 6, // dp
+    backgroundColor: '#d9e6f2',
+  },
+  name: {
+    fontSize: 20,
+    textAlign: 'center',
+  },
+  description: {
+    minHeight: 68, // dp, four lines, so the cards line up
+    fontSize: 13,
+    textAlign: 'center',
+  },
+  price: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  action: {
+    alignSelf: 'stretch',
+  },
+});

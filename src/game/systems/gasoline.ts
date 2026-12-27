@@ -3,7 +3,7 @@ import type { GameSystem } from '@engine/loop/types';
 
 import { GASOLINE_CAPACITY, type GameEntities } from '@/game/entities';
 
-const SWIM_DURATION = 150; // s on a full tank
+const SWIM_DURATION = 150; // s on a tank of `GASOLINE_CAPACITY`
 const SWIM_RATE = GASOLINE_CAPACITY / SWIM_DURATION; // L / s
 const DRILL_RATE = SWIM_RATE * 2; // L / s
 const BOOST_RATE_MULTIPLIER = 3;

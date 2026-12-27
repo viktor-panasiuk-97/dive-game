@@ -6,10 +6,6 @@ export type Resource = keyof typeof resources;
 type ResourceConfig = {
   /** Level map char of the ground cell that hides it. */
   char: string;
-  /** Part of the ground cells that get it, 0 to 1. */
-  chance: number;
-  /** Cells below the first ground row where it starts to appear. */
-  minDepth: number;
   price: number; // credits per kg
   /** Min and max kg one cell usually yields. */
   regularNumberInTile: [number, number];

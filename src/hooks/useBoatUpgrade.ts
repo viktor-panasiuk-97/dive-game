@@ -2,6 +2,7 @@ import { BOAT_UPGRADES, type BoatModule } from '@/constants/boatUpgrades';
 import type { Boat } from '@/constants/boats';
 import { useInventoryStore, useProfileStore } from '@/store';
 import { getBoatModuleValue } from '@/utils/getBoatModuleValue';
+import { getMilestones } from '@/utils/getMilestones';
 
 /** State of one module of a boat and buying its next level. */
 export function useBoatUpgrade(boat: Boat, module: BoatModule) {
@@ -22,6 +23,7 @@ export function useBoatUpgrade(boat: Boat, module: BoatModule) {
   return {
     level,
     maxLevel: levels.length,
+    milestones: getMilestones(levels),
     value: getBoatModuleValue(boat, module, level),
     next,
     affordable: !!next && credits >= next.price,

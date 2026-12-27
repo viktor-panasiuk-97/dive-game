@@ -24,6 +24,7 @@ import { RadarButton } from '@/components/RadarButton';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
 import { TrunkFullNotice } from '@/components/TrunkFullNotice';
 import { SPRITE_QUALITY } from '@/constants/graphicsQuality';
+import { type LevelId, LEVELS } from '@/constants/levels';
 import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
 import { selectHealthPercent } from '@/game/selectors';
@@ -46,12 +47,13 @@ const FPS_MONITOR_RIGHT = 24; // dp
 const ignore = () => {};
 
 type LevelSceneProps = {
+  levelId: LevelId;
   children: ReactNode;
   onRestart: () => void;
 };
 
-export function LevelScene({ children, onRestart }: LevelSceneProps) {
-  const { loop, boat, setDirection, setBoosting, startRadar, repair } = useLevelLoop();
+export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
+  const { loop, boat, setDirection, setBoosting, startRadar, repair } = useLevelLoop(levelId);
   useLevelSounds(loop);
   useSuffocationVibration(loop);
   useDrillVibration(loop);
@@ -117,7 +119,7 @@ export function LevelScene({ children, onRestart }: LevelSceneProps) {
       {confirmsLeave && (
         <LeaveModal loop={loop} onLeave={endSave} onCancel={() => setConfirmsLeave(false)} />
       )}
-      {showsGameOver && <GameOverModal onRestart={restart} />}
+      {showsGameOver && <GameOverModal price={LEVELS[levelId].price} onRestart={restart} />}
       {showsLoader && <Loader />}
     </EngineGameScene>
   );

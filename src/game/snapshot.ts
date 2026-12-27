@@ -1,10 +1,12 @@
 import type { Boat } from '@/constants/boats';
+import type { LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
 import { LEVEL_CHARS } from './chars';
 import type { GameEntities } from './entities';
 
 /** An unfinished dive: what changes during it. Upgrades and boat items are read from the inventory. */
 export type GameSnapshot = {
+  levelId: LevelId;
   boat: Boat;
   submarine: Submarine;
   position: { x: number; y: number };
@@ -34,6 +36,7 @@ export function createSnapshot(entities: GameEntities, boatId: Boat): GameSnapsh
   const { submarine, boat } = entities;
 
   return {
+    levelId: entities.levelId,
     boat: boatId,
     submarine: submarine.id,
     position: { x: submarine.x, y: submarine.y },

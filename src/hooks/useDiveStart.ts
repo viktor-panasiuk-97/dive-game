@@ -2,32 +2,28 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { RESOURCE_PRICES } from '@/constants/resources';
-import { useProfileStore, useSaveStore } from '@/store';
+import { useSaveStore } from '@/store';
 import { getCargoValue } from '@/utils/getCargoValue';
 
-/** Starts a dive, asking first whether to continue the saved one. A declined save has its boat cargo sold. */
+/** Opens the level list, asking first whether to continue the saved dive. It's kept until a new one is entered. */
 export function useDiveStart() {
   const snapshot = useSaveStore((state) => state.snapshots.regular);
-  const clearSnapshot = useSaveStore((state) => state.clearSnapshot);
-  const addCredits = useProfileStore((state) => state.addCredits);
   const [asks, setAsks] = useState(false);
 
-  const open = () => {
+  const chooseLevel = () => {
     setAsks(false);
-    router.push('/game');
+    router.push('/levels');
   };
 
   return {
     asks,
     cargoValue: snapshot ? getCargoValue(snapshot.boatTrunk, RESOURCE_PRICES) : 0,
-    start: () => (snapshot ? setAsks(true) : open()),
-    resume: open,
-    discard: () => {
-      if (snapshot) addCredits(getCargoValue(snapshot.boatTrunk, RESOURCE_PRICES));
-
-      clearSnapshot('regular');
-      open();
+    start: () => (snapshot ? setAsks(true) : chooseLevel()),
+    resume: () => {
+      setAsks(false);
+      router.push('/game');
     },
+    chooseLevel,
     cancel: () => setAsks(false),
   };
 }

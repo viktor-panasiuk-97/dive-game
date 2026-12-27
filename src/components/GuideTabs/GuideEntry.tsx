@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { FittedSprite } from '@engine/ui/Sprite/FittedSprite';
@@ -10,9 +11,11 @@ type GuideEntryProps = {
   name: string;
   description?: string;
   stats: string[];
+  /** Shown under the texts. */
+  children?: ReactNode;
 };
 
-export function GuideEntry({ icon, name, description, stats }: GuideEntryProps) {
+export function GuideEntry({ icon, name, description, stats, children }: GuideEntryProps) {
   return (
     <View style={styles.root}>
       <FittedSprite icon={icon} size={ICON_SIZE} />
@@ -24,6 +27,7 @@ export function GuideEntry({ icon, name, description, stats }: GuideEntryProps) 
           </Text>
         ))}
         {description && <Text style={styles.description}>{description}</Text>}
+        {children}
       </View>
     </View>
   );

@@ -7,7 +7,9 @@ const TRUNK_FULL_DURATION = 1500; // ms
 /** Puts as much of the amount into the trunk as fits, reports the lack of room and returns what was loaded. */
 export function mutateLoadTrunk(entities: GameEntities, resource: Resource, amount: number) {
   const { trunk } = entities;
-  const loaded = Math.min(amount, entities.capacity.trunk - getTrunkLoad(trunk));
+  // A dive saved with a bigger trunk may hold more than fits now.
+  const room = Math.max(0, entities.capacity.trunk - getTrunkLoad(trunk));
+  const loaded = Math.min(amount, room);
 
   trunk[resource] += loaded;
 

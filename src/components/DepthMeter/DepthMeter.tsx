@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
-import { type GameEntities, MAX_DIVE_DEPTH } from '@/game/entities';
+import type { GameEntities } from '@/game/entities';
 import { selectDepth } from '@/game/selectors';
 import { useThrottledLoopValue } from '@/hooks/useThrottledLoopValue';
 
@@ -16,7 +16,7 @@ export function DepthMeter({ loop }: DepthMeterProps) {
   const depth = useThrottledLoopValue(loop, selectDepth);
 
   return (
-    <Text style={[styles.text, depth > MAX_DIVE_DEPTH && styles.overloaded]}>
+    <Text style={[styles.text, depth > loop.entities.submarine.maxDepth && styles.overloaded]}>
       {t('hud.depth', { value: depth })}
     </Text>
   );

@@ -7,22 +7,30 @@
     "fanSprite": "submarinesShrimpFan6x200",
     "gasolineCapacity": 1000,
     "airCapacity": 1000,
-    "engine": 1,
+    "engine": 0.7,
     "drillSpeed": 100,
     "burrHardness": 1,
-    "trunkCapacity": 1000
+    "trunkCapacity": 400,
+    "health": 100,
+    "maxDepth": 90,
+    "radarRange": 7.5,
+    "radarWear": 20
   },
   "manta": {
     "name": "Manta",
-    "price": 8000,
+    "price": 12000,
     "sprite": "submarinesMantaBody",
     "drillSprite": "submarinesMantaDrill6x200",
     "fanSprite": "submarinesMantaFan6x200",
     "gasolineCapacity": 1500,
-    "airCapacity": 1400,
-    "engine": 1.2,
-    "drillSpeed": 120,
-    "burrHardness": 1.25,
-    "trunkCapacity": 1800
+    "airCapacity": 1500,
+    "engine": 0.9,
+    "drillSpeed": 130,
+    "burrHardness": 1.5,
+    "trunkCapacity": 700,
+    "health": 140,
+    "maxDepth": 130,
+    "radarRange": 10,
+    "radarWear": 15
   }
 }

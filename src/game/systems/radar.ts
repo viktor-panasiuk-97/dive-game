@@ -1,7 +1,7 @@
 import { clampFrameDelta } from '@engine/loop/frame';
 import type { GameSystem } from '@engine/loop/types';
 
-import { type GameEntities, RADAR_RADIUS } from '@/game/entities';
+import type { GameEntities } from '@/game/entities';
 
 const WAVE_SPEED = 0.5; // world px / ms
 const BLINK_DURATION = 1000; // ms
@@ -14,8 +14,8 @@ export const RadarHandler: GameSystem<GameEntities> = (entities, { time }) => {
 
   const delta = clampFrameDelta(time.delta);
 
-  if (radar.radius < RADAR_RADIUS) {
-    radar.radius = Math.min(RADAR_RADIUS, radar.radius + delta * WAVE_SPEED);
+  if (radar.radius < radar.range) {
+    radar.radius = Math.min(radar.range, radar.radius + delta * WAVE_SPEED);
   } else {
     radar.blinkTime += delta;
 

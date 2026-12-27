@@ -1,6 +1,8 @@
 export { Button } from './Button';
 export { NavButton } from './NavButton';
 export { LevelScene } from './LevelScene';
+export { LevelCard } from './LevelCard';
+export { LevelList } from './LevelList';
 export { DirectionPad } from './DirectionPad';
 export { HoldIconButton } from './HoldIconButton';
 export { SpeedUpButton } from './SpeedUpButton';
@@ -57,4 +59,4 @@ export { ShopItemCard } from './ShopItemCard';
 export { ShopItemList } from './ShopItemList';
 export { TrunkLoader } from './TrunkLoader';
 export { ContinueDiveModal } from './ContinueDiveModal';
-export { ResourcesGuide, GroundGuide } from './GuideTabs';
+export { ResourcesGuide, GroundGuide, LevelsGuide, SubmarineGuide } from './GuideTabs';

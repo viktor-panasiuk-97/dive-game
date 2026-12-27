@@ -2,9 +2,16 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { GroundGuide, NavButton, ResourcesGuide, Tabs } from '@/components';
+import {
+  GroundGuide,
+  LevelsGuide,
+  NavButton,
+  ResourcesGuide,
+  SubmarineGuide,
+  Tabs,
+} from '@/components';
 
-const GUIDE_TABS = ['resources', 'ground'] as const;
+const GUIDE_TABS = ['resources', 'ground', 'levels', 'submarine'] as const;
 
 export default function Guide() {
   const { t } = useTranslation();
@@ -14,7 +21,10 @@ export default function Guide() {
   return (
     <View style={styles.root}>
       <Tabs options={options} value={tab} onChange={setTab} />
-      {tab === 'resources' ? <ResourcesGuide /> : <GroundGuide />}
+      {tab === 'resources' && <ResourcesGuide />}
+      {tab === 'ground' && <GroundGuide />}
+      {tab === 'levels' && <LevelsGuide />}
+      {tab === 'submarine' && <SubmarineGuide />}
       <View style={styles.nav}>
         <NavButton />
       </View>

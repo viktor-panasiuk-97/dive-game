@@ -15,8 +15,8 @@ type ButtonProps = {
   disabled?: boolean;
   /** `filled` is for light backgrounds. */
   variant?: 'outline' | 'filled';
-  /** `small` sits in the bottom right corner of its row, `square` holds a single sign. */
-  size?: 'regular' | 'small' | 'square';
+  /** `compact` is only narrower, `small` sits in the bottom right corner of its row, `square` holds a single sign. */
+  size?: 'regular' | 'compact' | 'small' | 'square';
   /** Makes the button a tab, outlined while `true`. */
   selected?: boolean;
 };
@@ -44,6 +44,7 @@ export function Button({
       style={({ pressed }) => [
         styles.root,
         styles[variant],
+        size === 'compact' && styles.compact,
         size === 'small' && styles.small,
         size === 'square' && styles.square,
         selected !== undefined && styles.tab,
@@ -79,6 +80,9 @@ const styles = StyleSheet.create({
   filled: {
     minWidth: 200, // dp
     backgroundColor: '#1e6091',
+  },
+  compact: {
+    minWidth: 120, // dp
   },
   small: {
     alignSelf: 'flex-end',

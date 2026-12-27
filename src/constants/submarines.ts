@@ -14,6 +14,11 @@ type SubmarineConfig = {
   gasolineCapacity: number; // L
   airCapacity: number; // kg
   trunkCapacity: number; // kg
+  health: number; // points
+  maxDepth: number; // m, deeper the submarine is overloaded
+  radarRange: number; // m
+  /** Health points of the radar one scan takes. */
+  radarWear: number;
   /** Swim speed multiplier, 1 being the normal one. */
   engine: number;
   /** Drilling speed, 100 being the normal one. */

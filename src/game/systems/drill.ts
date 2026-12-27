@@ -3,6 +3,7 @@ import type { GameSystem } from '@engine/loop/types';
 
 import groundTypes from '@assets/ground_types.json';
 
+import { LEVELS } from '@/constants/levels';
 import { RESOURCES } from '@/constants/resources';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, GASOLINE_CAN_AMOUNT, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
@@ -174,7 +175,8 @@ function mutateBreak(entities: GameEntities) {
   if (char === LEVEL_CHARS.shownChest) {
     const depth = getDepthAt(map, level * CELL_SIZE);
 
-    const credits = getChestCredits(depth, Math.random);
+    const { chestCredits } = LEVELS[entities.levelId];
+    const credits = getChestCredits(chestCredits, depth, Math.random);
 
     entities.foundCredits += credits;
     entities.pickupCount += 1;

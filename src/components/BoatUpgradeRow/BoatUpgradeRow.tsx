@@ -12,7 +12,10 @@ type BoatUpgradeRowProps = {
 
 export function BoatUpgradeRow({ boat, module }: BoatUpgradeRowProps) {
   const { t } = useTranslation();
-  const { level, maxLevel, value, next, affordable, upgrade } = useBoatUpgrade(boat, module);
+  const { level, maxLevel, milestones, value, next, affordable, upgrade } = useBoatUpgrade(
+    boat,
+    module,
+  );
   const seconds = BOATS[boat].unloadInterval / 1000;
   const format = (amount: number) =>
     t(`inventory.boatValues.${module}`, { value: amount, seconds });
@@ -25,6 +28,7 @@ export function BoatUpgradeRow({ boat, module }: BoatUpgradeRowProps) {
       description={t(`inventory.boatDescriptions.${module}`)}
       level={level}
       maxLevel={maxLevel}
+      milestones={milestones}
       current={format(value)}
       next={next ? format(next.value) : undefined}
       price={next?.price}

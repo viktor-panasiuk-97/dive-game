@@ -1,4 +1,21 @@
 {
+  "price": 0,
+  "chestCredits": 150,
+  "finds": { "gasoline": 0.01, "rock": 0.02, "chest": 0.005 },
+  "resources": {
+    "coal": { "chance": 0.16, "minDepth": 0 },
+    "copper": { "chance": 0.05, "minDepth": 3 },
+    "iron": { "chance": 0.05, "minDepth": 6 },
+    "silver": { "chance": 0.06, "minDepth": 9 },
+    "quartz": { "chance": 0.03, "minDepth": 12 },
+    "gold": { "chance": 0.03, "minDepth": 17 },
+    "amethyst": { "chance": 0.015, "minDepth": 24 },
+    "emerald": { "chance": 0.012, "minDepth": 30 },
+    "sapphire": { "chance": 0.008, "minDepth": 38 },
+    "ruby": { "chance": 0.006, "minDepth": 45 },
+    "platinum": { "chance": 0.004, "minDepth": 52 },
+    "diamond": { "chance": 0.003, "minDepth": 60 }
+  },
   "map": [
     "......................................................................................................................................................",
     "......................................................................................................................................................",

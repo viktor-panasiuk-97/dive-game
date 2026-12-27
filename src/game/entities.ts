@@ -2,25 +2,21 @@ import type { LoopEntities } from '@engine/loop/types';
 
 import type { Direction } from '@/components/DirectionPad';
 import type { BoatConfig } from '@/constants/boats';
+import type { LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
 import type { FishKind } from '@/constants/fish';
 import { extractFish } from '@/utils/extractFish';
 import type { GroundType } from '@/utils/getGroundTypes';
 import { mapResources, type Resource } from '@/constants/resources';
 import type { ShopItem } from '@/constants/shopItems';
-import type { UpgradeModule } from '@/constants/upgrades';
+import type { getSubmarineModules } from '@/utils/getSubmarineModules';
 
 export const CELL_SIZE = 180; // world px
 export const SUBMARINE_SIZE = 190; // world px
-/** Reaches the 3×3 cells around the wave's center cell. */
-export const RADAR_RADIUS = CELL_SIZE * 1.5; // world px
 export const GASOLINE_CAPACITY = 1000; // L
 export const GASOLINE_CAN_AMOUNT = 80; // L
 export const AIR_CAPACITY = 1000; // kg
-export const MAX_DIVE_DEPTH = 100; // m
-export const HEALTH_CAPACITY = 100;
 export const MODULE_HEALTH_CAPACITY = 100;
-export const RADAR_PULSE_WEAR = 33; // health points
 export const STATION_MODULE_HEALTH = 10; // health points
 export const DAMAGE_IMMUNITY_DURATION = 1000; // ms
 export const HEAP_SIZE = { width: 140, height: 105 }; // world px
@@ -28,6 +24,7 @@ export const HEAP_SIZE = { width: 140, height: 105 }; // world px
 export type LevelSound = 'groundBreak' | 'pickup' | 'mineExplosion' | 'radarPing';
 
 export type GameEntities = LoopEntities & {
+  levelId: LevelId;
   /** Offset (world px) the camera was shaken by on the last frame. */
   cameraShake: { x: number; y: number };
   /** Level rows from top to bottom, one `LEVEL_CHARS` char per cell. */
@@ -62,11 +59,12 @@ export type GameEntities = LoopEntities & {
   rockReveals: { column: number; level: number; elapsed: number }[];
   /** Credits from the opened chests that aren't added to the profile yet. */
   foundCredits: number;
-  /** Running radar scan: the wave's center and radius (world px), the cells it found and the time they blinked (ms). */
+  /** Running radar scan: the wave's center, radius and the radius it grows to (world px), the cells it found and the time they blinked (ms). */
   radar: {
     x: number;
     y: number;
     radius: number;
+    range: number;
     marks: { column: number; level: number }[];
     blinkTime: number;
   } | null;
@@ -91,6 +89,11 @@ export type GameEntities = LoopEntities & {
     drillSpeed: number;
     /** The harder the ground is compared to it, the faster the burr heats. */
     burrHardness: number;
+    /** The burr doesn't heat up in this ground and softer ones. */
+    coolGround: GroundType | null;
+    maxDepth: number; // m
+    radarRange: number; // m
+    radarWear: number; // health points per scan
     /** Set while the pad points into ground or between two drilled cells; the drill spins only then. */
     drilling: boolean;
     /** Swims faster and burns more gasoline while true. */
@@ -120,7 +123,7 @@ export type GameEntities = LoopEntities & {
   gasoline: number;
   /** Left in the air tank (kg). The submarine loses health while it's empty. */
   air: number;
-  /** True while the submarine is deeper than `MAX_DIVE_DEPTH`. It uses air faster and loses health then. */
+  /** True while the submarine is deeper than `submarine.maxDepth`. It uses air faster and loses health then. */
   overloaded: boolean;
   /** Points left of `capacity.health`. The game is over at 0. */
   health: number;
@@ -130,7 +133,7 @@ export type GameEntities = LoopEntities & {
   burrHeat: number;
   /** True from full heat until the burr is cold again; it cools slower meanwhile. */
   burrWasOverheated: boolean;
-  /** Points left of `MODULE_HEALTH_CAPACITY`. A pulse takes up to `RADAR_PULSE_WEAR` of them. */
+  /** Points left of `MODULE_HEALTH_CAPACITY`. A pulse takes up to `submarine.radarWear` of them. */
   radarHealth: number;
   /** Time the submarine stays immortal after a hit (ms). */
   immunityTime: number;
@@ -170,16 +173,18 @@ export type GameEntities = LoopEntities & {
 
 /** Entities at the start of a level. */
 export function createGameEntities(
+  levelId: LevelId,
   map: readonly string[],
   groundTypes: GroundType[][],
   boatConfig: BoatConfig,
   submarine: Submarine,
-  modules: Record<UpgradeModule, number>,
+  modules: ReturnType<typeof getSubmarineModules>,
   items: Partial<Record<ShopItem, number>>,
 ): GameEntities {
   const level = extractFish(map, Math.random);
 
   return {
+    levelId,
     camera: { x: 0, y: 0, scale: 1 },
     cameraShake: { x: 0, y: 0 },
     map: level.map,
@@ -213,6 +218,10 @@ export function createGameEntities(
       pitch: 0,
       drillSpeed: modules.drill,
       burrHardness: modules.burr,
+      coolGround: modules.coolGround,
+      maxDepth: modules.maxDepth,
+      radarRange: modules.radar,
+      radarWear: modules.radarWear,
       drilling: false,
       boosting: false,
       drillTarget: null,

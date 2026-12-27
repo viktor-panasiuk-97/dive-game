@@ -14,6 +14,31 @@
     "back": "Back",
     "home": "Home"
   },
+  "levels": {
+    "title": "Where to dive?",
+    "free": "Free",
+    "price": "Dive: {{value}} credits",
+    "level_1": {
+      "name": "Sandy Shelf",
+      "description": "Sand over soft soil. Easy to drill, with coal, metals and a little gold deeper down."
+    },
+    "level_2": {
+      "name": "Gravel Banks",
+      "description": "Shallow water over loose gravel. Quick to drill and packed with common resources."
+    },
+    "level_3": {
+      "name": "Clay Valley",
+      "description": "Dense clay with stone inside. Plenty of silver and gold, gems deeper down."
+    },
+    "level_4": {
+      "name": "Stone Rift",
+      "description": "Hard stone that heats the drill. Gems and platinum. Bring an upgraded drill."
+    },
+    "level_5": {
+      "name": "Basalt Abyss",
+      "description": "The hardest ground and the most mines. Diamonds, uranium and abyssal crystals."
+    }
+  },
   "hud": {
     "credits": "Credits: {{value}}",
     "resourceAmount": "+{{value}} kg",
@@ -59,7 +84,9 @@
   },
   "gameOver": {
     "title": "Game over",
-    "restart": "Restart"
+    "restart": "Restart",
+    "paidRestart": "Restart: {{price}}",
+    "paidRestartLabel": "Restart: {{price}} credits"
   },
   "settings": {
     "title": "Settings",
@@ -106,7 +133,8 @@
       "burrHardness": "Drill hardness: {{value}}",
       "gasolineRefill": "Refueling: {{value}} L/s",
       "airRefill": "Air refill: {{value}} kg/s",
-      "unload": "Unloading: {{value}} kg / {{seconds}} s"
+      "unload": "Unloading: {{value}} kg / {{seconds}} s",
+      "radar": "Radar: {{value}} m"
     },
     "price": "Price: {{value}} credits",
     "weight": "Weight: {{value}} kg",
@@ -133,26 +161,29 @@
       "gasoline": "Gasoline tank",
       "air": "Air tank",
       "drill": "Drill mechanism",
-      "burr": "Drill"
+      "burr": "Drill",
+      "radar": "Radar"
     },
     "valueChange": "{{current}} to {{next}}",
     "descriptions": {
       "engine": "Moves the submarine faster",
-      "body": "Takes more damage before sinking",
+      "body": "Takes more damage and dives deeper",
       "trunk": "Carries more resources",
       "gasoline": "Holds more fuel for longer dives",
       "air": "Lets you stay under water longer",
       "drill": "Breaks ground faster",
-      "burr": "Heats up less in hard ground"
+      "burr": "Heats up less in hard ground",
+      "radar": "Scans farther and wears out slower"
     },
     "values": {
       "engine": "{{value}} kW",
-      "body": "Health: {{value}}",
+      "body": "Health: {{value}}, depth: {{depth}} m",
       "trunk": "{{value}} kg",
       "gasoline": "{{value}} L",
       "air": "{{value}} kg",
       "drill": "Speed: {{value}}",
-      "burr": "Hardness: {{value}}"
+      "burr": "Hardness: {{value}}",
+      "radar": "Range: {{value}} m, scans: {{scans}}"
     },
     "upgradeLabel": "Upgrade: {{price}} credits",
     "improve": "Upgrade",
@@ -183,15 +214,19 @@
     "title": "Inventory",
     "trunkLoad": "Trunk: {{load}} / {{capacity}} kg",
     "toTrunk": "Move to trunk",
-    "toInventory": "Move to inventory"
+    "toInventory": "Move to inventory",
+    "coolBurr": "Hardness: {{value}}, stays cool: {{ground}}",
+    "milestone": "Milestone level: bigger boost"
   },
   "guide": {
     "tabs": {
       "resources": "Resources",
-      "ground": "Ground types"
+      "ground": "Ground types",
+      "levels": "Levels",
+      "submarine": "Submarine"
     },
     "price": "Credits per kg: {{value, number}}",
-    "minDepth": "Found from about {{value}} m",
+    "minDepth": "Found from about {{value}} m: {{level}}",
     "hardness": "Hardness: {{value, number}}",
     "rock": {
       "name": "Boulder",
@@ -201,7 +236,34 @@
     "chest": {
       "name": "Chest",
       "stat": "Gives credits",
-      "description": "Hides in the ground and shows up when you start drilling it. Drill it through to get credits at once: the deeper it lies, the more. Mines destroy it."
+      "description": "Hides in the ground and shows up when you start drilling it. Drill it through to get credits at once: the deeper it lies and the more expensive the level, the more. Mines destroy it."
+    },
+    "range": "{{name}}: {{min, number}}–{{max, number}} m",
+    "itemPrice": "{{name}}: {{value}} credits",
+    "fee": {
+      "name": "Dive fee",
+      "description": "Paid for every new dive. Continuing a saved dive is free. If the submarine is lost, the fee and the cargo are gone, and a restart costs the fee again."
+    },
+    "depth": {
+      "name": "Depth limit",
+      "description": "Below it the submarine is overloaded: air runs out much faster and health drops. Upgrade the body to dive deeper."
+    },
+    "radar": {
+      "name": "Radar",
+      "description": "Marks the cells around you that hide something, but not what it is: it can be a mine. Every scan wears the radar out. Upgrades add range and scans."
+    },
+    "heat": {
+      "name": "Drill heat",
+      "description": "Drilling heats the drill, faster in hard ground. Pause for a moment to cool it. An overheated drill wears out quickly. From drill level 4 it stays cool in clay and softer ground."
+    },
+    "repair": {
+      "name": "Repairs",
+      "description": "Buy repair boxes in the shop and move them to the boat’s trunk in the garage. Use them under the boat during a dive. Without a box, the boat only patches up a nearly broken drill or radar."
+    },
+    "milestones": {
+      "name": "Milestone levels",
+      "stat": "Levels: {{levels}}",
+      "description": "Give a bigger boost than other levels. A star marks a module whose next level is a milestone."
     }
   },
   "groundNames": {

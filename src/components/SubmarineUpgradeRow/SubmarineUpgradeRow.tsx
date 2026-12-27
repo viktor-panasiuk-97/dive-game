@@ -2,9 +2,10 @@ import { useTranslation } from 'react-i18next';
 
 import { UpgradeRow } from '@/components/UpgradeRow';
 import type { Submarine } from '@/constants/submarines';
-import type { UpgradeModule } from '@/constants/upgrades';
+import type { ModuleStats, UpgradeModule } from '@/constants/upgrades';
 import { useUpgrade } from '@/hooks/useUpgrade';
 import { getEnginePower } from '@/utils/getEnginePower';
+import { getRadarScans } from '@/utils/getRadarScans';
 
 type SubmarineUpgradeRowProps = {
   submarine: Submarine;
@@ -13,12 +14,19 @@ type SubmarineUpgradeRowProps = {
 
 export function SubmarineUpgradeRow({ submarine, module }: SubmarineUpgradeRowProps) {
   const { t } = useTranslation();
-  const { level, maxLevel, value, next, affordable, upgrade } = useUpgrade(submarine, module);
+  const { level, maxLevel, milestones, stats, next, affordable, upgrade } = useUpgrade(
+    submarine,
+    module,
+  );
 
-  const format = (amount: number) =>
-    t(`inventory.values.${module}`, {
-      value: module === 'engine' ? getEnginePower(amount) : amount,
-    });
+  const format = ({ value, maxDepth, radarWear, coolGround }: ModuleStats) =>
+    coolGround
+      ? t('inventory.coolBurr', { value, ground: t(`groundNames.${coolGround}`) })
+      : t(`inventory.values.${module}`, {
+          value: module === 'engine' ? getEnginePower(value) : value,
+          depth: maxDepth,
+          scans: radarWear && getRadarScans(radarWear),
+        });
 
   return (
     <UpgradeRow
@@ -27,8 +35,9 @@ export function SubmarineUpgradeRow({ submarine, module }: SubmarineUpgradeRowPr
       description={t(`inventory.descriptions.${module}`)}
       level={level}
       maxLevel={maxLevel}
-      current={format(value)}
-      next={next ? format(next.value) : undefined}
+      milestones={milestones}
+      current={format(stats)}
+      next={next ? format(next) : undefined}
       price={next?.price}
       affordable={affordable}
       onUpgrade={upgrade}

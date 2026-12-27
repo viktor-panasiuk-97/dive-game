@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { LevelScene, NavButton } from '@/components';
+import type { LevelId } from '@/constants/levels';
+import { useDiveLevel } from '@/hooks/useDiveLevel';
 
 export default function Game() {
-  const [attempt, setAttempt] = useState(0);
+  const { level } = useLocalSearchParams<{ level?: LevelId }>();
+  const { levelId, attempt, restart } = useDiveLevel(level);
 
   return (
-    <LevelScene key={attempt} onRestart={() => setAttempt(attempt + 1)}>
+    <LevelScene key={attempt} levelId={levelId} onRestart={restart}>
       <View style={styles.nav}>
         <NavButton />
       </View>

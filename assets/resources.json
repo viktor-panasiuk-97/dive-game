@@ -1,8 +1,6 @@
 {
   "coal": {
     "char": "C",
-    "chance": 0.16,
-    "minDepth": 0,
     "price": 1,
     "regularNumberInTile": [60, 100],
     "explosionSprite": "objectsResourcesCoalExplosion6x200",
@@ -11,8 +9,6 @@
   },
   "silver": {
     "char": "S",
-    "chance": 0.08,
-    "minDepth": 10,
     "price": 2.5,
     "regularNumberInTile": [40, 80],
     "explosionSprite": "objectsResourcesSilverExplosion6x200",
@@ -21,9 +17,7 @@
   },
   "gold": {
     "char": "G",
-    "chance": 0.04,
-    "minDepth": 20,
-    "price": 6,
+    "price": 7,
     "regularNumberInTile": [20, 40],
     "explosionSprite": "objectsResourcesGoldExplosion6x200",
     "heapSprite": "objectsResources",
@@ -31,8 +25,6 @@
   },
   "copper": {
     "char": "U",
-    "chance": 0.05,
-    "minDepth": 5,
     "price": 1.5,
     "regularNumberInTile": [40, 80],
     "explosionSprite": "objectsResourcesCopperExplosion6x200",
@@ -41,9 +33,7 @@
   },
   "iron": {
     "char": "I",
-    "chance": 0.05,
-    "minDepth": 8,
-    "price": 1.8,
+    "price": 2,
     "regularNumberInTile": [40, 80],
     "explosionSprite": "objectsResourcesIronExplosion6x200",
     "heapSprite": "objectsResources",
@@ -51,9 +41,7 @@
   },
   "quartz": {
     "char": "Q",
-    "chance": 0.03,
-    "minDepth": 12,
-    "price": 3,
+    "price": 3.5,
     "regularNumberInTile": [40, 60],
     "explosionSprite": "objectsResourcesQuartzExplosion6x200",
     "heapSprite": "objectsResources",
@@ -61,9 +49,7 @@
   },
   "amethyst": {
     "char": "T",
-    "chance": 0.02,
-    "minDepth": 25,
-    "price": 7.5,
+    "price": 8.5,
     "regularNumberInTile": [20, 40],
     "explosionSprite": "objectsResourcesAmethystExplosion6x200",
     "heapSprite": "objectsResources",
@@ -71,9 +57,7 @@
   },
   "emerald": {
     "char": "E",
-    "chance": 0.016,
-    "minDepth": 30,
-    "price": 10,
+    "price": 10.5,
     "regularNumberInTile": [20, 40],
     "explosionSprite": "objectsResourcesEmeraldExplosion6x200",
     "heapSprite": "objectsResources",
@@ -81,9 +65,7 @@
   },
   "sapphire": {
     "char": "P",
-    "chance": 0.014,
-    "minDepth": 35,
-    "price": 12,
+    "price": 13,
     "regularNumberInTile": [20, 40],
     "explosionSprite": "objectsResourcesSapphireExplosion6x200",
     "heapSprite": "objectsResources",
@@ -91,9 +73,7 @@
   },
   "ruby": {
     "char": "B",
-    "chance": 0.012,
-    "minDepth": 40,
-    "price": 14,
+    "price": 16,
     "regularNumberInTile": [20, 40],
     "explosionSprite": "objectsResourcesRubyExplosion6x200",
     "heapSprite": "objectsResources",
@@ -101,9 +81,7 @@
   },
   "platinum": {
     "char": "N",
-    "chance": 0.01,
-    "minDepth": 45,
-    "price": 17,
+    "price": 20,
     "regularNumberInTile": [20, 40],
     "explosionSprite": "objectsResourcesPlatinumExplosion6x200",
     "heapSprite": "objectsResources",
@@ -111,9 +89,7 @@
   },
   "diamond": {
     "char": "D",
-    "chance": 0.008,
-    "minDepth": 55,
-    "price": 25,
+    "price": 35,
     "regularNumberInTile": [20, 20],
     "explosionSprite": "objectsResourcesDiamondExplosion6x200",
     "heapSprite": "objectsResources",
@@ -121,9 +97,7 @@
   },
   "uranium": {
     "char": "X",
-    "chance": 0.006,
-    "minDepth": 60,
-    "price": 28,
+    "price": 45,
     "regularNumberInTile": [20, 20],
     "explosionSprite": "objectsResourcesUraniumExplosion6x200",
     "heapSprite": "objectsResources",
@@ -131,9 +105,7 @@
   },
   "abyssal": {
     "char": "Y",
-    "chance": 0.004,
-    "minDepth": 80,
-    "price": 50,
+    "price": 80,
     "regularNumberInTile": [20, 20],
     "explosionSprite": "objectsResourcesAbyssalExplosion6x200",
     "heapSprite": "objectsResources",

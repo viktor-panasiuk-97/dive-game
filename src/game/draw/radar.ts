@@ -1,6 +1,6 @@
 import { BlurStyle, PaintStyle, type SkCanvas, Skia, StrokeCap } from '@shopify/react-native-skia';
 
-import { CELL_SIZE, type GameEntities, RADAR_RADIUS } from '@/game/entities';
+import { CELL_SIZE, type GameEntities } from '@/game/entities';
 
 const WAVE_COLOR = 'darkgreen';
 const WAVE_OPACITY = 0.3;
@@ -39,7 +39,7 @@ const mark = Skia.Path.MakeFromSVGString(
 export function drawRadar(canvas: SkCanvas, { radar }: GameEntities) {
   if (!radar) return;
 
-  if (radar.radius < RADAR_RADIUS) canvas.drawCircle(radar.x, -radar.y, radar.radius, wavePaint);
+  if (radar.radius < radar.range) canvas.drawCircle(radar.x, -radar.y, radar.radius, wavePaint);
 
   if (Math.floor(radar.blinkTime / BLINK_PHASE_DURATION) % 2 !== 0) return;
 

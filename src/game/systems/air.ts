@@ -1,11 +1,11 @@
 import { clampFrameDelta } from '@engine/loop/frame';
 import type { GameSystem } from '@engine/loop/types';
 
-import { AIR_CAPACITY, type GameEntities, MAX_DIVE_DEPTH } from '@/game/entities';
+import { AIR_CAPACITY, type GameEntities } from '@/game/entities';
 import { getDepth } from '@/utils/getDepth';
 import { isUsingAir } from '@/utils/isUsingAir';
 
-const DIVE_DURATION = 240; // s on a full tank
+const DIVE_DURATION = 160; // s on a tank of `AIR_CAPACITY`
 const AIR_RATE = AIR_CAPACITY / DIVE_DURATION; // kg / s
 const OVERLOAD_AIR_FACTOR = 3;
 
@@ -14,7 +14,7 @@ const OVERLOAD_AIR_FACTOR = 3;
  * it's overloaded by the depth.
  */
 export const AirHandler: GameSystem<GameEntities> = (entities, { time }) => {
-  entities.overloaded = getDepth(entities) > MAX_DIVE_DEPTH;
+  entities.overloaded = getDepth(entities) > entities.submarine.maxDepth;
 
   if (!isUsingAir(entities)) return entities;
 

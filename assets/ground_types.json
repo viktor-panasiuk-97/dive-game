@@ -1,10 +1,10 @@
 {
   "types": {
     "ground": { "hardness": 1, "commonFactor": 1, "rareFactor": 1 },
-    "sand": { "hardness": 0.5, "commonFactor": 0.6, "rareFactor": 0.1 },
-    "clay": { "hardness": 1.5, "commonFactor": 1, "rareFactor": 1.5 },
-    "stone": { "hardness": 2.5, "commonFactor": 1, "rareFactor": 2 },
-    "basalt": { "hardness": 3.5, "commonFactor": 0.8, "rareFactor": 2.5 },
-    "gravel": { "hardness": 0.8, "commonFactor": 1.3, "rareFactor": 0.5 }
+    "sand": { "hardness": 0.5, "commonFactor": 0.6, "rareFactor": 0.2 },
+    "clay": { "hardness": 1.5, "commonFactor": 1, "rareFactor": 2 },
+    "stone": { "hardness": 2.5, "commonFactor": 0.8, "rareFactor": 3.5 },
+    "basalt": { "hardness": 3.5, "commonFactor": 0.5, "rareFactor": 5 },
+    "gravel": { "hardness": 0.8, "commonFactor": 1.3, "rareFactor": 0.6 }
   }
 }
