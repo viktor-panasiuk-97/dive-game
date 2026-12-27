@@ -6,14 +6,16 @@ import { HEALTH_CAPACITY } from '@/game/entities';
 export function getModuleValue(submarine: Submarine, module: UpgradeModule, level: number) {
   if (level > 0) return UPGRADES[submarine][module][level - 1].value;
 
-  const { gasolineCapacity, airCapacity, trunkCapacity, drillHardness } = SUBMARINES[submarine];
+  const { gasolineCapacity, airCapacity, trunkCapacity, drillSpeed, burrHardness } =
+    SUBMARINES[submarine];
   const baseValues: Record<UpgradeModule, number> = {
     engine: 1,
     body: HEALTH_CAPACITY,
     trunk: trunkCapacity,
     gasoline: gasolineCapacity,
     air: airCapacity,
-    drill: drillHardness,
+    drill: drillSpeed,
+    burr: burrHardness,
   };
 
   return baseValues[module];

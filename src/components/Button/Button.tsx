@@ -1,9 +1,12 @@
-import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text } from 'react-native';
+import type { ReactNode } from 'react';
+import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useClickSound } from '@/hooks/useClickSound';
 
 type ButtonProps = {
   title: string;
+  /** Drawn before the title. */
+  leading?: ReactNode;
   /** Drawn after the title. */
   icon?: ImageSourcePropType;
   /** Read instead of the title, for what the icon says. */
@@ -12,15 +15,19 @@ type ButtonProps = {
   disabled?: boolean;
   /** `filled` is for light backgrounds. */
   variant?: 'outline' | 'filled';
+  /** `small` sits in the bottom right corner of its row. */
+  size?: 'regular' | 'small';
 };
 
 export function Button({
   title,
+  leading,
   icon,
   accessibilityLabel,
   onPress,
   disabled = false,
   variant = 'outline',
+  size = 'regular',
 }: ButtonProps) {
   const withClickSound = useClickSound();
 
@@ -33,12 +40,14 @@ export function Button({
       style={({ pressed }) => [
         styles.root,
         styles[variant],
+        size === 'small' && styles.small,
         pressed && styles.pressed,
-        disabled && styles.disabled,
       ]}
     >
+      {leading}
       <Text style={styles.title}>{title}</Text>
       {icon && <Image source={icon} style={styles.icon} fadeDuration={0} />}
+      {disabled && <View style={styles.overlay} />}
     </Pressable>
   );
 }
@@ -63,13 +72,25 @@ const styles = StyleSheet.create({
     minWidth: 200, // dp
     backgroundColor: '#1e6091',
   },
+  small: {
+    alignSelf: 'flex-end',
+    minWidth: 0,
+    marginBottom: 8, // dp
+    paddingVertical: 4, // dp
+    paddingHorizontal: 8, // dp
+  },
   pressed: {
     transform: [{ translateY: 2 }], // dp
     boxShadow: '0px 2px 4px rgba(0, 0, 0, 0.5)',
     opacity: 0.7,
   },
-  disabled: {
-    opacity: 0.4,
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(120, 120, 120, 0.7)',
   },
   icon: {
     width: 20, // dp

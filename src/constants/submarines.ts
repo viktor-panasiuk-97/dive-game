@@ -13,7 +13,9 @@ type SubmarineConfig = {
   airCapacity: number; // kg
   trunkCapacity: number; // kg
   /** Drilling speed, 100 being the normal one. */
-  drillHardness: number;
+  drillSpeed: number;
+  /** Compared to the ground hardness to set how fast the burr heats. */
+  burrHardness: number;
 };
 
 /** Typed view of `assets/submarines.json`, the only list of submarines. */

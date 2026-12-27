@@ -27,6 +27,7 @@ export function useLevelLoop() {
       getGroundTypes(map),
       BOATS[getBestBoat(boats)],
       getModuleValue(selectedSubmarine, 'drill', upgrades[selectedSubmarine]?.drill ?? 0),
+      getModuleValue(selectedSubmarine, 'burr', upgrades[selectedSubmarine]?.burr ?? 0),
     );
 
     return {

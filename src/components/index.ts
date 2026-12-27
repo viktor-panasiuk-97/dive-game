@@ -47,3 +47,6 @@ export { OwnedBoats } from './OwnedBoats';
 export { ModuleIcons } from './ModuleIcons';
 export { WarningBanner } from './WarningBanner';
 export { BurrOverheatWarning } from './BurrOverheatWarning';
+export { PlusSign } from './PlusSign';
+export { ValueChange } from './ValueChange';
+export { UpgradeProgress } from './UpgradeProgress';

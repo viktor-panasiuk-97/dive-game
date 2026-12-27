@@ -99,7 +99,6 @@
   },
   "inventory": {
     "level": "Level {{level}} / {{maxLevel}}",
-    "upgrade": "Upgrade: {{price}}",
     "maxLevel": "Max level",
     "modules": {
       "engine": "Engine",
@@ -107,7 +106,18 @@
       "trunk": "Trunk",
       "gasoline": "Gasoline tank",
       "air": "Air tank",
-      "drill": "Drill"
+      "drill": "Drill mechanism",
+      "burr": "Drill"
+    },
+    "valueChange": "{{current}} to {{next}}",
+    "descriptions": {
+      "engine": "Moves the submarine faster",
+      "body": "Takes more damage before sinking",
+      "trunk": "Carries more resources",
+      "gasoline": "Holds more fuel for longer dives",
+      "air": "Lets you stay under water longer",
+      "drill": "Breaks ground faster",
+      "burr": "Heats up less in hard ground"
     },
     "values": {
       "engine": "Speed ×{{value}}",
@@ -115,7 +125,8 @@
       "trunk": "{{value}} kg",
       "gasoline": "{{value}} L",
       "air": "{{value}} kg",
-      "drill": "Hardness: {{value}}"
+      "drill": "Speed: {{value}}",
+      "burr": "Hardness: {{value}}"
     },
     "upgradeLabel": "Upgrade: {{price}} credits",
     "improve": "Upgrade"
