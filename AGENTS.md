@@ -6,7 +6,8 @@ This is an Expo/React Native mobile application. Prioritize mobile-first pattern
 
 ## Stack
 
-- Entry `index.ts` imports `./src/i18n` and `./src/sounds` before `expo-router/entry`.
+- Entry `index.ts` imports `./src/sentry`, `./src/i18n` and `./src/sounds` before `expo-router/entry`.
+- Crash reporting: Sentry (org `selfemployed-92`, project `deep-dive`), set up in `src/sentry.ts`, reports only on the `preview` and `production` channels. DSN in `EXPO_PUBLIC_SENTRY_DSN` (`.env.local`, EAS env); source maps need the `SENTRY_AUTH_TOKEN` EAS secret.
 - Engine: private npm package `@viktor-panasiuk-97/react-game-engine` (GitHub Packages), own repo `viktor-panasiuk-97/react-game-engine`, cloned next to this one (`D:/react-game-engine`). Import by file through the `@engine/` alias (`paths` in `tsconfig.json`): `@engine/loop/frame`; only config files (`tsconfig.json`, `jest.config.js`) use the package name. Installing needs a `read:packages` token in `~/.npmrc`.
 - Engine guide: `node_modules/@viktor-panasiuk-97/react-game-engine/ENGINE.md`. Read it before using or changing the engine; every export has a JSDoc.
 - Never edit the engine in `node_modules`: change it in its repo, release a version, then update it here.

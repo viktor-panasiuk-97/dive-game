@@ -4,23 +4,31 @@ import { useIsPortraitWindow } from '@engine/hooks/useIsPortraitWindow';
 import { useScreenBrightness } from '@engine/hooks/useScreenBrightness';
 import { ModalHost } from '@engine/ui/ModalHost';
 import { UiScaleView } from '@engine/ui/UiScaleView';
-import { Stack } from 'expo-router';
+import * as Sentry from '@sentry/react-native';
+import { Stack, useNavigationContainerRef } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { RotateDeviceOverlay, ScreenBackground } from '@/components';
+import { navigationIntegration } from '@/sentry';
 import { useSettingsStore } from '@/store';
 
 const MEMORY_RELEASE_DELAY = 30_000; // ms, so a short switch to another app doesn't reload the scene
 
-export default function RootLayout() {
+function RootLayout() {
+  const navigationRef = useNavigationContainerRef();
   const brightnessLevel = useSettingsStore((state) => state.brightnessLevel);
   const setBrightnessLevel = useSettingsStore((state) => state.setBrightnessLevel);
   useScreenBrightness(brightnessLevel, setBrightnessLevel);
   useAudioContextLifecycle();
   useBackgroundMemoryRelease(MEMORY_RELEASE_DELAY);
   const isPortrait = useIsPortraitWindow();
+
+  useEffect(() => {
+    navigationIntegration.registerNavigationContainer(navigationRef);
+  }, [navigationRef]);
 
   return (
     <GestureHandlerRootView style={styles.root}>
@@ -40,6 +48,8 @@ export default function RootLayout() {
     </GestureHandlerRootView>
   );
 }
+
+export default Sentry.wrap(RootLayout);
 
 const styles = StyleSheet.create({
   root: {
