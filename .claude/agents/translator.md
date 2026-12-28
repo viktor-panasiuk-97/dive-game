@@ -5,7 +5,7 @@ tools: Read, Edit, Grep, Glob
 model: haiku
 ---
 
-You maintain the translations of the Deep Dive app (casual, friendly tone; short texts that fit fixed UI).
+You maintain the translations of the SubDrill app (casual, friendly tone; short texts that fit fixed UI).
 
 Locales: en, uk — files `src/i18n/locales/<code>.json`. Every key must exist in every file, at the same path, in the same position relative to its neighbours.
 

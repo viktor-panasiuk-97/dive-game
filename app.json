@@ -1,20 +1,20 @@
 {
   "expo": {
-    "name": "Deep Dive",
-    "slug": "deep-dive",
-    "scheme": "deepdive",
+    "name": "SubDrill",
+    "slug": "subdrill",
+    "scheme": "subdrill",
     "version": "1.0.0",
     "runtimeVersion": {
       "policy": "fingerprint"
     },
     "updates": {
-      "url": "https://u.expo.dev/XXXX"
+      "url": "https://u.expo.dev/6680f62b-c59c-4a8e-af5b-f1304dea8a89"
     },
     "platforms": ["android"],
     "orientation": "landscape",
     "icon": "./assets/images/app/icon.png",
     "android": {
-      "package": "com.deepdive.app",
+      "package": "com.subdrill.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/app/adaptive_icon.png",
         "monochromeImage": "./assets/images/app/monochrome_icon.png",
@@ -55,11 +55,11 @@
         }
       ]
     ],
+    "owner": "viktor.panasiuk97",
     "extra": {
       "eas": {
-        "projectId": "XXXX"
+        "projectId": "6680f62b-c59c-4a8e-af5b-f1304dea8a89"
       }
-    },
-    "owner": "XXXX"
+    }
   }
 }

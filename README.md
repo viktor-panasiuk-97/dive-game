@@ -1,4 +1,4 @@
-# Deep Dive
+# SubDrill: Deep Sea Miner
 
 Expo app on `@viktor-panasiuk-97/react-game-engine` (private GitHub Packages; needs a `read:packages` token in `~/.npmrc`).
 

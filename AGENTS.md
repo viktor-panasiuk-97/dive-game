@@ -2,7 +2,7 @@ This is an Expo/React Native mobile application. Prioritize mobile-first pattern
 
 ## Project overview
 
-**Deep Dive** — Android game on the game engine: the player dives in a submarine, drills for resources, unloads them at a boat, and buys boats, submarines, upgrades and items.
+**SubDrill: Deep Sea Miner** (`SubDrill` in the app) — Android game on the game engine: the player dives in a submarine, drills for resources, unloads them at a boat, and buys boats, submarines, upgrades and items.
 
 ## Stack
 
