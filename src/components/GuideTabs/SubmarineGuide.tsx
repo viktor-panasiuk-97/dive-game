@@ -53,12 +53,14 @@ export function SubmarineGuide() {
         icon={{ sheet: MODULE_SHEET, column: MODULE_COLUMNS.drill }}
         name={t('guide.repair.name')}
         description={t('guide.repair.description')}
-        stats={SHOP_ITEM_IDS.map((item) =>
-          t('guide.itemPrice', {
-            name: t(`shop.items.${item}.title`),
-            value: SHOP_ITEMS[item].price,
-          }),
-        )}
+        stats={SHOP_ITEM_IDS.map((item) => {
+          const values = { name: t(`shop.items.${item}.title`), value: SHOP_ITEMS[item].price };
+
+          return {
+            text: t('guide.itemPrice', values),
+            accessibilityLabel: t('guide.itemPriceLabel', values),
+          };
+        })}
       />
       <GuideEntry
         icon={{ sheet: STAR_SHEET }}

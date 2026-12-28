@@ -23,7 +23,8 @@
   "levels": {
     "title": "Where to dive?",
     "free": "Free",
-    "price": "Dive: {{value}} credits",
+    "price": "Dive: {{value}}",
+    "priceLabel": "Dive price in credits: {{value}}",
     "level_1": {
       "name": "Sandy Shelf",
       "description": "Sand over soft soil. Easy to drill, with coal, metals and a little gold deeper down."
@@ -58,7 +59,9 @@
   },
   "continueDive": {
     "title": "Continue the dive?",
-    "message": "Cargo on the boat: {{value}} credits. A new dive sells it.",
+    "cargo": "Cargo on the boat: {{value}}",
+    "cargoLabel": "Cargo on the boat in credits: {{value}}",
+    "message": "A new dive sells it.",
     "discard": "New dive",
     "confirm": "Continue"
   },
@@ -74,7 +77,8 @@
   },
   "incomeModal": {
     "title": "Expedition over",
-    "income": "Total income: {{value}} credits",
+    "income": "Total income: {{value}}",
+    "incomeLabel": "Total income in credits: {{value}}",
     "close": "Close"
   },
   "resourceNames": {
@@ -97,7 +101,7 @@
     "title": "Game over",
     "restart": "Restart",
     "paidRestart": "Restart: {{price}}",
-    "paidRestartLabel": "Restart: {{price}} credits"
+    "paidRestartLabel": "Restart, price in credits: {{price}}"
   },
   "settings": {
     "title": "Settings",
@@ -166,10 +170,12 @@
       "health": "{{value}}",
       "depth": "{{value}} m"
     },
-    "price": "Price: {{value}} credits",
+    "price": "Price: {{value}}",
+    "priceLabel": "Price in credits: {{value}}",
     "weight": "Weight: {{value}} kg",
     "quantity": "Quantity",
-    "total": "Total: {{value}} credits",
+    "total": "Total: {{value}}",
+    "totalLabel": "Total in credits: {{value}}",
     "items": {
       "radarRepairBox": {
         "title": "Radar repair box",
@@ -215,7 +221,7 @@
       "burr": "Hardness: {{value}}",
       "radar": "Range: {{value}} m, scans: {{scans}}"
     },
-    "upgradeLabel": "Upgrade: {{price}} credits",
+    "upgradeLabel": "Upgrade, price in credits: {{price}}",
     "improve": "Upgrade",
     "boatModules": {
       "gasoline": "Gasoline tank",
@@ -255,7 +261,8 @@
       "levels": "Levels",
       "submarine": "Submarine"
     },
-    "price": "Credits per kg: {{value, number}}",
+    "price": "Per kg: {{value, number}}",
+    "priceLabel": "Credits per kg: {{value, number}}",
     "minDepth": "Found from about {{value}} m: {{level}}",
     "hardness": "Hardness: {{value, number}}",
     "rock": {
@@ -269,7 +276,8 @@
       "description": "Hides in the ground and shows up when you start drilling it. Drill it through to get credits at once: the deeper it lies and the more expensive the level, the more. Mines destroy it."
     },
     "range": "{{name}}: {{min, number}}–{{max, number}} m",
-    "itemPrice": "{{name}}: {{value}} credits",
+    "itemPrice": "{{name}}: {{value}}",
+    "itemPriceLabel": "{{name}}, price in credits: {{value}}",
     "fee": {
       "name": "Dive fee",
       "description": "Paid for every new dive. Continuing a saved dive is free. If the submarine is lost, the fee and the cargo are gone, and a restart costs the fee again."

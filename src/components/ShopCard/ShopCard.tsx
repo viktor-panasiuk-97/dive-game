@@ -28,13 +28,7 @@ export function ShopCard({ name, price, sprite, stats, owned, onBuy, overlay }: 
   };
 
   return (
-    <ProductCard
-      name={name}
-      sprite={sprite}
-      stats={stats}
-      price={t('shop.price', { value: price })}
-      overlay={overlay}
-    >
+    <ProductCard name={name} sprite={sprite} stats={stats} price={price} overlay={overlay}>
       {owned ? (
         <Text style={styles.owned}>{t('shop.own')}</Text>
       ) : (

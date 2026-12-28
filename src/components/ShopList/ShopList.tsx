@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 type ShopListProps = {
   children: ReactNode;
@@ -12,7 +12,8 @@ export function ShopList({ children }: ShopListProps) {
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
     >
-      {children}
+      {/* As tall as the tallest card, so the others stretch to it. */}
+      <View style={styles.row}>{children}</View>
     </ScrollView>
   );
 }
@@ -22,7 +23,10 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'flex-start',
-    gap: 16, // dp
     paddingHorizontal: 16, // dp
+  },
+  row: {
+    flexDirection: 'row',
+    gap: 16, // dp
   },
 });

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { PriceTag } from '@/components/PriceTag';
 import { type LevelId, LEVELS } from '@/constants/levels';
 import { LevelResources } from './LevelResources';
 
@@ -20,9 +21,15 @@ export function LevelCard({ levelId, affordable, onEnter }: LevelCardProps) {
       <Text style={styles.name}>{t(`levels.${levelId}.name`)}</Text>
       <Text style={styles.description}>{t(`levels.${levelId}.description`)}</Text>
       <LevelResources levelId={levelId} />
-      <Text style={styles.price}>
-        {price > 0 ? t('levels.price', { value: price }) : t('levels.free')}
-      </Text>
+      {price > 0 ? (
+        <PriceTag
+          text={t('levels.price', { value: price })}
+          accessibilityLabel={t('levels.priceLabel', { value: price })}
+          textStyle={styles.price}
+        />
+      ) : (
+        <Text style={styles.price}>{t('levels.free')}</Text>
+      )}
       <View style={styles.action}>
         <Button
           title={t('menu.dive')}
@@ -57,8 +64,10 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 16,
     fontWeight: 'bold',
+    color: '#000000',
   },
   action: {
     alignSelf: 'stretch',
+    marginTop: 'auto',
   },
 });

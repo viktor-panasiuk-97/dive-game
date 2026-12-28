@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { ModalWindow } from '@/components/ModalWindow';
+import { PriceTag } from '@/components/PriceTag';
 
 type ContinueDiveModalProps = {
   cargoValue: number; // credits
@@ -22,7 +23,12 @@ export function ContinueDiveModal({
   return (
     <ModalWindow onBack={onCancel} style={styles.window}>
       <Text style={styles.title}>{t('continueDive.title')}</Text>
-      <Text style={styles.message}>{t('continueDive.message', { value: cargoValue })}</Text>
+      <PriceTag
+        text={t('continueDive.cargo', { value: cargoValue })}
+        accessibilityLabel={t('continueDive.cargoLabel', { value: cargoValue })}
+        textStyle={styles.message}
+      />
+      <Text style={styles.message}>{t('continueDive.message')}</Text>
       <View style={styles.actions}>
         <Button title={t('continueDive.discard')} onPress={onDiscard} variant="filled" />
         <Button title={t('continueDive.confirm')} onPress={onContinue} variant="filled" />
@@ -41,6 +47,7 @@ const styles = StyleSheet.create({
     color: '#ffffff',
   },
   message: {
+    fontWeight: 'normal',
     fontSize: 14,
     color: '#ffffff',
     textAlign: 'center',

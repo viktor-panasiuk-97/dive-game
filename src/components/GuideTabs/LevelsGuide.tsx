@@ -45,7 +45,14 @@ export function LevelsGuide() {
             }}
             name={t(`levels.${levelId}.name`)}
             description={t(`levels.${levelId}.description`)}
-            stats={[price > 0 ? t('levels.price', { value: price }) : t('levels.free')]}
+            stats={[
+              price > 0
+                ? {
+                    text: t('levels.price', { value: price }),
+                    accessibilityLabel: t('levels.priceLabel', { value: price }),
+                  }
+                : t('levels.free'),
+            ]}
           >
             <LevelResources levelId={levelId} />
           </GuideEntry>

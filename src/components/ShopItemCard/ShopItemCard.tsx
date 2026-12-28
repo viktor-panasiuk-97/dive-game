@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { PriceTag } from '@/components/PriceTag';
 import { ProductCard } from '@/components/ProductCard';
 import { SHOP_ITEMS, type ShopItem } from '@/constants/shopItems';
 import { useBuyItem } from '@/hooks/useBuyItem';
@@ -18,7 +19,7 @@ type ShopItemCardProps = {
 
 export function ShopItemCard({ item }: ShopItemCardProps) {
   const { t } = useTranslation();
-  const { price, weight } = SHOP_ITEMS[item];
+  const { weight } = SHOP_ITEMS[item];
   const { quantity, changeQuantity, total, canBuy, buy } = useBuyItem(item);
   const stats = [
     { label: t('shop.stats.weight'), value: t('shop.statValues.weight', { value: weight }) },
@@ -28,13 +29,15 @@ export function ShopItemCard({ item }: ShopItemCardProps) {
     <ProductCard
       name={t(`shop.items.${item}.title`)}
       sprite={ITEM_SPRITES[item]}
-      price={t('shop.price', { value: price })}
       description={t(`shop.items.${item}.description`)}
       stats={stats}
     >
       <View style={styles.purchase}>
         <QuantityInput label={t('shop.quantity')} value={quantity} onChange={changeQuantity} />
-        <Text style={styles.total}>{t('shop.total', { value: total })}</Text>
+        <PriceTag
+          text={t('shop.total', { value: total })}
+          accessibilityLabel={t('shop.totalLabel', { value: total })}
+        />
         <View style={styles.buy}>
           <Button
             title={t('shop.buy')}
@@ -59,10 +62,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: -8, // dp
     paddingTop: 8, // dp
-  },
-  total: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#ffffff',
   },
 });

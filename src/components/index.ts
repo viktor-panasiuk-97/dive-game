@@ -65,3 +65,4 @@ export { RotateDeviceOverlay } from './RotateDeviceOverlay';
 export { ModalWindow } from './ModalWindow';
 export { IncomeModal } from './IncomeModal';
 export * from './StatRow';
+export { PriceTag } from './PriceTag';

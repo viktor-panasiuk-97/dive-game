@@ -21,7 +21,10 @@ export function ResourcesGuide() {
             icon={{ sheet: getResourceSheet(resource), column: heapColumn }}
             name={t(`resourceNames.${resource}`)}
             stats={[
-              t('guide.price', { value: price }),
+              {
+                text: t('guide.price', { value: price }),
+                accessibilityLabel: t('guide.priceLabel', { value: price }),
+              },
               t('guide.minDepth', { value: depth, level: t(`levels.${levelId}.name`) }),
             ]}
           />

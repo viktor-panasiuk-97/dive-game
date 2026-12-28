@@ -3,6 +3,7 @@ import { StyleSheet, Text } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { ModalWindow } from '@/components/ModalWindow';
+import { PriceTag } from '@/components/PriceTag';
 
 type IncomeModalProps = {
   income: number; // credits
@@ -15,7 +16,11 @@ export function IncomeModal({ income, onClose }: IncomeModalProps) {
   return (
     <ModalWindow onBack={onClose} style={styles.window}>
       <Text style={styles.title}>{t('incomeModal.title')}</Text>
-      <Text style={styles.income}>{t('incomeModal.income', { value: income })}</Text>
+      <PriceTag
+        text={t('incomeModal.income', { value: income })}
+        accessibilityLabel={t('incomeModal.incomeLabel', { value: income })}
+        textStyle={styles.income}
+      />
       <Button title={t('incomeModal.close')} onPress={onClose} variant="filled" />
     </ModalWindow>
   );
@@ -31,6 +36,7 @@ const styles = StyleSheet.create({
     color: '#ffffff',
   },
   income: {
+    fontWeight: 'normal',
     fontSize: 18,
     color: '#ffffff',
   },

@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Checkbox } from '@/components/Checkbox';
+import { PriceTag } from '@/components/PriceTag';
 import { StatRow } from '@/components/StatRow';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { useClickSound } from '@/hooks/useClickSound';
@@ -17,7 +19,7 @@ type ProductCardProps = {
     /** False when there is nothing else to select. */
     showCheckbox: boolean;
   };
-  price?: string;
+  price?: number; // credits
   description?: string;
   /** Drawn centered over the image. */
   overlay?: ReactNode;
@@ -35,6 +37,7 @@ export function ProductCard({
   overlay,
   children,
 }: ProductCardProps) {
+  const { t } = useTranslation();
   const withClickSound = useClickSound();
   const selected = selection?.selected;
 
@@ -45,7 +48,12 @@ export function ProductCard({
         <View style={styles.overlay}>{overlay}</View>
       </View>
       <Text style={styles.name}>{name}</Text>
-      {price && <Text style={styles.price}>{price}</Text>}
+      {price !== undefined && (
+        <PriceTag
+          text={t('shop.price', { value: price })}
+          accessibilityLabel={t('shop.priceLabel', { value: price })}
+        />
+      )}
       {description && <Text style={styles.description}>{description}</Text>}
       {stats.map(({ label, value }) => (
         <StatRow key={label} label={label} value={value} />
@@ -108,6 +116,7 @@ const styles = StyleSheet.create({
     right: 8, // dp
   },
   info: {
+    flexGrow: 1,
     alignItems: 'center',
     gap: 2, // dp
   },
@@ -127,16 +136,12 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 22,
     fontWeight: 'bold',
+    textAlign: 'center',
     color: '#ffffff',
   },
   description: {
     fontSize: 13,
     textAlign: 'center',
-    color: '#ffffff',
-  },
-  price: {
-    fontSize: 16,
-    fontWeight: 'bold',
     color: '#ffffff',
   },
 });
