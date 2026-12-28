@@ -1,22 +1,28 @@
-import { clampFrameDelta } from '@engine/loop/frame';
-import type { GameSystem } from '@engine/loop/types';
-
+import { RESOURCES } from '@/constants/resources';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
-import { RESOURCES } from '@/constants/resources';
+import { mutateClearCell } from '@/game/systems/clearCell';
+import { mutateTakeDamage } from '@/game/systems/handlers/damage';
 import { getMinedAmount } from '@/utils/getMinedAmount';
 import { getResource } from '@/utils/getResource';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { isPlainGround } from '@/utils/isGround';
 import { isMine } from '@/utils/isMine';
-import { mutateClearCell } from '@/game/systems/clearCell';
-import { mutateTakeDamage } from './damage';
+import { type Cell, getCellsAround } from './cells';
+import { defineStaticItem } from './types';
 
 const REACH = 1; // world px
+const DANGER_DISTANCE = CELL_SIZE; // world px
 const FLOATING_MINE_SIZE = 80; // world px
 const FUSE_DURATION = 2000; // ms
 const BLAST_RADIUS = 1; // cells around the mine
 const BLAST_DAMAGE = 33; // health points
+
+const getChar = ({ map }: GameEntities, { column, level }: Cell) =>
+  map[map.length - 1 - level]?.[column];
+
+const isArmed = ({ armedMines }: GameEntities, { column, level }: Cell) =>
+  armedMines.some((mine) => mine.column === column && mine.level === level);
 
 /** Turns a ground cell with a resource into water and a heap of it. */
 function mutateDropHeap(entities: GameEntities, column: number, level: number) {
@@ -74,42 +80,55 @@ function mutateExplodeMine(entities: GameEntities, column: number, level: number
   }
 }
 
-/** Blows up the mines the submarine's solid part touches and the armed ones whose time is up. */
-export const MineHandler: GameSystem<GameEntities> = (entities, { time }) => {
-  const { map, submarine, armedMines } = entities;
-  const delta = clampFrameDelta(time.delta);
-  const box = getSubmarineBox(submarine.pitch);
-  const left = submarine.x + box.x - REACH;
-  const right = submarine.x + box.x + box.width + REACH;
-  const bottom = submarine.y + box.y - REACH;
-  const top = submarine.y + box.y + box.height + REACH;
-  const inset = (CELL_SIZE - FLOATING_MINE_SIZE) / 2;
+/** Mines blow up when the submarine touches them. */
+export const TOUCHED_MINES = defineStaticItem<Cell>({
+  getItems: (_entities, bounds) => getCellsAround(bounds, REACH),
+  isColliding: (entities, { left, right, bottom, top }, cell) => {
+    const char = getChar(entities, cell);
 
-  for (let level = Math.floor(bottom / CELL_SIZE); level * CELL_SIZE < top; level++) {
-    for (let column = Math.floor(left / CELL_SIZE); column * CELL_SIZE < right; column++) {
-      const char = map[map.length - 1 - level]?.[column];
-      const isTouched =
-        char === LEVEL_CHARS.groundMine ||
-        (char === LEVEL_CHARS.mine &&
-          left < (column + 1) * CELL_SIZE - inset &&
-          right > column * CELL_SIZE + inset &&
-          bottom < (level + 1) * CELL_SIZE - inset &&
-          top > level * CELL_SIZE + inset);
+    if (char === LEVEL_CHARS.groundMine) return true;
+    if (char !== LEVEL_CHARS.mine) return false;
 
-      if (!isTouched) continue;
+    const inset = (CELL_SIZE - FLOATING_MINE_SIZE) / 2 - REACH;
+    const { column, level } = cell;
 
-      mutateExplodeMine(entities, column, level);
+    return (
+      left < (column + 1) * CELL_SIZE - inset &&
+      right > column * CELL_SIZE + inset &&
+      bottom < (level + 1) * CELL_SIZE - inset &&
+      top > level * CELL_SIZE + inset
+    );
+  },
+  onCollide: (entities, { column, level }) => mutateExplodeMine(entities, column, level),
+});
+
+/** Mines the submarine comes near are armed and blow up when their fuse runs out. */
+export const NEARBY_MINES = defineStaticItem<Cell>({
+  tick: (entities, delta) => {
+    const { armedMines } = entities;
+
+    for (const mine of armedMines) mine.elapsed += delta;
+
+    let expired;
+
+    // A blast removes other armed mines too, so the list is searched again after each one.
+    while ((expired = armedMines.find((mine) => mine.elapsed >= FUSE_DURATION))) {
+      mutateExplodeMine(entities, expired.column, expired.level);
     }
-  }
+  },
+  getItems: (_entities, bounds) => getCellsAround(bounds, DANGER_DISTANCE),
+  isColliding: (entities, { left, right, bottom, top }, cell) => {
+    if (!isMine(getChar(entities, cell)) || isArmed(entities, cell)) return false;
 
-  for (const mine of armedMines) mine.elapsed += delta;
+    const { column, level } = cell;
+    const gapX = Math.max(column * CELL_SIZE - right, left - (column + 1) * CELL_SIZE, 0);
+    const gapY = Math.max(level * CELL_SIZE - top, bottom - (level + 1) * CELL_SIZE, 0);
 
-  let expired;
-
-  // A blast removes other armed mines too, so the list is searched again after each one.
-  while ((expired = armedMines.find((mine) => mine.elapsed >= FUSE_DURATION))) {
-    mutateExplodeMine(entities, expired.column, expired.level);
-  }
-
-  return entities;
-};
+    return Math.hypot(gapX, gapY) < DANGER_DISTANCE;
+  },
+  onCollide: (entities, { column, level }) =>
+    entities.armedMines.push({ column, level, elapsed: 0 }),
+  after: (entities) => {
+    entities.danger = entities.armedMines.length > 0;
+  },
+});
