@@ -66,3 +66,6 @@ export { ModalWindow } from './ModalWindow';
 export { IncomeModal } from './IncomeModal';
 export * from './StatRow';
 export { PriceTag } from './PriceTag';
+export { OtaUpdateModal } from './OtaUpdateModal';
+export { GeneralSettings } from './GeneralSettings';
+export { SoundSettings } from './SoundSettings';

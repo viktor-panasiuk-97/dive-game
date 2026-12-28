@@ -1,11 +1,14 @@
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { BackHandler, StyleSheet, Text, View } from 'react-native';
 
-import { Button, Credits, MenuPanel } from '@/components';
+import { Button, Credits, MenuPanel, OtaUpdateModal } from '@/components';
+import { useOtaUpdate } from '@/hooks/useOtaUpdate';
 
 export default function Home() {
   const { t } = useTranslation();
+  const focused = useIsFocused();
+  const otaUpdate = useOtaUpdate();
 
   return (
     <View style={styles.root}>
@@ -20,6 +23,9 @@ export default function Home() {
       <View style={styles.credits}>
         <Credits />
       </View>
+      {focused && otaUpdate.ready && (
+        <OtaUpdateModal onRestart={otaUpdate.restart} onDismiss={otaUpdate.dismiss} />
+      )}
     </View>
   );
 }

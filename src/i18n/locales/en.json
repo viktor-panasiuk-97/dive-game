@@ -105,6 +105,11 @@
   },
   "settings": {
     "title": "Settings",
+    "tabs": {
+      "general": "General",
+      "sounds": "Sounds",
+      "graphics": "Graphics"
+    },
     "language": "Language",
     "music": "Music",
     "sounds": "Sounds",
@@ -319,6 +324,12 @@
     "stone": "Slow to drill and heats the drill, but good for rare resources.",
     "basalt": "The hardest ground and the best place to look for rare resources.",
     "gravel": "Loose and quick to drill. Full of common resources, few rare ones."
+  },
+  "otaUpdate": {
+    "title": "Update ready",
+    "message": "A new version of the game has been downloaded. Restart now to use it? Your progress is saved.",
+    "restart": "Restart",
+    "later": "Later"
   },
   "profiler": {
     "handler": "System ({{frames}} frames)",

@@ -65,6 +65,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 18,
     minWidth: 96, // dp
+    color: '#ffffff',
   },
   button: {
     width: 48, // dp
@@ -88,5 +89,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     minWidth: 56, // dp
     textAlign: 'center',
+    color: '#ffffff',
   },
 });

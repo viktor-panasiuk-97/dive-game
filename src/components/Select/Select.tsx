@@ -60,6 +60,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 18,
     minWidth: 96, // dp
+    color: '#ffffff',
   },
   option: {
     paddingVertical: 8, // dp
@@ -79,5 +80,6 @@ const styles = StyleSheet.create({
     maxWidth: 480, // dp
     fontSize: 12,
     textAlign: 'center',
+    color: '#ffffff',
   },
 });

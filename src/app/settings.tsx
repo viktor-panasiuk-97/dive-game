@@ -1,31 +1,33 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Checkbox, GraphicsSettings, LanguageSelect, NavButton, VolumeControl } from '@/components';
-import { useSettingsStore } from '@/store';
+import {
+  GeneralSettings,
+  GraphicsSettings,
+  MenuPanel,
+  NavButton,
+  SoundSettings,
+  Tabs,
+} from '@/components';
+
+const SETTINGS_TABS = ['general', 'sounds', 'graphics'] as const;
 
 export default function Settings() {
   const { t } = useTranslation();
-  const musicLevel = useSettingsStore((state) => state.musicLevel);
-  const setMusicLevel = useSettingsStore((state) => state.setMusicLevel);
-  const soundsLevel = useSettingsStore((state) => state.soundsLevel);
-  const setSoundsLevel = useSettingsStore((state) => state.setSoundsLevel);
-  const drillVibration = useSettingsStore((state) => state.drillVibration);
-  const setDrillVibration = useSettingsStore((state) => state.setDrillVibration);
+  const [tab, setTab] = useState<(typeof SETTINGS_TABS)[number]>('general');
+  const options = SETTINGS_TABS.map((value) => ({ value, label: t(`settings.tabs.${value}`) }));
 
   return (
     <View style={styles.root}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>{t('settings.title')}</Text>
-        <LanguageSelect />
-        <VolumeControl label={t('settings.music')} value={musicLevel} onChange={setMusicLevel} />
-        <VolumeControl label={t('settings.sounds')} value={soundsLevel} onChange={setSoundsLevel} />
-        <Checkbox
-          label={t('settings.drillVibration')}
-          checked={drillVibration}
-          onChange={setDrillVibration}
-        />
-        <GraphicsSettings />
+      <Tabs options={options} value={tab} onChange={setTab} />
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+        <MenuPanel>
+          <Text style={styles.title}>{t('settings.title')}</Text>
+          {tab === 'general' && <GeneralSettings />}
+          {tab === 'sounds' && <SoundSettings />}
+          {tab === 'graphics' && <GraphicsSettings />}
+        </MenuPanel>
       </ScrollView>
       <View style={styles.nav}>
         <NavButton />
@@ -37,13 +39,18 @@ export default function Settings() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    alignItems: 'center',
+    gap: 16, // dp
+    paddingTop: 16, // dp
+  },
+  scroll: {
+    alignSelf: 'stretch',
   },
   content: {
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 16, // dp
-    paddingVertical: 16, // dp
+    paddingBottom: 16, // dp
   },
   nav: {
     position: 'absolute',
@@ -52,5 +59,6 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 32,
+    color: '#ffffff',
   },
 });
