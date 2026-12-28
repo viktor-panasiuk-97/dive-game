@@ -54,6 +54,7 @@ export function createGroundLayer({ images, paint }: WorldDrawerResources) {
       const lastLevel = Math.min(map.length, block.top / CELL_SIZE - 1);
 
       depthShade.measure(map);
+      // TODO: this layer lowers average FPS on weak devices (Nokia G11); shade the ground without it.
       canvas.saveLayer();
 
       for (let level = firstLevel; level <= lastLevel; level++) {
