@@ -49,8 +49,10 @@ export function createWaterLayer(resources: WorldDrawerResources) {
   const depthShade = createDepthShade(MAX_DEPTH_OPACITY);
   const batches = createSheetBatches(resources, WATER_SHEETS);
 
-  const layer = createTileLayer((canvas, block, { map }) => {
-    const surfaceRow = depthShade.measure(map);
+  const layer = createTileLayer((canvas, block, entities) => {
+    const { map, surfaceRow } = entities;
+
+    depthShade.measure(entities);
     const getSheet = (column: number, level: number) =>
       getWaterSheet(map, surfaceRow, map.length - 1 - level, column);
 

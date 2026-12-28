@@ -15,6 +15,8 @@ export type LevelConfig = {
   finds: Record<'gasoline' | 'rock' | 'chest', number>;
   /** Resources found in the level: `chance` is the part of the soil cells that get it, `minDepth` is in cells below the first ground row. */
   resources: Partial<Record<Resource, { chance: number; minDepth: number }>>;
+  /** Index of the `map` row with the water surface. */
+  surfaceRow: number;
   /** Rows from top to bottom, one `LEVEL_CHARS` char per cell. */
   map: string[];
 };

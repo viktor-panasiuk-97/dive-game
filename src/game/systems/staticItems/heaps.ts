@@ -21,21 +21,48 @@ function getRestY({ map, heaps }: GameEntities, index: number) {
   return restY;
 }
 
+const byHeight = (first: { y: number }, second: { y: number }) => first.y - second.y;
+
+const nearby: GameEntities['heaps'] = [];
+
 /** Fallen heaps sink, and the submarine loads the ones it touches into the trunk. */
 export const HEAPS = defineStaticItem<GameEntities['heaps'][number]>({
   tick: (entities, delta) => {
+    // The loop's first frame has no delta: nothing sinks on it, so it says nothing about rest.
+    if (entities.heapsSettled || delta === 0) return;
+
     const { heaps } = entities;
+    let isSettled = true;
 
     // Lowest first, so a heap rests on the already moved one below it.
-    heaps.sort((first, second) => first.y - second.y);
+    heaps.sort(byHeight);
 
     for (let index = 0; index < heaps.length; index++) {
       const heap = heaps[index];
 
-      heap.y = Math.max(getRestY(entities, index), heap.y - SINK_SPEED * delta);
+      const y = Math.max(getRestY(entities, index), heap.y - SINK_SPEED * delta);
+
+      if (y !== heap.y) isSettled = false;
+
+      heap.y = y;
     }
+
+    entities.heapsSettled = isSettled;
   },
-  getItems: (entities) => entities.heaps,
+  getItems: ({ heaps }, { left, right, bottom, top }) => {
+    nearby.length = 0;
+
+    for (let index = 0; index < heaps.length; index++) {
+      const heap = heaps[index];
+      const x = heap.column * CELL_SIZE;
+      const isNear =
+        x < right && x + CELL_SIZE > left && heap.y < top && heap.y + CELL_SIZE > bottom;
+
+      if (isNear) nearby.push(heap);
+    }
+
+    return nearby;
+  },
   isColliding: (_entities, { left, right, bottom, top }, heap) => {
     const x = heap.column * CELL_SIZE + (CELL_SIZE - HEAP_SIZE.width) / 2;
 
@@ -46,6 +73,9 @@ export const HEAPS = defineStaticItem<GameEntities['heaps'][number]>({
   onCollide: (entities, heap) => {
     heap.amount -= mutateLoadTrunk(entities, heap.resource, heap.amount);
 
-    if (heap.amount === 0) entities.heaps.splice(entities.heaps.indexOf(heap), 1);
+    if (heap.amount === 0) {
+      entities.heaps.splice(entities.heaps.indexOf(heap), 1);
+      entities.heapsSettled = false;
+    }
   },
 });

@@ -1,6 +1,5 @@
 import { BOAT_IDS, BOATS, type BoatConfig } from '@/constants/boats';
-import { LEVEL_CHARS } from '@/game/chars';
-import { CELL_SIZE } from '@/game/entities';
+import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { createSheet, type FrameSheet } from './sheet';
 import type { WorldObject } from './worldObject';
@@ -32,34 +31,35 @@ const BARGE_SHEETS = Object.fromEntries(
 
 export const getBargeLength = (size: number) => HULL_LENGTH * SCALE * size; // world px
 
+type Surface = Pick<GameEntities, 'map' | 'surfaceRow'>;
+
 /** Canvas y of the top of the water surface cells in world coordinates. */
-export const getSurfaceTop = (map: readonly string[]) =>
-  (map.findIndex((row) => row.includes(LEVEL_CHARS.water)) - map.length) * CELL_SIZE;
+export const getSurfaceTop = ({ map, surfaceRow }: Surface) =>
+  (surfaceRow - map.length) * CELL_SIZE;
 
 /** Canvas y of the line the barge floats on. */
-export const getWaterlineY = (map: readonly string[]) => getSurfaceTop(map) + WATERLINE_OFFSET;
+export const getWaterlineY = (surface: Surface) => getSurfaceTop(surface) + WATERLINE_OFFSET;
 
 /** Frame of the barge sprite in world coordinates. */
-export const getBargeRect = (map: readonly string[], size: number) => ({
-  x: (map[0].length * CELL_SIZE - WIDTH * SCALE * size) / 2,
-  y: getWaterlineY(map) - DRAFT_LINE * SCALE * size,
+export const getBargeRect = (surface: Surface, size: number) => ({
+  x: (surface.map[0].length * CELL_SIZE - WIDTH * SCALE * size) / 2,
+  y: getWaterlineY(surface) - DRAFT_LINE * SCALE * size,
   width: WIDTH * SCALE * size,
   height: HEIGHT * SCALE * size,
 });
 
 /** World y of the highest drawn point of the barge. */
-export const getBargeTop = (map: readonly string[], { size, artTop }: BoatConfig) =>
-  getBargeRect(map, size).y + artTop * SCALE * size;
+export const getBargeTop = (surface: Surface, { size, artTop }: BoatConfig) =>
+  getBargeRect(surface, size).y + artTop * SCALE * size;
 
 /** The selected boat bobbing on the waves in the middle of the level. */
 export const BARGE_OBJECT: WorldObject = {
   getSheets: ({ boat }) => [BARGE_SHEETS[boat.config.sprite]],
-  createDrawer:
-    (drawSprite) =>
-    (canvas, { map, boat }, now) => {
-      const { x, y, width, height } = getBargeRect(map, boat.config.size);
-      const bob = Math.sin((now / BOB_PERIOD) * Math.PI * 2) * BOB_HEIGHT;
+  createDrawer: (drawSprite) => (canvas, entities, now) => {
+    const { boat } = entities;
+    const { x, y, width, height } = getBargeRect(entities, boat.config.size);
+    const bob = Math.sin((now / BOB_PERIOD) * Math.PI * 2) * BOB_HEIGHT;
 
-      drawSprite(canvas, BARGE_SHEETS[boat.config.sprite], 0, 0, x, y + bob, width, height);
-    },
+    drawSprite(canvas, BARGE_SHEETS[boat.config.sprite], 0, 0, x, y + bob, width, height);
+  },
 };

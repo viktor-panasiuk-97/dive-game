@@ -54,6 +54,7 @@ export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<
       canvas.scale(scale, scale);
       canvas.translate(-x, y);
       tiles.draw(canvas, view, entities);
+      // TODO: skip the objects that are out of view; not every drawer checks it yet.
       for (const draw of drawers) draw(canvas, entities, now, view);
       canvas.restore();
       drawBargeIndicator(canvas, entities, layout);

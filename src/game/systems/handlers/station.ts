@@ -2,11 +2,12 @@ import { clampFrameDelta } from '@engine/loop/frame';
 import type { GameSystem } from '@engine/loop/types';
 
 import { type GameEntities, STATION_MODULE_HEALTH, SUBMARINE_SIZE } from '@/game/entities';
-import { getUnloadArea } from '@/utils/getUnloadArea';
+import { getUnloadArea } from '@/game/getUnloadArea';
 
 /** True while the submarine's center is in the area under the barge. */
-function isInArea({ map, submarine, boat }: GameEntities) {
-  const area = getUnloadArea(map, boat.config.size);
+function isInArea(entities: GameEntities) {
+  const { submarine, boat } = entities;
+  const area = getUnloadArea(entities, boat.config.size);
   const x = submarine.x + SUBMARINE_SIZE / 2;
   const y = -(submarine.y + SUBMARINE_SIZE / 2);
 

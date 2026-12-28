@@ -14,15 +14,16 @@ type BargeHudProps = {
   onLeavePress: () => void;
 };
 
-const getBargePoint = ({ map, boat }: GameEntities) => {
-  const barge = getBargeRect(map, boat.config.size);
+const getBargePoint = (entities: GameEntities) => {
+  const { boat } = entities;
+  const barge = getBargeRect(entities, boat.config.size);
 
-  return { x: barge.x + barge.width / 2, y: getBargeTop(map, boat.config) };
+  return { x: barge.x + barge.width / 2, y: getBargeTop(entities, boat.config) };
 };
 
-const getBargeLeftPoint = ({ map, boat }: GameEntities) => ({
-  x: getBargeRect(map, boat.config.size).x,
-  y: getWaterlineY(map),
+const getBargeLeftPoint = (entities: GameEntities) => ({
+  x: getBargeRect(entities, entities.boat.config.size).x,
+  y: getWaterlineY(entities),
 });
 
 export function BargeHud({ loop, onLeavePress }: BargeHudProps) {

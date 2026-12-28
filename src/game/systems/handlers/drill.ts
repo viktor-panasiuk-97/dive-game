@@ -36,8 +36,18 @@ const SINK_OUT_INERTIA = 80; // ms
 const TILE_WEAR = 1; // burr health points
 const ROCK_REVEAL_DELAY = 1000; // ms
 
-/** Ground cell at `reach` past the submarine's solid part, where the pad or its side points. */
-function getCellAhead(entities: GameEntities, reach: number) {
+const createCellAhead = () => ({
+  column: 0,
+  level: 0,
+  heading: { x: 1, y: 0 } as ReturnType<typeof getHeading>,
+  elapsed: 0,
+});
+
+const cellAhead = createCellAhead();
+const cellBeyond = createCellAhead();
+
+/** Ground cell at `reach` past the submarine's solid part, where the pad or its side points. Writes it into `out`. */
+function getCellAhead(entities: GameEntities, reach: number, out: typeof cellAhead) {
   const { map, submarine } = entities;
   const box = getSubmarineBox(submarine.pitch);
   const heading = getHeading(getSteering(entities), submarine.side);
@@ -50,7 +60,11 @@ function getCellAhead(entities: GameEntities, reach: number) {
 
   if (!isGround(char)) return null;
 
-  return { column, level, heading, elapsed: 0 };
+  out.column = column;
+  out.level = level;
+  out.heading = heading;
+
+  return out;
 }
 
 function isPadPushed(entities: GameEntities) {
@@ -89,7 +103,9 @@ function isBetweenCells(entities: GameEntities) {
   const pad = getHeading(getSteering(entities), submarine.side);
 
   return (
-    pad.x === chainHeading.x && pad.y === chainHeading.y && !!getCellAhead(entities, KEEP_REACH)
+    pad.x === chainHeading.x &&
+    pad.y === chainHeading.y &&
+    !!getCellAhead(entities, KEEP_REACH, cellBeyond)
   );
 }
 
@@ -110,7 +126,13 @@ function getCellChar({ map }: GameEntities, column: number, level: number) {
 function mutateReleaseTarget(entities: GameEntities) {
   const { submarine, rockReveals } = entities;
   const { column, level } = submarine.drillTarget!;
-  const queued = rockReveals.find((rock) => rock.column === column && rock.level === level);
+  let queued = null;
+
+  for (let index = 0; index < rockReveals.length && !queued; index++) {
+    const rock = rockReveals[index];
+
+    if (rock.column === column && rock.level === level) queued = rock;
+  }
 
   if (queued) queued.elapsed = 0;
   else if (getCellChar(entities, column, level) === LEVEL_CHARS.rock) {
@@ -174,7 +196,7 @@ function mutateBreak(entities: GameEntities) {
   }
 
   if (char === LEVEL_CHARS.shownChest) {
-    const depth = getDepthAt(map, level * CELL_SIZE);
+    const depth = getDepthAt(entities, level * CELL_SIZE);
 
     const { chestCredits } = LEVELS[entities.levelId];
     const credits = getChestCredits(chestCredits, depth, Math.random);
@@ -236,7 +258,7 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
     mutateFacePad(entities);
 
     const isWorn = entities.burrHealth <= 0;
-    const cell = !isWorn && isPadPushed(entities) ? getCellAhead(entities, REACH) : null;
+    const cell = !isWorn && isPadPushed(entities) ? getCellAhead(entities, REACH, cellAhead) : null;
 
     if (isWorn || !isBetweenCells(entities)) submarine.chainHeading = null;
 
@@ -247,7 +269,7 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
       !!cell && (submarine.pitch === cell.heading.y || !findTurnPosition(entities, cell.heading.y));
 
     if (isNoseReady) {
-      submarine.drillTarget = cell;
+      submarine.drillTarget = { ...cell };
       submarine.chainHeading = null;
       mutateCenter(entities);
       mutateRevealChest(entities, cell.column, cell.level);

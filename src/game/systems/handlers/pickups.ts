@@ -9,7 +9,7 @@ export const PICKUP_POPUP_DURATION = 1200; // ms
 export const PickupHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const delta = clampFrameDelta(time.delta);
 
-  const [shown] = entities.pickups;
+  const shown = entities.pickups[0];
 
   if (shown) {
     shown.elapsed += delta;

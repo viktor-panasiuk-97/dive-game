@@ -2,7 +2,7 @@ import type { LoopEntities } from '@engine/loop/types';
 
 import type { Direction } from '@/components/DirectionPad';
 import type { BoatConfig } from '@/constants/boats';
-import type { LevelId } from '@/constants/levels';
+import { LEVELS, type LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
 import type { FishKind } from '@/constants/fish';
 import { extractFish } from '@/utils/extractFish';
@@ -29,6 +29,8 @@ export type GameEntities = LoopEntities & {
   cameraShake: { x: number; y: number };
   /** Level rows from top to bottom, one `LEVEL_CHARS` char per cell. */
   map: string[];
+  /** Index of the `map` row with the water surface. */
+  surfaceRow: number;
   /** Ground type per cell, rows like `map`. */
   groundTypes: GroundType[][];
   /** Bottom left corners (world px) of changed cells that aren't redrawn yet. */
@@ -42,6 +44,8 @@ export type GameEntities = LoopEntities & {
   }[];
   /** Resources blasted out of the ground, sinking or lying until taken. `y` is the bottom (world px). */
   heaps: { column: number; y: number; resource: Resource; amount: number }[];
+  /** True while no heap can move: none sank on the last check and no cell or heap changed since. */
+  heapsSettled: boolean;
   /** Fish swimming back and forth between two columns. `x` is the center (world px). */
   fish: {
     kind: FishKind;
@@ -188,10 +192,12 @@ export function createGameEntities(
     camera: { x: 0, y: 0, scale: 1 },
     cameraShake: { x: 0, y: 0 },
     map: level.map,
+    surfaceRow: LEVELS[levelId].surfaceRow,
     groundTypes,
     dugCells: [],
     explosions: [],
     heaps: [],
+    heapsSettled: false,
     fish: level.fish.map(({ kind, column, level: fishLevel, size, speed, from, to }) => ({
       kind,
       x: (column + 0.5) * CELL_SIZE,

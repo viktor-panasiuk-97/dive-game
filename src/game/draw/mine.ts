@@ -42,7 +42,14 @@ export const MINE_OBJECT: WorldObject = {
 
           if (!isMine(char)) continue;
 
-          const armed = armedMines.find((mine) => mine.column === column && mine.level === level);
+          let armed = null;
+
+          for (let index = 0; index < armedMines.length && !armed; index++) {
+            const mine = armedMines[index];
+
+            if (mine.column === column && mine.level === level) armed = mine;
+          }
+
           const isFloating = char === LEVEL_CHARS.mine;
 
           if (!isFloating && !armed) continue;

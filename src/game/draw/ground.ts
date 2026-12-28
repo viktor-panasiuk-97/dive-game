@@ -48,7 +48,7 @@ export function createGroundLayer(resources: WorldDrawerResources) {
   const layer = createTileLayer((canvas, block, entities) => {
     const { map } = entities;
 
-    depthShade.measure(map);
+    depthShade.measure(entities);
     // TODO: this layer lowers average FPS on weak devices (Nokia G11); shade the ground without it.
     canvas.saveLayer();
 

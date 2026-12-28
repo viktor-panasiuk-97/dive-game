@@ -37,46 +37,56 @@ function stopAtCell(from: number, to: number, offset: number, size: number) {
     : Math.ceil((to + offset) / CELL_SIZE) * CELL_SIZE - offset;
 }
 
-/** `position` and the two nearest ones that put a side of the box on a cell edge. */
-function getFitPositions(position: number, offset: number, size: number) {
-  return [
-    position,
-    stopAtCell(position, position + 1, offset, size),
-    stopAtCell(position + 1, position, offset, size),
-  ];
+/** `position` (index 0) or one of the two nearest ones that put a side of the box on a cell edge. */
+function getFitPosition(index: number, position: number, offset: number, size: number) {
+  if (index === 0) return position;
+
+  return index === 1
+    ? stopAtCell(position, position + 1, offset, size)
+    : stopAtCell(position + 1, position, offset, size);
 }
 
-/** Frame positions that keep the solid part inside the level and below the surface. */
-function getLimits(map: readonly string[], pitch: Pitch) {
+const limits = { minX: 0, maxX: 0, minY: 0, maxY: 0 };
+const turnPosition = { x: 0, y: 0 };
+
+/** Frame positions that keep the solid part inside the level and below the surface. The returned object is reused by the next call. */
+function getLimits(entities: GameEntities, pitch: Pitch) {
+  const { map } = entities;
   const box = getSubmarineBox(pitch);
 
-  return {
-    minX: -box.x,
-    maxX: map[0].length * CELL_SIZE - box.x - box.width,
-    minY: -box.y,
-    maxY: getSurfaceY(map),
-  };
+  limits.minX = -box.x;
+  limits.maxX = map[0].length * CELL_SIZE - box.x - box.width;
+  limits.minY = -box.y;
+  limits.maxY = getSurfaceY(entities);
+
+  return limits;
 }
 
-/** Nearest position the submarine fits at with the nose turned to `pitch`, if there is one. */
-export function findTurnPosition({ map, submarine }: GameEntities, pitch: Pitch) {
+/** Nearest position the submarine fits at with the nose turned to `pitch`, if there is one. The returned object is reused by the next call. */
+export function findTurnPosition(entities: GameEntities, pitch: Pitch) {
+  const { map, submarine } = entities;
   const box = getSubmarineBox(pitch);
-  const { minX, maxX, minY, maxY } = getLimits(map, pitch);
+  const { minX, maxX, minY, maxY } = getLimits(entities, pitch);
   const { x, y } = submarine;
-  let best: { x: number; y: number; shift: number } | null = null;
+  let bestShift = Infinity;
 
-  for (const nextX of getFitPositions(x, box.x, box.width)) {
-    for (const nextY of getFitPositions(y, box.y, box.height)) {
+  for (let column = 0; column < 3; column++) {
+    const nextX = getFitPosition(column, x, box.x, box.width);
+
+    for (let row = 0; row < 3; row++) {
+      const nextY = getFitPosition(row, y, box.y, box.height);
       const shift = Math.abs(nextX - x) + Math.abs(nextY - y);
       const isInside = nextX >= minX && nextX <= maxX && nextY >= minY && nextY <= maxY;
 
-      if (isInside && (!best || shift < best.shift) && !isBlocked(map, nextX, nextY, pitch)) {
-        best = { x: nextX, y: nextY, shift };
+      if (isInside && shift < bestShift && !isBlocked(map, nextX, nextY, pitch)) {
+        turnPosition.x = nextX;
+        turnPosition.y = nextY;
+        bestShift = shift;
       }
     }
   }
 
-  return best;
+  return bestShift === Infinity ? null : turnPosition;
 }
 
 /** Turns the nose, shifting the submarine if needed; stays as is when there's no room. */
@@ -100,7 +110,11 @@ function slideToCell(position: number, step: number) {
 }
 
 /** Glides toward `alignTo`; dropped on arrival, when blocked or when the pad heads across it. */
-function mutateAlign(entities: GameEntities, delta: number) {
+function mutateAlign(
+  entities: GameEntities,
+  delta: number,
+  { minX, maxX, minY, maxY }: ReturnType<typeof getLimits>,
+) {
   const { map, submarine } = entities;
   const direction = getSteering(entities);
   const { alignTo, pitch, velocity } = submarine;
@@ -108,7 +122,6 @@ function mutateAlign(entities: GameEntities, delta: number) {
   if (!alignTo) return;
 
   const { axis } = alignTo;
-  const { minX, maxX, minY, maxY } = getLimits(map, pitch);
   const position =
     axis === 'x' ? clamp(alignTo.position, minX, maxX) : clamp(alignTo.position, minY, maxY);
   const isAcross =
@@ -150,7 +163,7 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   if (submarine.drillTarget) {
     velocity.x = 0;
     velocity.y = 0;
-    mutateAlign(entities, delta);
+    mutateAlign(entities, delta, getLimits(entities, submarine.pitch));
     return entities;
   }
 
@@ -159,7 +172,8 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   }
 
   const heading = getHeading(direction, submarine.side);
-  const isAtSurface = submarine.y >= getLimits(map, submarine.pitch).maxY;
+  let limits = getLimits(entities, submarine.pitch);
+  const isAtSurface = submarine.y >= limits.maxY;
   const isVerticalPush =
     Math.abs(direction.y) > TURN_DEAD_ZONE &&
     Math.abs(direction.y) > Math.abs(direction.x) * TURN_RATIO;
@@ -170,7 +184,12 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   const pitch = isNoseTurned ? heading.y : 0;
 
   // Turning waits for the glide, so it has room without shifting the submarine at once.
-  if (pitch !== submarine.pitch && !submarine.alignTo) mutateTurn(entities, pitch);
+  // TODO: with no room to turn, this is retried every frame; wait until the position, pitch or map changes.
+  if (pitch !== submarine.pitch && !submarine.alignTo) {
+    mutateTurn(entities, pitch);
+    // Looking for room to turn leaves the limits of the other pitch behind.
+    limits = getLimits(entities, submarine.pitch);
+  }
 
   const loadFactor = getLoadSpeedFactor(getTrunkLoad(entities.trunk));
   const cruiseSpeed = SPEED * submarine.engine * loadFactor;
@@ -179,10 +198,10 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   velocity.x += (direction.x * speed - velocity.x) * ease;
   velocity.y += ((isOutOfGasoline ? -SINK_SPEED : direction.y * speed) - velocity.y) * ease;
 
-  mutateAlign(entities, delta);
+  mutateAlign(entities, delta, limits);
 
   const box = getSubmarineBox(submarine.pitch);
-  const { minX, maxX, minY, maxY } = getLimits(map, submarine.pitch);
+  const { minX, maxX, minY, maxY } = limits;
   const x = submarine.x + velocity.x * delta;
   const y = submarine.y + velocity.y * delta;
 
