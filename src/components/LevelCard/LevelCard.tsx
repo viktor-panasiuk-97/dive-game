@@ -24,7 +24,13 @@ export function LevelCard({ levelId, affordable, onEnter }: LevelCardProps) {
         {price > 0 ? t('levels.price', { value: price }) : t('levels.free')}
       </Text>
       <View style={styles.action}>
-        <Button title={t('menu.dive')} onPress={onEnter} disabled={!affordable} variant="filled" />
+        <Button
+          title={t('menu.dive')}
+          onPress={onEnter}
+          disabled={!affordable}
+          changesCredits
+          variant="filled"
+        />
       </View>
     </View>
   );

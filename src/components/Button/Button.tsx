@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useClickSound } from '@/hooks/useClickSound';
+import { usePendingPress } from '@/hooks/usePendingPress';
 
 type ButtonProps = {
   title: string;
@@ -13,6 +14,8 @@ type ButtonProps = {
   accessibilityLabel?: string;
   onPress: () => void;
   disabled?: boolean;
+  /** Disables the button for a moment after a press, for the ones that spend or earn credits. */
+  changesCredits?: boolean;
   /** `filled` is for light backgrounds. */
   variant?: 'outline' | 'filled';
   /** `compact` is only narrower, `small` sits in the bottom right corner of its row, `square` holds a single sign. */
@@ -28,19 +31,22 @@ export function Button({
   accessibilityLabel,
   onPress,
   disabled = false,
+  changesCredits = false,
   variant = 'outline',
   size = 'regular',
   selected,
 }: ButtonProps) {
   const withClickSound = useClickSound();
+  const { pending, press } = usePendingPress(onPress);
+  const inactive = disabled || pending;
 
   return (
     <Pressable
       accessibilityRole={selected === undefined ? 'button' : 'tab'}
-      accessibilityState={{ disabled, selected }}
+      accessibilityState={{ disabled: inactive, busy: pending, selected }}
       accessibilityLabel={accessibilityLabel}
-      disabled={disabled}
-      onPress={withClickSound(onPress)}
+      disabled={inactive}
+      onPress={withClickSound(changesCredits ? press : onPress)}
       style={({ pressed }) => [
         styles.root,
         styles[variant],
@@ -56,7 +62,7 @@ export function Button({
       {leading}
       <Text style={styles.title}>{title}</Text>
       {icon && <Image source={icon} style={styles.icon} fadeDuration={0} />}
-      {disabled && <View style={styles.overlay} />}
+      {inactive && <View style={styles.overlay} />}
     </Pressable>
   );
 }

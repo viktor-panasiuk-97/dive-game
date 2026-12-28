@@ -14,8 +14,11 @@ export function useDiveLevel(chosen: LevelId = FIRST_LEVEL) {
     // A second quick press comes before the new attempt is rendered.
     if (paidAttemptRef.current > attempt) return;
 
+    const { price } = LEVELS[levelId];
+
+    if (price > 0 && !spendCredits(price)) return;
+
     paidAttemptRef.current = attempt + 1;
-    spendCredits(LEVELS[levelId].price);
     setAttempt(attempt + 1);
   };
 

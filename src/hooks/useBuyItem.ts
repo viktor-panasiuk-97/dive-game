@@ -16,9 +16,8 @@ export function useBuyItem(item: ShopItem) {
   const changeQuantity = (text: string) => setQuantity(text.replace(/\D/g, ''));
 
   const buy = () => {
-    if (!canBuy) return;
+    if (!canBuy || !spendCredits(total)) return;
 
-    spendCredits(total);
     addItems(item, count);
     setQuantity('1');
   };

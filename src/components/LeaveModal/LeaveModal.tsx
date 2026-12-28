@@ -32,7 +32,7 @@ export function LeaveModal({ loop, onCancel, onLeave }: LeaveModalProps) {
         )}
         <View style={styles.actions}>
           <Button title={t('leaveModal.cancel')} onPress={onCancel} variant="filled" />
-          <Button title={t('leaveModal.confirm')} onPress={leave} variant="filled" />
+          <Button title={t('leaveModal.confirm')} onPress={leave} changesCredits variant="filled" />
         </View>
       </View>
     </View>

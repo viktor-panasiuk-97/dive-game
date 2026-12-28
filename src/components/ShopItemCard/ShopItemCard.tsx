@@ -24,7 +24,13 @@ export function ShopItemCard({ item }: ShopItemCardProps) {
       <QuantityInput label={t('shop.quantity')} value={quantity} onChange={changeQuantity} />
       <Text style={styles.price}>{t('shop.total', { value: total })}</Text>
       <View style={styles.action}>
-        <Button title={t('shop.buy')} onPress={buy} disabled={!canBuy} variant="filled" />
+        <Button
+          title={t('shop.buy')}
+          onPress={buy}
+          disabled={!canBuy}
+          changesCredits
+          variant="filled"
+        />
       </View>
     </View>
   );

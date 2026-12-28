@@ -14,9 +14,11 @@ export function useBoatUpgrade(boat: Boat, module: BoatModule) {
   const next = level < levels.length ? levels[level] : null;
 
   const upgrade = () => {
-    if (!next) return;
+    // A second quick press comes before the new level is rendered.
+    const boughtLevel = useInventoryStore.getState().boatUpgrades[boat]?.[module] ?? 0;
 
-    spendCredits(next.price);
+    if (!next || boughtLevel !== level || !spendCredits(next.price)) return;
+
     upgradeBoatModule(boat, module);
   };
 

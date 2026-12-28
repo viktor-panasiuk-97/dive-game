@@ -18,7 +18,12 @@ export function useLevelEntry() {
   const enteredRef = useRef(false);
   const cargoValue = snapshot ? getCargoValue(snapshot.boatTrunk, RESOURCE_PRICES) : 0;
 
-  const canEnter = (levelId: LevelId) => credits + cargoValue >= LEVELS[levelId].price;
+  // A free level stays open even with a negative balance.
+  const canEnter = (levelId: LevelId) => {
+    const { price } = LEVELS[levelId];
+
+    return price === 0 || credits + cargoValue >= price;
+  };
 
   const enter = (levelId: LevelId) => {
     if (enteredRef.current || !canEnter(levelId)) return;

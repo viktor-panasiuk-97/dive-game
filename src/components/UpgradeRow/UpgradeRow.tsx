@@ -79,6 +79,7 @@ export function UpgradeRow({
           accessibilityLabel={t('inventory.upgradeLabel', { price })}
           onPress={onUpgrade}
           disabled={!affordable}
+          changesCredits
           variant="filled"
           size="small"
         />

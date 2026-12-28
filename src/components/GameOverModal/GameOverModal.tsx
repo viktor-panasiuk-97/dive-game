@@ -27,6 +27,7 @@ export function GameOverModal({ price, onRestart }: GameOverModalProps) {
             accessibilityLabel={t('gameOver.paidRestartLabel', { price })}
             onPress={onRestart}
             disabled={!affordable}
+            changesCredits
           />
         ) : (
           <Button title={t('gameOver.restart')} onPress={onRestart} />

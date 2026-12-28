@@ -23,8 +23,7 @@ export function ShopCard({ name, price, sprite, stats, owned, onBuy, overlay }: 
   const spendCredits = useProfileStore((state) => state.spendCredits);
 
   const buy = () => {
-    spendCredits(price);
-    onBuy();
+    if (spendCredits(price)) onBuy();
   };
 
   return (
@@ -44,7 +43,13 @@ export function ShopCard({ name, price, sprite, stats, owned, onBuy, overlay }: 
         {owned ? (
           <Text style={styles.owned}>{t('shop.own')}</Text>
         ) : (
-          <Button title={t('shop.buy')} onPress={buy} disabled={!affordable} variant="filled" />
+          <Button
+            title={t('shop.buy')}
+            onPress={buy}
+            disabled={!affordable}
+            changesCredits
+            variant="filled"
+          />
         )}
       </View>
     </View>
