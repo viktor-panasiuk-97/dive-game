@@ -4,6 +4,8 @@ import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text, View } fr
 import { useClickSound } from '@/hooks/useClickSound';
 import { usePendingPress } from '@/hooks/usePendingPress';
 
+const SMALL_HIT_SLOP = { top: 8, bottom: 8 }; // dp, brings the small button to 48 dp
+
 type ButtonProps = {
   title: string;
   /** Drawn before the title. */
@@ -46,6 +48,7 @@ export function Button({
       accessibilityState={{ disabled: inactive, busy: pending, selected }}
       accessibilityLabel={accessibilityLabel}
       disabled={inactive}
+      hitSlop={size === 'small' ? SMALL_HIT_SLOP : undefined}
       onPress={withClickSound(changesCredits ? press : onPress)}
       style={({ pressed }) => [
         styles.root,

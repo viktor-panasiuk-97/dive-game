@@ -21,6 +21,16 @@
       "width": 780,
       "height": 130
     },
+    "items/burr_repair_box.webp": {
+      "sourceHash": "0ad68e6cb66598843ae5447d7e87b05c7cd75cd1",
+      "width": 455,
+      "height": 195
+    },
+    "items/radar_repair_box.webp": {
+      "sourceHash": "9bd604d407208ef8c87fa778ac9839e450d78ac2",
+      "width": 455,
+      "height": 195
+    },
     "objects/fish_sheet.webp": {
       "sourceHash": "f3a3c3848c092d3e2077c8fa319c40d1e68f8cde",
       "width": 1170,

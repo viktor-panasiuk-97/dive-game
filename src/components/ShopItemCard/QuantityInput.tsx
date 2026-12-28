@@ -33,6 +33,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
+    color: '#ffffff',
   },
   input: {
     width: 64, // dp

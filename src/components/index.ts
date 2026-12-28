@@ -47,7 +47,7 @@ export { UpgradeRow } from './UpgradeRow';
 export { SubmarineUpgradeRow } from './SubmarineUpgradeRow';
 export { BoatUpgradeRow } from './BoatUpgradeRow';
 export { UpgradeList } from './UpgradeList';
-export { InventoryCard } from './InventoryCard';
+export { ProductCard } from './ProductCard';
 export { OwnedSubmarines } from './OwnedSubmarines';
 export { OwnedBoats } from './OwnedBoats';
 export { ModuleIcons } from './ModuleIcons';
@@ -64,3 +64,4 @@ export { ResourcesGuide, GroundGuide, LevelsGuide, SubmarineGuide } from './Guid
 export { RotateDeviceOverlay } from './RotateDeviceOverlay';
 export { ModalWindow } from './ModalWindow';
 export { IncomeModal } from './IncomeModal';
+export * from './StatRow';

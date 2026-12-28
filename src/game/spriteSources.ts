@@ -37,6 +37,22 @@ export const SPRITE_SOURCES = {
       height: 130,
     },
   },
+  itemsBurrRepairBox: {
+    source: require('@assets/images/items/burr_repair_box.webp'),
+    low: {
+      source: require('@assets/images-low/items/burr_repair_box.webp'),
+      width: 455,
+      height: 195,
+    },
+  },
+  itemsRadarRepairBox: {
+    source: require('@assets/images/items/radar_repair_box.webp'),
+    low: {
+      source: require('@assets/images-low/items/radar_repair_box.webp'),
+      width: 455,
+      height: 195,
+    },
+  },
   objectsFishSheet: {
     source: require('@assets/images/objects/fish_sheet.webp'),
     low: {
