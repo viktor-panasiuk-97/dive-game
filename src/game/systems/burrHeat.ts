@@ -1,5 +1,6 @@
 import { clampFrameDelta } from '@engine/loop/frame';
 import type { GameSystem } from '@engine/loop/types';
+import { clamp } from '@engine/math/clamp';
 
 import groundTypes from '@assets/ground_types.json';
 
@@ -34,7 +35,7 @@ export const BurrHeatHandler: GameSystem<GameEntities> = (entities, { time }) =>
   const heatRate = hardness / burrHardness;
   const change = isHeating ? (delta * heatRate) / HEAT_UP_DURATION : -delta / coolDown;
 
-  entities.burrHeat = Math.min(1, Math.max(0, entities.burrHeat + change));
+  entities.burrHeat = clamp(entities.burrHeat + change, 0, 1);
 
   if (entities.burrHeat === 1) entities.burrWasOverheated = true;
   if (entities.burrHeat === 0) entities.burrWasOverheated = false;

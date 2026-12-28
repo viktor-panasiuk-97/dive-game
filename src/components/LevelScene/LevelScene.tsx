@@ -6,6 +6,7 @@ import { FpsMonitor } from '@engine/EngineGameScene/components/FpsMonitor';
 import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
 import { useIsPortraitWindow } from '@engine/hooks/useIsPortraitWindow';
 import type { SystemSlots } from '@engine/loop/types';
+import { UiScaleView } from '@engine/ui/UiScaleView';
 
 import { AirBar } from '@/components/AirBar';
 import { BargeHud } from '@/components/BargeHud';
@@ -61,13 +62,13 @@ export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
   const [confirmsLeave, setConfirmsLeave] = useState(false);
   const isPortrait = useIsPortraitWindow();
   const isPaused = confirmsLeave || isPortrait;
-  useLevelSounds(loop, isPaused);
+  const { showsLoader, setReady, fail } = useSceneLoader();
+  useLevelSounds(loop, isPaused || showsLoader);
   const frameRate = useSettingsStore((state) => state.frameRate);
   const graphicsQuality = useSettingsStore((state) => state.graphicsQuality);
   const fpsMonitor = useSettingsStore((state) => state.fpsMonitor);
   const { systems, running, showsGameOver } = useGameOver(loop);
   const { save, endSave } = useGameSave(loop, boat);
-  const { showsLoader, setReady, fail } = useSceneLoader();
 
   const restart = () => {
     save();
@@ -91,38 +92,47 @@ export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
       onLoadError={fail}
       onReadyChange={setReady}
     >
-      {children}
-      <BargeHud loop={loop} onLeavePress={() => setConfirmsLeave(true)} />
-      <PickupPopups loop={loop} />
-      <View style={styles.bars}>
-        <GasolineBar loop={loop} />
-        <AirBar loop={loop} />
-        <CapacityBar loop={loop} />
-      </View>
-      <View style={styles.notices}>
-        <OverloadWarning loop={loop} />
-        <BurrOverheatWarning loop={loop} />
-        <TrunkFullNotice loop={loop} />
-      </View>
-      <View style={styles.health}>
-        <View style={styles.healthRow}>
-          <DepthMeter loop={loop} />
-          <HealthIcon progress={healthPercent / 100} />
+      <UiScaleView pointerEvents="box-none">
+        {children}
+        <BargeHud loop={loop} onLeavePress={() => setConfirmsLeave(true)} />
+        <PickupPopups loop={loop} />
+        <View style={styles.bars}>
+          <GasolineBar loop={loop} />
+          <AirBar loop={loop} />
+          <CapacityBar loop={loop} />
         </View>
-        <ModuleIcons loop={loop} onRepair={repair} />
-      </View>
-      <View style={styles.pad}>
-        <DirectionPad onDirectionChange={setDirection} />
-      </View>
-      <View style={styles.actions}>
-        <RadarButton onPress={startRadar} />
-        <SpeedUpButton onPressedChange={setBoosting} />
-      </View>
-      {fpsMonitor && <FpsMonitor loop={loop} top={FPS_MONITOR_TOP} right={FPS_MONITOR_RIGHT} />}
+        <View style={styles.notices}>
+          <OverloadWarning loop={loop} />
+          <BurrOverheatWarning loop={loop} />
+          <TrunkFullNotice loop={loop} />
+        </View>
+        <View style={styles.health}>
+          <View style={styles.healthRow}>
+            <DepthMeter loop={loop} />
+            <HealthIcon progress={healthPercent / 100} />
+          </View>
+          <ModuleIcons loop={loop} onRepair={repair} />
+        </View>
+        <View style={styles.pad}>
+          <DirectionPad onDirectionChange={setDirection} />
+        </View>
+        <View style={styles.actions}>
+          <RadarButton onPress={startRadar} />
+          <SpeedUpButton onPressedChange={setBoosting} />
+        </View>
+        {fpsMonitor && <FpsMonitor loop={loop} top={FPS_MONITOR_TOP} right={FPS_MONITOR_RIGHT} />}
+      </UiScaleView>
       {confirmsLeave && (
-        <LeaveModal loop={loop} onLeave={endSave} onCancel={() => setConfirmsLeave(false)} />
+        <LeaveModal
+          loop={loop}
+          onLeave={endSave}
+          onCancel={() => setConfirmsLeave(false)}
+          hidden={showsLoader}
+        />
       )}
-      {showsGameOver && <GameOverModal price={LEVELS[levelId].price} onRestart={restart} />}
+      {showsGameOver && (
+        <GameOverModal price={LEVELS[levelId].price} onRestart={restart} hidden={showsLoader} />
+      )}
       {showsLoader && <Loader />}
     </EngineGameScene>
   );

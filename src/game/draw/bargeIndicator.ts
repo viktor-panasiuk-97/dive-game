@@ -2,6 +2,7 @@ import { type SkCanvas, Skia } from '@shopify/react-native-skia';
 import type { LayoutRectangle } from 'react-native';
 
 import { clamp } from '@engine/math/clamp';
+import { getUiScale } from '@engine/ui/uiScale';
 
 import type { GameEntities } from '@/game/entities';
 import { getAlarmPeriod } from '@/utils/getAlarmPeriod';
@@ -35,11 +36,10 @@ export function drawBargeIndicator(
 
   const dx = (left + right - width) / 2;
   const dy = (top + bottom - height) / 2;
-  const reach = Math.min(
-    (width / 2 - EDGE_INSET) / Math.abs(dx),
-    (height / 2 - EDGE_INSET) / Math.abs(dy),
-  );
-  const size = getAlarmPeriod(entities) === null ? SIZE : SIZE * ALARM_SCALE;
+  const uiScale = getUiScale({ width, height });
+  const inset = EDGE_INSET * uiScale;
+  const reach = Math.min((width / 2 - inset) / Math.abs(dx), (height / 2 - inset) / Math.abs(dy));
+  const size = (getAlarmPeriod(entities) === null ? SIZE : SIZE * ALARM_SCALE) * uiScale;
 
   canvas.save();
   canvas.translate(width / 2 + dx * clamp(reach, 0, 1), height / 2 + dy * clamp(reach, 0, 1));

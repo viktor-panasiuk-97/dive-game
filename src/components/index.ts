@@ -62,3 +62,4 @@ export { TrunkLoader } from './TrunkLoader';
 export { ContinueDiveModal } from './ContinueDiveModal';
 export { ResourcesGuide, GroundGuide, LevelsGuide, SubmarineGuide } from './GuideTabs';
 export { RotateDeviceOverlay } from './RotateDeviceOverlay';
+export { ModalWindow } from './ModalWindow';

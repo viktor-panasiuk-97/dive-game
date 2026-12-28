@@ -1,4 +1,5 @@
 import { loopFrame } from '@engine/animation/spriteFrame';
+import { isRectVisible } from '@engine/loop/visibleRange';
 
 import { FISH, FISH_KINDS, FISH_SIZES } from '@/constants/fish';
 import { CELL_SIZE } from '@/game/entities';
@@ -34,8 +35,10 @@ export const FISH_OBJECT: WorldObject = {
         const height = (width * FRAME_HEIGHT) / FRAME_WIDTH;
         const y = (level + 0.5) * CELL_SIZE;
 
-        if (x + width / 2 < view.left || x - width / 2 > view.right) continue;
-        if (y + height / 2 < view.bottom || y - height / 2 > view.top) continue;
+        const left = x - width / 2;
+        const bottom = y - height / 2;
+
+        if (!isRectVisible(view, left, bottom, left + width, bottom + height)) continue;
 
         canvas.save();
         canvas.translate(x, -y);

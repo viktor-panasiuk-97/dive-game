@@ -1,3 +1,5 @@
+import { clamp } from '@engine/math/clamp';
+
 import { isGround } from './isGround';
 
 /**
@@ -12,8 +14,8 @@ export function getGroundTileIndex(
   isFilled = (row: number, cellColumn: number) => isGround(map[row][cellColumn]),
 ) {
   const getCorner = (cellColumn: number, cellLevel: number) => {
-    const row = Math.min(Math.max(map.length - 1 - cellLevel, 0), map.length - 1);
-    const clampedColumn = Math.min(Math.max(cellColumn, 0), map[row].length - 1);
+    const row = clamp(map.length - 1 - cellLevel, 0, map.length - 1);
+    const clampedColumn = clamp(cellColumn, 0, map[row].length - 1);
 
     return isFilled(row, clampedColumn) ? 1 : 0;
   };

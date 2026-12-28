@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { TapPressable } from '@engine/ui/TapPressable';
 
 import { PlusSign } from '@/components/PlusSign';
 import { useClickSound } from '@/hooks/useClickSound';
@@ -16,21 +18,21 @@ export function RepairButton({ available, label, onPress, children }: RepairButt
   const withClickSound = useClickSound();
 
   return (
-    <Pressable
-      accessible={available}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      disabled={!available}
-      onPress={withClickSound(onPress)}
-      hitSlop={2}
-    >
-      {children}
-      {available && (
-        <View style={styles.sign}>
-          <PlusSign />
-        </View>
-      )}
-    </Pressable>
+    <View importantForAccessibility={available ? 'auto' : 'no-hide-descendants'}>
+      <TapPressable
+        accessibilityLabel={label}
+        disabled={!available}
+        onPress={withClickSound(onPress)}
+        hitSlop={2}
+      >
+        {children}
+        {available && (
+          <View style={styles.sign}>
+            <PlusSign />
+          </View>
+        )}
+      </TapPressable>
+    </View>
   );
 }
 

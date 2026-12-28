@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, StyleSheet } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
 
 import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
 import type { GameLoop } from '@engine/loop/createGameLoop';
+import { TapPressable } from '@engine/ui/TapPressable';
 
 import leaveIcon from '@assets/images/ui/leave_btn.webp';
 import type { GameEntities } from '@/game/entities';
@@ -25,14 +26,13 @@ export function LeaveButton({ loop, onPress }: LeaveButtonProps) {
   if (!canLeave) return null;
 
   return (
-    <Pressable
-      accessibilityRole="button"
+    <TapPressable
       accessibilityLabel={t('hud.leave')}
       onPress={withClickSound(onPress)}
       style={({ pressed }) => [styles.root, pressed && styles.pressed]}
     >
       <Image source={leaveIcon} style={styles.icon} fadeDuration={0} />
-    </Pressable>
+    </TapPressable>
   );
 }
 

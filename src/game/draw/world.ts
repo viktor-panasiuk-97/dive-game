@@ -1,5 +1,7 @@
 import type { WorldDrawer, WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 
+import { mutateFillArea } from '@engine/loop/visibleRange';
+
 import type { GameEntities } from '@/game/entities';
 import { BARGE_OBJECT } from './barge';
 import { drawBargeIndicator } from './bargeIndicator';
@@ -45,10 +47,7 @@ export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<
     draw: (canvas, now, entities, layout) => {
       const { x, y, scale } = entities.camera;
 
-      view.left = x;
-      view.right = x + layout.width / scale;
-      view.bottom = y;
-      view.top = y + layout.height / scale;
+      mutateFillArea(view, entities.camera, layout, 0);
 
       canvas.save();
       canvas.translate(0, layout.height);

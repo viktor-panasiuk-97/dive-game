@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { useBackPress } from '@/hooks/useBackPress';
+import { ModalWindow } from '@/components/ModalWindow';
 
 type ContinueDiveModalProps = {
   cargoValue: number; // credits
@@ -18,35 +18,23 @@ export function ContinueDiveModal({
   onCancel,
 }: ContinueDiveModalProps) {
   const { t } = useTranslation();
-  useBackPress(onCancel);
 
   return (
-    <View style={styles.backdrop}>
-      <View style={styles.window}>
-        <Text style={styles.title}>{t('continueDive.title')}</Text>
-        <Text style={styles.message}>{t('continueDive.message', { value: cargoValue })}</Text>
-        <View style={styles.actions}>
-          <Button title={t('continueDive.discard')} onPress={onDiscard} variant="filled" />
-          <Button title={t('continueDive.confirm')} onPress={onContinue} variant="filled" />
-        </View>
+    <ModalWindow onBack={onCancel} style={styles.window}>
+      <Text style={styles.title}>{t('continueDive.title')}</Text>
+      <Text style={styles.message}>{t('continueDive.message', { value: cargoValue })}</Text>
+      <View style={styles.actions}>
+        <Button title={t('continueDive.discard')} onPress={onDiscard} variant="filled" />
+        <Button title={t('continueDive.confirm')} onPress={onContinue} variant="filled" />
       </View>
-    </View>
+    </ModalWindow>
   );
 }
 
 const styles = StyleSheet.create({
-  backdrop: {
-    ...StyleSheet.absoluteFill,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-  },
   window: {
-    alignItems: 'center',
     gap: 12, // dp
     padding: 24, // dp
-    borderRadius: 12, // dp
-    backgroundColor: '#0b2239',
   },
   title: {
     fontSize: 22,
