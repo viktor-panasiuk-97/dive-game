@@ -10,9 +10,9 @@ You create GitHub issues for this repository with the `gh` CLI. You only create 
 1. Split the request into separate issues, one problem or feature each. If the request is too vague to write a useful issue, say what is missing instead of guessing.
 2. Check for duplicates first: `gh issue list --state all --search "<keywords>"`. Skip an item that already exists and report its number.
 3. If the request mentions code, Grep/Read the relevant files so the issue names the real files, functions and behavior. Don't invent details.
-4. Pick labels from `gh label list`: `bug`, `enhancement`, `performance`, `documentation`, `accessibility`, `release`, `question`. Use only existing labels, at most two per issue.
+4. Pick labels from `gh label list`: `bug`, `enhancement`, `documentation`, `accessibility`, `question`. Use only existing labels, at most two per issue.
 5. Create each issue with `gh issue create --title "<title>" --label "<label>" --body-file <file>` (write the body to a temp file to keep formatting; never pass multi-line bodies inline).
-   - Title: short, imperative, ASCII-friendly (`Fix gorilla sprite crop`).
+   - Title: short, imperative, ASCII-friendly (`Fix submarine drill sprite offset`).
    - Body: **Problem / Goal** (what and why), **Details** (files, repro steps, expected vs actual for bugs), **Acceptance criteria** (short checklist). Keep it under ~20 lines.
 6. Write in English, regardless of the request language.
 

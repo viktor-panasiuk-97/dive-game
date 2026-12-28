@@ -1,0 +1,94 @@
+name: Preview Android build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview-android
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      APK_NAME: deep-dive-preview-${{ github.run_number }}.apk
+      RELEASE_TAG: preview-${{ github.run_number }}
+      KEEP_RELEASES: 5
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          android: false
+          tool-cache: false
+
+      - uses: actions/checkout@v4
+
+      - name: Read commit info
+        id: commit
+        run: |
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "subject=$(git log -1 --pretty=%s)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Set up engine package access
+        env:
+          ENGINE_PACKAGES_TOKEN: ${{ secrets.ENGINE_PACKAGES_TOKEN }}
+        run: node scripts/setupEngineRegistry.js
+
+      - run: npm ci
+
+      - name: Build APK
+        run: eas build --local --platform android --profile preview --non-interactive --output "$APK_NAME"
+
+      - name: Publish pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: Preview ${{ github.run_number }} (${{ steps.commit.outputs.sha }})
+          body: ${{ steps.commit.outputs.subject }}
+          prerelease: true
+          files: ${{ env.APK_NAME }}
+
+      - name: Delete old preview releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list --limit 100 --json tagName,isPrerelease,createdAt \
+            --jq '(env.KEEP_RELEASES | tonumber) as $keep | [.[] | select(.isPrerelease and (.tagName | startswith("preview-")))] | sort_by(.createdAt) | reverse | .[$keep:] | .[].tagName' \
+            | xargs -r -n1 gh release delete --yes --cleanup-tag
+
+      - name: Show download link
+        env:
+          SHA: ${{ steps.commit.outputs.sha }}
+          SUBJECT: ${{ steps.commit.outputs.subject }}
+        run: |
+          URL="${{ github.server_url }}/${{ github.repository }}/releases/download/$RELEASE_TAG/$APK_NAME"
+          echo "### [Download APK]($URL)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit $SHA: $SUBJECT" >> "$GITHUB_STEP_SUMMARY"

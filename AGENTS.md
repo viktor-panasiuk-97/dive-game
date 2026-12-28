@@ -2,15 +2,15 @@ This is an Expo/React Native mobile application. Prioritize mobile-first pattern
 
 ## Project overview
 
-**Deep Dive** — Android app on the game engine; currently a hello world screen that checks the engine connection.
+**Deep Dive** — Android game on the game engine: the player dives in a submarine, drills for resources, unloads them at a boat, and buys boats, submarines, upgrades and items.
 
 ## Stack
 
-- Entry `index.ts` imports `./src/i18n` before `expo-router/entry`.
-- Engine: private npm package `@viktor-panasiuk-97/react-game-engine` (GitHub Packages), own repo `viktor-panasiuk-97/react-game-engine`, cloned next to this one (`D:/react-game-engine`). Import by file through the `@engine/` alias (`paths` in `tsconfig.json`): `@engine/loop/frame`; only `app.json` uses the package name. Installing needs a `read:packages` token in `~/.npmrc`.
+- Entry `index.ts` imports `./src/i18n` and `./src/sounds` before `expo-router/entry`.
+- Engine: private npm package `@viktor-panasiuk-97/react-game-engine` (GitHub Packages), own repo `viktor-panasiuk-97/react-game-engine`, cloned next to this one (`D:/react-game-engine`). Import by file through the `@engine/` alias (`paths` in `tsconfig.json`): `@engine/loop/frame`; only config files (`tsconfig.json`, `jest.config.js`) use the package name. Installing needs a `read:packages` token in `~/.npmrc`.
 - Engine guide: `node_modules/@viktor-panasiuk-97/react-game-engine/ENGINE.md`. Read it before using or changing the engine; every export has a JSDoc.
 - Never edit the engine in `node_modules`: change it in its repo, release a version, then update it here.
-- The engine holds only code reusable by any game unchanged. Game concepts, design values, stores, i18n and `Text` live here and reach it through props, parameters or callbacks.
+- The engine holds only code reusable by any game unchanged. Game concepts, design values, stores and i18n live here and reach it through props, parameters or callbacks.
 - i18n: `i18next` + `react-i18next`, locales `src/i18n/locales` (en, uk), device language.
 - Tests: Jest (`jest-expo`), guide in `docs/testing.md`.
 
@@ -34,7 +34,7 @@ npm (`package-lock.json`).
 
 ```bash
 npx expo install <package>  # ALWAYS instead of npm add
-npm run check               # lint + typecheck + tests
+npm run check               # lint + typecheck + sprites check + tests
 ```
 
 Run `npm run check` before declaring any task done (or the `check-runner` agent).

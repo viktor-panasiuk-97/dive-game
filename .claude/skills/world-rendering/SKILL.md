@@ -1,36 +1,44 @@
 ---
 name: world-rendering
-description: Skia world rendering - drawWorld, drawSprite batching, static sprites, picture cache per chunk, parallax decoding, culling, sprite animations (SpriteAnimation, getAnimationFrame), createItemDrawer / createCellDrawer, mirror sheets, WORLD_SHEETS / maxScale. Use when writing or changing anything in src/game/draw or a new world entity's visuals.
+description: Skia world rendering - createWorldDrawer, WorldObject, createSpritePainter, createSheet / drawWidth, cached tile layers and dugCells, cell sprites, atlas batches, ground and water tiles, culling, frame animation. Use when writing or changing anything in src/game/draw or a new world entity's visuals.
 ---
 
-Engine APIs (loop, `EngineGameScene`, `GameRenderer`, blocks, collections, sprite decoding): see `node_modules/@viktor-panasiuk-97/react-game-engine/ENGINE.md` and the JSDoc of each export.
+Engine APIs (`GameRenderer`, `createBlockPictureLayer`, sprite decoding): see `node_modules/@viktor-panasiuk-97/react-game-engine/ENGINE.md` and the JSDoc of each export.
 
+## Frame
 
-## Rendering
+- `GAME_RENDERER` (`src/game/renderer.ts`) plugs the game into `EngineGameScene`. There is no parallax: its hook only paints the sky (`draw/sky.ts`).
+- `createWorldDrawer` (`draw/world.ts`) draws, in this order: the tile layers, `WORLD_OBJECTS`, then the barge indicator in screen coordinates.
+- Inside the camera transform the canvas is in world px with y down, while entities have y up: world `y` is canvas `-y`, and the top of a cell is `-(level + 1) * CELL_SIZE`.
+- Never add another `<Canvas>`, and don't draw the world with React.
 
-- The parallax (`drawParallax`, screen px; only the shown variant and `parallax.next` are kept decoded: `createParallaxCache` in `engine/EngineGameScene/hooks/` loads the next one in the background with `loadSpriteImagesInBackground` (decode + downscale on a worklet runtime thread, `react-game-engine/src/hooks/spriteDecodeRuntime.ts`) and releases variants no longer drawn) and the world are recorded every frame into one Skia picture that `useWorldPicture` hands straight to a `SkiaPictureView` (`SkiaViewApi.setJsiProperty`) and disposes.
-- `drawWorld` applies the camera transform (`translate(0, layout.height)` → `scale(scale, scale)` → `translate(-camera.x, camera.y)`, so the canvas is in world px with y down: world `y` is canvas `-y`; direct canvas calls such as clip rects must flip it) and calls one `draw<Name>(ctx, items)` per entity type in the order of `drawWorld`.
-- Sprites are drawn with `drawSprite(ctx, sheet, column, row, crop | undefined, left, bottom, scale, scaleY?, opacity?, rotation?)` (positional, so a call allocates nothing), which converts `bottom` to canvas space. It queues the sprite: consecutive sprites of the same image, canvas and opacity are drawn by one `drawAtlas` (source rects are Skia rects cached per sheet, image, crop and cell, so a `crop` must be a module constant; transforms are pooled plain objects, rotation included); a sprite that doesn't match flushes the run first, so the order never changes. A scale that differs per axis (`scaleY !== scale`) can't be batched and is drawn on its own (water batches by stretching the canvas instead).
-- Items that never move (cell items, cacti, snowmen, checkpoints, fortune wheels, end points, food) use `drawStaticSprite(ctx, item, …)`, which keeps a Skia transform on the item and remakes it only when the frame size, image scale, position or scale changes.
-- Call `flushSprites()` before any direct canvas call (save / clip / restore, `drawPicture`, another `drawAtlas`, finishing a recording): `drawWorld`, `drawCached` and the picture cache already do.
-- The sky gradient is painted only when the parallax may let it show (`isParallaxCoveringScreen`: an `opaque` back layer covering the screen, no cross-fade).
-- Draw code runs every frame: no per-item object literals, arrays or closures (reuse module-level rects, pass module-level callbacks to `forEachInColumns(index, ctx.columns, ctx, drawItem)`, use indexed `for` loops).
-- Left-facing frames are never flipped with a canvas transform: they come from the sheet's mirrored copy, `mirrorSprite(SPRITE_SOURCES.x)` (flipped per cell in place on the sprite worklet runtime when decoded, so columns and rows stay the same; both sheets in the entity's `<NAME>_SHEETS`), and a crop moves into it with `mirrorCrop`.
-- Every sheet a draw function uses must be listed in its `<NAME>_SHEETS` export (`WorldSheet[]`: the sheet plus `maxScale`, the largest `scale` it's drawn at) and spread into `WORLD_SHEETS`, otherwise it isn't preloaded and isn't drawn. `loadSpriteImages` decodes each sheet no bigger than it's drawn on screen (`maxScale × screen height px / level.height`, parallax: screen height), then scales it by the graphics quality (Power saver / Performance start from the sheet's pre-scaled `low` copy instead of the original), so a `maxScale` below the real draw scale makes the sprite blurry. A per-chapter extra sheet goes in a chapter setup's food pack (`PACK_FOOD_SHEETS`, which `getWorldSheets(entities.food.setup)` appends), so the other chapters never decode it.
-- Culling: free items use `ctx.range` (`isSpanVisible` from `src/game/utils/visibility.ts`); column-indexed items read `ctx.columns`, the visible columns collected once per frame in `drawWorld` (`forEachInColumns`, `isColumnInVisibleColumns`).
-- Water (`water.chunks`, parallel to `level.chunkEnds`) is animated, so it's drawn every frame from per-chunk sprite lists resolved once (only the visible chunks; an overhang next to another water tile is skipped).
-- Static layers (terrain, decorations: trees / stones / signposts in one `draw/decoration.ts` layer) are stored per chunk (`level.tileChunks`, `decorations.chunks`, parallel to `level.chunkEnds`) and recorded with `drawCached` (`src/game/draw/pictureCache.ts`) into one cached picture per chunk array: only a newly appended chunk is recorded, a dropped chunk's pictures are disposed, and chunk arrays must never be mutated after they're appended. Each picture is culled natively by its RTree (`ctx.chunkBounds`), so they don't use `ctx.range`.
+## Sheets
+
+- Make every sheet with `createSheet(SPRITE_SOURCES.<name>, { frameWidth, frameHeight?, columns?, rows?, drawWidth })` (`draw/sheet.ts`). `drawWidth` is the largest width a frame is drawn at in world px; a smaller one makes the sprite blurry, because sheets are decoded for it.
+- A sheet is decoded only when it's returned by an object's `getSheets(entities)` or listed in `TILE_WORLD_SHEETS`; otherwise nothing is drawn. Return only what the dive needs, such as the selected boat's and submarine's sheets.
+- New images: see the `sprites` skill.
+
+## Objects drawn every frame
+
+- A moving or animated thing is a `WorldObject` (`draw/worldObject.ts`: `getSheets?`, `createDrawer(drawSprite)`) in its own `draw/<name>.ts`, added to `WORLD_OBJECTS` at its place in the drawing order.
+- `drawSprite(canvas, sheet, column, row, x, y, width, height, opacity?)` (`createSpritePainter`) draws one frame, with `x` / `y` as the top left corner on the canvas.
+- Skip what's out of view: `isRectVisible(view, left, bottom, right, top)` for free items (`view` has y up), or only the visible cell range for map cells (see `draw/mine.ts`).
+- Mirror and rotate with `canvas.save` / `translate` / `scale(side, 1)` / `restore` around the sprite (see `draw/fish.ts`).
+- To fade several overlapping parts as one image, use `saveLayer` with a paint, only while fading (see `draw/submarine.ts`).
+- The code runs every frame: create paints, paths and sheets at module level or in `createDrawer`, and avoid new objects per item.
+- State kept only for drawing lives in the `createDrawer` closure, not in the entities.
+
+## Cached tile layers
+
+- Water, ground and cell sprites are static layers made with `createTileLayer` (`draw/tileGrid.ts`), recorded into pictures of 8 × 8 cells. Visit the cells with `forEachBlockCell`.
+- A layer is recorded again only where a cell changed: `mutateSetCell` queues it in `entities.dugCells` and `createTileLayers` invalidates that cell in every layer. Nothing in a layer may depend on time or on entities other than the map and ground types.
+- Art reaching outside its cell needs the layer's `overhang` (world px).
+- Queue tiles with `createSheetBatches`: one `drawAtlas` per sheet, drawn in the order of the sheets.
+- A new sprite that stands still on a map char is an entry in `CELL_SPRITES` (`draw/cellSprites.ts`), with `createCellIcon` when it's one centered frame.
+- Ground tiles are centered on the cell corners (4 × 4 sheets, index from `getGroundTileIndex`) and stacked by type in the order of `GROUND_LAYERS`, so a changed cell invalidates four corners.
+- `createDepthShade` darkens water and ground with depth. The ground needs a `saveLayer` for it, which costs FPS on weak devices: don't add more of them.
+- Dispose layers and the paints they own in `dispose`.
 
 ## Animation
 
-- Frames come from time, not React state: describe each animation as a `SpriteAnimation` (`{ row, frames, duration, loop, mirrored? }`, where `mirrored` reads the frame from the drawer's `mirroredSheet`) and read its frame with `getAnimationFrame(animation, elapsed)` (`src/game/draw/spriteFrame.ts`).
-- `getAnimationElapsed(item, key, ctx.now)` gives the time since the item was first drawn or since `key` (e.g. the action or state) last changed, so the animation restarts on that change; it keeps `animationKey` / `animationStart` on the item itself (draw-only fields added on its first draw, no lookup table). Animations freeze while the loop is paused.
-- Build sheets of equal cells with `createGridSheet(SPRITE_SOURCES.<name>, { cellWidth, cellHeight, columns, rows })`.
-
-## Draw constructors (`src/game/draw/spriteDrawer.ts`)
-
-- An entity with one animation per state is drawn by `createItemDrawer` (free items centered on `x`, standing on `y`, culled by `halfWidth`) or `createCellDrawer` (`ColumnIndex` items centered in their cell, `artBottom` / `sink` / `overhang` for art that doesn't fill it).
-- Per-item values (`sheet`, `mirroredSheet`, `crop`, `mirroredCrop`, `scale`, `sink`, `artBottom`) take a constant or an `(item) => value`; an entity with a sheet per state lists the other sheets in `extraSheets` (so they decode) and picks one with `sheet`; `createItemDrawer` also takes `offsetY(item, key, elapsed)` and `opacity(item)`; `getAnimation` returns the animation key or `null` to skip; `rowOffset` picks variants stacked in one sheet; `synced` plays every item on the shared `ctx.now`; `getProgress` (0–1 or `null`) plays the animation along the item's state (e.g. the chaser's jump) instead of its clock.
-- Sprites that fit these drawers aren't set up per file: add the sheet to `SHEETS` and an `itemSprite` / `cellSprite` entry to the `createSpriteDrawers` list in `src/game/draw/animatedSprites.ts` (icons live there too), then `layer(SPRITES.<name>, …)` in `world.ts`. The entity's file keeps only its non-draw exports (state types, guards, durations).
-- Write a custom `draw<Name>s` only when the entity doesn't fit (extra layers, rotation, per-state sheets with different cell sizes, positions not from `x` / `y` or the cell), still using `getAnimationFrame` and `createGridSheet`.
-- Ground-placement image snapshots (`jest-image-snapshot` + CanvasKit, `src/game/testing/worldSnapshot.ts`) in `src/game/draw/__tests__/groundPlacementSnapshots.test.ts` render decorations, enemies and objects over terrain tiles. Update baselines (`npx jest src/game/draw/__tests__/groundPlacementSnapshots -u`, see `docs/testing.md`) after changing their draw code, `sink`, `artBottom` or art.
+- Frames come from time, never from React state: `loopFrame(now, frames, duration)` for loops, or the `elapsed` a system counts on the entity for one-shot animations (see `draw/explosion.ts`).

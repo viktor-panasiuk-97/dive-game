@@ -4,6 +4,7 @@
   "private": true,
   "main": "index.ts",
   "scripts": {
+    "eas-build-pre-install": "node scripts/setupEngineRegistry.js",
     "start": "expo start",
     "android": "expo run:android",
     "lint": "expo lint",
@@ -11,6 +12,10 @@
     "test": "jest",
     "test:changed": "jest --onlyChanged",
     "check": "npm run lint && npm run typecheck && npm run check:sprites && npm test",
+    "build:preview": "npx eas-cli@latest build -p android --profile preview",
+    "build:production": "npx eas-cli@latest build -p android --profile production",
+    "update:preview": "npx eas-cli@latest update --channel preview --environment preview",
+    "update:production": "npx eas-cli@latest update --channel production --environment production",
     "build:sprites": "node dev-tool/buildSpriteSources.js",
     "check:sprites": "node dev-tool/buildSpriteSources.js --check"
   },

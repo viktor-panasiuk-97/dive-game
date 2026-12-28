@@ -4,6 +4,12 @@
     "slug": "deep-dive",
     "scheme": "deepdive",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/XXXX"
+    },
     "platforms": ["android"],
     "orientation": "landscape",
     "icon": "./assets/images/app/icon.png",
@@ -14,6 +20,12 @@
         "backgroundColor": "#ffffff"
       }
     },
-    "plugins": ["expo-router", "expo-localization", "expo-status-bar", "expo-sqlite"]
+    "plugins": ["expo-router", "expo-localization", "expo-status-bar", "expo-sqlite"],
+    "extra": {
+      "eas": {
+        "projectId": "XXXX"
+      }
+    },
+    "owner": "XXXX"
   }
 }
