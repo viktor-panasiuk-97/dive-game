@@ -15,13 +15,14 @@ import type { Language } from '@/constants/languages';
 import { persistStorage } from './storage';
 
 export const MIN_BRIGHTNESS = 10;
+const DEFAULT_BRIGHTNESS = 50;
 const DEFAULT_GRAPHICS_PRESET = getDefaultGraphicsPreset();
 
 type SettingsState = {
   language: Language | null; // null follows the device language
   musicLevel: number; // 0–100
   soundsLevel: number; // 0–100
-  brightnessLevel: number | null; // 10–100, null until read from the system
+  brightnessLevel: number; // 10–100
   graphicsPreset: GraphicsPreset;
   graphicsQuality: GraphicsQuality;
   frameRate: FrameRate;
@@ -44,7 +45,7 @@ export const useSettingsStore = create<SettingsState>()(
       language: null,
       musicLevel: 100,
       soundsLevel: 100,
-      brightnessLevel: null,
+      brightnessLevel: DEFAULT_BRIGHTNESS,
       graphicsPreset: DEFAULT_GRAPHICS_PRESET,
       ...GRAPHICS_PRESET_SETTINGS[DEFAULT_GRAPHICS_PRESET],
       fpsMonitor: false,

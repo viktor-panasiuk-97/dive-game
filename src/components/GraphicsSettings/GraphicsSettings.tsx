@@ -25,7 +25,7 @@ export function GraphicsSettings() {
     <View style={styles.section}>
       <VolumeControl
         label={t('settings.brightness')}
-        value={brightnessLevel ?? 100}
+        value={brightnessLevel}
         min={MIN_BRIGHTNESS}
         onChange={setBrightnessLevel}
       />
