@@ -17,14 +17,29 @@
       "package": "com.deepdive.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/app/adaptive_icon.png",
-        "backgroundColor": "#ffffff"
-      }
+        "monochromeImage": "./assets/images/app/monochrome_icon.png",
+        "backgroundColor": "#0b2239"
+      },
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.WRITE_SETTINGS"
+      ]
     },
     "plugins": [
       "expo-router",
       "expo-localization",
       "expo-status-bar",
       "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0b2239",
+          "image": "./assets/images/app/adaptive_icon.png",
+          "imageWidth": 288
+        }
+      ],
       [
         "@sentry/react-native/expo",
         {
