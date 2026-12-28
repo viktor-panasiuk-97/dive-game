@@ -1,23 +1,23 @@
 import type { GameSystem } from '@engine/loop/types';
 
 import type { GameEntities } from '@/game/entities';
-import { AirHandler } from './air';
-import { BurrHeatHandler } from './burrHeat';
-import { ExplosionHandler } from './explosion';
-import { CameraHandler } from './camera';
-import { DamageHandler } from './damage';
-import { DangerHandler } from './danger';
-import { DrillHandler } from './drill';
-import { FishHandler } from './fish';
-import { GasolineHandler } from './gasoline';
-import { HeapHandler } from './heap';
-import { MineHandler } from './mine';
-import { PickupHandler } from './pickups';
-import { RadarHandler } from './radar';
-import { StationHandler } from './station';
-import { SubmarineHandler } from './submarine';
-import { SuffocationHandler } from './suffocation';
-import { UnloadHandler } from './unload';
+import { AirHandler } from './handlers/air';
+import { BurrHeatHandler } from './handlers/burrHeat';
+import { ExplosionHandler } from './handlers/explosion';
+import { CameraHandler } from './handlers/camera';
+import { DamageHandler } from './handlers/damage';
+import { DangerHandler } from './handlers/danger';
+import { DrillHandler } from './handlers/drill';
+import { FishHandler } from './handlers/fish';
+import { GasolineHandler } from './handlers/gasoline';
+import { HeapHandler } from './handlers/heap';
+import { MineHandler } from './handlers/mine';
+import { PickupHandler } from './handlers/pickups';
+import { RadarHandler } from './handlers/radar';
+import { StationHandler } from './handlers/station';
+import { SubmarineHandler } from './handlers/submarine';
+import { SuffocationHandler } from './handlers/suffocation';
+import { UnloadHandler } from './handlers/unload';
 
 export const SYSTEMS: GameSystem<GameEntities>[] = [
   DamageHandler,

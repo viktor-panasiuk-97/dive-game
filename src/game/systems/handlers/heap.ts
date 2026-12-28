@@ -4,7 +4,7 @@ import type { GameSystem } from '@engine/loop/types';
 import { CELL_SIZE, type GameEntities, HEAP_SIZE } from '@/game/entities';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { isGround } from '@/utils/isGround';
-import { mutateLoadTrunk } from './loadTrunk';
+import { mutateLoadTrunk } from '@/game/systems/loadTrunk';
 
 const SINK_SPEED = 0.3; // world px / ms
 

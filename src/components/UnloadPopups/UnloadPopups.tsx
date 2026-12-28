@@ -5,7 +5,7 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import { ResourcePopup } from '@/components/ResourcePopup';
 import type { GameEntities } from '@/game/entities';
-import { UNLOAD_POPUP_DURATION } from '@/game/systems/unload';
+import { UNLOAD_POPUP_DURATION } from '@/game/systems/handlers/unload';
 
 type UnloadPopupsProps = {
   loop: GameLoop<GameEntities>;

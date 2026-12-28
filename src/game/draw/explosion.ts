@@ -2,7 +2,7 @@ import type { SpriteSource } from '@engine/ui/Sprite';
 
 import { mapResources, RESOURCES } from '@/constants/resources';
 import { CELL_SIZE } from '@/game/entities';
-import { EXPLOSION_DURATION } from '@/game/systems/explosion';
+import { EXPLOSION_DURATION } from '@/game/systems/handlers/explosion';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { MINE_SHEET } from './mine';
 import { createSheet } from './sheet';

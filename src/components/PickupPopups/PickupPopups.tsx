@@ -6,7 +6,7 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 import { WorldAnchor } from '@/components/WorldAnchor';
 import { ResourcePopup } from '@/components/ResourcePopup';
 import { type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
-import { PICKUP_POPUP_DURATION } from '@/game/systems/pickups';
+import { PICKUP_POPUP_DURATION } from '@/game/systems/handlers/pickups';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 
 type PickupPopupsProps = {

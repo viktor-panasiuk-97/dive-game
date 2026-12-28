@@ -18,8 +18,8 @@ import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { isDrillingRock } from '@/utils/isDrillingRock';
 import { isGround } from '@/utils/isGround';
 import { overlapsGround } from '@/utils/overlapsGround';
-import { mutateClearCell, mutateSetCell } from './clearCell';
-import { mutateLoadTrunk } from './loadTrunk';
+import { mutateClearCell, mutateSetCell } from '@/game/systems/clearCell';
+import { mutateLoadTrunk } from '@/game/systems/loadTrunk';
 import { findTurnPosition } from './submarine';
 
 const REACH = 1; // world px

@@ -1,7 +1,7 @@
 import { Skia } from '@shopify/react-native-skia';
 
 import { CELL_SIZE } from '@/game/entities';
-import { EXPLOSION_DURATION } from '@/game/systems/explosion';
+import { EXPLOSION_DURATION } from '@/game/systems/handlers/explosion';
 import type { WorldObject } from './worldObject';
 
 const DEBRIS_COUNT = 10;

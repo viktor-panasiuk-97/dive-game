@@ -3,7 +3,7 @@ import type { GameRenderer } from '@engine/EngineGameScene/GameRenderer';
 import { drawSky } from './draw/sky';
 import { createWorldDrawer, getWorldSheets } from './draw/world';
 import type { GameEntities } from './entities';
-import { mutateFollowSubmarine } from './systems/camera';
+import { mutateFollowSubmarine } from './systems/handlers/camera';
 
 const WORLD_HEIGHT = 990; // world px
 const NO_PARALLAX: never[] = [];

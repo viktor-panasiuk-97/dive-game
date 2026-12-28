@@ -9,7 +9,7 @@ import { getResource } from '@/utils/getResource';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { isPlainGround } from '@/utils/isGround';
 import { isMine } from '@/utils/isMine';
-import { mutateClearCell } from './clearCell';
+import { mutateClearCell } from '@/game/systems/clearCell';
 import { mutateTakeDamage } from './damage';
 
 const REACH = 1; // world px
