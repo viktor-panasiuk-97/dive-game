@@ -11,7 +11,9 @@
     "exit": "Exit"
   },
   "about": {
-    "developedBy": "Developed by Viktor Panasiuk"
+    "developedBy": "Developed by Viktor Panasiuk",
+    "support": "Support: {{email}}",
+    "privacyPolicy": "Privacy policy"
   },
   "rotateDevice": {
     "message": "Turn your device sideways to play"
