@@ -48,7 +48,7 @@ export const useSettingsStore = create<SettingsState>()(
       graphicsPreset: DEFAULT_GRAPHICS_PRESET,
       ...GRAPHICS_PRESET_SETTINGS[DEFAULT_GRAPHICS_PRESET],
       fpsMonitor: false,
-      drillVibration: false,
+      drillVibration: true,
       setLanguage: (language) => set({ language }),
       setMusicLevel: (musicLevel) => set({ musicLevel: clamp(musicLevel, 0, 100) }),
       setSoundsLevel: (soundsLevel) => set({ soundsLevel: clamp(soundsLevel, 0, 100) }),
