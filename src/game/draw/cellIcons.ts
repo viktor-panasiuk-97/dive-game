@@ -5,6 +5,7 @@ import { createBlockPictureLayer } from '@engine/graphics/blockPictureLayer';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { createAtlasBatch, getFrameRect } from './atlasBatch';
 import { BLOCK_SIZE } from './tileGrid';
 
 const ROCK_FRAME_SIZE = 200; // sheet px
@@ -61,6 +62,7 @@ export function createCellIconLayer(
   { char, sheet, size }: CellIcon,
 ) {
   const inset = (CELL_SIZE - size) / 2;
+  const batch = createAtlasBatch();
 
   return createBlockPictureLayer<GameEntities>({
     blockWidth: BLOCK_SIZE,
@@ -70,7 +72,7 @@ export function createCellIconLayer(
 
       if (!sprite) return;
 
-      const source = { x: 0, y: 0, width: sprite.image.width(), height: sprite.image.height() };
+      const source = getFrameRect(sprite.image);
       const firstColumn = Math.max(0, block.left / CELL_SIZE);
       const lastColumn = Math.min(map[0].length, block.right / CELL_SIZE);
       const firstLevel = Math.max(0, block.bottom / CELL_SIZE);
@@ -80,19 +82,11 @@ export function createCellIconLayer(
         for (let column = firstColumn; column < lastColumn; column++) {
           if (map[map.length - 1 - level][column] !== char) continue;
 
-          canvas.drawImageRect(
-            sprite.image,
-            source,
-            {
-              x: column * CELL_SIZE + inset,
-              y: -(level + 1) * CELL_SIZE + inset,
-              width: size,
-              height: size,
-            },
-            paint,
-          );
+          batch.add(source, column * CELL_SIZE + inset, -(level + 1) * CELL_SIZE + inset, size);
         }
       }
+
+      batch.draw(canvas, sprite.image, paint);
     },
   });
 }

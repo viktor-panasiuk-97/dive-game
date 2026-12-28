@@ -7,8 +7,9 @@ import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { isGround } from '@/utils/isGround';
+import { createAtlasBatch, getFrameRect } from './atlasBatch';
 import { createDepthShade } from './depthShade';
-import { BLOCK_SIZE, drawTile, TILE_SIZE } from './tileGrid';
+import { BLOCK_SIZE, TILE_SIZE } from './tileGrid';
 
 const WATER_OPACITY = 0.7;
 const MAX_DEPTH_OPACITY = 0.8;
@@ -51,6 +52,7 @@ export function createWaterLayer({ images, paint }: WorldDrawerResources) {
   const waterPaint = paint.copy();
   waterPaint.setAlphaf(WATER_OPACITY);
   const depthShade = createDepthShade(MAX_DEPTH_OPACITY);
+  const batches = WATER_SHEETS.map((sheet) => ({ sheet, batch: createAtlasBatch() }));
 
   const layer = createBlockPictureLayer<GameEntities>({
     blockWidth: BLOCK_SIZE,
@@ -69,16 +71,20 @@ export function createWaterLayer({ images, paint }: WorldDrawerResources) {
           const sprite = sheet && images.get(sheet.source);
 
           if (sprite) {
-            drawTile(
-              canvas,
-              sprite.image,
-              { x: 0, y: 0, width: sprite.image.width(), height: sprite.image.height() },
+            batches[WATER_SHEETS.indexOf(sheet)].batch.add(
+              getFrameRect(sprite.image),
               column * CELL_SIZE,
               (row - map.length) * CELL_SIZE,
-              waterPaint,
+              CELL_SIZE,
             );
           }
         }
+      }
+
+      for (const { sheet, batch } of batches) {
+        const sprite = images.get(sheet.source);
+
+        if (sprite) batch.draw(canvas, sprite.image, waterPaint);
       }
 
       for (let row = firstRow; row < lastRow; row++) {

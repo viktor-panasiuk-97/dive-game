@@ -8,14 +8,15 @@ import { createBlockPictureLayer } from '@engine/graphics/blockPictureLayer';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import type { GroundType } from '@/utils/getGroundTypes';
+import { createAtlasBatch, getFrameRect } from './atlasBatch';
 import { createDepthShade } from './depthShade';
-import { forEachGroundTypeTile } from './groundTypeTiles';
-import { BLOCK_SIZE, drawTile, TILE_SIZE } from './tileGrid';
+import { forEachGroundTypeTile, GROUND_LAYERS } from './groundTypeTiles';
+import { BLOCK_SIZE, TILE_SIZE } from './tileGrid';
 
 const SHEET_COLUMNS = 4;
+const SHEET_ROWS = 4;
 const MAX_DEPTH_OPACITY = 0.5;
 const HALF_CELL = CELL_SIZE / 2; // world px
-const TILE_OVERLAP = 2; // world px
 
 const createGroundSheet = (source: SpriteSource): WorldSheet => ({
   ...source,
@@ -39,11 +40,12 @@ export const GROUND_SHEETS: WorldSheet[] = Object.values(SHEETS);
 export function createGroundLayer({ images, paint }: WorldDrawerResources) {
   const depthShade = createDepthShade(MAX_DEPTH_OPACITY);
   depthShade.paint.setBlendMode(BlendMode.SrcATop);
+  const batches = GROUND_LAYERS.map((type) => ({ type, batch: createAtlasBatch() }));
 
   const layer = createBlockPictureLayer<GameEntities>({
     blockWidth: BLOCK_SIZE,
     blockHeight: BLOCK_SIZE,
-    overhang: HALF_CELL + TILE_OVERLAP,
+    overhang: HALF_CELL,
     record: (canvas, block, entities) => {
       const { map } = entities;
       const firstColumn = Math.max(0, block.left / CELL_SIZE);
@@ -61,32 +63,28 @@ export function createGroundLayer({ images, paint }: WorldDrawerResources) {
 
             if (!sprite) return;
 
-            const size = sprite.image.width() / SHEET_COLUMNS;
-
-            drawTile(
-              canvas,
-              sprite.image,
-              {
-                x: (index % SHEET_COLUMNS) * size,
-                y: Math.floor(index / SHEET_COLUMNS) * size,
-                width: size,
-                height: size,
-              },
+            batches[GROUND_LAYERS.indexOf(type)].batch.add(
+              getFrameRect(sprite.image, index, SHEET_COLUMNS, SHEET_ROWS),
               column * CELL_SIZE - HALF_CELL,
               -level * CELL_SIZE - HALF_CELL,
-              paint,
-              CELL_SIZE + TILE_OVERLAP,
+              CELL_SIZE,
             );
           });
         }
+      }
+
+      for (const { type, batch } of batches) {
+        const sprite = images.get(SHEETS[type].source);
+
+        if (sprite) batch.draw(canvas, sprite.image, paint);
       }
 
       canvas.drawRect(
         {
           x: block.left - HALF_CELL,
           y: -block.top - HALF_CELL,
-          width: BLOCK_SIZE + CELL_SIZE + TILE_OVERLAP,
-          height: BLOCK_SIZE + CELL_SIZE + TILE_OVERLAP,
+          width: BLOCK_SIZE + CELL_SIZE,
+          height: BLOCK_SIZE + CELL_SIZE,
         },
         depthShade.paint,
       );

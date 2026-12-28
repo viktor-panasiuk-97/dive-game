@@ -6,6 +6,7 @@ import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { getPlantVariant } from '@/utils/getPlantVariant';
+import { createAtlasBatch, getFrameRect } from './atlasBatch';
 import { BLOCK_SIZE } from './tileGrid';
 
 const FRAME_SIZE = 200; // sheet px
@@ -26,6 +27,8 @@ export const PLANTS_SHEET: WorldSheet = {
 
 /** Plant layer: each plant stands in the middle of its cell, slightly rooted into the ground. */
 export function createPlantLayer({ images, paint }: WorldDrawerResources) {
+  const batch = createAtlasBatch();
+
   return createBlockPictureLayer<GameEntities>({
     blockWidth: BLOCK_SIZE,
     blockHeight: BLOCK_SIZE,
@@ -35,8 +38,6 @@ export function createPlantLayer({ images, paint }: WorldDrawerResources) {
 
       if (!sprite) return;
 
-      const width = FRAME_SIZE * sprite.scaleX;
-      const height = FRAME_SIZE * sprite.scaleY;
       const firstColumn = Math.max(0, block.left / CELL_SIZE);
       const lastColumn = Math.min(map[0].length, block.right / CELL_SIZE);
       const firstLevel = Math.max(0, block.bottom / CELL_SIZE);
@@ -54,24 +55,16 @@ export function createPlantLayer({ images, paint }: WorldDrawerResources) {
           );
           const side = SIZES[size];
 
-          canvas.drawImageRect(
-            sprite.image,
-            {
-              x: (type % SHEET_COLUMNS) * width,
-              y: Math.floor(type / SHEET_COLUMNS) * height,
-              width,
-              height,
-            },
-            {
-              x: (column + 0.5) * CELL_SIZE - side / 2,
-              y: -level * CELL_SIZE + ROOT_DEPTH - side,
-              width: side,
-              height: side,
-            },
-            paint,
+          batch.add(
+            getFrameRect(sprite.image, type, SHEET_COLUMNS, SHEET_ROWS),
+            (column + 0.5) * CELL_SIZE - side / 2,
+            -level * CELL_SIZE + ROOT_DEPTH - side,
+            side,
           );
         }
       }
+
+      batch.draw(canvas, sprite.image, paint);
     },
   });
 }
