@@ -31,7 +31,7 @@ function createCellIcon(
   return { char, sheet, size };
 }
 
-/** A big broken rock over each cell where the drill has found one. */
+/** A big broken rock over each cell with a showing boulder. */
 const ROCK = createCellIcon(
   LEVEL_CHARS.shownRock,
   SPRITE_SOURCES.tilesBlockedRock,

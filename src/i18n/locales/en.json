@@ -238,7 +238,7 @@
     "rock": {
       "name": "Boulder",
       "stat": "Can't be drilled",
-      "description": "Hides in the ground: the drill gets nowhere, and it shows up once you stop. Mines can't break it either."
+      "description": "The drill gets nowhere on it. Some hide in the ground and show up once you stop drilling. Mines can't break it either."
     },
     "chest": {
       "name": "Chest",

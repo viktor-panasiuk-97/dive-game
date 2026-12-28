@@ -8,9 +8,11 @@ import groundTypes from '@assets/ground_types.json';
 
 import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { getEaseFactor } from '@/utils/getEaseFactor';
+import { isDrillingRock } from '@/utils/isDrillingRock';
 
 const INERTIA = 200; // ms
 const SHAKE_PER_HARDNESS = 2; // world px
+const ROCK_SHAKE = 12; // world px
 
 /** View start on one axis: centered on `target`, stopped at the level edges. */
 function followAxis(target: number, view: number, level: number) {
@@ -40,11 +42,13 @@ export function mutateFollowSubmarine(
   camera.y += (y - camera.y) * ease;
 }
 
-/** Jitters the camera while a cell is drilled, the harder the ground the stronger. */
-function mutateShake({ camera, cameraShake, groundTypes: cellTypes, submarine }: GameEntities) {
+/** Jitters the camera while a cell is drilled, the harder the ground the stronger, a boulder the most. */
+function mutateShake(entities: GameEntities) {
+  const { camera, cameraShake, groundTypes: cellTypes, submarine } = entities;
   const target = submarine.drillTarget;
   const type = target && cellTypes[cellTypes.length - 1 - target.level][target.column];
-  const maxOffset = type ? groundTypes.types[type].hardness * SHAKE_PER_HARDNESS : 0;
+  const groundOffset = type ? groundTypes.types[type].hardness * SHAKE_PER_HARDNESS : 0;
+  const maxOffset = isDrillingRock(entities) ? ROCK_SHAKE : groundOffset;
 
   cameraShake.x = getRandomShakeOffset(1, maxOffset);
   cameraShake.y = getRandomShakeOffset(1, maxOffset);

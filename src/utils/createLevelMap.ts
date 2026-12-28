@@ -3,6 +3,7 @@ import { RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
 import { LEVEL_CHARS } from '@/game/chars';
 import { hideResources } from './hideResources';
 import { placeInGround } from './placeInGround';
+import { placeRocks } from './placeRocks';
 import { shapeTerrain } from './shapeTerrain';
 
 /**
@@ -19,17 +20,19 @@ export function createLevelMap(
 
     return rule ? [{ type, ...rule, price: RESOURCES[type].price }] : [];
   });
-  const groundFinds = [
+  const fueled = placeInGround(
+    hideResources(terrain, rules, random),
     { char: LEVEL_CHARS.gasoline, chance: finds.gasoline },
-    { char: LEVEL_CHARS.rock, chance: finds.rock, underSurface: true },
-    { char: LEVEL_CHARS.chest, chance: finds.chest, underSurface: true },
-  ];
+    random,
+  );
+  const rocky = placeRocks(fueled, finds.rock, random);
 
   return {
     terrain,
-    map: groundFinds.reduce(
-      (cells, find) => placeInGround(cells, find, random),
-      hideResources(terrain, rules, random),
+    map: placeInGround(
+      rocky,
+      { char: LEVEL_CHARS.chest, chance: finds.chest, underSurface: true },
+      random,
     ),
   };
 }

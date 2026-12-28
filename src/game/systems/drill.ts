@@ -15,6 +15,7 @@ import { getMinedAmount } from '@/utils/getMinedAmount';
 import { getResource } from '@/utils/getResource';
 import { getSteering } from '@/utils/getSteering';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
+import { isDrillingRock } from '@/utils/isDrillingRock';
 import { isGround } from '@/utils/isGround';
 import { overlapsGround } from '@/utils/overlapsGround';
 import { mutateClearCell, mutateSetCell } from './clearCell';
@@ -47,7 +48,7 @@ function getCellAhead(entities: GameEntities, reach: number) {
 
   const char = map[map.length - 1 - level]?.[column];
 
-  if (!isGround(char) || char === LEVEL_CHARS.shownRock) return null;
+  if (!isGround(char)) return null;
 
   return { column, level, heading, elapsed: 0 };
 }
@@ -220,10 +221,10 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const { map } = entities;
   const locked = submarine.drillTarget;
 
-  // A mine blast can destroy the cell being drilled, and a rock can show up in it.
+  // A mine blast can destroy the cell being drilled.
   const lockedChar = locked && getCellChar(entities, locked.column, locked.level);
 
-  if (locked && (!isGround(lockedChar!) || lockedChar === LEVEL_CHARS.shownRock)) {
+  if (locked && !isGround(lockedChar!)) {
     submarine.drillTarget = null;
   }
 
@@ -267,7 +268,7 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const speed = submarine.drillSpeed / NORMAL_DRILL_SPEED;
   const duration = (groundTypes.types[type].hardness * HARDNESS_DURATION) / speed;
 
-  if (getCellChar(entities, target.column, target.level) !== LEVEL_CHARS.rock) {
+  if (!isDrillingRock(entities)) {
     target.elapsed += delta;
   }
 

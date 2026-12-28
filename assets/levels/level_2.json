@@ -1,7 +1,7 @@
 {
   "price": 500,
   "chestCredits": 250,
-  "finds": { "gasoline": 0.012, "rock": 0.025, "chest": 0.005 },
+  "finds": { "gasoline": 0.012, "rock": 0.05, "chest": 0.005 },
   "resources": {
     "coal": { "chance": 0.14, "minDepth": 0 },
     "copper": { "chance": 0.1, "minDepth": 0 },

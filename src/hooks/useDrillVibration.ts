@@ -5,11 +5,13 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import type { GameEntities } from '@/game/entities';
 import { useSettingsStore } from '@/store';
+import { isDrillingRock } from '@/utils/isDrillingRock';
 import { isGameOver } from '@/utils/isGameOver';
 
 const TICK_PERIOD = 120; // ms
+const ROCK_TICK_PERIOD = 70; // ms
 
-/** Ticks lightly while the submarine drills, unless turned off in the settings. */
+/** Ticks while the submarine drills, hard and fast on a boulder, unless turned off in the settings. */
 export function useDrillVibration(loop: GameLoop<GameEntities>) {
   const enabled = useSettingsStore((state) => state.drillVibration);
 
@@ -22,11 +24,12 @@ export function useDrillVibration(loop: GameLoop<GameEntities>) {
       if (!loop.entities.submarine.drilling || isGameOver(loop.entities)) return;
 
       const now = performance.now();
+      const isRock = isDrillingRock(loop.entities);
 
-      if (now - tickedAt < TICK_PERIOD) return;
+      if (now - tickedAt < (isRock ? ROCK_TICK_PERIOD : TICK_PERIOD)) return;
 
       tickedAt = now;
-      impactAsync(ImpactFeedbackStyle.Light);
+      impactAsync(isRock ? ImpactFeedbackStyle.Heavy : ImpactFeedbackStyle.Light);
     });
   }, [loop, enabled]);
 }

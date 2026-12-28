@@ -21,7 +21,7 @@ export const LEVEL_CHARS = {
   gravel: 'V',
   /** Ground with a hidden rock that can't be drilled or blown up. */
   rock: 'Z',
-  /** Rock the drill has already hit, so it shows. */
+  /** Rock that shows: from the start, or once the drill has hit it. */
   shownRock: 'W',
   /** Ground with a hidden chest of credits. */
   chest: 'H',
