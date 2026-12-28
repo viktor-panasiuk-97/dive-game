@@ -10,9 +10,10 @@ const STATIC_ITEMS = [TOUCHED_MINES, NEARBY_MINES, HEAPS];
 const bounds = { left: 0, right: 0, bottom: 0, top: 0 };
 
 /** Runs everything lying still in the world that reacts to the submarine. */
-export const StaticItemsHandler: GameSystem<GameEntities> = (entities, { time }) => {
+export const StaticItemsHandler: GameSystem<GameEntities> = (entities, { time, slot }) => {
   const { submarine } = entities;
-  const delta = clampFrameDelta(time.delta);
+  // A slotted delta already sums two clamped frames.
+  const delta = slot ? time.delta : clampFrameDelta(time.delta);
   const box = getSubmarineBox(submarine.pitch);
   bounds.left = submarine.x + box.x;
   bounds.right = bounds.left + box.width;

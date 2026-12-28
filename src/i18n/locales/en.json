@@ -288,5 +288,12 @@
     "stone": "Slow to drill and heats the drill, but good for rare resources.",
     "basalt": "The hardest ground and the best place to look for rare resources.",
     "gravel": "Loose and quick to drill. Full of common resources, few rare ones."
+  },
+  "profiler": {
+    "handler": "System ({{frames}} frames)",
+    "min": "min",
+    "avg": "avg",
+    "max": "max",
+    "total": "Total"
   }
 }

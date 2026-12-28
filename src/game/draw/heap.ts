@@ -1,5 +1,6 @@
 import { RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
-import { CELL_SIZE, HEAP_SIZE } from '@/game/entities';
+import { CELL_SIZE, type GameEntities, HEAP_SIZE } from '@/game/entities';
+import { mutateFillHeapsInArea } from '@/game/heapGrid';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { createSheet } from './sheet';
 import type { WorldObject } from './worldObject';
@@ -24,13 +25,22 @@ const SHEETS = new Map(
   ]),
 );
 
-/** The fallen resource heaps. */
+/** The fallen resource heaps in view. */
 export const HEAP_OBJECT: WorldObject = {
   getSheets: () => [...SHEETS.values()],
-  createDrawer:
-    (drawSprite) =>
-    (canvas, { heaps }) => {
-      for (const { column, y, resource } of heaps) {
+  createDrawer: (drawSprite) => {
+    const inView: GameEntities['heaps'] = [];
+    const area = { left: 0, right: 0, bottom: 0, top: 0 };
+
+    return (canvas, { heapGrid }, _now, view) => {
+      // A heap is listed by its bottom cell, but its art reaches past it.
+      area.left = view.left;
+      area.right = view.right;
+      area.bottom = view.bottom - SIZE;
+      area.top = view.top + SIZE;
+      mutateFillHeapsInArea(inView, heapGrid, area);
+
+      for (const { column, y, resource } of inView) {
         const { heapSprite, heapColumn } = RESOURCES[resource];
 
         drawSprite(
@@ -44,5 +54,6 @@ export const HEAP_OBJECT: WorldObject = {
           SIZE,
         );
       }
-    },
+    };
+  },
 };

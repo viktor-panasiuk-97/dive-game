@@ -1,8 +1,8 @@
 import { loopFrame } from '@engine/animation/spriteFrame';
-import { isRectVisible } from '@engine/loop/visibleRange';
 
 import { FISH, FISH_KINDS, FISH_SIZES } from '@/constants/fish';
-import { CELL_SIZE } from '@/game/entities';
+import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { mutateFillFishInArea } from '@/game/fishGrid';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { createSheet } from './sheet';
 import type { WorldObject } from './worldObject';
@@ -24,21 +24,25 @@ const FISH_SHEET = createSheet(SPRITE_SOURCES.objectsFishSheet, {
 /** The fish in view, facing the way they swim. */
 export const FISH_OBJECT: WorldObject = {
   getSheets: () => [FISH_SHEET],
-  createDrawer:
-    (drawSprite) =>
-    (canvas, { fish }, now, view) => {
+  createDrawer: (drawSprite) => {
+    const inView: GameEntities['fish'] = [];
+    const area = { left: 0, right: 0, bottom: 0, top: 0 };
+
+    return (canvas, { fishGrid }, now, view) => {
       const frame = loopFrame(now, FRAMES, SWIM_DURATION);
 
-      for (const { kind, x, level, size, side } of fish) {
+      // A fish is listed by its center, but is wider than a cell.
+      area.left = view.left - MAX_WIDTH / 2;
+      area.right = view.right + MAX_WIDTH / 2;
+      area.bottom = view.bottom;
+      area.top = view.top;
+      mutateFillFishInArea(inView, fishGrid, area);
+
+      for (const { kind, x, level, size, side } of inView) {
         const { row } = FISH[kind];
         const width = FISH[kind].width * size;
         const height = (width * FRAME_HEIGHT) / FRAME_WIDTH;
         const y = (level + 0.5) * CELL_SIZE;
-
-        const left = x - width / 2;
-        const bottom = y - height / 2;
-
-        if (!isRectVisible(view, left, bottom, left + width, bottom + height)) continue;
 
         canvas.save();
         canvas.translate(x, -y);
@@ -46,5 +50,6 @@ export const FISH_OBJECT: WorldObject = {
         drawSprite(canvas, FISH_SHEET, frame, row, -width / 2, -height / 2, width, height);
         canvas.restore();
       }
-    },
+    };
+  },
 };

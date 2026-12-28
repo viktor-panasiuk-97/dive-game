@@ -1,3 +1,4 @@
+import type { GridIndex } from '@engine/collections/gridIndex';
 import type { LoopEntities } from '@engine/loop/types';
 
 import type { Direction } from '@/components/DirectionPad';
@@ -6,6 +7,8 @@ import { LEVELS, type LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
 import type { FishKind } from '@/constants/fish';
 import { extractFish } from '@/utils/extractFish';
+import { createFishGrid } from './fishGrid';
+import { createHeapGrid } from './heapGrid';
 import type { GroundType } from '@/utils/getGroundTypes';
 import { mapResources, type Resource } from '@/constants/resources';
 import type { ShopItem } from '@/constants/shopItems';
@@ -43,7 +46,16 @@ export type GameEntities = LoopEntities & {
     elapsed: number;
   }[];
   /** Resources blasted out of the ground, sinking or lying until taken. `y` is the bottom (world px). */
-  heaps: { column: number; y: number; resource: Resource; amount: number }[];
+  heaps: {
+    column: number;
+    y: number;
+    /** Cell row of `y` in `heapGrid`. */
+    row: number;
+    resource: Resource;
+    amount: number;
+  }[];
+  /** `heaps` by cell. */
+  heapGrid: GridIndex<GameEntities['heaps'][number]>;
   /** True while no heap can move: none sank on the last check and no cell or heap changed since. */
   heapsSettled: boolean;
   /** Fish swimming back and forth between two columns. `x` is the center (world px). */
@@ -56,7 +68,12 @@ export type GameEntities = LoopEntities & {
     from: number;
     to: number;
     side: 1 | -1;
+    /** Cell in `fishGrid`; `row` is `level`. */
+    column: number;
+    row: number;
   }[];
+  /** `fish` by cell, so only the ones near the view are read each frame. */
+  fishGrid: GridIndex<GameEntities['fish'][number]>;
   /** Mines the submarine came near, with the time since (ms). */
   armedMines: { column: number; level: number; elapsed: number }[];
   /** Hidden rocks the drill has left, with the time since (ms). */
@@ -186,6 +203,20 @@ export function createGameEntities(
   items: Partial<Record<ShopItem, number>>,
 ): GameEntities {
   const level = extractFish(map, Math.random);
+  const fish: GameEntities['fish'] = level.fish.map(
+    ({ kind, column, level: fishLevel, size, speed, from, to }) => ({
+      kind,
+      x: (column + 0.5) * CELL_SIZE,
+      level: fishLevel,
+      size,
+      speed,
+      from: (from + 0.5) * CELL_SIZE,
+      to: (to + 0.5) * CELL_SIZE,
+      side: Math.random() < 0.5 ? -1 : 1,
+      column,
+      row: fishLevel,
+    }),
+  );
 
   return {
     levelId,
@@ -197,17 +228,10 @@ export function createGameEntities(
     dugCells: [],
     explosions: [],
     heaps: [],
+    heapGrid: createHeapGrid([]),
     heapsSettled: false,
-    fish: level.fish.map(({ kind, column, level: fishLevel, size, speed, from, to }) => ({
-      kind,
-      x: (column + 0.5) * CELL_SIZE,
-      level: fishLevel,
-      size,
-      speed,
-      from: (from + 0.5) * CELL_SIZE,
-      to: (to + 0.5) * CELL_SIZE,
-      side: Math.random() < 0.5 ? -1 : 1,
-    })),
+    fish,
+    fishGrid: createFishGrid(fish),
     armedMines: [],
     rockReveals: [],
     foundCredits: 0,

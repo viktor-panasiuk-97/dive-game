@@ -1,4 +1,7 @@
+import { mutateMoveInGrid } from '@engine/collections/gridIndex';
+
 import { CELL_SIZE, type GameEntities, HEAP_SIZE } from '@/game/entities';
+import { mutateFillHeapsInArea, mutateRemoveHeap } from '@/game/heapGrid';
 import { mutateLoadTrunk } from '@/game/systems/loadTrunk';
 import { isGround } from '@/utils/isGround';
 import { defineStaticItem } from './types';
@@ -24,6 +27,7 @@ function getRestY({ map, heaps }: GameEntities, index: number) {
 const byHeight = (first: { y: number }, second: { y: number }) => first.y - second.y;
 
 const nearby: GameEntities['heaps'] = [];
+const area = { left: 0, right: 0, bottom: 0, top: 0 };
 
 /** Fallen heaps sink, and the submarine loads the ones it touches into the trunk. */
 export const HEAPS = defineStaticItem<GameEntities['heaps'][number]>({
@@ -45,21 +49,18 @@ export const HEAPS = defineStaticItem<GameEntities['heaps'][number]>({
       if (y !== heap.y) isSettled = false;
 
       heap.y = y;
+      mutateMoveInGrid(entities.heapGrid, heap, heap.column, Math.floor(y / CELL_SIZE));
     }
 
     entities.heapsSettled = isSettled;
   },
-  getItems: ({ heaps }, { left, right, bottom, top }) => {
-    nearby.length = 0;
-
-    for (let index = 0; index < heaps.length; index++) {
-      const heap = heaps[index];
-      const x = heap.column * CELL_SIZE;
-      const isNear =
-        x < right && x + CELL_SIZE > left && heap.y < top && heap.y + CELL_SIZE > bottom;
-
-      if (isNear) nearby.push(heap);
-    }
+  getItems: ({ heapGrid }, { left, right, bottom, top }) => {
+    // A heap is listed by its bottom cell and may reach into the one above.
+    area.left = left;
+    area.right = right;
+    area.bottom = bottom - HEAP_SIZE.height;
+    area.top = top;
+    mutateFillHeapsInArea(nearby, heapGrid, area);
 
     return nearby;
   },
@@ -74,7 +75,7 @@ export const HEAPS = defineStaticItem<GameEntities['heaps'][number]>({
     heap.amount -= mutateLoadTrunk(entities, heap.resource, heap.amount);
 
     if (heap.amount === 0) {
-      entities.heaps.splice(entities.heaps.indexOf(heap), 1);
+      mutateRemoveHeap(entities, heap);
       entities.heapsSettled = false;
     }
   },

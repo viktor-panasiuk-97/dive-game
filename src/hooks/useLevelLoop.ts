@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { createGameLoop } from '@engine/loop/createGameLoop';
+import { createHandlersProfiler } from '@engine/loop/handlersProfiler';
 
 import type { Direction } from '@/components/DirectionPad';
 import { type LevelId, LEVELS } from '@/constants/levels';
@@ -8,6 +9,7 @@ import type { ShopItem } from '@/constants/shopItems';
 import { canRepair, mutateRepairModule } from '@/game/repairModule';
 import { CELL_SIZE, createGameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { mutateResumeSnapshot } from '@/game/snapshot';
+import { SYSTEM_NAMES } from '@/game/systems';
 import { useInventoryStore, useSaveStore } from '@/store';
 import { createLevelMap } from '@/utils/createLevelMap';
 import { getBoatConfig } from '@/utils/getBoatConfig';
@@ -16,6 +18,8 @@ import { CELL_DEPTH } from '@/utils/getDepth';
 import { getGroundTypes } from '@/utils/getGroundTypes';
 import { getRadarMarks } from '@/utils/getRadarMarks';
 import { isGameOver } from '@/utils/isGameOver';
+
+const PROFILER_ENABLED: boolean = false;
 
 /** The game loop of the saved dive or of a new one in the level, created once per mount, and the control inputs into it. */
 export function useLevelLoop(levelId: LevelId) {
@@ -40,8 +44,10 @@ export function useLevelLoop(levelId: LevelId) {
 
     if (snapshot) mutateResumeSnapshot(entities, snapshot);
 
+    const profiler = PROFILER_ENABLED ? createHandlersProfiler(SYSTEM_NAMES) : null;
+
     return {
-      loop: createGameLoop(entities),
+      loop: createGameLoop(entities, { profiler }),
       boat: boatId,
       setDirection: (direction: Direction) => {
         entities.direction = direction;

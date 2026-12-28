@@ -1,6 +1,7 @@
 import { RESOURCES } from '@/constants/resources';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { mutateAddHeap } from '@/game/heapGrid';
 import { mutateClearCell } from '@/game/systems/clearCell';
 import { mutateTakeDamage } from '@/game/systems/handlers/damage';
 import { getMinedAmount } from '@/utils/getMinedAmount';
@@ -50,7 +51,7 @@ function mutateDropHeap(entities: GameEntities, column: number, level: number) {
 
   const amount = getMinedAmount(RESOURCES[resource].regularNumberInTile, Math.random);
 
-  entities.heaps.push({ column, y: level * CELL_SIZE, resource, amount });
+  mutateAddHeap(entities, { column, y: level * CELL_SIZE, row: level, resource, amount });
   mutateClearCell(entities, column, level);
 }
 

@@ -3,6 +3,8 @@ import type { LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
 import { LEVEL_CHARS } from './chars';
 import type { GameEntities } from './entities';
+import { createFishGrid } from './fishGrid';
+import { createHeapGrid } from './heapGrid';
 
 /** An unfinished dive: what changes during it. Upgrades and boat items are read from the inventory. */
 export type GameSnapshot = {
@@ -66,7 +68,9 @@ export function mutateResumeSnapshot(entities: GameEntities, snapshot: GameSnaps
 
   Object.assign(submarine, snapshot.position, { side: snapshot.side });
   entities.fish = copyEach(snapshot.fish);
+  entities.fishGrid = createFishGrid(entities.fish);
   entities.heaps = copyEach(snapshot.heaps);
+  entities.heapGrid = createHeapGrid(entities.heaps);
   entities.armedMines = copyEach(snapshot.armedMines);
   entities.gasoline = Math.min(capacity.gasoline, snapshot.gasoline);
   entities.air = Math.min(capacity.air, snapshot.air);

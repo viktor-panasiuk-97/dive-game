@@ -1,11 +1,12 @@
 import { type ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { EngineGameScene } from '@engine/EngineGameScene/EngineGameScene';
 import { FpsMonitor } from '@engine/EngineGameScene/components/FpsMonitor';
+import { HandlersProfiler } from '@engine/EngineGameScene/components/HandlersProfiler';
 import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
 import { useIsPortraitWindow } from '@engine/hooks/useIsPortraitWindow';
-import type { SystemSlots } from '@engine/loop/types';
 import { UiScaleView } from '@engine/ui/UiScaleView';
 
 import { AirBar } from '@/components/AirBar';
@@ -27,9 +28,9 @@ import { SpeedUpButton } from '@/components/SpeedUpButton';
 import { TrunkFullNotice } from '@/components/TrunkFullNotice';
 import { SPRITE_QUALITY } from '@/constants/graphicsQuality';
 import { type LevelId, LEVELS } from '@/constants/levels';
-import type { GameEntities } from '@/game/entities';
 import { GAME_RENDERER } from '@/game/renderer';
 import { selectHealthPercent } from '@/game/selectors';
+import { SYSTEM_SLOTS } from '@/game/systems';
 import { useDrillVibration } from '@/hooks/useDrillVibration';
 import { useFoundCredits } from '@/hooks/useFoundCredits';
 import { useGameOver } from '@/hooks/useGameOver';
@@ -40,11 +41,12 @@ import { useSceneLoader } from '@/hooks/useSceneLoader';
 import { useSuffocationVibration } from '@/hooks/useSuffocationVibration';
 import { useSettingsStore } from '@/store';
 
-const SLOTS: SystemSlots<GameEntities> = new Map();
 const NO_VIGNETTE = { uri: '' };
 const BARS_SIDE_INSET = 98; // dp
 const FPS_MONITOR_TOP = 88; // dp
 const FPS_MONITOR_RIGHT = 24; // dp
+const PROFILER_TOP = 88; // dp
+const PROFILER_LEFT = 24; // dp
 
 const ignore = () => {};
 
@@ -75,12 +77,13 @@ export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
     onRestart();
   };
   const healthPercent = useLoopValue(loop, selectHealthPercent);
+  const { t } = useTranslation();
 
   return (
     <EngineGameScene
       loop={loop}
       systems={systems}
-      slots={SLOTS}
+      slots={SYSTEM_SLOTS}
       running={running && !isPaused && !showsLoader}
       frameRate={frameRate}
       renderer={GAME_RENDERER}
@@ -121,6 +124,20 @@ export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
           <SpeedUpButton onPressedChange={setBoosting} />
         </View>
         {fpsMonitor && <FpsMonitor loop={loop} top={FPS_MONITOR_TOP} right={FPS_MONITOR_RIGHT} />}
+        {loop.profiler && (
+          <HandlersProfiler
+            profiler={loop.profiler}
+            labels={{
+              handler: (frames) => t('profiler.handler', { frames }),
+              min: t('profiler.min'),
+              avg: t('profiler.avg'),
+              max: t('profiler.max'),
+              total: t('profiler.total'),
+            }}
+            top={PROFILER_TOP}
+            left={PROFILER_LEFT}
+          />
+        )}
       </UiScaleView>
       {confirmsLeave && (
         <LeaveModal
