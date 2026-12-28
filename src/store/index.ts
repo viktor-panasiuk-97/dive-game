@@ -2,3 +2,4 @@ export { getSoundsLevel, SOUNDS_LEVEL, useSettingsStore, MIN_BRIGHTNESS } from '
 export { useProfileStore } from './useProfileStore';
 export { useInventoryStore } from './useInventoryStore';
 export { useSaveStore } from './useSaveStore';
+export { useDiveIncomeStore } from './useDiveIncomeStore';

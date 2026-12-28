@@ -202,6 +202,7 @@ function mutateBreak(entities: GameEntities) {
     const credits = getChestCredits(chestCredits, depth, Math.random);
 
     entities.foundCredits += credits;
+    entities.chestIncome += credits;
     entities.pickupCount += 1;
     entities.pickups = [
       ...entities.pickups,

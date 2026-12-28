@@ -1,0 +1,1 @@
+export { IncomeModal } from './IncomeModal';

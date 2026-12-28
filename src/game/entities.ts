@@ -80,6 +80,8 @@ export type GameEntities = LoopEntities & {
   rockReveals: { column: number; level: number; elapsed: number }[];
   /** Credits from the opened chests that aren't added to the profile yet. */
   foundCredits: number;
+  /** Credits from all the chests opened during the dive. */
+  chestIncome: number;
   /** Running radar scan: the wave's center, radius and the radius it grows to (world px), the cells it found and the time they blinked (ms). */
   radar: {
     x: number;
@@ -235,6 +237,7 @@ export function createGameEntities(
     armedMines: [],
     rockReveals: [],
     foundCredits: 0,
+    chestIncome: 0,
     radar: null,
     danger: false,
     sounds: [],

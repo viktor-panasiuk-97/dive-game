@@ -30,6 +30,7 @@ export type GameSnapshot = {
   boatGasoline: number; // L
   boatAir: number; // kg
   boatTrunk: GameEntities['boat']['trunk'];
+  chestIncome: number;
 };
 
 const copyEach = <T extends object>(list: T[]) => list.map((entry) => ({ ...entry }));
@@ -59,6 +60,7 @@ export function createSnapshot(entities: GameEntities, boatId: Boat): GameSnapsh
     boatGasoline: boat.gasoline,
     boatAir: boat.air,
     boatTrunk: { ...boat.trunk },
+    chestIncome: entities.chestIncome,
   };
 }
 
@@ -83,4 +85,5 @@ export function mutateResumeSnapshot(entities: GameEntities, snapshot: GameSnaps
   boat.gasoline = Math.min(boat.config.gasolineCapacity, snapshot.boatGasoline);
   boat.air = Math.min(boat.config.airCapacity, snapshot.boatAir);
   boat.trunk = { ...snapshot.boatTrunk };
+  entities.chestIncome = snapshot.chestIncome;
 }

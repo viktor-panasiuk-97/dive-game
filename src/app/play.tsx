@@ -2,12 +2,22 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, ContinueDiveModal, Credits, MenuPanel, NavButton } from '@/components';
+import {
+  Button,
+  ContinueDiveModal,
+  Credits,
+  IncomeModal,
+  MenuPanel,
+  NavButton,
+} from '@/components';
 import { useDiveStart } from '@/hooks/useDiveStart';
+import { useDiveIncomeStore } from '@/store';
 
 export default function Play() {
   const { t } = useTranslation();
   const dive = useDiveStart();
+  const income = useDiveIncomeStore((state) => state.income);
+  const setIncome = useDiveIncomeStore((state) => state.setIncome);
 
   return (
     <View style={styles.root}>
@@ -22,6 +32,7 @@ export default function Play() {
       <View style={styles.nav}>
         <NavButton />
       </View>
+      {income !== null && <IncomeModal income={income} onClose={() => setIncome(null)} />}
       {dive.asks && (
         <ContinueDiveModal
           cargoValue={dive.cargoValue}

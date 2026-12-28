@@ -72,6 +72,11 @@
     "cancel": "Stay",
     "confirm": "Leave"
   },
+  "incomeModal": {
+    "title": "Expedition over",
+    "income": "Total income: {{value}} credits",
+    "close": "Close"
+  },
   "resourceNames": {
     "coal": "Coal",
     "silver": "Silver",

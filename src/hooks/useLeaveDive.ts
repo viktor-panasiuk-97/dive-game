@@ -6,7 +6,7 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 import { RESOURCE_PRICES } from '@/constants/resources';
 import type { GameEntities } from '@/game/entities';
 import { takeCargo } from '@/game/takeCargo';
-import { useProfileStore } from '@/store';
+import { useDiveIncomeStore, useProfileStore } from '@/store';
 import { getCargoRows } from '@/utils/getCargoRows';
 import { getCargoValue } from '@/utils/getCargoValue';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
@@ -15,10 +15,14 @@ import { getTrunkLoad } from '@/utils/getTrunkLoad';
 export function useLeaveDive(loop: GameLoop<GameEntities>, onLeave: () => void) {
   const [cargo] = useState(() => ({ ...loop.entities.boat.trunk }));
   const addCredits = useProfileStore((state) => state.addCredits);
+  const setIncome = useDiveIncomeStore((state) => state.setIncome);
 
   const leave = () => {
-    addCredits(getCargoValue(takeCargo(loop.entities), RESOURCE_PRICES));
+    const cargoValue = getCargoValue(takeCargo(loop.entities), RESOURCE_PRICES);
+
+    addCredits(cargoValue);
     onLeave();
+    setIncome(cargoValue + loop.entities.chestIncome);
     router.dismissTo('/play');
   };
 

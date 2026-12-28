@@ -72,6 +72,11 @@
     "cancel": "Залишитися",
     "confirm": "Відплисти"
   },
+  "incomeModal": {
+    "title": "Експедицію завершено",
+    "income": "Загальний дохід: {{value}} кредитів",
+    "close": "Закрити"
+  },
   "resourceNames": {
     "coal": "Вугілля",
     "silver": "Срібло",
