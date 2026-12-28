@@ -1,32 +1,27 @@
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
-import type { WorldSheet } from '@engine/graphics/types';
 import type { SpriteSource } from '@engine/ui/Sprite';
-import { createBlockPictureLayer } from '@engine/graphics/blockPictureLayer';
 
 import { LEVEL_CHARS } from '@/game/chars';
-import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { CELL_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { isGround } from '@/utils/isGround';
-import { createAtlasBatch, getFrameRect } from './atlasBatch';
 import { createDepthShade } from './depthShade';
-import { BLOCK_SIZE, TILE_SIZE } from './tileGrid';
+import { createSheet } from './sheet';
+import { createSheetBatches } from './sheetBatches';
+import { createTileLayer, forEachBlockCell, TILE_SIZE } from './tileGrid';
 
 const WATER_OPACITY = 0.7;
 const MAX_DEPTH_OPACITY = 0.8;
 
-const createWaterSheet = (source: SpriteSource): WorldSheet => ({
-  ...source,
-  width: TILE_SIZE,
-  height: TILE_SIZE,
-  maxScale: CELL_SIZE / TILE_SIZE,
-});
+const createWaterSheet = (source: SpriteSource) =>
+  createSheet(source, { frameWidth: TILE_SIZE, drawWidth: CELL_SIZE });
 
 const SHEETS = {
   water: createWaterSheet(SPRITE_SOURCES.tilesWater),
   waterSurface: createWaterSheet(SPRITE_SOURCES.tilesWaterSurface),
 };
 
-export const WATER_SHEETS: WorldSheet[] = Object.values(SHEETS);
+export const WATER_SHEETS = Object.values(SHEETS);
 
 /**
  * Sheet of the water in the cell, or null for none. Ground cells from the surface row down have
@@ -48,61 +43,39 @@ function getWaterSheet(map: readonly string[], surfaceRow: number, row: number, 
 }
 
 /** Water layer, darkening with depth. */
-export function createWaterLayer({ images, paint }: WorldDrawerResources) {
-  const waterPaint = paint.copy();
+export function createWaterLayer(resources: WorldDrawerResources) {
+  const waterPaint = resources.paint.copy();
   waterPaint.setAlphaf(WATER_OPACITY);
   const depthShade = createDepthShade(MAX_DEPTH_OPACITY);
-  const batches = WATER_SHEETS.map((sheet) => ({ sheet, batch: createAtlasBatch() }));
+  const batches = createSheetBatches(resources, WATER_SHEETS);
 
-  const layer = createBlockPictureLayer<GameEntities>({
-    blockWidth: BLOCK_SIZE,
-    blockHeight: BLOCK_SIZE,
-    record: (canvas, block, { map }) => {
-      const firstColumn = Math.max(0, block.left / CELL_SIZE);
-      const lastColumn = Math.min(map[0].length, block.right / CELL_SIZE);
-      const firstRow = Math.max(0, map.length - block.top / CELL_SIZE);
-      const lastRow = Math.min(map.length, map.length - block.bottom / CELL_SIZE);
+  const layer = createTileLayer((canvas, block, { map }) => {
+    const surfaceRow = depthShade.measure(map);
+    const getSheet = (column: number, level: number) =>
+      getWaterSheet(map, surfaceRow, map.length - 1 - level, column);
 
-      const surfaceRow = depthShade.measure(map);
+    forEachBlockCell(block, map[0].length, map.length, (column, level) => {
+      const sheet = getSheet(column, level);
 
-      for (let row = firstRow; row < lastRow; row++) {
-        for (let column = firstColumn; column < lastColumn; column++) {
-          const sheet = getWaterSheet(map, surfaceRow, row, column);
-          const sprite = sheet && images.get(sheet.source);
-
-          if (sprite) {
-            batches[WATER_SHEETS.indexOf(sheet)].batch.add(
-              getFrameRect(sprite.image),
-              column * CELL_SIZE,
-              (row - map.length) * CELL_SIZE,
-              CELL_SIZE,
-            );
-          }
-        }
+      if (sheet) {
+        batches.add(sheet, 0, column * CELL_SIZE, -(level + 1) * CELL_SIZE, CELL_SIZE);
       }
+    });
+    batches.draw(canvas, waterPaint);
 
-      for (const { sheet, batch } of batches) {
-        const sprite = images.get(sheet.source);
+    forEachBlockCell(block, map[0].length, map.length, (column, level) => {
+      if (getSheet(column, level) !== SHEETS.water) return;
 
-        if (sprite) batch.draw(canvas, sprite.image, waterPaint);
-      }
-
-      for (let row = firstRow; row < lastRow; row++) {
-        for (let column = firstColumn; column < lastColumn; column++) {
-          if (getWaterSheet(map, surfaceRow, row, column) === SHEETS.water) {
-            canvas.drawRect(
-              {
-                x: column * CELL_SIZE,
-                y: (row - map.length) * CELL_SIZE,
-                width: CELL_SIZE,
-                height: CELL_SIZE,
-              },
-              depthShade.paint,
-            );
-          }
-        }
-      }
-    },
+      canvas.drawRect(
+        {
+          x: column * CELL_SIZE,
+          y: -(level + 1) * CELL_SIZE,
+          width: CELL_SIZE,
+          height: CELL_SIZE,
+        },
+        depthShade.paint,
+      );
+    });
   });
 
   return {

@@ -1,6 +1,7 @@
-import { BlurStyle, PaintStyle, type SkCanvas, Skia, StrokeCap } from '@shopify/react-native-skia';
+import { BlurStyle, PaintStyle, Skia, StrokeCap } from '@shopify/react-native-skia';
 
-import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { CELL_SIZE } from '@/game/entities';
+import type { ObjectDrawer, WorldObject } from './worldObject';
 
 const WAVE_COLOR = 'darkgreen';
 const WAVE_OPACITY = 0.3;
@@ -35,8 +36,7 @@ const mark = Skia.Path.MakeFromSVGString(
   'M-0.15 -0.15 C-0.15 -0.35 0.15 -0.35 0.15 -0.15 C0.15 0 0 0 0 0.12 M0 0.27 L0 0.271',
 )!;
 
-/** Draws the radar wave and the blinking question marks on the cells it found something in. */
-export function drawRadar(canvas: SkCanvas, { radar }: GameEntities) {
+const drawRadar: ObjectDrawer = (canvas, { radar }) => {
   if (!radar) return;
 
   if (radar.radius < radar.range) canvas.drawCircle(radar.x, -radar.y, radar.radius, wavePaint);
@@ -59,4 +59,7 @@ export function drawRadar(canvas: SkCanvas, { radar }: GameEntities) {
     canvas.drawPath(mark, markPaint);
     canvas.restore();
   }
-}
+};
+
+/** The radar wave and the blinking question marks on the cells it found something in. */
+export const RADAR_OBJECT: WorldObject = { createDrawer: () => drawRadar };

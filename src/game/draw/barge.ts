@@ -1,12 +1,9 @@
-import type { SkCanvas } from '@shopify/react-native-skia';
-
-import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
-import type { WorldSheet } from '@engine/graphics/types';
-
 import { BOAT_IDS, BOATS, type BoatConfig } from '@/constants/boats';
 import { LEVEL_CHARS } from '@/game/chars';
-import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { CELL_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { createSheet, type FrameSheet } from './sheet';
+import type { WorldObject } from './worldObject';
 
 const SCALE = 0.567; // world px per sheet px of a size 1 boat
 const WIDTH = 700; // sheet px
@@ -18,16 +15,20 @@ const BOB_HEIGHT = 4; // world px
 const BOB_PERIOD = 3000; // ms
 
 /** One sheet per boat sprite, all framed alike: same size, hull length and keel line. */
-export const BARGE_SHEETS = Object.fromEntries(
+const BARGE_SHEETS = Object.fromEntries(
   BOAT_IDS.map((boat) => {
     const { sprite, size } = BOATS[boat];
 
     return [
       sprite,
-      { ...SPRITE_SOURCES[sprite], width: WIDTH, height: HEIGHT, maxScale: SCALE * size },
+      createSheet(SPRITE_SOURCES[sprite], {
+        frameWidth: WIDTH,
+        frameHeight: HEIGHT,
+        drawWidth: WIDTH * SCALE * size,
+      }),
     ];
   }),
-) as Record<BoatConfig['sprite'], WorldSheet>;
+) as Record<BoatConfig['sprite'], FrameSheet>;
 
 export const getBargeLength = (size: number) => HULL_LENGTH * SCALE * size; // world px
 
@@ -50,21 +51,15 @@ export const getBargeRect = (map: readonly string[], size: number) => ({
 export const getBargeTop = (map: readonly string[], { size, artTop }: BoatConfig) =>
   getBargeRect(map, size).y + artTop * SCALE * size;
 
-/** Draws the selected boat bobbing on the waves in the middle of the level. */
-export function createBargeDrawer({ images, paint }: WorldDrawerResources) {
-  return (canvas: SkCanvas, now: number, { map, boat }: GameEntities) => {
-    const sprite = images.get(BARGE_SHEETS[boat.config.sprite].source);
+/** The selected boat bobbing on the waves in the middle of the level. */
+export const BARGE_OBJECT: WorldObject = {
+  getSheets: ({ boat }) => [BARGE_SHEETS[boat.config.sprite]],
+  createDrawer:
+    (drawSprite) =>
+    (canvas, { map, boat }, now) => {
+      const { x, y, width, height } = getBargeRect(map, boat.config.size);
+      const bob = Math.sin((now / BOB_PERIOD) * Math.PI * 2) * BOB_HEIGHT;
 
-    if (!sprite) return;
-
-    const rect = getBargeRect(map, boat.config.size);
-    rect.y += Math.sin((now / BOB_PERIOD) * Math.PI * 2) * BOB_HEIGHT;
-
-    canvas.drawImageRect(
-      sprite.image,
-      { x: 0, y: 0, width: sprite.image.width(), height: sprite.image.height() },
-      rect,
-      paint,
-    );
-  };
-}
+      drawSprite(canvas, BARGE_SHEETS[boat.config.sprite], 0, 0, x, y + bob, width, height);
+    },
+};

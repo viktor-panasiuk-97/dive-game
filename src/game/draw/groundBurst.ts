@@ -1,8 +1,8 @@
 import { Skia } from '@shopify/react-native-skia';
-import type { SkCanvas } from '@shopify/react-native-skia';
 
-import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { CELL_SIZE } from '@/game/entities';
 import { EXPLOSION_DURATION } from '@/game/systems/explosion';
+import type { WorldObject } from './worldObject';
 
 const DEBRIS_COUNT = 10;
 const DEBRIS_SPREAD = CELL_SIZE * 0.75; // world px
@@ -11,18 +11,19 @@ const DEBRIS_RADIUS = CELL_SIZE * 0.08; // world px
 const DUST_RADIUS = CELL_SIZE * 0.65; // world px
 const DUST_OPACITY = 0.55;
 
-/** Draws the dust and debris bursting from the broken ground cells, in world coordinates. */
-export function createGroundBurstDrawer() {
-  const dustPaint = Skia.Paint();
-  dustPaint.setAntiAlias(true);
-  dustPaint.setColor(Skia.Color('#a89272'));
+const dustPaint = Skia.Paint();
+dustPaint.setAntiAlias(true);
+dustPaint.setColor(Skia.Color('#a89272'));
 
-  const debrisPaint = Skia.Paint();
-  debrisPaint.setAntiAlias(true);
-  debrisPaint.setColor(Skia.Color('#5c4630'));
+const debrisPaint = Skia.Paint();
+debrisPaint.setAntiAlias(true);
+debrisPaint.setColor(Skia.Color('#5c4630'));
 
-  return {
-    draw: (canvas: SkCanvas, { explosions }: GameEntities) => {
+/** The dust and debris bursting from the broken ground cells. */
+export const GROUND_BURST_OBJECT: WorldObject = {
+  createDrawer:
+    () =>
+    (canvas, { explosions }) => {
       for (const { column, level, kind, elapsed } of explosions) {
         if (kind !== 'ground') continue;
 
@@ -50,9 +51,4 @@ export function createGroundBurstDrawer() {
         }
       }
     },
-    dispose: () => {
-      dustPaint.dispose();
-      debrisPaint.dispose();
-    },
-  };
-}
+};

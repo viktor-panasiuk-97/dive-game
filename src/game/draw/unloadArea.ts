@@ -1,7 +1,8 @@
-import { PaintStyle, type SkCanvas, Skia } from '@shopify/react-native-skia';
+import { PaintStyle, Skia } from '@shopify/react-native-skia';
 
-import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { CELL_SIZE } from '@/game/entities';
 import { getUnloadArea } from '@/utils/getUnloadArea';
+import type { ObjectDrawer, WorldObject } from './worldObject';
 
 const STROKE_WIDTH = CELL_SIZE * 0.03; // world px
 const DASH = [CELL_SIZE * 0.15, CELL_SIZE * 0.1]; // world px
@@ -14,10 +15,12 @@ paint.setStyle(PaintStyle.Stroke);
 paint.setStrokeWidth(STROKE_WIDTH);
 paint.setPathEffect(Skia.PathEffect.MakeDash(DASH, 0));
 
-/** Outlines the area at the barge, from the water surface down, where resources are unloaded. */
-export function drawUnloadArea(canvas: SkCanvas, now: number, { map, boat }: GameEntities) {
+const drawUnloadArea: ObjectDrawer = (canvas, { map, boat }, now) => {
   const wave = (1 + Math.sin((now / FADE_PERIOD) * Math.PI * 2)) / 2;
   paint.setAlphaf(MIN_OPACITY + (1 - MIN_OPACITY) * wave);
 
   canvas.drawRect(getUnloadArea(map, boat.config.size), paint);
-}
+};
+
+/** The outline of the area at the barge, from the water surface down, where resources are unloaded. */
+export const UNLOAD_AREA_OBJECT: WorldObject = { createDrawer: () => drawUnloadArea };
