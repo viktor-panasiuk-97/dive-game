@@ -39,6 +39,11 @@ npm run check               # lint + typecheck + sprites check + tests
 
 Run `npm run check` before declaring any task done (or the `check-runner` agent).
 
+## Privacy policy
+
+- Published at https://viktor-panasiuk-97.github.io/deep-dive/privacy-policy.html; source `deep-dive/privacy-policy.md` + `.html` in the `viktor-panasiuk-97.github.io` repo. Linked from the About screen (`src/constants/links.ts`).
+- Keep it up to date: a change to what data the app stores or sends, its permissions, third-party SDKs (crash reporting, ads, analytics, purchases) or the support email needs the policy updated in both files, with a new "Last updated" date. Tell the user; the Play Data safety form may need the same change.
+
 ## Rules
 
 - Write new tests only when asked directly (`unit-tests` agent, `docs/testing.md`).
