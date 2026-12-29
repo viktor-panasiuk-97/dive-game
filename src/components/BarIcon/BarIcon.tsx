@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
 
@@ -20,13 +21,13 @@ type BarIconProps = {
   isBlinking?: boolean;
 };
 
-export function BarIcon({ variant, isBlinking }: BarIconProps) {
+export const BarIcon = memo(function BarIcon({ variant, isBlinking }: BarIconProps) {
   return (
     <Animated.View style={[styles.circle, isBlinking && BLINK]}>
       <Sprite sheet={ICON_SHEET} column={ICON_COLUMNS[variant]} scale={ICON_SCALE} />
     </Animated.View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   circle: {

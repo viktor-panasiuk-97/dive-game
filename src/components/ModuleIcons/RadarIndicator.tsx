@@ -4,10 +4,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { ShopItem } from '@/constants/shopItems';
 import type { GameEntities } from '@/game/entities';
-import { selectCanRepairRadar, selectRadarPercent, selectRadarWorn } from '@/game/selectors';
-import { DISABLED_GLYPH_COLOR, GLYPH_COLOR } from './glyphColors';
-import { ModuleIcon } from './ModuleIcon';
-import { RadarGlyph } from './RadarGlyph';
+import { selectCanRepairRadar } from '@/game/selectors';
+import { RadarIcon } from './RadarIcon';
 import { RepairButton } from './RepairButton';
 
 type RadarIndicatorProps = {
@@ -18,8 +16,6 @@ type RadarIndicatorProps = {
 export function RadarIndicator({ loop, onRepair }: RadarIndicatorProps) {
   const { t } = useTranslation();
   const canRepair = useLoopValue(loop, selectCanRepairRadar);
-  const percent = useLoopValue(loop, selectRadarPercent);
-  const isWorn = useLoopValue(loop, selectRadarWorn);
 
   return (
     <RepairButton
@@ -27,9 +23,7 @@ export function RadarIndicator({ loop, onRepair }: RadarIndicatorProps) {
       label={t('hud.repairRadar')}
       onPress={() => onRepair('radarRepairBox')}
     >
-      <ModuleIcon progress={percent / 100} isDisabled={isWorn}>
-        <RadarGlyph color={isWorn ? DISABLED_GLYPH_COLOR : GLYPH_COLOR} />
-      </ModuleIcon>
+      <RadarIcon loop={loop} />
     </RepairButton>
   );
 }

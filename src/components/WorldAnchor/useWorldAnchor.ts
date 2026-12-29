@@ -11,10 +11,26 @@ const GAP = 4; // dp
 /** World point, `y` as drawn (down). */
 export type GetWorldPoint = (entities: GameEntities) => { x: number; y: number };
 
+const getOffset = (
+  { entities }: GameLoop<GameEntities>,
+  getPoint: GetWorldPoint,
+  uiScale: number,
+) => {
+  const { camera } = entities;
+  const point = getPoint(entities);
+  const scale = camera.scale / uiScale;
+
+  return {
+    x: PixelRatio.roundToNearestPixel((point.x - camera.x) * scale),
+    y: PixelRatio.roundToNearestPixel((point.y + camera.y) * scale - GAP),
+  };
+};
+
 /**
  * Offset (virtual UI px) from the bottom left of the game view to just above the world point.
- * Follows the camera without React renders. The native driver doesn't move the touch area,
- * so pressable content needs `useNativeDriver` off.
+ * The native driver follows the camera without React renders but doesn't move the touch area, so
+ * pressable content needs `useNativeDriver` off. That re-renders the anchor on every camera move:
+ * mount it only while its content shows.
  */
 export function useWorldAnchor(
   loop: GameLoop<GameEntities>,
@@ -22,18 +38,16 @@ export function useWorldAnchor(
   useNativeDriver: boolean,
 ) {
   const uiScale = useUiScale();
-  const [offset] = useState(() => new Animated.ValueXY({ x: 0, y: 0 }, { useNativeDriver }));
+  const [offset] = useState(
+    () => new Animated.ValueXY(getOffset(loop, getPoint, uiScale), { useNativeDriver }),
+  );
 
   useEffect(() => {
     let lastX = NaN;
     let lastY = NaN;
 
     const follow = () => {
-      const { camera } = loop.entities;
-      const point = getPoint(loop.entities);
-      const scale = camera.scale / uiScale;
-      const x = PixelRatio.roundToNearestPixel((point.x - camera.x) * scale);
-      const y = PixelRatio.roundToNearestPixel((point.y + camera.y) * scale - GAP);
+      const { x, y } = getOffset(loop, getPoint, uiScale);
 
       if (x === lastX && y === lastY) return;
 

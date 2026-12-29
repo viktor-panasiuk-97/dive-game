@@ -1,7 +1,6 @@
 import { type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Canvas, Path } from '@shopify/react-native-skia';
 
 import { Sprite } from '@engine/ui/Sprite/Sprite';
 
@@ -9,6 +8,7 @@ import { ICON_SHEET } from '@/components/BarIcon';
 import { BLINK } from '@/constants/blink';
 import { getTaperedArcPath } from '@/utils/getTaperedArcPath';
 import { type AlertLevels, isAlertLevel } from '@/utils/isAlertLevel';
+import { DISABLED_COLOR, Ring } from './Ring';
 import { useAnimatedArc } from './useAnimatedArc';
 
 const SIZE = 66; // dp
@@ -17,8 +17,6 @@ const RING_START_WIDTH = 2.5; // dp
 const RING_END_WIDTH = 10; // dp
 const BORDER_WIDTH = 2; // dp
 const ICON_SCALE = 0.6;
-const DISABLED_COLOR = '#9e9e9e';
-const DISABLED_TRACK_COLOR = '#616161';
 
 type RingIconContent =
   | { column: number; children?: never } // of `ICON_SHEET`
@@ -62,16 +60,13 @@ export function RingIcon({
   return (
     <View style={[styles.container, { width: size, height: size }]}>
       <Animated.View style={[StyleSheet.absoluteFill, isAlert && BLINK]}>
-        <Canvas style={StyleSheet.absoluteFill}>
-          <Path
-            path={trackPath}
-            style="stroke"
-            strokeWidth={BORDER_WIDTH * 2 * scale}
-            color="#ffffff"
-          />
-          <Path path={trackPath} color={isDisabled ? DISABLED_TRACK_COLOR : '#0b2a45'} />
-          <Path path={fillPath} color={isDisabled ? DISABLED_COLOR : color} />
-        </Canvas>
+        <Ring
+          trackPath={trackPath}
+          fillPath={fillPath}
+          borderWidth={BORDER_WIDTH * scale}
+          color={color}
+          isDisabled={isDisabled}
+        />
       </Animated.View>
       <Animated.View
         style={[

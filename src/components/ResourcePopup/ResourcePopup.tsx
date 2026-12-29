@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, StyleSheet, Text } from 'react-native';
 import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
@@ -26,7 +27,11 @@ type ResourcePopupProps = {
   duration: number; // ms
 };
 
-export function ResourcePopup({ resource, amount, duration }: ResourcePopupProps) {
+export const ResourcePopup = memo(function ResourcePopup({
+  resource,
+  amount,
+  duration,
+}: ResourcePopupProps) {
   const { t } = useTranslation();
 
   return (
@@ -45,7 +50,7 @@ export function ResourcePopup({ resource, amount, duration }: ResourcePopupProps
       )}
     </Animated.View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   root: {

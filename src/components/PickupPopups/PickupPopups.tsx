@@ -13,7 +13,7 @@ type PickupPopupsProps = {
   loop: GameLoop<GameEntities>;
 };
 
-const selectPickups = ({ entities }: GameLoop<GameEntities>) => entities.pickups;
+const selectShownPickup = ({ entities }: GameLoop<GameEntities>) => entities.pickups.at(0);
 
 const getSubmarinePoint = ({ submarine }: GameEntities) => {
   const box = getSubmarineBox(submarine.pitch);
@@ -25,19 +25,19 @@ const getSubmarinePoint = ({ submarine }: GameEntities) => {
 };
 
 export function PickupPopups({ loop }: PickupPopupsProps) {
-  const pickups = useLoopValue(loop, selectPickups);
+  const pickup = useLoopValue(loop, selectShownPickup);
+
+  if (!pickup) return null;
 
   return (
     <View style={styles.root}>
       <WorldAnchor loop={loop} getPoint={getSubmarinePoint}>
-        {pickups.slice(0, 1).map(({ id, resource, amount }) => (
-          <ResourcePopup
-            key={id}
-            resource={resource}
-            amount={amount}
-            duration={PICKUP_POPUP_DURATION}
-          />
-        ))}
+        <ResourcePopup
+          key={pickup.id}
+          resource={pickup.resource}
+          amount={pickup.amount}
+          duration={PICKUP_POPUP_DURATION}
+        />
       </WorldAnchor>
     </View>
   );

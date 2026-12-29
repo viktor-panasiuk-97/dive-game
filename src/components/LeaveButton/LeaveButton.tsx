@@ -1,29 +1,21 @@
 import { useTranslation } from 'react-i18next';
 import { Image, StyleSheet } from 'react-native';
 
-import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
-import type { GameLoop } from '@engine/loop/createGameLoop';
 import { TapPressable } from '@engine/ui/TapPressable';
 
 import leaveIcon from '@assets/images/ui/leave_btn.webp';
-import type { GameEntities } from '@/game/entities';
-import { selectCanLeave } from '@/game/selectors';
 import { useClickSound } from '@/hooks/useClickSound';
 
 const SIZE = 64; // dp
 
 type LeaveButtonProps = {
-  loop: GameLoop<GameEntities>;
   onPress: () => void;
 };
 
-/** Asks to end the dive, shown once unloading is over. */
-export function LeaveButton({ loop, onPress }: LeaveButtonProps) {
+/** Asks to end the dive. */
+export function LeaveButton({ onPress }: LeaveButtonProps) {
   const { t } = useTranslation();
-  const canLeave = useLoopValue(loop, selectCanLeave);
   const withClickSound = useClickSound();
-
-  if (!canLeave) return null;
 
   return (
     <TapPressable
