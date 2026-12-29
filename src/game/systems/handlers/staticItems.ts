@@ -3,10 +3,10 @@ import type { GameSystem } from '@engine/loop/types';
 
 import type { GameEntities } from '@/game/entities';
 import { HEAPS } from '@/game/systems/staticItems/heaps';
-import { NEARBY_MINES, TOUCHED_MINES } from '@/game/systems/staticItems/mines';
+import { MINES } from '@/game/systems/staticItems/mines';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 
-const STATIC_ITEMS = [TOUCHED_MINES, NEARBY_MINES, HEAPS];
+const STATIC_ITEMS = [MINES, HEAPS];
 const bounds = { left: 0, right: 0, bottom: 0, top: 0 };
 
 /** Runs everything lying still in the world that reacts to the submarine. */
@@ -31,7 +31,7 @@ export const StaticItemsHandler: GameSystem<GameEntities> = (entities, { time, s
     for (let index = items.length - 1; index >= 0; index--) {
       const item = items[index];
 
-      if (isColliding(entities, bounds, item)) onCollide(entities, item);
+      if (isColliding(entities, bounds, item)) onCollide(entities, item, bounds);
     }
   }
 

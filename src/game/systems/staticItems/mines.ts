@@ -14,7 +14,7 @@ import { isGround } from '@/utils/isGround';
 import { isMine } from '@/utils/isMine';
 import { isRock } from '@/utils/isRock';
 import { createCellsAround } from './cells';
-import { defineStaticItem } from './types';
+import { type Bounds, defineStaticItem } from './types';
 
 const REACH = 1; // world px
 const DANGER_DISTANCE = CELL_SIZE; // world px
@@ -23,7 +23,6 @@ const FUSE_DURATION = 2000; // ms
 const BLAST_RADIUS = 1; // cells around the mine
 const BLAST_DAMAGE = 33; // health points
 
-const getTouchedCells = createCellsAround(REACH);
 const getNearbyCells = createCellsAround(DANGER_DISTANCE);
 
 function findExpiredMine({ armedMines }: GameEntities) {
@@ -88,30 +87,32 @@ function mutateExplodeMine(entities: GameEntities, column: number, level: number
   }
 }
 
-/** Mines blow up when the submarine touches them. */
-export const TOUCHED_MINES = defineStaticItem<Cell>({
-  getItems: (_entities, bounds) => getTouchedCells(bounds),
-  isColliding: (entities, { left, right, bottom, top }, cell) => {
-    const char = getCellChar(entities.map, cell.column, cell.level);
+/** Whether the bounds are within `REACH` of the mine: a floating one is smaller than its cell. */
+function isTouching(
+  { map }: GameEntities,
+  { left, right, bottom, top }: Bounds,
+  { column, level }: Cell,
+) {
+  const isFloating = getCellChar(map, column, level) === LEVEL_CHARS.mine;
+  const inset = (isFloating ? (CELL_SIZE - FLOATING_MINE_SIZE) / 2 : 0) - REACH;
 
-    if (char === LEVEL_CHARS.groundMine) return true;
-    if (char !== LEVEL_CHARS.mine) return false;
+  return (
+    left < (column + 1) * CELL_SIZE - inset &&
+    right > column * CELL_SIZE + inset &&
+    bottom < (level + 1) * CELL_SIZE - inset &&
+    top > level * CELL_SIZE + inset
+  );
+}
 
-    const inset = (CELL_SIZE - FLOATING_MINE_SIZE) / 2 - REACH;
-    const { column, level } = cell;
+function isNear({ left, right, bottom, top }: Bounds, { column, level }: Cell) {
+  const gapX = Math.max(column * CELL_SIZE - right, left - (column + 1) * CELL_SIZE, 0);
+  const gapY = Math.max(level * CELL_SIZE - top, bottom - (level + 1) * CELL_SIZE, 0);
 
-    return (
-      left < (column + 1) * CELL_SIZE - inset &&
-      right > column * CELL_SIZE + inset &&
-      bottom < (level + 1) * CELL_SIZE - inset &&
-      top > level * CELL_SIZE + inset
-    );
-  },
-  onCollide: (entities, { column, level }) => mutateExplodeMine(entities, column, level),
-});
+  return Math.hypot(gapX, gapY) < DANGER_DISTANCE;
+}
 
-/** Mines the submarine comes near are armed and blow up when their fuse runs out. */
-export const NEARBY_MINES = defineStaticItem<Cell>({
+/** Mines blow up when the submarine touches them; the ones it comes near are armed and blow up when their fuse runs out. */
+export const MINES = defineStaticItem<Cell>({
   tick: (entities, delta) => {
     const { armedMines } = entities;
 
@@ -125,21 +126,17 @@ export const NEARBY_MINES = defineStaticItem<Cell>({
     }
   },
   getItems: (_entities, bounds) => getNearbyCells(bounds),
-  isColliding: (entities, { left, right, bottom, top }, cell) => {
+  isColliding: (entities, bounds, cell) => {
     const { column, level } = cell;
 
-    if (
-      !isMine(getCellChar(entities.map, column, level)) ||
-      findAtCell(entities.armedMines, column, level)
-    ) {
-      return false;
-    }
+    if (!isMine(getCellChar(entities.map, column, level)) || !isNear(bounds, cell)) return false;
 
-    const gapX = Math.max(column * CELL_SIZE - right, left - (column + 1) * CELL_SIZE, 0);
-    const gapY = Math.max(level * CELL_SIZE - top, bottom - (level + 1) * CELL_SIZE, 0);
-
-    return Math.hypot(gapX, gapY) < DANGER_DISTANCE;
+    return !findAtCell(entities.armedMines, column, level) || isTouching(entities, bounds, cell);
   },
-  onCollide: (entities, { column, level }) =>
-    entities.armedMines.push({ column, level, elapsed: 0 }),
+  onCollide: (entities, cell, bounds) => {
+    const { column, level } = cell;
+
+    if (isTouching(entities, bounds, cell)) mutateExplodeMine(entities, column, level);
+    else entities.armedMines.push({ column, level, elapsed: 0 });
+  },
 });

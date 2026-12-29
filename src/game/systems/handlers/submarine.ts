@@ -59,12 +59,15 @@ function getLimits(entities: GameEntities, pitch: Pitch) {
   return limits;
 }
 
-/** Nearest position the submarine fits at with the nose turned to `pitch`, if there is one. The returned object is reused by the next call. */
+/** Nearest position the submarine fits at with the nose turned to `pitch`, if there is one. The returned object is reused by the next call. A failed search is remembered until the position, pitch or map changes. */
 export function findTurnPosition(entities: GameEntities, pitch: Pitch) {
   const { map, submarine } = entities;
+  const { x, y, noTurnRoom } = submarine;
+
+  if (noTurnRoom.pitch === pitch && noTurnRoom.x === x && noTurnRoom.y === y) return null;
+
   const box = getSubmarineBox(pitch);
   const { minX, maxX, minY, maxY } = getLimits(entities, pitch);
-  const { x, y } = submarine;
   let bestShift = Infinity;
 
   for (let column = 0; column < 3; column++) {
@@ -83,7 +86,13 @@ export function findTurnPosition(entities: GameEntities, pitch: Pitch) {
     }
   }
 
-  return bestShift === Infinity ? null : turnPosition;
+  if (bestShift < Infinity) return turnPosition;
+
+  noTurnRoom.x = x;
+  noTurnRoom.y = y;
+  noTurnRoom.pitch = pitch;
+
+  return null;
 }
 
 /** Turns the nose, shifting the submarine if needed; stays as is when there's no room. */
@@ -179,7 +188,6 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   const pitch = isNoseTurned ? heading.y : 0;
 
   // Turning waits for the glide, so it has room without shifting the submarine at once.
-  // TODO: with no room to turn, this is retried every frame; wait until the position, pitch or map changes.
   if (pitch !== submarine.pitch && !submarine.alignTo) {
     mutateTurn(entities, pitch);
     // Looking for room to turn leaves the limits of the other pitch behind.

@@ -10,7 +10,7 @@ export type StaticItem<Item> = {
   /** Candidates for a collision, checked from the last to the first. */
   getItems: (entities: GameEntities, bounds: Bounds) => Item[];
   isColliding: (entities: GameEntities, bounds: Bounds, item: Item) => boolean;
-  onCollide: (entities: GameEntities, item: Item) => void;
+  onCollide: (entities: GameEntities, item: Item, bounds: Bounds) => void;
 };
 
 /** Erases the item type so configs of different items share one list. */

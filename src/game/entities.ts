@@ -120,6 +120,8 @@ export type GameEntities = LoopEntities & {
     sink: Point;
     /** Position it glides to on one axis to line up with the drilled cell. */
     alignTo: { axis: 'x' | 'y'; position: number } | null;
+    /** Last position with no room to turn the nose to `pitch`, which is null once the map changes. */
+    noTurnRoom: { x: number; y: number; pitch: Pitch | null };
   };
   /**
    * Values of the submarine's modules with its upgrades: `gasoline` (L), `air` (kg), `trunk` (kg) and
@@ -244,6 +246,7 @@ export function createGameEntities({
       chainHeading: null,
       sink: { x: 0, y: 0 },
       alignTo: null,
+      noTurnRoom: { x: 0, y: 0, pitch: null },
     },
     modules,
     gasoline: modules.gasoline,
