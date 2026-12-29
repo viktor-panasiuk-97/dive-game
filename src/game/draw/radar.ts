@@ -62,4 +62,7 @@ const drawRadar: ObjectDrawer = (canvas, { radar }) => {
 };
 
 /** The radar wave and the blinking question marks on the cells it found something in. */
-export const RADAR_OBJECT: WorldObject = { createDrawer: () => drawRadar };
+export const RADAR_OBJECT: WorldObject = {
+  isActive: ({ radar }) => radar !== null,
+  createDrawer: () => drawRadar,
+};

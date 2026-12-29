@@ -5,8 +5,14 @@ import { isGround } from '@/utils/isGround';
 /** Chars whose sprites fade out. */
 const FADING_CHARS: ReadonlySet<string> = new Set([LEVEL_CHARS.gasoline, LEVEL_CHARS.shownChest]);
 
-function mutateSetChar({ map }: GameEntities, column: number, row: number, char: string) {
+function mutateSetChar(
+  { map, charsInView }: GameEntities,
+  column: number,
+  row: number,
+  char: string,
+) {
   map[row] = map[row].slice(0, column) + char + map[row].slice(column + 1);
+  charsInView.stale = true;
 }
 
 /**

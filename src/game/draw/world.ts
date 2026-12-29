@@ -1,8 +1,9 @@
 import type { WorldDrawer, WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 
-import { mutateFillArea } from '@engine/loop/visibleRange';
+import { mutateFillArea, type VisibleArea } from '@engine/loop/visibleRange';
 
 import { SWAYING_PLANTS_PRESETS } from '@/constants/graphicsPresets';
+import { hasCharsInView, mutateUpdateCharsInView } from '@/game/charsInView';
 import type { GameEntities } from '@/game/entities';
 import { useSettingsStore } from '@/store';
 import { BARGE_OBJECT } from './barge';
@@ -41,6 +42,20 @@ export const getWorldSheets = (entities: GameEntities) => [
   ...WORLD_OBJECTS.flatMap((object) => object.getSheets?.(entities) ?? []),
 ];
 
+/** Whether the object has something to draw: one of its chars is in view or it's active. */
+function isObjectWanted(
+  { chars, isActive }: WorldObject,
+  entities: GameEntities,
+  view: VisibleArea,
+) {
+  if (!chars && !isActive) return true;
+
+  return (
+    (chars !== undefined && hasCharsInView(entities.charsInView, chars)) ||
+    (isActive?.(entities, view) ?? false)
+  );
+}
+
 /** Draws the tiles and the objects over them, and the barge indicator on top. */
 export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<GameEntities> {
   const plantsSway = SWAYING_PLANTS_PRESETS.has(useSettingsStore.getState().graphicsPreset);
@@ -55,14 +70,18 @@ export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<
       const { x, y, scale } = entities.camera;
 
       mutateFillArea(view, entities.camera, layout, 0);
+      mutateUpdateCharsInView(entities.charsInView, entities.map, view);
 
       canvas.save();
       canvas.translate(0, layout.height);
       canvas.scale(scale, scale);
       canvas.translate(-x, y);
       tiles.draw(canvas, view, entities);
-      // TODO: skip the objects that are out of view; not every drawer checks it yet.
-      for (const draw of drawers) draw(canvas, entities, now, view);
+      for (let index = 0; index < objects.length; index++) {
+        if (isObjectWanted(objects[index], entities, view)) {
+          drawers[index](canvas, entities, now, view);
+        }
+      }
       canvas.restore();
       drawBargeIndicator(canvas, entities, layout);
     },

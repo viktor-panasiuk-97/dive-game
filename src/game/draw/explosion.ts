@@ -25,6 +25,7 @@ const SHEETS = {
 /** The resource and mine explosions over their cells, fading out at the end. */
 export const EXPLOSION_OBJECT: WorldObject = {
   getSheets: () => Object.values(SHEETS),
+  isActive: ({ explosions }) => explosions.length > 0,
   createDrawer:
     (drawSprite) =>
     (canvas, { explosions }) => {

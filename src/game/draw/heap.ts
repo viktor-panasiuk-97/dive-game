@@ -30,6 +30,7 @@ const SHEETS = new Map(
 /** The fallen resource heaps in view, fading in, and the taken ones fading out. */
 export const HEAP_OBJECT: WorldObject = {
   getSheets: () => [...SHEETS.values()],
+  isActive: ({ heaps, takenHeaps }) => heaps.length > 0 || takenHeaps.length > 0,
   createDrawer: (drawSprite) => {
     const inView: GameEntities['heaps'] = [];
     const area = { left: 0, right: 0, bottom: 0, top: 0 };

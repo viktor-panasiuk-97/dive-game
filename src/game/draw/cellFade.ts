@@ -6,6 +6,7 @@ const SPRITES = new Map(CELL_SPRITES.map((sprite) => [sprite.char, sprite]));
 
 /** The cell sprites that are appearing or disappearing; the tile layers draw the rest. */
 export const CELL_FADE_OBJECT: WorldObject = {
+  isActive: ({ cellFades }) => cellFades.length > 0,
   createDrawer:
     (drawSprite) =>
     (canvas, { map, cellFades }) => {

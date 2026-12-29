@@ -1,6 +1,7 @@
 import { BOAT_IDS, BOATS, type BoatConfig } from '@/constants/boats';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { isCanvasRectVisible } from './isCanvasRectVisible';
 import { createSheet, type FrameSheet } from './sheet';
 import type { WorldObject } from './worldObject';
 
@@ -55,6 +56,8 @@ export const getBargeTop = (surface: Surface, { size, artTop }: BoatConfig) =>
 /** The selected boat bobbing on the waves in the middle of the level. */
 export const BARGE_OBJECT: WorldObject = {
   getSheets: ({ boat }) => [BARGE_SHEETS[boat.config.sprite]],
+  isActive: (entities, view) =>
+    isCanvasRectVisible(view, getBargeRect(entities, entities.boat.config.size), BOB_HEIGHT),
   createDrawer: (drawSprite) => (canvas, entities, now) => {
     const { boat } = entities;
     const { x, y, width, height } = getBargeRect(entities, boat.config.size);

@@ -18,5 +18,9 @@ export type ObjectDrawer = (
 export type WorldObject = {
   /** The sheets to decode for the level. */
   getSheets?: (entities: GameEntities) => WorldSheet[];
+  /** Codes of the map chars it draws: it's skipped while none of them is in view, unless `isActive`. */
+  chars?: readonly number[];
+  /** Whether there is something to draw now. Objects without it and `chars` are always drawn. */
+  isActive?: (entities: GameEntities, view: VisibleArea) => boolean;
   createDrawer: (drawSprite: SpritePainter) => ObjectDrawer;
 };

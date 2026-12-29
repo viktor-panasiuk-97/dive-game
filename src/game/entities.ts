@@ -7,6 +7,7 @@ import { LEVELS, type LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
 import type { FishKind } from '@/constants/fish';
 import { extractFish } from '@/utils/extractFish';
+import { type CharsInView, createCharsInView } from './charsInView';
 import { createFishGrid } from './fishGrid';
 import { createHeapGrid } from './heapGrid';
 import type { GroundType } from '@/utils/getGroundTypes';
@@ -33,6 +34,8 @@ export type GameEntities = LoopEntities & {
   cameraShake: { x: number; y: number };
   /** Level rows from top to bottom, one `LEVEL_CHARS` char per cell. */
   map: string[];
+  /** Map chars in or next to the view, so the objects without any are skipped. */
+  charsInView: CharsInView;
   /** Index of the `map` row with the water surface. */
   surfaceRow: number;
   /** Ground type per cell, rows like `map`. */
@@ -240,6 +243,7 @@ export function createGameEntities(
     camera: { x: 0, y: 0, scale: 1 },
     cameraShake: { x: 0, y: 0 },
     map: level.map,
+    charsInView: createCharsInView(),
     surfaceRow: LEVELS[levelId].surfaceRow,
     groundTypes,
     dugCells: [],

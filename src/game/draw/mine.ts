@@ -1,4 +1,5 @@
 import { LEVEL_CHARS } from '@/game/chars';
+import { toCharCodes } from '@/game/charsInView';
 import { CELL_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { isMine } from '@/utils/isMine';
@@ -28,6 +29,8 @@ export const MINE_SHEET = createSheet(SPRITE_SOURCES.objectsMine7x300, {
  */
 export const MINE_OBJECT: WorldObject = {
   getSheets: () => [MINE_SHEET],
+  chars: toCharCodes(LEVEL_CHARS.mine),
+  isActive: ({ armedMines }) => armedMines.length > 0,
   createDrawer:
     (drawSprite) =>
     (canvas, { map, armedMines }, now, view) => {

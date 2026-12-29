@@ -22,7 +22,8 @@ Engine APIs (`GameRenderer`, `createBlockPictureLayer`, sprite decoding): see `n
 
 - A moving or animated thing is a `WorldObject` (`draw/worldObject.ts`: `getSheets?`, `createDrawer(drawSprite)`) in its own `draw/<name>.ts`, added to `WORLD_OBJECTS` at its place in the drawing order.
 - `drawSprite(canvas, sheet, column, row, x, y, width, height, opacity?)` (`createSpritePainter`) draws one frame, with `x` / `y` as the top left corner on the canvas.
-- Skip what's out of view: `isRectVisible(view, left, bottom, right, top)` for free items (`view` has y up), or only the visible cell range for map cells (see `draw/mine.ts`).
+- `createWorldDrawer` skips a whole object that has nothing to draw: give it `chars` (`toCharCodes`) when it draws map cells, and / or `isActive` (a list isn't empty, `isCanvasRectVisible`). It's drawn when either holds, and always when it has neither. The chars in view and one cell around are counted in `entities.charsInView` (`src/game/charsInView.ts`), again only when the view reaches other cells or a cell changes.
+- Inside a drawer, skip what's out of view: `isRectVisible(view, left, bottom, right, top)` for free items (`view` has y up), or only the visible cell range for map cells (see `draw/mine.ts`).
 - Mirror and rotate with `canvas.save` / `translate` / `scale(side, 1)` / `restore` around the sprite (see `draw/fish.ts`).
 - To fade several overlapping parts as one image, use `saveLayer` with a paint, only while fading (see `draw/submarine.ts`).
 - The code runs every frame: create paints, paths and sheets at module level or in `createDrawer`, and avoid new objects per item.

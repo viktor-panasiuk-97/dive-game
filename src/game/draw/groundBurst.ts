@@ -21,6 +21,7 @@ debrisPaint.setColor(Skia.Color('#5c4630'));
 
 /** The dust and debris bursting from the broken ground cells. */
 export const GROUND_BURST_OBJECT: WorldObject = {
+  isActive: ({ explosions }) => explosions.length > 0,
   createDrawer:
     () =>
     (canvas, { explosions }) => {

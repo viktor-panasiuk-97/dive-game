@@ -1,4 +1,5 @@
 import { LEVEL_CHARS } from '@/game/chars';
+import { toCharCodes } from '@/game/charsInView';
 import { CELL_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { getPlantVariant } from '@/utils/getPlantVariant';
@@ -86,6 +87,7 @@ function findPlants(map: readonly string[]) {
 
 /** The plants in view swaying in the current, drawn instead of `PLANT_SPRITE`. */
 export const SWAYING_PLANT_OBJECT: WorldObject = {
+  chars: toCharCodes(LEVEL_CHARS.plant),
   createDrawer: (drawSprite) => {
     let plantsMap: readonly string[] | null = null;
     let plants: Plant[][] = [];

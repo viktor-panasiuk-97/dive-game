@@ -2,6 +2,7 @@ import { PaintStyle, Skia } from '@shopify/react-native-skia';
 
 import { CELL_SIZE } from '@/game/entities';
 import { getUnloadArea } from '@/game/getUnloadArea';
+import { isCanvasRectVisible } from './isCanvasRectVisible';
 import type { ObjectDrawer, WorldObject } from './worldObject';
 
 const STROKE_WIDTH = CELL_SIZE * 0.03; // world px
@@ -23,4 +24,8 @@ const drawUnloadArea: ObjectDrawer = (canvas, entities, now) => {
 };
 
 /** The outline of the area at the barge, from the water surface down, where resources are unloaded. */
-export const UNLOAD_AREA_OBJECT: WorldObject = { createDrawer: () => drawUnloadArea };
+export const UNLOAD_AREA_OBJECT: WorldObject = {
+  isActive: (entities, view) =>
+    isCanvasRectVisible(view, getUnloadArea(entities, entities.boat.config.size), STROKE_WIDTH),
+  createDrawer: () => drawUnloadArea,
+};
