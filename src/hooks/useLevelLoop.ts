@@ -7,17 +7,15 @@ import type { Direction } from '@/components/DirectionPad';
 import { type LevelId, LEVELS } from '@/constants/levels';
 import type { ShopItem } from '@/constants/shopItems';
 import { canRepair, mutateRepairModule } from '@/game/repairModule';
-import { CELL_SIZE, createGameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import { createGameEntities } from '@/game/entities';
 import { mutateResumeSnapshot } from '@/game/snapshot';
+import { mutateStartRadar } from '@/game/startRadar';
 import { SYSTEM_NAMES } from '@/game/systems';
 import { useInventoryStore, useSaveStore } from '@/store';
 import { createLevelMap } from '@/utils/createLevelMap';
 import { getBoatConfig } from '@/utils/getBoatConfig';
 import { getSubmarineModules } from '@/utils/getSubmarineModules';
-import { CELL_DEPTH } from '@/utils/getDepth';
 import { getGroundRows } from '@/utils/getGroundRows';
-import { getRadarMarks } from '@/utils/getRadarMarks';
-import { isGameOver } from '@/utils/isGameOver';
 
 const PROFILER_ENABLED: boolean = false;
 
@@ -32,15 +30,15 @@ export function useLevelLoop(levelId: LevelId) {
     const { map, terrain } = snapshot
       ? { map: snapshot.map, terrain: snapshot.ground }
       : createLevelMap(LEVELS[levelId], Math.random);
-    const entities = createGameEntities(
+    const entities = createGameEntities({
       levelId,
       map,
-      getGroundRows(terrain),
-      getBoatConfig(boatId, boatUpgrades[boatId]),
-      submarineId,
-      getSubmarineModules(submarineId, upgrades[submarineId]),
-      boatItems[boatId] ?? {},
-    );
+      ground: getGroundRows(terrain),
+      boatConfig: getBoatConfig(boatId, boatUpgrades[boatId]),
+      submarine: submarineId,
+      modules: getSubmarineModules(submarineId, upgrades[submarineId]),
+      items: boatItems[boatId] ?? {},
+    });
 
     if (snapshot) mutateResumeSnapshot(entities, snapshot);
 
@@ -60,28 +58,7 @@ export function useLevelLoop(levelId: LevelId) {
 
         mutateRepairModule(entities, item);
       },
-      startRadar: () => {
-        if (entities.radarHealth <= 0 || isGameOver(entities)) return;
-
-        entities.radarHealth = Math.max(0, entities.radarHealth - entities.submarine.radarWear);
-
-        const { x, y, radarRange } = entities.submarine;
-        const range = (radarRange / CELL_DEPTH) * CELL_SIZE;
-
-        const column = Math.floor((x + SUBMARINE_SIZE / 2) / CELL_SIZE);
-        const row = Math.floor((y + SUBMARINE_SIZE / 2) / CELL_SIZE);
-
-        const center = { x: (column + 0.5) * CELL_SIZE, y: (row + 0.5) * CELL_SIZE };
-
-        entities.radar = {
-          ...center,
-          radius: 0,
-          range,
-          marks: getRadarMarks(entities, center.x, center.y, range),
-          blinkTime: 0,
-        };
-        entities.sounds.push('radarPing');
-      },
+      startRadar: () => mutateStartRadar(entities),
     };
   });
 

@@ -1,4 +1,5 @@
-import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import type { GameEntities } from '@/game/entities';
+import { getCellCenter } from './getCellCenter';
 import { hasCellContent } from './hasCellContent';
 
 /** The cells with something in them whose centers are within `range` of the point (world px). */
@@ -13,7 +14,7 @@ export function getRadarMarks(
 
     return Array.from(row, (_, column) => ({ column, level })).filter(
       ({ column }) =>
-        Math.hypot((column + 0.5) * CELL_SIZE - x, (level + 0.5) * CELL_SIZE - y) <= range &&
+        Math.hypot(getCellCenter(column) - x, getCellCenter(level) - y) <= range &&
         hasCellContent(entities, column, level),
     );
   });

@@ -4,9 +4,8 @@ import type { GameSystem } from '@engine/loop/types';
 import { clamp } from '@engine/math/clamp';
 
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
-import { mutateFillFishInArea } from '@/game/fishGrid';
-
-type Fish = GameEntities['fish'][number];
+import type { Fish } from '@/game/entityTypes';
+import { mutateFillInArea } from '@/game/gridArea';
 
 const nearby: Fish[] = [];
 
@@ -26,7 +25,7 @@ const swimNearby = createMoverHandler<GameEntities, Fish>({
 /** Swims the fish near the view along their patrols, turning them around at the ends. */
 export const FishHandler: GameSystem<GameEntities> = (entities, args) => {
   nearby.length = 0;
-  if (args.range) mutateFillFishInArea(nearby, entities.fishGrid, args.range);
+  if (args.range) mutateFillInArea(nearby, entities.fishGrid, args.range);
 
   return swimNearby(entities, args);
 };

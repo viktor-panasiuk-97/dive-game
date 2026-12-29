@@ -2,6 +2,9 @@ import { LEVEL_CHARS } from '@/game/chars';
 import { toCharCodes } from '@/game/charsInView';
 import { CELL_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { findAtCell } from '@/utils/findAtCell';
+import { getCellCenter } from '@/utils/getCellCenter';
+import { getCellChar } from '@/utils/getCellChar';
 import { isMine } from '@/utils/isMine';
 import { createSheet } from './sheet';
 import type { WorldObject } from './worldObject';
@@ -41,18 +44,11 @@ export const MINE_OBJECT: WorldObject = {
 
       for (let level = firstLevel; level < lastLevel; level++) {
         for (let column = firstColumn; column < lastColumn; column++) {
-          const char = map[map.length - 1 - level][column];
+          const char = getCellChar(map, column, level);
 
           if (!isMine(char)) continue;
 
-          let armed = null;
-
-          for (let index = 0; index < armedMines.length && !armed; index++) {
-            const mine = armedMines[index];
-
-            if (mine.column === column && mine.level === level) armed = mine;
-          }
-
+          const armed = findAtCell(armedMines, column, level);
           const isFloating = char === LEVEL_CHARS.mine;
 
           if (!isFloating && !armed) continue;
@@ -75,8 +71,8 @@ export const MINE_OBJECT: WorldObject = {
             MINE_SHEET,
             0,
             0,
-            (column + 0.5) * CELL_SIZE - SIZE / 2,
-            -(level + 0.5) * CELL_SIZE - SIZE / 2 + bob,
+            getCellCenter(column) - SIZE / 2,
+            -getCellCenter(level) - SIZE / 2 + bob,
             SIZE,
             SIZE,
             opacity,

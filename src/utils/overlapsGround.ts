@@ -1,4 +1,5 @@
 import { CELL_SIZE } from '@/game/entities';
+import { getCellChar } from './getCellChar';
 import { isGround } from './isGround';
 
 /** Whether a box (bottom left corner, world px, y up) covers any ground cell. */
@@ -14,7 +15,7 @@ export function overlapsGround(
 
   for (let level = Math.floor(y / CELL_SIZE); level <= lastLevel; level++) {
     for (let column = Math.floor(x / CELL_SIZE); column <= lastColumn; column++) {
-      if (isGround(map[map.length - 1 - level]?.[column])) return true;
+      if (isGround(getCellChar(map, column, level))) return true;
     }
   }
 

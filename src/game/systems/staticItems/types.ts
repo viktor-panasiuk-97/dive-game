@@ -11,8 +11,6 @@ export type StaticItem<Item> = {
   getItems: (entities: GameEntities, bounds: Bounds) => Item[];
   isColliding: (entities: GameEntities, bounds: Bounds, item: Item) => boolean;
   onCollide: (entities: GameEntities, item: Item) => void;
-  /** Runs every frame after the collisions. */
-  after?: (entities: GameEntities) => void;
 };
 
 /** Erases the item type so configs of different items share one list. */

@@ -1,5 +1,6 @@
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { getCellChar } from '@/utils/getCellChar';
 import { isGround } from '@/utils/isGround';
 
 /** Chars whose sprites fade out. */
@@ -48,13 +49,13 @@ function mutateSetCell(entities: GameEntities, column: number, level: number, ch
 export function mutateClearCell(entities: GameEntities, column: number, level: number) {
   const { map, explosions } = entities;
 
-  if (isGround(map[map.length - 1 - level]?.[column])) {
+  if (isGround(getCellChar(map, column, level))) {
     explosions.push({ column, level, kind: 'ground', elapsed: 0 });
   }
 
   mutateSetCell(entities, column, level, LEVEL_CHARS.water);
 
-  if (map[map.length - 2 - level]?.[column] === LEVEL_CHARS.plant) {
+  if (getCellChar(map, column, level + 1) === LEVEL_CHARS.plant) {
     mutateSetCell(entities, column, level + 1, LEVEL_CHARS.water);
   }
 }

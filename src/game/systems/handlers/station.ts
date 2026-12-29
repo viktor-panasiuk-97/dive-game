@@ -1,8 +1,10 @@
 import { clampFrameDelta } from '@engine/loop/frame';
 import type { GameSystem } from '@engine/loop/types';
 
-import { type GameEntities, STATION_MODULE_HEALTH, SUBMARINE_SIZE } from '@/game/entities';
+import { type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { getUnloadArea } from '@/game/getUnloadArea';
+
+const STATION_MODULE_HEALTH = 10; // health points
 
 /** True while the submarine's center is in the area under the barge. */
 function isInArea(entities: GameEntities) {
@@ -16,14 +18,14 @@ function isInArea(entities: GameEntities) {
 
 /** Moves gasoline and air from the boat into the submarine's tanks. */
 function mutateRefill(entities: GameEntities, delta: number) {
-  const { boat, capacity } = entities;
+  const { boat, modules } = entities;
   const seconds = delta / 1000;
   const gasoline = Math.min(
     boat.config.gasolineRefillRate * seconds,
     boat.gasoline,
-    capacity.gasoline - entities.gasoline,
+    modules.gasoline - entities.gasoline,
   );
-  const air = Math.min(boat.config.airRefillRate * seconds, boat.air, capacity.air - entities.air);
+  const air = Math.min(boat.config.airRefillRate * seconds, boat.air, modules.air - entities.air);
 
   entities.gasoline += gasoline;
   boat.gasoline -= gasoline;

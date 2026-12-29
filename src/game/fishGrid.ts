@@ -1,33 +1,27 @@
-import { createGridIndex, forEachInCells, mutateAddToGrid } from '@engine/collections/gridIndex';
-import { mutateFillVisibleCells, type VisibleArea } from '@engine/loop/visibleRange';
+import { createGridIndex, mutateAddToGrid } from '@engine/collections/gridIndex';
 
-import { CELL_SIZE, type GameEntities } from './entities';
+import type { FishStart } from '@/utils/extractFish';
+import { getCellCenter } from '@/utils/getCellCenter';
+import type { Fish } from './entityTypes';
 
-type Fish = GameEntities['fish'][number];
+/** The fish in the middle of its first cell, swimming to a random side. */
+export const createFish = ({ kind, column, level, size, speed, from, to }: FishStart): Fish => ({
+  kind,
+  x: getCellCenter(column),
+  size,
+  speed,
+  from: getCellCenter(from),
+  to: getCellCenter(to),
+  side: Math.random() < 0.5 ? -1 : 1,
+  column,
+  row: level,
+});
 
-const cells = { firstColumn: 0, lastColumn: 0, firstRow: 0, lastRow: 0 };
-const addTo = (out: Fish[], fish: Fish) => out.push(fish);
-
-/** The fish listed by the cell of their center; sets their `column` and `row`. */
+/** The fish listed by the cell of their center. */
 export function createFishGrid(fish: Fish[]) {
   const grid = createGridIndex<Fish>();
 
-  for (const item of fish) {
-    item.column = Math.floor(item.x / CELL_SIZE);
-    item.row = item.level;
-    mutateAddToGrid(grid, item);
-  }
+  for (const item of fish) mutateAddToGrid(grid, item);
 
   return grid;
-}
-
-/** Refills `out` with the fish whose cell touches the area. */
-export function mutateFillFishInArea(
-  out: Fish[],
-  grid: GameEntities['fishGrid'],
-  area: VisibleArea,
-) {
-  out.length = 0;
-  mutateFillVisibleCells(cells, area, CELL_SIZE, CELL_SIZE);
-  forEachInCells(grid, cells, out, addTo);
 }

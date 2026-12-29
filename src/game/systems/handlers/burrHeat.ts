@@ -26,14 +26,15 @@ function getTargetHardness({ ground, submarine }: GameEntities) {
 /** Heats the burr while it drills, the faster the harder the ground, cools it otherwise and in the ground it stays cool in, and wears it out while it is overheated. */
 export const BurrHeatHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const delta = clampFrameDelta(time.delta);
-  const { drilling, burrHardness, coolGround } = entities.submarine;
+  const { drilling } = entities.submarine;
+  const { burr, coolGround } = entities.modules;
   const hardness = getTargetHardness(entities);
   const staysCool =
     hardness > 0 && !!coolGround && hardness <= groundTypes.types[coolGround].hardness;
   const isHeating = drilling && !staysCool;
   const coolDown = entities.burrWasOverheated ? OVERHEATED_COOL_DOWN_DURATION : COOL_DOWN_DURATION;
   // 1 being ground as hard as the burr.
-  const heatRate = hardness / burrHardness;
+  const heatRate = hardness / burr;
   const change = isHeating ? (delta * heatRate) / HEAT_UP_DURATION : -delta / coolDown;
 
   entities.burrHeat = clamp(entities.burrHeat + change, 0, 1);

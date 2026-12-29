@@ -1,6 +1,7 @@
 import { BlurStyle, PaintStyle, Skia, StrokeCap } from '@shopify/react-native-skia';
 
 import { CELL_SIZE } from '@/game/entities';
+import { getCellCenter } from '@/utils/getCellCenter';
 import type { ObjectDrawer, WorldObject } from './worldObject';
 
 const WAVE_COLOR = 'darkgreen';
@@ -44,8 +45,8 @@ const drawRadar: ObjectDrawer = (canvas, { radar }) => {
   if (Math.floor(radar.blinkTime / BLINK_PHASE_DURATION) % 2 !== 0) return;
 
   for (const { column, level } of radar.marks) {
-    const x = (column + 0.5) * CELL_SIZE;
-    const y = (level + 0.5) * CELL_SIZE;
+    const x = getCellCenter(column);
+    const y = getCellCenter(level);
 
     if (Math.hypot(x - radar.x, y - radar.y) > radar.radius) continue;
 

@@ -1,8 +1,11 @@
 import { mutateMoveInGrid } from '@engine/collections/gridIndex';
 
 import { CELL_SIZE, type GameEntities, HEAP_SIZE } from '@/game/entities';
-import { mutateFillHeapsInArea, mutateRemoveHeap } from '@/game/heapGrid';
+import type { Heap } from '@/game/entityTypes';
+import { mutateFillInArea } from '@/game/gridArea';
+import { mutateRemoveHeap } from '@/game/heapGrid';
 import { mutateLoadTrunk } from '@/game/systems/loadTrunk';
+import { getCellChar } from '@/utils/getCellChar';
 import { isGround } from '@/utils/isGround';
 import { defineStaticItem } from './types';
 
@@ -13,7 +16,7 @@ function getRestY({ map, heaps }: GameEntities, index: number) {
   const { column, y } = heaps[index];
   let level = Math.floor(y / CELL_SIZE);
 
-  while (level > 0 && !isGround(map[map.length - level]?.[column])) level--;
+  while (level > 0 && !isGround(getCellChar(map, column, level - 1))) level--;
 
   let restY = level * CELL_SIZE;
 
@@ -26,11 +29,11 @@ function getRestY({ map, heaps }: GameEntities, index: number) {
 
 const byHeight = (first: { y: number }, second: { y: number }) => first.y - second.y;
 
-const nearby: GameEntities['heaps'] = [];
+const nearby: Heap[] = [];
 const area = { left: 0, right: 0, bottom: 0, top: 0 };
 
 /** Fallen heaps sink, and the submarine loads the ones it touches into the trunk. */
-export const HEAPS = defineStaticItem<GameEntities['heaps'][number]>({
+export const HEAPS = defineStaticItem<Heap>({
   tick: (entities, delta) => {
     // The loop's first frame has no delta: nothing sinks on it, so it says nothing about rest.
     if (entities.heapsSettled || delta === 0) return;
@@ -60,7 +63,7 @@ export const HEAPS = defineStaticItem<GameEntities['heaps'][number]>({
     area.right = right;
     area.bottom = bottom - HEAP_SIZE.height;
     area.top = top;
-    mutateFillHeapsInArea(nearby, heapGrid, area);
+    mutateFillInArea(nearby, heapGrid, area);
 
     return nearby;
   },

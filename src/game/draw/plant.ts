@@ -2,6 +2,7 @@ import { LEVEL_CHARS } from '@/game/chars';
 import { toCharCodes } from '@/game/charsInView';
 import { CELL_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { getCellCenter } from '@/utils/getCellCenter';
 import { getPlantVariant } from '@/utils/getPlantVariant';
 import type { CellSprite } from './cellSprites';
 import { createSheet } from './sheet';
@@ -70,7 +71,7 @@ function findPlants(map: readonly string[]) {
 
       plants[column].push({
         row,
-        x: (column + 0.5) * CELL_SIZE,
+        x: getCellCenter(column),
         y: -level * CELL_SIZE,
         size,
         sway,

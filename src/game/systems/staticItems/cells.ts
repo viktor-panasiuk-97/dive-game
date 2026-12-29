@@ -1,7 +1,6 @@
 import { CELL_SIZE } from '@/game/entities';
+import type { Cell } from '@/game/entityTypes';
 import type { Bounds } from './types';
-
-export type Cell = { column: number; level: number };
 
 /**
  * Makes a lookup of the cells closer than `margin` to the bounds on each axis. It rebuilds its list

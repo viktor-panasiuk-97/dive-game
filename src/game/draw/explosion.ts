@@ -4,6 +4,7 @@ import { mapResources, RESOURCES } from '@/constants/resources';
 import { CELL_SIZE } from '@/game/entities';
 import { EXPLOSION_DURATION } from '@/game/systems/handlers/explosion';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { getCellCenter } from '@/utils/getCellCenter';
 import { MINE_SHEET } from './mine';
 import { createSheet } from './sheet';
 import type { WorldObject } from './worldObject';
@@ -41,8 +42,8 @@ export const EXPLOSION_OBJECT: WorldObject = {
           SHEETS[kind],
           firstFrame + frame,
           0,
-          (column + 0.5) * CELL_SIZE - SIZE / 2,
-          -(level + 0.5) * CELL_SIZE - SIZE / 2,
+          getCellCenter(column) - SIZE / 2,
+          -getCellCenter(level) - SIZE / 2,
           SIZE,
           SIZE,
           Math.min((1 - progress) / (1 - FADE_START), 1),

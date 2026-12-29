@@ -16,7 +16,7 @@ export function DepthMeter({ loop }: DepthMeterProps) {
   const depth = useThrottledLoopValue(loop, selectDepth);
 
   return (
-    <Text style={[styles.text, depth > loop.entities.submarine.maxDepth && styles.overloaded]}>
+    <Text style={[styles.text, depth > loop.entities.modules.maxDepth && styles.overloaded]}>
       {t('hud.depth', { value: depth })}
     </Text>
   );

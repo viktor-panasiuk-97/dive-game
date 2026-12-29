@@ -21,7 +21,7 @@ export const StaticItemsHandler: GameSystem<GameEntities> = (entities, { time, s
   bounds.top = bounds.bottom + box.height;
 
   for (let type = 0; type < STATIC_ITEMS.length; type++) {
-    const { tick, getItems, isColliding, onCollide, after } = STATIC_ITEMS[type];
+    const { tick, getItems, isColliding, onCollide } = STATIC_ITEMS[type];
 
     tick?.(entities, delta);
 
@@ -33,8 +33,6 @@ export const StaticItemsHandler: GameSystem<GameEntities> = (entities, { time, s
 
       if (isColliding(entities, bounds, item)) onCollide(entities, item);
     }
-
-    after?.(entities);
   }
 
   return entities;

@@ -2,34 +2,44 @@ import type { Boat } from '@/constants/boats';
 import type { LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
 import { FADE_DURATION, type GameEntities } from './entities';
+import type { Fish, Heap, Point, Side, TimedCell } from './entityTypes';
 import { createFishGrid } from './fishGrid';
 import { createHeapGrid } from './heapGrid';
 
+/** Values saved and restored as they are. */
+const PLAIN_KEYS = [
+  'burrHealth',
+  'burrHeat',
+  'burrWasOverheated',
+  'radarHealth',
+  'chestIncome',
+] as const satisfies (keyof GameEntities)[];
+
+type PlainValues = Pick<GameEntities, (typeof PLAIN_KEYS)[number]>;
+
+const pickPlainValues = (source: PlainValues) =>
+  Object.fromEntries(PLAIN_KEYS.map((key) => [key, source[key]])) as PlainValues;
+
 /** An unfinished dive: what changes during it. Upgrades and boat items are read from the inventory. */
-export type GameSnapshot = {
+export type GameSnapshot = PlainValues & {
   levelId: LevelId;
   boat: Boat;
   submarine: Submarine;
-  position: { x: number; y: number };
-  side: 1 | -1;
+  position: Point;
+  side: Side;
   map: string[];
   /** Ground type of every cell as its `LEVEL_CHARS` char. */
   ground: string[];
-  fish: GameEntities['fish'];
-  heaps: GameEntities['heaps'];
-  armedMines: GameEntities['armedMines'];
+  fish: Fish[];
+  heaps: Heap[];
+  armedMines: TimedCell[];
   gasoline: number; // L
   air: number; // kg
   health: number;
-  burrHealth: number;
-  burrHeat: number;
-  burrWasOverheated: boolean;
-  radarHealth: number;
   trunk: GameEntities['trunk'];
   boatGasoline: number; // L
   boatAir: number; // kg
   boatTrunk: GameEntities['boat']['trunk'];
-  chestIncome: number;
 };
 
 const copyEach = <T extends object>(list: T[]) => list.map((entry) => ({ ...entry }));
@@ -38,6 +48,7 @@ export function createSnapshot(entities: GameEntities, boatId: Boat): GameSnapsh
   const { submarine, boat } = entities;
 
   return {
+    ...pickPlainValues(entities),
     levelId: entities.levelId,
     boat: boatId,
     submarine: submarine.id,
@@ -51,38 +62,29 @@ export function createSnapshot(entities: GameEntities, boatId: Boat): GameSnapsh
     gasoline: entities.gasoline,
     air: entities.air,
     health: entities.health,
-    burrHealth: entities.burrHealth,
-    burrHeat: entities.burrHeat,
-    burrWasOverheated: entities.burrWasOverheated,
-    radarHealth: entities.radarHealth,
     trunk: { ...entities.trunk },
     boatGasoline: boat.gasoline,
     boatAir: boat.air,
     boatTrunk: { ...boat.trunk },
-    chestIncome: entities.chestIncome,
   };
 }
 
 /** Puts the saved dive into entities created from the snapshot's map, boat and submarine. */
 export function mutateResumeSnapshot(entities: GameEntities, snapshot: GameSnapshot) {
-  const { submarine, boat, capacity } = entities;
+  const { submarine, boat, modules } = entities;
 
+  Object.assign(entities, pickPlainValues(snapshot));
   Object.assign(submarine, snapshot.position, { side: snapshot.side });
   entities.fish = copyEach(snapshot.fish);
   entities.fishGrid = createFishGrid(entities.fish);
   entities.heaps = snapshot.heaps.map((heap) => ({ ...heap, elapsed: FADE_DURATION }));
   entities.heapGrid = createHeapGrid(entities.heaps);
   entities.armedMines = copyEach(snapshot.armedMines);
-  entities.gasoline = Math.min(capacity.gasoline, snapshot.gasoline);
-  entities.air = Math.min(capacity.air, snapshot.air);
-  entities.health = Math.min(capacity.health, snapshot.health);
-  entities.burrHealth = snapshot.burrHealth;
-  entities.burrHeat = snapshot.burrHeat;
-  entities.burrWasOverheated = snapshot.burrWasOverheated;
-  entities.radarHealth = snapshot.radarHealth;
+  entities.gasoline = Math.min(modules.gasoline, snapshot.gasoline);
+  entities.air = Math.min(modules.air, snapshot.air);
+  entities.health = Math.min(modules.body, snapshot.health);
   entities.trunk = { ...snapshot.trunk };
   boat.gasoline = Math.min(boat.config.gasolineCapacity, snapshot.boatGasoline);
   boat.air = Math.min(boat.config.airCapacity, snapshot.boatAir);
   boat.trunk = { ...snapshot.boatTrunk };
-  entities.chestIncome = snapshot.chestIncome;
 }

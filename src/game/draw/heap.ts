@@ -1,9 +1,11 @@
 import type { SkCanvas } from '@shopify/react-native-skia';
 
 import { type Resource, RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
-import { CELL_SIZE, FADE_DURATION, type GameEntities, HEAP_SIZE } from '@/game/entities';
-import { mutateFillHeapsInArea } from '@/game/heapGrid';
+import { FADE_DURATION, HEAP_SIZE } from '@/game/entities';
+import type { Heap } from '@/game/entityTypes';
+import { mutateFillInArea } from '@/game/gridArea';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { getCellCenter } from '@/utils/getCellCenter';
 import { createSheet } from './sheet';
 import type { WorldObject } from './worldObject';
 
@@ -32,7 +34,7 @@ export const HEAP_OBJECT: WorldObject = {
   getSheets: () => [...SHEETS.values()],
   isActive: ({ heaps, takenHeaps }) => heaps.length > 0 || takenHeaps.length > 0,
   createDrawer: (drawSprite) => {
-    const inView: GameEntities['heaps'] = [];
+    const inView: Heap[] = [];
     const area = { left: 0, right: 0, bottom: 0, top: 0 };
 
     const drawHeap = (
@@ -49,7 +51,7 @@ export const HEAP_OBJECT: WorldObject = {
         SHEETS.get(heapSprite)!,
         heapColumn,
         0,
-        (column + 0.5) * CELL_SIZE - SIZE / 2,
+        getCellCenter(column) - SIZE / 2,
         -y - ART_BOTTOM * SCALE,
         SIZE,
         SIZE,
@@ -63,7 +65,7 @@ export const HEAP_OBJECT: WorldObject = {
       area.right = view.right;
       area.bottom = view.bottom - SIZE;
       area.top = view.top + SIZE;
-      mutateFillHeapsInArea(inView, heapGrid, area);
+      mutateFillInArea(inView, heapGrid, area);
 
       for (let index = 0; index < inView.length; index++) {
         const { column, y, resource, elapsed } = inView[index];

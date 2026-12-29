@@ -3,6 +3,8 @@ import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer'
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import { getCellCenter } from '@/utils/getCellCenter';
+import { getCellChar } from '@/utils/getCellChar';
 import { PLANT_SPRITE } from './plant';
 import { createSheet, type FrameSheet } from './sheet';
 import { createSheetBatches } from './sheetBatches';
@@ -70,7 +72,7 @@ export function createCellSpriteLayer(
     const { map } = entities;
 
     forEachBlockCell(block, map[0].length, map.length, (column, level) => {
-      if (map[map.length - 1 - level][column] !== char) return;
+      if (getCellChar(map, column, level) !== char) return;
       if (isAppearingAt(entities, char, column, level)) return;
 
       const { frame, size, bottom } = getFrame(column, level);
@@ -78,7 +80,7 @@ export function createCellSpriteLayer(
       batches.add(
         sheet,
         frame,
-        (column + 0.5) * CELL_SIZE - size / 2,
+        getCellCenter(column) - size / 2,
         -level * CELL_SIZE - bottom - size,
         size,
       );

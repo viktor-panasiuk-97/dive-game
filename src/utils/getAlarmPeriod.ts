@@ -8,8 +8,8 @@ const ALARM_LEVELS = [
 ];
 
 /** Ms between alarms for the lower of gasoline and air, or null while both are above 20%. */
-export const getAlarmPeriod = ({ gasoline, air, capacity }: GameEntities) => {
-  const progress = Math.min(gasoline / capacity.gasoline, air / capacity.air);
+export const getAlarmPeriod = ({ gasoline, air, modules }: GameEntities) => {
+  const progress = Math.min(gasoline / modules.gasoline, air / modules.air);
 
   return ALARM_LEVELS.find((level) => progress <= level.progress)?.period ?? null;
 };

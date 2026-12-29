@@ -15,24 +15,13 @@ function findLoadedResource({ trunk }: GameEntities) {
   return null;
 }
 
-/** Drops the portions whose popups are over, replacing the list only then. */
-function mutateDropUnloads(entities: GameEntities) {
-  const { unloads } = entities;
-  let hasExpired = false;
+/** Drops the oldest portion once its popup is over. */
+function mutateDropUnload(entities: GameEntities) {
+  const oldest = entities.unloads[0];
 
-  for (let index = 0; index < unloads.length && !hasExpired; index++) {
-    hasExpired = unloads[index].elapsed >= UNLOAD_POPUP_DURATION;
+  if (oldest && oldest.elapsed >= UNLOAD_POPUP_DURATION) {
+    entities.unloads = entities.unloads.slice(1);
   }
-
-  if (!hasExpired) return;
-
-  const left: GameEntities['unloads'] = [];
-
-  for (let index = 0; index < unloads.length; index++) {
-    if (unloads[index].elapsed < UNLOAD_POPUP_DURATION) left.push(unloads[index]);
-  }
-
-  entities.unloads = left;
 }
 
 /** Moves the next portion of one resource from the trunk to the boat, if it has room. */
@@ -55,10 +44,10 @@ function mutateRelease(entities: GameEntities) {
   trunk[resource] -= amount;
   boat.trunk[resource] += amount;
   entities.unloadCooldown = boat.config.unloadInterval;
-  entities.unloadCount += 1;
+  entities.popupCount += 1;
   entities.unloads = [
     ...entities.unloads,
-    { id: entities.unloadCount, resource, amount, elapsed: 0 },
+    { id: entities.popupCount, resource, amount, elapsed: 0 },
   ];
 }
 
@@ -70,7 +59,7 @@ export const UnloadHandler: GameSystem<GameEntities> = (entities, { time }) => {
     entities.unloads[index].elapsed += delta;
   }
 
-  mutateDropUnloads(entities);
+  mutateDropUnload(entities);
 
   entities.unloadCooldown = Math.max(0, entities.unloadCooldown - delta);
 

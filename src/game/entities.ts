@@ -5,33 +5,40 @@ import type { Direction } from '@/components/DirectionPad';
 import type { BoatConfig } from '@/constants/boats';
 import { LEVELS, type LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
-import type { FishKind } from '@/constants/fish';
 import { extractFish } from '@/utils/extractFish';
 import { type CharsInView, createCharsInView } from './charsInView';
-import { createFishGrid } from './fishGrid';
+import type {
+  CellFade,
+  Cell,
+  Explosion,
+  Fish,
+  Heap,
+  Pitch,
+  Point,
+  Popup,
+  Side,
+  TimedCell,
+} from './entityTypes';
+import { createFish, createFishGrid } from './fishGrid';
 import { createHeapGrid } from './heapGrid';
-import type { GroundType } from '@/utils/getGroundType';
 import { mapResources, type Resource } from '@/constants/resources';
 import type { ShopItem } from '@/constants/shopItems';
 import type { getSubmarineModules } from '@/utils/getSubmarineModules';
 
 export const CELL_SIZE = 180; // world px
 export const SUBMARINE_SIZE = 190; // world px
-export const GASOLINE_CAPACITY = 1000; // L
-export const GASOLINE_CAN_AMOUNT = 80; // L
-export const AIR_CAPACITY = 1000; // kg
 export const MODULE_HEALTH_CAPACITY = 100;
-export const STATION_MODULE_HEALTH = 10; // health points
 export const DAMAGE_IMMUNITY_DURATION = 1000; // ms
 export const FADE_DURATION = 250; // ms
 export const HEAP_SIZE = { width: 140, height: 105 }; // world px
+const START_ROW = 8; // map rows above the submarine's bottom at the start
 
 export type LevelSound = 'groundBreak' | 'pickup' | 'mineExplosion' | 'radarPing';
 
 export type GameEntities = LoopEntities & {
   levelId: LevelId;
   /** Offset (world px) the camera was shaken by on the last frame. */
-  cameraShake: { x: number; y: number };
+  cameraShake: Point;
   /** Level rows from top to bottom, one `LEVEL_CHARS` char per cell. */
   map: string[];
   /** Map chars in or next to the view, so the objects without any are skipped. */
@@ -41,61 +48,28 @@ export type GameEntities = LoopEntities & {
   /** Ground type per cell as its `LEVEL_CHARS` char, rows like `map`. Never changes during a dive. */
   ground: readonly string[];
   /** Bottom left corners (world px) of changed cells that aren't redrawn yet. */
-  dugCells: { x: number; y: number }[];
+  dugCells: Point[];
   /** Explosions of the broken ground, the dug out resources and the mines that are still playing, with their time so far (ms). */
-  explosions: {
-    column: number;
-    level: number;
-    kind: Resource | 'mine' | 'ground';
-    elapsed: number;
-  }[];
-  /** Resources blasted out of the ground, sinking or lying until taken. `y` is the bottom (world px). */
-  heaps: {
-    column: number;
-    y: number;
-    /** Cell row of `y` in `heapGrid`. */
-    row: number;
-    resource: Resource;
-    amount: number;
-    /** Time since it fell out (ms), counted while it fades in. */
-    elapsed: number;
-  }[];
+  explosions: Explosion[];
+  /** Resources blasted out of the ground, sinking or lying until taken. */
+  heaps: Heap[];
   /** Heaps just taken in full that are fading out, with the time since (ms). */
-  takenHeaps: GameEntities['heaps'];
-  /** Cell sprites that are fading in or out, with the time so far (ms). `char` is the one of the sprite. */
-  cellFades: {
-    char: string;
-    column: number;
-    level: number;
-    isAppearing: boolean;
-    elapsed: number;
-  }[];
+  takenHeaps: Heap[];
+  /** Cell sprites that are fading in or out, with the time so far (ms). */
+  cellFades: CellFade[];
   /** Finished fades of the sprites that appeared and aren't in their tile layer yet. */
-  shownSprites: GameEntities['cellFades'];
+  shownSprites: CellFade[];
   /** `heaps` by cell. */
-  heapGrid: GridIndex<GameEntities['heaps'][number]>;
+  heapGrid: GridIndex<Heap>;
   /** True while no heap can move: none sank on the last check and no cell or heap changed since. */
   heapsSettled: boolean;
-  /** Fish swimming back and forth between two columns. `x` is the center (world px). */
-  fish: {
-    kind: FishKind;
-    x: number;
-    level: number;
-    size: number;
-    speed: number; // world px / ms
-    from: number;
-    to: number;
-    side: 1 | -1;
-    /** Cell in `fishGrid`; `row` is `level`. */
-    column: number;
-    row: number;
-  }[];
+  fish: Fish[];
   /** `fish` by cell, so only the ones near the view are read each frame. */
-  fishGrid: GridIndex<GameEntities['fish'][number]>;
+  fishGrid: GridIndex<Fish>;
   /** Mines the submarine came near, with the time since (ms). */
-  armedMines: { column: number; level: number; elapsed: number }[];
+  armedMines: TimedCell[];
   /** Hidden rocks the drill has left, with the time since (ms). */
-  rockReveals: { column: number; level: number; elapsed: number }[];
+  rockReveals: TimedCell[];
   /** Credits from the opened chests that aren't added to the profile yet. */
   foundCredits: number;
   /** Credits from all the chests opened during the dive. */
@@ -106,11 +80,9 @@ export type GameEntities = LoopEntities & {
     y: number;
     radius: number;
     range: number;
-    marks: { column: number; level: number }[];
+    marks: Cell[];
     blinkTime: number;
   } | null;
-  /** True while any mine is armed. */
-  danger: boolean;
   /** Sounds the systems asked for that aren't played yet. */
   sounds: LevelSound[];
   submarine: {
@@ -119,54 +91,36 @@ export type GameEntities = LoopEntities & {
     x: number;
     y: number;
     /** World px / ms, y up. */
-    velocity: { x: number; y: number };
-    /** Last horizontal heading: 1 right, -1 left. */
-    side: 1 | -1;
-    /** Swim speed multiplier, 1 being the normal one. */
-    engine: number;
-    /** 1 while the nose points up, -1 down, 0 level. */
-    pitch: 1 | 0 | -1;
-    /** Drilling speed, 100 being the normal one. */
-    drillSpeed: number;
-    /** The harder the ground is compared to it, the faster the burr heats. */
-    burrHardness: number;
-    /** The burr doesn't heat up in this ground and softer ones. */
-    coolGround: GroundType | null;
-    maxDepth: number; // m
-    radarRange: number; // m
-    radarWear: number; // health points per scan
+    velocity: Point;
+    /** Last horizontal heading. */
+    side: Side;
+    pitch: Pitch;
     /** Set while the pad points into ground or between two drilled cells; the drill spins only then. */
     drilling: boolean;
     /** Swims faster and burns more gasoline while true. */
     boosting: boolean;
     /** Cell being drilled, the way to it and for how long (ms). Steering is off while set. */
-    drillTarget: {
-      column: number;
-      level: number;
-      heading: { x: number; y: number };
-      elapsed: number;
-    } | null;
+    drillTarget: (TimedCell & { heading: Point }) | null;
     /** Way of the cell just broken, until the next one is reached or the pad turns away. */
-    chainHeading: { x: number; y: number } | null;
+    chainHeading: Point | null;
     /** Drawn offset from the position (world px, y up): how deep the drill is in the ground. */
-    sink: { x: number; y: number };
+    sink: Point;
     /** Position it glides to on one axis to line up with the drilled cell. */
     alignTo: { axis: 'x' | 'y'; position: number } | null;
   };
-  /** Most the submarine can hold of each, with its upgrades. */
-  capacity: {
-    gasoline: number; // L
-    air: number; // kg
-    health: number; // points
-    trunk: number; // kg
-  };
+  /**
+   * Values of the submarine's modules with its upgrades: `gasoline` (L), `air` (kg), `trunk` (kg) and
+   * `body` (health points) are the most it can hold, `engine` multiplies the speed, `drill` is 100 at
+   * the normal speed, `burr` is a ground hardness, `radar` and `maxDepth` are in m.
+   */
+  modules: ReturnType<typeof getSubmarineModules>;
   /** Left in the tank (L). */
   gasoline: number;
   /** Left in the air tank (kg). The submarine loses health while it's empty. */
   air: number;
-  /** True while the submarine is deeper than `submarine.maxDepth`. It uses air faster and loses health then. */
+  /** True while the submarine is deeper than `modules.maxDepth`. It uses air faster and loses health then. */
   overloaded: boolean;
-  /** Points left of `capacity.health`. The game is over at 0. */
+  /** Points left of `modules.body`. The game is over at 0. */
   health: number;
   /** Points left of `MODULE_HEALTH_CAPACITY`. The burr can't drill at 0. */
   burrHealth: number;
@@ -174,7 +128,7 @@ export type GameEntities = LoopEntities & {
   burrHeat: number;
   /** True from full heat until the burr is cold again; it cools slower meanwhile. */
   burrWasOverheated: boolean;
-  /** Points left of `MODULE_HEALTH_CAPACITY`. A pulse takes up to `submarine.radarWear` of them. */
+  /** Points left of `MODULE_HEALTH_CAPACITY`. A pulse takes up to `modules.radarWear` of them. */
   radarHealth: number;
   /** Time the submarine stays immortal after a hit (ms). */
   immunityTime: number;
@@ -182,20 +136,18 @@ export type GameEntities = LoopEntities & {
   suffocationTime: number;
   /** Health losses from the lack of air or the overload so far. */
   suffocationCount: number;
-  /** Kg of each resource carried, `capacity.trunk` in total at most. */
+  /** Kg of each resource carried, `modules.trunk` in total at most. */
   trunk: Record<Resource, number>;
   /** Time left to show that the trunk had no room (ms). */
   trunkFullTime: number;
   /** Portions just released at the station, with the time since (ms). Replaced, not mutated, when one is added or dropped. */
-  unloads: { id: number; resource: Resource; amount: number; elapsed: number }[];
+  unloads: Popup<Resource>[];
   /** Resources taken into the trunk and credits found in chests whose popups are due, shown one by one, with the time on screen (ms). Replaced, not mutated, when one is added or dropped. */
-  pickups: { id: number; resource: Resource | 'credits'; amount: number; elapsed: number }[];
-  /** Takes so far, the source of their ids. */
-  pickupCount: number;
+  pickups: Popup<Resource | 'credits'>[];
+  /** `pickups` and `unloads` so far, the source of their ids. */
+  popupCount: number;
   /** Time until the next portion can be released (ms). */
   unloadCooldown: number;
-  /** Portions released so far, the source of their ids. */
-  unloadCount: number;
   /** Supplies the submarine refills from and the hold it unloads into. */
   boat: {
     config: BoatConfig;
@@ -212,31 +164,28 @@ export type GameEntities = LoopEntities & {
   direction: Direction;
 };
 
+type GameEntitiesOptions = {
+  levelId: LevelId;
+  map: readonly string[];
+  ground: readonly string[];
+  boatConfig: BoatConfig;
+  submarine: Submarine;
+  modules: GameEntities['modules'];
+  items: GameEntities['boat']['items'];
+};
+
 /** Entities at the start of a level. */
-export function createGameEntities(
-  levelId: LevelId,
-  map: readonly string[],
-  ground: readonly string[],
-  boatConfig: BoatConfig,
-  submarine: Submarine,
-  modules: ReturnType<typeof getSubmarineModules>,
-  items: Partial<Record<ShopItem, number>>,
-): GameEntities {
+export function createGameEntities({
+  levelId,
+  map,
+  ground,
+  boatConfig,
+  submarine,
+  modules,
+  items,
+}: GameEntitiesOptions): GameEntities {
   const level = extractFish(map, Math.random);
-  const fish: GameEntities['fish'] = level.fish.map(
-    ({ kind, column, level: fishLevel, size, speed, from, to }) => ({
-      kind,
-      x: (column + 0.5) * CELL_SIZE,
-      level: fishLevel,
-      size,
-      speed,
-      from: (from + 0.5) * CELL_SIZE,
-      to: (to + 0.5) * CELL_SIZE,
-      side: Math.random() < 0.5 ? -1 : 1,
-      column,
-      row: fishLevel,
-    }),
-  );
+  const fish = level.fish.map(createFish);
 
   return {
     levelId,
@@ -261,22 +210,14 @@ export function createGameEntities(
     foundCredits: 0,
     chestIncome: 0,
     radar: null,
-    danger: false,
     sounds: [],
     submarine: {
       id: submarine,
       x: (map[0].length * CELL_SIZE - SUBMARINE_SIZE) / 2,
-      y: (map.length - 8) * CELL_SIZE,
+      y: (map.length - START_ROW) * CELL_SIZE,
       velocity: { x: 0, y: 0 },
       side: 1,
-      engine: modules.engine,
       pitch: 0,
-      drillSpeed: modules.drill,
-      burrHardness: modules.burr,
-      coolGround: modules.coolGround,
-      maxDepth: modules.maxDepth,
-      radarRange: modules.radar,
-      radarWear: modules.radarWear,
       drilling: false,
       boosting: false,
       drillTarget: null,
@@ -284,12 +225,7 @@ export function createGameEntities(
       sink: { x: 0, y: 0 },
       alignTo: null,
     },
-    capacity: {
-      gasoline: modules.gasoline,
-      air: modules.air,
-      health: modules.body,
-      trunk: modules.trunk,
-    },
+    modules,
     gasoline: modules.gasoline,
     air: modules.air,
     overloaded: false,
@@ -305,9 +241,8 @@ export function createGameEntities(
     trunkFullTime: 0,
     unloads: [],
     pickups: [],
-    pickupCount: 0,
+    popupCount: 0,
     unloadCooldown: 0,
-    unloadCount: 0,
     boat: {
       config: boatConfig,
       gasoline: boatConfig.gasolineCapacity,

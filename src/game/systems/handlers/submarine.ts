@@ -3,6 +3,9 @@ import type { GameSystem } from '@engine/loop/types';
 import { clamp } from '@engine/math/clamp';
 
 import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
+import type { Pitch } from '@/game/entityTypes';
+import { mutateFacePad } from '@/game/systems/facePad';
+import { getCellCenter } from '@/utils/getCellCenter';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getHeading } from '@/utils/getHeading';
 import { getLoadSpeedFactor } from '@/utils/getLoadSpeedFactor';
@@ -10,7 +13,7 @@ import { getSteering } from '@/utils/getSteering';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { getSurfaceY } from '@/utils/getSurfaceY';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
-import { overlapsGround } from '@/utils/overlapsGround';
+import { isSubmarineBlocked } from '@/utils/isSubmarineBlocked';
 
 const SPEED = 0.4; // world px / ms
 const BOOST_SPEED_MULTIPLIER = 2;
@@ -21,14 +24,6 @@ const ALIGN_SNAP = 0.5; // world px
 const TURN_DEAD_ZONE = 0.25; // part of the knob travel
 /** How much stronger than sideways a vertical push must be to turn the nose in open water. */
 const TURN_RATIO = 2;
-
-type Pitch = GameEntities['submarine']['pitch'];
-
-function isBlocked(map: readonly string[], x: number, y: number, pitch: Pitch) {
-  const box = getSubmarineBox(pitch);
-
-  return overlapsGround(map, x + box.x, y + box.y, box.width, box.height);
-}
 
 /** Frame position on one axis moved from `from` to `to` that ends flush with the cell edge it ran into. */
 function stopAtCell(from: number, to: number, offset: number, size: number) {
@@ -78,7 +73,7 @@ export function findTurnPosition(entities: GameEntities, pitch: Pitch) {
       const shift = Math.abs(nextX - x) + Math.abs(nextY - y);
       const isInside = nextX >= minX && nextX <= maxX && nextY >= minY && nextY <= maxY;
 
-      if (isInside && shift < bestShift && !isBlocked(map, nextX, nextY, pitch)) {
+      if (isInside && shift < bestShift && !isSubmarineBlocked(map, nextX, nextY, pitch)) {
         turnPosition.x = nextX;
         turnPosition.y = nextY;
         bestShift = shift;
@@ -104,7 +99,7 @@ function mutateTurn(entities: GameEntities, pitch: Pitch) {
 /** `position` moved by `step` at most toward the middle of the cell holding the submarine's center. */
 function slideToCell(position: number, step: number) {
   const half = SUBMARINE_SIZE / 2;
-  const target = (Math.floor((position + half) / CELL_SIZE) + 0.5) * CELL_SIZE - half;
+  const target = getCellCenter(Math.floor((position + half) / CELL_SIZE)) - half;
 
   return position + clamp(target - position, -step, step);
 }
@@ -133,7 +128,7 @@ function mutateAlign(
   const x = axis === 'x' ? next : submarine.x;
   const y = axis === 'y' ? next : submarine.y;
 
-  if (isAcross || isBlocked(map, x, y, pitch)) {
+  if (isAcross || isSubmarineBlocked(map, x, y, pitch)) {
     submarine.alignTo = null;
     return;
   }
@@ -167,9 +162,7 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
     return entities;
   }
 
-  if (direction.x !== 0 && Math.abs(direction.x) >= Math.abs(direction.y)) {
-    submarine.side = direction.x > 0 ? 1 : -1;
-  }
+  mutateFacePad(entities);
 
   const heading = getHeading(direction, submarine.side);
   let limits = getLimits(entities, submarine.pitch);
@@ -192,7 +185,7 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   }
 
   const loadFactor = getLoadSpeedFactor(getTrunkLoad(entities.trunk));
-  const cruiseSpeed = SPEED * submarine.engine * loadFactor;
+  const cruiseSpeed = SPEED * entities.modules.engine * loadFactor;
   const speed = submarine.boosting ? cruiseSpeed * BOOST_SPEED_MULTIPLIER : cruiseSpeed;
 
   velocity.x += (direction.x * speed - velocity.x) * ease;
@@ -207,13 +200,13 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
 
   let nextX = clamp(x, minX, maxX);
 
-  if (isBlocked(map, nextX, submarine.y, submarine.pitch)) {
+  if (isSubmarineBlocked(map, nextX, submarine.y, submarine.pitch)) {
     nextX = stopAtCell(submarine.x, nextX, box.x, box.width);
   }
 
   let nextY = clamp(y, minY, maxY);
 
-  if (isBlocked(map, nextX, nextY, submarine.pitch)) {
+  if (isSubmarineBlocked(map, nextX, nextY, submarine.pitch)) {
     nextY = stopAtCell(submarine.y, nextY, box.y, box.height);
   }
 
@@ -223,11 +216,11 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   if (heading.y === 0 && direction.x !== 0 && nextX !== x) {
     const slidY = slideToCell(nextY, step);
 
-    if (!isBlocked(map, nextX + heading.x, slidY, submarine.pitch)) nextY = slidY;
+    if (!isSubmarineBlocked(map, nextX + heading.x, slidY, submarine.pitch)) nextY = slidY;
   } else if (submarine.pitch !== 0 && heading.y !== 0 && nextY !== y) {
     const slidX = slideToCell(nextX, step);
 
-    if (!isBlocked(map, slidX, nextY + heading.y, submarine.pitch)) nextX = slidX;
+    if (!isSubmarineBlocked(map, slidX, nextY + heading.y, submarine.pitch)) nextX = slidX;
   }
 
   if (nextX !== x) velocity.x = 0;

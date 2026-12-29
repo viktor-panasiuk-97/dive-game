@@ -4,16 +4,17 @@ import { getBoatLoad } from '@/utils/getBoatLoad';
 import { getDepth } from '@/utils/getDepth';
 import { getPercent } from '@/utils/getPercent';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
+import { hasCargoToUnload } from '@/utils/hasCargoToUnload';
 import { isGameOver } from '@/utils/isGameOver';
 import { type GameEntities, MODULE_HEALTH_CAPACITY } from './entities';
 import { canRepair } from './repairModule';
 
 export const selectGasolinePercent = ({ entities }: GameLoop<GameEntities>) =>
-  getPercent(entities.gasoline, entities.capacity.gasoline);
+  getPercent(entities.gasoline, entities.modules.gasoline);
 export const selectAirPercent = ({ entities }: GameLoop<GameEntities>) =>
-  getPercent(entities.air, entities.capacity.air);
+  getPercent(entities.air, entities.modules.air);
 export const selectHealthPercent = ({ entities }: GameLoop<GameEntities>) =>
-  getPercent(entities.health, entities.capacity.health);
+  getPercent(entities.health, entities.modules.body);
 export const selectBurrPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.burrHealth, MODULE_HEALTH_CAPACITY);
 /** In steps of 5%, so the icon isn't redrawn on every frame. */
@@ -33,7 +34,7 @@ export const selectLosingAirFast = ({ entities }: GameLoop<GameEntities>) =>
   entities.overloaded && entities.air > 0 && !isGameOver(entities);
 export const selectDepth = ({ entities }: GameLoop<GameEntities>) => getDepth(entities);
 export const selectTrunkPercent = ({ entities }: GameLoop<GameEntities>) =>
-  getPercent(getTrunkLoad(entities.trunk), entities.capacity.trunk);
+  getPercent(getTrunkLoad(entities.trunk), entities.modules.trunk);
 export const selectBoatGasolinePercent = ({ entities: { boat } }: GameLoop<GameEntities>) =>
   getPercent(boat.gasoline, boat.config.gasolineCapacity);
 export const selectBoatAirPercent = ({ entities: { boat } }: GameLoop<GameEntities>) =>
@@ -41,5 +42,5 @@ export const selectBoatAirPercent = ({ entities: { boat } }: GameLoop<GameEntiti
 export const selectBoatTrunkPercent = ({ entities: { boat } }: GameLoop<GameEntities>) =>
   getPercent(getBoatLoad(boat), boat.config.trunkCapacity);
 /** At the station with nothing more to unload: the trunk is empty or the hold is full. */
-export const selectCanLeave = ({ entities: { station, trunk, boat } }: GameLoop<GameEntities>) =>
-  station && (getTrunkLoad(trunk) <= 0 || getBoatLoad(boat) >= boat.config.trunkCapacity);
+export const selectCanLeave = ({ entities }: GameLoop<GameEntities>) =>
+  entities.station && !hasCargoToUnload(entities);

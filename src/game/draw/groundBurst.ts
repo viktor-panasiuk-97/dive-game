@@ -2,6 +2,7 @@ import { Skia } from '@shopify/react-native-skia';
 
 import { CELL_SIZE } from '@/game/entities';
 import { EXPLOSION_DURATION } from '@/game/systems/handlers/explosion';
+import { getCellCenter } from '@/utils/getCellCenter';
 import type { WorldObject } from './worldObject';
 
 const DEBRIS_COUNT = 10;
@@ -30,8 +31,8 @@ export const GROUND_BURST_OBJECT: WorldObject = {
 
         const progress = Math.min(elapsed / EXPLOSION_DURATION, 1);
         const spread = 1 - (1 - progress) ** 2;
-        const x = (column + 0.5) * CELL_SIZE;
-        const y = -(level + 0.5) * CELL_SIZE;
+        const x = getCellCenter(column);
+        const y = -getCellCenter(level);
 
         dustPaint.setAlphaf(DUST_OPACITY * (1 - progress));
         canvas.drawCircle(x, y, DUST_RADIUS * (0.4 + 0.6 * spread), dustPaint);

@@ -1,5 +1,6 @@
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities, HEAP_SIZE } from '@/game/entities';
+import { getCellChar } from './getCellChar';
 import { getResource } from './getResource';
 import { isMine } from './isMine';
 
@@ -9,7 +10,7 @@ export function hasCellContent(
   column: number,
   level: number,
 ) {
-  const char = map[map.length - 1 - level][column];
+  const char = getCellChar(map, column, level);
 
   return (
     !!getResource(char) ||
@@ -22,6 +23,6 @@ export function hasCellContent(
       (heap) =>
         heap.column === column && Math.floor((heap.y + HEAP_SIZE.height / 2) / CELL_SIZE) === level,
     ) ||
-    fish.some((item) => item.level === level && Math.floor(item.x / CELL_SIZE) === column)
+    fish.some((item) => item.row === level && Math.floor(item.x / CELL_SIZE) === column)
   );
 }

@@ -1,4 +1,6 @@
 import { CELL_SIZE, FADE_DURATION } from '@/game/entities';
+import { getCellCenter } from '@/utils/getCellCenter';
+import { getCellChar } from '@/utils/getCellChar';
 import { CELL_SPRITES } from './cellSprites';
 import type { WorldObject } from './worldObject';
 
@@ -16,7 +18,7 @@ export const CELL_FADE_OBJECT: WorldObject = {
 
         if (!sprite) continue;
         // Broken before it has fully appeared: only its disappearing is drawn.
-        if (isAppearing && map[map.length - 1 - level][column] !== char) continue;
+        if (isAppearing && getCellChar(map, column, level) !== char) continue;
 
         const progress = Math.min(elapsed / FADE_DURATION, 1);
         const { frame, size, bottom } = sprite.getFrame(column, level);
@@ -26,7 +28,7 @@ export const CELL_FADE_OBJECT: WorldObject = {
           sprite.sheet,
           frame,
           0,
-          (column + 0.5) * CELL_SIZE - size / 2,
+          getCellCenter(column) - size / 2,
           -level * CELL_SIZE - bottom - size,
           size,
           size,

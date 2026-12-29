@@ -1,15 +1,19 @@
-import { RESOURCES } from '@/constants/resources';
+import { type Resource, RESOURCES } from '@/constants/resources';
 import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import type { Cell } from '@/game/entityTypes';
 import { mutateAddHeap } from '@/game/heapGrid';
 import { mutateClearCell } from '@/game/systems/clearCell';
 import { mutateTakeDamage } from '@/game/systems/handlers/damage';
+import { findAtCell } from '@/utils/findAtCell';
+import { getCellChar } from '@/utils/getCellChar';
 import { getMinedAmount } from '@/utils/getMinedAmount';
 import { getResource } from '@/utils/getResource';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
-import { isPlainGround } from '@/utils/isGround';
+import { isGround } from '@/utils/isGround';
 import { isMine } from '@/utils/isMine';
-import { type Cell, createCellsAround } from './cells';
+import { isRock } from '@/utils/isRock';
+import { createCellsAround } from './cells';
 import { defineStaticItem } from './types';
 
 const REACH = 1; // world px
@@ -22,19 +26,6 @@ const BLAST_DAMAGE = 33; // health points
 const getTouchedCells = createCellsAround(REACH);
 const getNearbyCells = createCellsAround(DANGER_DISTANCE);
 
-const getChar = ({ map }: GameEntities, { column, level }: Cell) =>
-  map[map.length - 1 - level]?.[column];
-
-function findArmedIndex({ armedMines }: GameEntities, column: number, level: number) {
-  for (let index = 0; index < armedMines.length; index++) {
-    const mine = armedMines[index];
-
-    if (mine.column === column && mine.level === level) return index;
-  }
-
-  return -1;
-}
-
 function findExpiredMine({ armedMines }: GameEntities) {
   for (let index = 0; index < armedMines.length; index++) {
     if (armedMines[index].elapsed >= FUSE_DURATION) return armedMines[index];
@@ -44,11 +35,7 @@ function findExpiredMine({ armedMines }: GameEntities) {
 }
 
 /** Turns a ground cell with a resource into water and a heap of it. */
-function mutateDropHeap(entities: GameEntities, column: number, level: number) {
-  const resource = getResource(entities.map[entities.map.length - 1 - level]?.[column]);
-
-  if (!resource) return;
-
+function mutateDropHeap(entities: GameEntities, resource: Resource, column: number, level: number) {
   const amount = getMinedAmount(RESOURCES[resource].regularNumberInTile, Math.random);
 
   mutateAddHeap(entities, {
@@ -80,9 +67,9 @@ function mutateDamageSubmarine(entities: GameEntities, column: number, level: nu
 /** Blows up the mine, sets off the mines around it and destroys the ground there, dropping its resources. */
 function mutateExplodeMine(entities: GameEntities, column: number, level: number) {
   const { map, armedMines } = entities;
-  const armed = findArmedIndex(entities, column, level);
+  const armed = findAtCell(armedMines, column, level);
 
-  if (armed >= 0) armedMines.splice(armed, 1);
+  if (armed) armedMines.splice(armedMines.indexOf(armed), 1);
 
   entities.explosions.push({ column, level, kind: 'mine', elapsed: 0 });
   entities.sounds.push('mineExplosion');
@@ -91,17 +78,12 @@ function mutateExplodeMine(entities: GameEntities, column: number, level: number
 
   for (let y = level - BLAST_RADIUS; y <= level + BLAST_RADIUS; y++) {
     for (let x = column - BLAST_RADIUS; x <= column + BLAST_RADIUS; x++) {
-      const char = map[map.length - 1 - y]?.[x];
+      const char = getCellChar(map, x, y);
+      const resource = getResource(char);
 
       if (isMine(char)) mutateExplodeMine(entities, x, y);
-      else if (
-        isPlainGround(char) ||
-        char === LEVEL_CHARS.gasoline ||
-        char === LEVEL_CHARS.chest ||
-        char === LEVEL_CHARS.shownChest
-      )
-        mutateClearCell(entities, x, y);
-      else mutateDropHeap(entities, x, y);
+      else if (resource) mutateDropHeap(entities, resource, x, y);
+      else if (isGround(char) && !isRock(char)) mutateClearCell(entities, x, y);
     }
   }
 }
@@ -110,7 +92,7 @@ function mutateExplodeMine(entities: GameEntities, column: number, level: number
 export const TOUCHED_MINES = defineStaticItem<Cell>({
   getItems: (_entities, bounds) => getTouchedCells(bounds),
   isColliding: (entities, { left, right, bottom, top }, cell) => {
-    const char = getChar(entities, cell);
+    const char = getCellChar(entities.map, cell.column, cell.level);
 
     if (char === LEVEL_CHARS.groundMine) return true;
     if (char !== LEVEL_CHARS.mine) return false;
@@ -146,7 +128,10 @@ export const NEARBY_MINES = defineStaticItem<Cell>({
   isColliding: (entities, { left, right, bottom, top }, cell) => {
     const { column, level } = cell;
 
-    if (!isMine(getChar(entities, cell)) || findArmedIndex(entities, column, level) >= 0) {
+    if (
+      !isMine(getCellChar(entities.map, column, level)) ||
+      findAtCell(entities.armedMines, column, level)
+    ) {
       return false;
     }
 
@@ -157,7 +142,4 @@ export const NEARBY_MINES = defineStaticItem<Cell>({
   },
   onCollide: (entities, { column, level }) =>
     entities.armedMines.push({ column, level, elapsed: 0 }),
-  after: (entities) => {
-    entities.danger = entities.armedMines.length > 0;
-  },
 });
