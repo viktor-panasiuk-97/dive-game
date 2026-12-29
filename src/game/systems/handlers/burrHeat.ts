@@ -5,6 +5,7 @@ import { clamp } from '@engine/math/clamp';
 import groundTypes from '@assets/ground_types.json';
 
 import type { GameEntities } from '@/game/entities';
+import { getGroundType } from '@/utils/getGroundType';
 
 const HEAT_UP_DURATION = 2500; // ms of drilling from cold to overheated
 const COOL_DOWN_DURATION = 500; // ms from full heat to cold
@@ -12,12 +13,12 @@ const OVERHEATED_COOL_DOWN_DURATION = 3000; // ms from full heat to cold
 const OVERHEAT_WEAR = 3; // burr health points per second
 
 /** Hardness of the cell being drilled, 0 with no cell. */
-function getTargetHardness({ map, groundTypes: cellTypes, submarine }: GameEntities) {
+function getTargetHardness({ ground, submarine }: GameEntities) {
   const { drillTarget } = submarine;
 
   if (!drillTarget) return 0;
 
-  const type = cellTypes[map.length - 1 - drillTarget.level][drillTarget.column];
+  const type = getGroundType(ground, drillTarget.column, drillTarget.level);
 
   return groundTypes.types[type].hardness;
 }

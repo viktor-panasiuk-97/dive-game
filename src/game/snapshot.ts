@@ -1,7 +1,6 @@
 import type { Boat } from '@/constants/boats';
 import type { LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
-import { LEVEL_CHARS } from './chars';
 import { FADE_DURATION, type GameEntities } from './entities';
 import { createFishGrid } from './fishGrid';
 import { createHeapGrid } from './heapGrid';
@@ -14,7 +13,7 @@ export type GameSnapshot = {
   position: { x: number; y: number };
   side: 1 | -1;
   map: string[];
-  /** Ground type of every cell as its `LEVEL_CHARS` char, to keep the save small. */
+  /** Ground type of every cell as its `LEVEL_CHARS` char. */
   ground: string[];
   fish: GameEntities['fish'];
   heaps: GameEntities['heaps'];
@@ -45,7 +44,7 @@ export function createSnapshot(entities: GameEntities, boatId: Boat): GameSnapsh
     position: { x: submarine.x, y: submarine.y },
     side: submarine.side,
     map: [...entities.map],
-    ground: entities.groundTypes.map((row) => row.map((type) => LEVEL_CHARS[type]).join('')),
+    ground: [...entities.ground],
     fish: copyEach(entities.fish),
     heaps: copyEach(entities.heaps),
     armedMines: copyEach(entities.armedMines),

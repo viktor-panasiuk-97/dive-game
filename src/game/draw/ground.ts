@@ -5,7 +5,7 @@ import type { SpriteSource } from '@engine/ui/Sprite';
 
 import { CELL_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
-import type { GroundType } from '@/utils/getGroundTypes';
+import type { GroundType } from '@/utils/getGroundType';
 import { createDepthShade } from './depthShade';
 import { forEachGroundTypeTile, GROUND_LAYERS } from './groundTypeTiles';
 import { createSheet, type FrameSheet } from './sheet';

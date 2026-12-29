@@ -1,7 +1,7 @@
 import type { SpriteSheet } from '@engine/ui/Sprite/Sprite';
 
 import { SPRITE_SOURCES } from '@/game/spriteSources';
-import type { GroundType } from './getGroundTypes';
+import type { GroundType } from './getGroundType';
 
 const TILE_SIZE = 200; // sheet px
 const SHEET_COLUMNS = 4;

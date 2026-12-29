@@ -15,7 +15,7 @@ import { createLevelMap } from '@/utils/createLevelMap';
 import { getBoatConfig } from '@/utils/getBoatConfig';
 import { getSubmarineModules } from '@/utils/getSubmarineModules';
 import { CELL_DEPTH } from '@/utils/getDepth';
-import { getGroundTypes } from '@/utils/getGroundTypes';
+import { getGroundRows } from '@/utils/getGroundRows';
 import { getRadarMarks } from '@/utils/getRadarMarks';
 import { isGameOver } from '@/utils/isGameOver';
 
@@ -35,7 +35,7 @@ export function useLevelLoop(levelId: LevelId) {
     const entities = createGameEntities(
       levelId,
       map,
-      getGroundTypes(terrain),
+      getGroundRows(terrain),
       getBoatConfig(boatId, boatUpgrades[boatId]),
       submarineId,
       getSubmarineModules(submarineId, upgrades[submarineId]),

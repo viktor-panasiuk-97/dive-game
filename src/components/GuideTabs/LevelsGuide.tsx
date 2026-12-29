@@ -6,7 +6,7 @@ import coin from '@assets/images/ui/credits.webp';
 import { LevelResources } from '@/components/LevelCard';
 import { LEVEL_IDS, type LevelId, LEVELS } from '@/constants/levels';
 import { FULL_GROUND_TILE, getGroundSheet } from '@/utils/getGroundSheet';
-import type { GroundType } from '@/utils/getGroundTypes';
+import type { GroundType } from '@/utils/getGroundType';
 import { GuideEntry } from './GuideEntry';
 import { GuideList } from './GuideList';
 

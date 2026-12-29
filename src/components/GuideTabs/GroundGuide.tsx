@@ -5,7 +5,7 @@ import type { SpriteSheet } from '@engine/ui/Sprite/Sprite';
 
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { FULL_GROUND_TILE, getGroundSheet } from '@/utils/getGroundSheet';
-import type { GroundType } from '@/utils/getGroundTypes';
+import type { GroundType } from '@/utils/getGroundType';
 import { GuideEntry } from './GuideEntry';
 import { GuideList } from './GuideList';
 

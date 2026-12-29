@@ -10,7 +10,7 @@ import { extractFish } from '@/utils/extractFish';
 import { type CharsInView, createCharsInView } from './charsInView';
 import { createFishGrid } from './fishGrid';
 import { createHeapGrid } from './heapGrid';
-import type { GroundType } from '@/utils/getGroundTypes';
+import type { GroundType } from '@/utils/getGroundType';
 import { mapResources, type Resource } from '@/constants/resources';
 import type { ShopItem } from '@/constants/shopItems';
 import type { getSubmarineModules } from '@/utils/getSubmarineModules';
@@ -38,8 +38,8 @@ export type GameEntities = LoopEntities & {
   charsInView: CharsInView;
   /** Index of the `map` row with the water surface. */
   surfaceRow: number;
-  /** Ground type per cell, rows like `map`. */
-  groundTypes: GroundType[][];
+  /** Ground type per cell as its `LEVEL_CHARS` char, rows like `map`. Never changes during a dive. */
+  ground: readonly string[];
   /** Bottom left corners (world px) of changed cells that aren't redrawn yet. */
   dugCells: { x: number; y: number }[];
   /** Explosions of the broken ground, the dug out resources and the mines that are still playing, with their time so far (ms). */
@@ -216,7 +216,7 @@ export type GameEntities = LoopEntities & {
 export function createGameEntities(
   levelId: LevelId,
   map: readonly string[],
-  groundTypes: GroundType[][],
+  ground: readonly string[],
   boatConfig: BoatConfig,
   submarine: Submarine,
   modules: ReturnType<typeof getSubmarineModules>,
@@ -245,7 +245,7 @@ export function createGameEntities(
     map: level.map,
     charsInView: createCharsInView(),
     surfaceRow: LEVELS[levelId].surfaceRow,
-    groundTypes,
+    ground,
     dugCells: [],
     explosions: [],
     heaps: [],

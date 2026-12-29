@@ -8,6 +8,7 @@ import groundTypes from '@assets/ground_types.json';
 
 import { CELL_SIZE, type GameEntities, SUBMARINE_SIZE } from '@/game/entities';
 import { getEaseFactor } from '@/utils/getEaseFactor';
+import { getGroundType } from '@/utils/getGroundType';
 import { isDrillingRock } from '@/utils/isDrillingRock';
 
 const INERTIA = 200; // ms
@@ -44,9 +45,9 @@ export function mutateFollowSubmarine(
 
 /** Jitters the camera while a cell is drilled, the harder the ground the stronger, a boulder the most. */
 function mutateShake(entities: GameEntities) {
-  const { camera, cameraShake, groundTypes: cellTypes, submarine } = entities;
+  const { camera, cameraShake, ground, submarine } = entities;
   const target = submarine.drillTarget;
-  const type = target && cellTypes[cellTypes.length - 1 - target.level][target.column];
+  const type = target && getGroundType(ground, target.column, target.level);
   const groundOffset = type ? groundTypes.types[type].hardness * SHAKE_PER_HARDNESS : 0;
   const maxOffset = isDrillingRock(entities) ? ROCK_SHAKE : groundOffset;
 

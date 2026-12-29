@@ -10,6 +10,7 @@ import { CELL_SIZE, GASOLINE_CAN_AMOUNT, type GameEntities, SUBMARINE_SIZE } fro
 import { getChestCredits } from '@/utils/getChestCredits';
 import { getDepthAt } from '@/utils/getDepth';
 import { getEaseFactor } from '@/utils/getEaseFactor';
+import { getGroundType } from '@/utils/getGroundType';
 import { getHeading } from '@/utils/getHeading';
 import { getMinedAmount } from '@/utils/getMinedAmount';
 import { getResource } from '@/utils/getResource';
@@ -241,7 +242,6 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
 
   mutateRevealRocks(entities, delta);
 
-  const { map } = entities;
   const locked = submarine.drillTarget;
 
   // A mine blast can destroy the cell being drilled.
@@ -287,7 +287,7 @@ export const DrillHandler: GameSystem<GameEntities> = (entities, { time }) => {
     return entities;
   }
 
-  const type = entities.groundTypes[map.length - 1 - target.level][target.column];
+  const type = getGroundType(entities.ground, target.column, target.level);
   const speed = submarine.drillSpeed / NORMAL_DRILL_SPEED;
   const duration = (groundTypes.types[type].hardness * HARDNESS_DURATION) / speed;
 

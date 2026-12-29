@@ -1,7 +1,7 @@
 import groundTypes from '@assets/ground_types.json';
 import { LEVEL_CHARS } from '@/game/chars';
 import type { Resource } from '@/constants/resources';
-import type { GroundType } from './getGroundTypes';
+import type { GroundType } from './getGroundType';
 import { isPlainGround } from './isGround';
 
 export type ResourceRule = {

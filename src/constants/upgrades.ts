@@ -1,7 +1,7 @@
 import upgrades from '@assets/upgrades.json';
 
 import type { Submarine } from '@/constants/submarines';
-import type { GroundType } from '@/utils/getGroundTypes';
+import type { GroundType } from '@/utils/getGroundType';
 
 export type UpgradeModule = keyof (typeof upgrades)[Submarine];
 
