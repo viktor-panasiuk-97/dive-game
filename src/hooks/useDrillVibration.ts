@@ -11,7 +11,7 @@ import { isGameOver } from '@/utils/isGameOver';
 const TICK_PERIOD = 120; // ms
 const ROCK_TICK_PERIOD = 70; // ms
 
-/** Ticks while the submarine drills, hard and fast on a boulder, unless turned off in the settings. */
+/** Ticks while a cell is drilled, not on the way to the next one; hard and fast on a boulder, unless turned off in the settings. */
 export function useDrillVibration(loop: GameLoop<GameEntities>) {
   const enabled = useSettingsStore((state) => state.drillVibration);
 
@@ -21,7 +21,7 @@ export function useDrillVibration(loop: GameLoop<GameEntities>) {
     let tickedAt = 0;
 
     return loop.subscribe(() => {
-      if (!loop.entities.submarine.drilling || isGameOver(loop.entities)) return;
+      if (!loop.entities.submarine.drillTarget || isGameOver(loop.entities)) return;
 
       const now = performance.now();
       const isRock = isDrillingRock(loop.entities);

@@ -30,6 +30,11 @@ const BOB_HEIGHT = 5; // world px
 const BOB_PERIOD = 2000; // ms
 /** How fast the bobbing starts and stops, so the submarine doesn't jump. */
 const BOB_INERTIA = 200; // ms
+/** Back and forth along the nose while a cell is drilled. */
+const DIG_DISTANCE = 3; // world px
+const DIG_PERIOD = 200; // ms
+/** How fast it starts; it stops at once when the cell breaks. */
+const DIG_INERTIA = 80; // ms
 
 const DRILL_EFFECT_SHEET = createPartSheet(SPRITE_SOURCES.effectsDrill6x200, FRAMES);
 
@@ -72,7 +77,8 @@ export const SUBMARINE_OBJECT: WorldObject = {
   getSheets: ({ submarine }) => PARTS[submarine.id].map(({ sheet }) => sheet),
   createDrawer: (drawSprite) => {
     let bobStrength = 0;
-    let bobTime = 0;
+    let digStrength = 0;
+    let lastTime = 0;
 
     return (canvas, entities, now) => {
       const { submarine, gasoline } = entities;
@@ -80,10 +86,17 @@ export const SUBMARINE_OBJECT: WorldObject = {
       const isMoving = direction.x !== 0 || direction.y !== 0;
       const isIdle = !isMoving && !submarine.drilling && !submarine.drillTarget;
 
-      bobStrength += (Number(isIdle) - bobStrength) * getEaseFactor(now - bobTime, BOB_INERTIA);
-      bobTime = now;
+      const isDigging = !!submarine.drillTarget;
+      const delta = now - lastTime;
+
+      bobStrength += (Number(isIdle) - bobStrength) * getEaseFactor(delta, BOB_INERTIA);
+      digStrength = isDigging
+        ? digStrength + (1 - digStrength) * getEaseFactor(delta, DIG_INERTIA)
+        : 0;
+      lastTime = now;
 
       const bob = Math.sin((now / BOB_PERIOD) * Math.PI * 2) * BOB_HEIGHT * bobStrength;
+      const dig = Math.sin((now / DIG_PERIOD) * Math.PI * 2) * DIG_DISTANCE * digStrength;
       const target = {
         x: submarine.x + submarine.sink.x,
         y: -(submarine.y + submarine.sink.y + SUBMARINE_SIZE) + bob,
@@ -107,7 +120,7 @@ export const SUBMARINE_OBJECT: WorldObject = {
       canvas.scale(submarine.side, 1);
       const shake = isMoving ? Math.sin((now / SHAKE_PERIOD) * Math.PI * 2) * SHAKE_ANGLE : 0;
       canvas.rotate(submarine.pitch * -90 + shake, 0, 0);
-      canvas.translate(-centerX, -centerY);
+      canvas.translate(dig - centerX, -centerY);
 
       for (const { sheet, frames, duration, isDrill, isFan, isDrillEffect } of PARTS[
         submarine.id
