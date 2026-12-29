@@ -7,6 +7,7 @@ import type { VisibleArea } from '@engine/loop/visibleRange';
 import type { GameEntities } from '@/game/entities';
 import { CELL_SPRITES, createCellSpriteLayer } from './cellSprites';
 import { createGroundLayer, GROUND_SHEETS } from './ground';
+import { PLANT_SPRITE } from './plant';
 import { createWaterLayer, WATER_SHEETS } from './water';
 
 export const TILE_WORLD_SHEETS: WorldSheet[] = [
@@ -15,12 +16,18 @@ export const TILE_WORLD_SHEETS: WorldSheet[] = [
   ...CELL_SPRITES.map(({ sheet }) => sheet),
 ];
 
-/** The level tiles in view: the water, then the ground and the cell sprites over it. */
-export function createTileLayers(resources: WorldDrawerResources) {
+/**
+ * The level tiles in view: the water, then the ground and the cell sprites over it, without the
+ * plants when they sway.
+ */
+export function createTileLayers(resources: WorldDrawerResources, plantsSway: boolean) {
+  const cellSprites = plantsSway
+    ? CELL_SPRITES.filter((sprite) => sprite !== PLANT_SPRITE)
+    : CELL_SPRITES;
   const layers = [
     createWaterLayer(resources),
     createGroundLayer(resources),
-    ...CELL_SPRITES.map((sprite) => createCellSpriteLayer(resources, sprite)),
+    ...cellSprites.map((sprite) => createCellSpriteLayer(resources, sprite)),
   ];
 
   return {

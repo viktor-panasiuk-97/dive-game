@@ -24,6 +24,9 @@ export const GRAPHICS_PRESET_SETTINGS: Record<
   ultra: { graphicsQuality: 'high', frameRate: '90' },
 };
 
+/** Presets with the plants swaying; they stand still in the others. */
+export const SWAYING_PLANTS_PRESETS: ReadonlySet<GraphicsPreset> = new Set(['balanced', 'ultra']);
+
 const DEFAULT_PRESET_BY_QUALITY: Record<GraphicsQuality, FixedGraphicsPreset> = {
   veryLow: 'powerSaver',
   low: 'performance',

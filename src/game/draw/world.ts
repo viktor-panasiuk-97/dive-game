@@ -2,7 +2,9 @@ import type { WorldDrawer, WorldDrawerResources } from '@engine/EngineGameScene/
 
 import { mutateFillArea } from '@engine/loop/visibleRange';
 
+import { SWAYING_PLANTS_PRESETS } from '@/constants/graphicsPresets';
 import type { GameEntities } from '@/game/entities';
+import { useSettingsStore } from '@/store';
 import { BARGE_OBJECT } from './barge';
 import { drawBargeIndicator } from './bargeIndicator';
 import { EXPLOSION_OBJECT } from './explosion';
@@ -10,6 +12,7 @@ import { FISH_OBJECT } from './fish';
 import { GROUND_BURST_OBJECT } from './groundBurst';
 import { HEAP_OBJECT } from './heap';
 import { MINE_OBJECT } from './mine';
+import { SWAYING_PLANT_OBJECT } from './plant';
 import { RADAR_OBJECT } from './radar';
 import { createSpritePainter } from './spritePainter';
 import { SUBMARINE_OBJECT } from './submarine';
@@ -38,9 +41,11 @@ export const getWorldSheets = (entities: GameEntities) => [
 
 /** Draws the tiles and the objects over them, and the barge indicator on top. */
 export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<GameEntities> {
-  const tiles = createTileLayers(resources);
+  const plantsSway = SWAYING_PLANTS_PRESETS.has(useSettingsStore.getState().graphicsPreset);
+  const tiles = createTileLayers(resources, plantsSway);
+  const objects = plantsSway ? [SWAYING_PLANT_OBJECT, ...WORLD_OBJECTS] : WORLD_OBJECTS;
   const drawSprite = createSpritePainter(resources);
-  const drawers = WORLD_OBJECTS.map((object) => object.createDrawer(drawSprite));
+  const drawers = objects.map((object) => object.createDrawer(drawSprite));
   const view = { left: 0, right: 0, bottom: 0, top: 0 };
 
   return {
