@@ -10,7 +10,7 @@ import { GuideEntry } from './GuideEntry';
 import { GuideList } from './GuideList';
 
 const TILE_SIZE = 200; // sheet px
-const CHEST_SIZE = 150; // sheet px
+const CHEST_SIZE = 100; // sheet px
 
 const GROUND_TYPE_NAMES = Object.keys(groundTypes.types) as GroundType[];
 

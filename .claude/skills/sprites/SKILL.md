@@ -11,6 +11,6 @@ description: Sprite sheets and game images - SpriteSheet definitions, SPRITE_SOU
 - **HUD / UI**: `<Sprite sheet column row crop? scale>` (`@engine/ui/Sprite`).
 - `crop` (box inside a cell) is a workaround for sheets whose art doesn't fill the cells — each one is marked `TODO` (see `src/game/draw/gorilla.ts`).
 - Keep every image ≤ 4096 px on both sides (max texture size of weak / older GPUs). Re-pack wide sheets into more rows or downscale them; prefer sizes divisible by the grid so cells are whole pixels.
-- Game images (`assets/images/**` except `app/`) are WebP: lossless (`cwebp -lossless -z 9`); parallax layers may use lossy q85 when it's smaller. App icon / splash / favicon stay PNG (`app.json`).
+- Game images (`assets/images/**` except `app/`) are WebP: lossy q90 with alpha q100 when it's smaller, otherwise lossless (`cwebp -lossless -z 9`). App icon / splash / favicon stay PNG (`app.json`).
 - **Packs** (`assets/packs/<pack>/`, e.g. `xmas`): every image of a seasonal pack lives in its folder: `images/` (same layout as `assets/images`), `images-low/` (generated) and its own `sprites.json` (`{ "sprites": { ... } }`, paths relative to the pack's `images/`). `build:sprites` picks up each pack and writes all sheets into the one `SPRITE_SOURCES`.
 - **Ground placement snapshots**: after changing a decoration, enemy or object sheet/image, check/review `src/game/draw/__tests__/groundPlacementSnapshots.test.ts` (`npx jest src/game/draw/__tests__/groundPlacementSnapshots -u`), see `docs/testing.md`.

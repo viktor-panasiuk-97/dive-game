@@ -2,17 +2,17 @@
   "settingsHash": "ba358170b49bf353a09144d30f56aa73939afe62",
   "sprites": {
     "boats/leviathan.webp": {
-      "sourceHash": "4e67ba58dbe32dc65585de56a407b1860ccea79f",
+      "sourceHash": "bf232b53eece0ce52079fc95b8c529a0f0f73b66",
       "width": 455,
       "height": 195
     },
     "boats/minnow.webp": {
-      "sourceHash": "2a7e2ea8913422be11156fb8386691e5f391c516",
+      "sourceHash": "9263c9267d5d54f916f7c9bdccdd69a525e53a16",
       "width": 455,
       "height": 195
     },
     "boats/walrus.webp": {
-      "sourceHash": "6b665db138614cd772e1d8005b121a6e0746033b",
+      "sourceHash": "c27ee553b8e607e223a4ceb5c6b72ec6017632e4",
       "width": 455,
       "height": 195
     },
@@ -22,14 +22,14 @@
       "height": 130
     },
     "items/burr_repair_box.webp": {
-      "sourceHash": "0ad68e6cb66598843ae5447d7e87b05c7cd75cd1",
-      "width": 455,
-      "height": 195
+      "sourceHash": "d3661ed4ca62e901e9ee6ce8f8387e6528a9ff89",
+      "width": 228,
+      "height": 98
     },
     "items/radar_repair_box.webp": {
-      "sourceHash": "9bd604d407208ef8c87fa778ac9839e450d78ac2",
-      "width": 455,
-      "height": 195
+      "sourceHash": "399b73393730e2c66a8ad13b51429835a9e348f9",
+      "width": 228,
+      "height": 98
     },
     "objects/fish_sheet.webp": {
       "sourceHash": "f3a3c3848c092d3e2077c8fa319c40d1e68f8cde",
@@ -42,87 +42,87 @@
       "height": 65
     },
     "objects/mine_7x300.webp": {
-      "sourceHash": "da9fe8a8450c29dda7412523dd0c7096af2b9f16",
+      "sourceHash": "91f528c36dd530807d5fe414df07331c3e34ac06",
       "width": 1365,
       "height": 195
     },
     "objects/plants_sheet.webp": {
-      "sourceHash": "30123735991393ea64871c72a2581ce8fc74a36a",
+      "sourceHash": "638d709023b1af24e6c1d8dee98b22e1959210cc",
       "width": 650,
       "height": 260
     },
     "objects/resources.webp": {
-      "sourceHash": "4909682f4be761e6e9b589f48a86248d454eb5d3",
+      "sourceHash": "3253e344acca3a941605cfb7e12d61ead0689726",
       "width": 1820,
       "height": 130
     },
     "objects/resources/copper_explosion_6x200.webp": {
-      "sourceHash": "7f66f8566de46ced7aaa3d17e24de5dad67fd9cb",
+      "sourceHash": "395fc84c70b3e55f087c167d13c5d1171a541048",
       "width": 780,
       "height": 130
     },
     "objects/resources/iron_explosion_6x200.webp": {
-      "sourceHash": "ec260e923c16f3b2a4b0e7cb3620951d7e3a8f95",
+      "sourceHash": "dc52288159b0bf348e59f10094bf566e1cf1abd0",
       "width": 780,
       "height": 130
     },
     "objects/resources/quartz_explosion_6x200.webp": {
-      "sourceHash": "239db8b8d9758eacf9212b85779226d01cc67fde",
+      "sourceHash": "cbabb94df86099dc6bc0c18f515cffc0bbcef1d6",
       "width": 780,
       "height": 130
     },
     "objects/resources/amethyst_explosion_6x200.webp": {
-      "sourceHash": "8f75126af5ef12684a683dc536348958b7bf3ed3",
+      "sourceHash": "4259484283c1aef23e27af17cd5dd536e25b6c40",
       "width": 780,
       "height": 130
     },
     "objects/resources/emerald_explosion_6x200.webp": {
-      "sourceHash": "3491167a926219ddefed6a033f3eef5a4999ecae",
+      "sourceHash": "e15bd6748841f35766e59a5e1d1a7cb11ddfba84",
       "width": 780,
       "height": 130
     },
     "objects/resources/sapphire_explosion_6x200.webp": {
-      "sourceHash": "6964a5e0153e157e582c1265684b6d0e24af8c72",
+      "sourceHash": "2ff4b5fbda708aa62b3da515ded3d9887005b76c",
       "width": 780,
       "height": 130
     },
     "objects/resources/ruby_explosion_6x200.webp": {
-      "sourceHash": "6148d3fbcdd58764dcae92224859f48c193ca856",
+      "sourceHash": "41f7879c1003f09b207c9ac1d2f3678670d27c17",
       "width": 780,
       "height": 130
     },
     "objects/resources/platinum_explosion_6x200.webp": {
-      "sourceHash": "50710fecdc56748f6e5073ca591160ae10be62c8",
+      "sourceHash": "df7e590e1f026f4fe491d825661ceb729b4c9479",
       "width": 780,
       "height": 130
     },
     "objects/resources/diamond_explosion_6x200.webp": {
-      "sourceHash": "965641beb6f257cde8a552a92090b607b31eb54a",
+      "sourceHash": "4132269c61e5e287b873a40ce1e6774bb45c0aa4",
       "width": 780,
       "height": 130
     },
     "objects/resources/uranium_explosion_6x200.webp": {
-      "sourceHash": "4918404daaf72d5b7e8bdab9e18752b10d1fb28e",
+      "sourceHash": "24f40f6ee9c832786450e8a56504484c14c25e6c",
       "width": 780,
       "height": 130
     },
     "objects/resources/abyssal_explosion_6x200.webp": {
-      "sourceHash": "d2258dccef1379f4678ddd08279a36aad0316a03",
+      "sourceHash": "dc1c5bd29fdfbf6d18c7ce2b079ede0efba0c2e4",
       "width": 780,
       "height": 130
     },
     "objects/resources/coal_explosion_6x200.webp": {
-      "sourceHash": "9abc998507ca67f093cc0520352e15215309af09",
+      "sourceHash": "f1fbd3ae3da59a0f3a25288d6ec9bc16b568d3fb",
       "width": 780,
       "height": 130
     },
     "objects/resources/gold_explosion_6x200.webp": {
-      "sourceHash": "9cae632117c8cb1c59e7703d7d3aed61814bb4e9",
+      "sourceHash": "1be6dc3bd93ed77a8a13d5e5c294e0ff5ca2df21",
       "width": 780,
       "height": 130
     },
     "objects/resources/silver_explosion_6x200.webp": {
-      "sourceHash": "48f4bb07f73aaa9fb45a6d317f50bf35cc8db349",
+      "sourceHash": "03053c1b9fdb29458017167f6961a07e9a9d6551",
       "width": 780,
       "height": 130
     },
@@ -162,9 +162,9 @@
       "height": 130
     },
     "tiles/chest.webp": {
-      "sourceHash": "e631aeec4ea21d2e948961118e8d3e4ce705e4d5",
-      "width": 98,
-      "height": 98
+      "sourceHash": "e026d0d08fba9146370a46a879793768a4de2282",
+      "width": 65,
+      "height": 65
     },
     "tiles/basalt_sheet.webp": {
       "sourceHash": "2bc501f9e6065fca21d05e9085164d5f81d3e54c",
@@ -182,7 +182,7 @@
       "height": 520
     },
     "tiles/ground_sheet.webp": {
-      "sourceHash": "2fa2bced2acfd4de7cb60256cf0e85e2aa2ea910",
+      "sourceHash": "7cd70c16f77a51c18c844f2a377333a2f5fbe2de",
       "width": 520,
       "height": 520
     },
