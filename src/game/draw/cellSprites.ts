@@ -66,7 +66,7 @@ const PLANT: CellSprite = {
 const ROCK = createCellIcon(LEVEL_CHARS.shownRock, SPRITE_SOURCES.tilesBlockedRock, 200, CELL_SIZE);
 const GASOLINE = createCellIcon(LEVEL_CHARS.gasoline, SPRITE_SOURCES.objectsGasoline, 100, 60);
 /** A chest where the drill has found one. */
-const CHEST = createCellIcon(LEVEL_CHARS.shownChest, SPRITE_SOURCES.tilesChest, 150, 140);
+const CHEST = createCellIcon(LEVEL_CHARS.shownChest, SPRITE_SOURCES.tilesChest, 150, 70);
 
 /** In drawing order. */
 export const CELL_SPRITES = [PLANT, GASOLINE, ROCK, CHEST];
