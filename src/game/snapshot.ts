@@ -2,7 +2,7 @@ import type { Boat } from '@/constants/boats';
 import type { LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
 import { LEVEL_CHARS } from './chars';
-import type { GameEntities } from './entities';
+import { FADE_DURATION, type GameEntities } from './entities';
 import { createFishGrid } from './fishGrid';
 import { createHeapGrid } from './heapGrid';
 
@@ -71,7 +71,7 @@ export function mutateResumeSnapshot(entities: GameEntities, snapshot: GameSnaps
   Object.assign(submarine, snapshot.position, { side: snapshot.side });
   entities.fish = copyEach(snapshot.fish);
   entities.fishGrid = createFishGrid(entities.fish);
-  entities.heaps = copyEach(snapshot.heaps);
+  entities.heaps = snapshot.heaps.map((heap) => ({ ...heap, elapsed: FADE_DURATION }));
   entities.heapGrid = createHeapGrid(entities.heaps);
   entities.armedMines = copyEach(snapshot.armedMines);
   entities.gasoline = Math.min(capacity.gasoline, snapshot.gasoline);

@@ -18,7 +18,7 @@ import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { isDrillingRock } from '@/utils/isDrillingRock';
 import { isGround } from '@/utils/isGround';
 import { overlapsGround } from '@/utils/overlapsGround';
-import { mutateClearCell, mutateSetCell } from '@/game/systems/clearCell';
+import { mutateClearCell, mutateRevealCell } from '@/game/systems/clearCell';
 import { mutateLoadTrunk } from '@/game/systems/loadTrunk';
 import { findTurnPosition } from './submarine';
 
@@ -157,7 +157,7 @@ function mutateRevealRocks(entities: GameEntities, delta: number) {
 
     if (rock.elapsed < ROCK_REVEAL_DELAY) continue;
 
-    mutateSetCell(entities, rock.column, rock.level, LEVEL_CHARS.shownRock);
+    mutateRevealCell(entities, rock.column, rock.level, LEVEL_CHARS.shownRock);
     rockReveals.splice(index, 1);
   }
 }
@@ -166,7 +166,7 @@ function mutateRevealRocks(entities: GameEntities, delta: number) {
 function mutateRevealChest(entities: GameEntities, column: number, level: number) {
   if (getCellChar(entities, column, level) !== LEVEL_CHARS.chest) return;
 
-  mutateSetCell(entities, column, level, LEVEL_CHARS.shownChest);
+  mutateRevealCell(entities, column, level, LEVEL_CHARS.shownChest);
 }
 
 /** Turns the drilled cell into water, along with the plant on it, and moves the submarine to where the drill got, if it fits. */

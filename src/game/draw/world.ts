@@ -7,6 +7,7 @@ import type { GameEntities } from '@/game/entities';
 import { useSettingsStore } from '@/store';
 import { BARGE_OBJECT } from './barge';
 import { drawBargeIndicator } from './bargeIndicator';
+import { CELL_FADE_OBJECT } from './cellFade';
 import { EXPLOSION_OBJECT } from './explosion';
 import { FISH_OBJECT } from './fish';
 import { GROUND_BURST_OBJECT } from './groundBurst';
@@ -22,6 +23,7 @@ import type { WorldObject } from './worldObject';
 
 /** In drawing order, over the tiles. */
 const WORLD_OBJECTS: WorldObject[] = [
+  CELL_FADE_OBJECT,
   FISH_OBJECT,
   MINE_OBJECT,
   HEAP_OBJECT,

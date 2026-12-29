@@ -22,6 +22,7 @@ export const AIR_CAPACITY = 1000; // kg
 export const MODULE_HEALTH_CAPACITY = 100;
 export const STATION_MODULE_HEALTH = 10; // health points
 export const DAMAGE_IMMUNITY_DURATION = 1000; // ms
+export const FADE_DURATION = 250; // ms
 export const HEAP_SIZE = { width: 140, height: 105 }; // world px
 
 export type LevelSound = 'groundBreak' | 'pickup' | 'mineExplosion' | 'radarPing';
@@ -53,7 +54,21 @@ export type GameEntities = LoopEntities & {
     row: number;
     resource: Resource;
     amount: number;
+    /** Time since it fell out (ms), counted while it fades in. */
+    elapsed: number;
   }[];
+  /** Heaps just taken in full that are fading out, with the time since (ms). */
+  takenHeaps: GameEntities['heaps'];
+  /** Cell sprites that are fading in or out, with the time so far (ms). `char` is the one of the sprite. */
+  cellFades: {
+    char: string;
+    column: number;
+    level: number;
+    isAppearing: boolean;
+    elapsed: number;
+  }[];
+  /** Finished fades of the sprites that appeared and aren't in their tile layer yet. */
+  shownSprites: GameEntities['cellFades'];
   /** `heaps` by cell. */
   heapGrid: GridIndex<GameEntities['heaps'][number]>;
   /** True while no heap can move: none sank on the last check and no cell or heap changed since. */
@@ -230,6 +245,9 @@ export function createGameEntities(
     dugCells: [],
     explosions: [],
     heaps: [],
+    takenHeaps: [],
+    cellFades: [],
+    shownSprites: [],
     heapGrid: createHeapGrid([]),
     heapsSettled: false,
     fish,

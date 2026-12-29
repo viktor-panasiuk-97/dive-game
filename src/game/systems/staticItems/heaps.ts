@@ -76,6 +76,8 @@ export const HEAPS = defineStaticItem<GameEntities['heaps'][number]>({
 
     if (heap.amount === 0) {
       mutateRemoveHeap(entities, heap);
+      heap.elapsed = 0;
+      entities.takenHeaps.push(heap);
       entities.heapsSettled = false;
     }
   },

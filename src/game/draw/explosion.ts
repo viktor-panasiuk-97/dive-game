@@ -12,6 +12,7 @@ const FRAME_SIZE = 200; // sheet px
 const FRAMES = 6;
 const MINE_IDLE_FRAMES = 1;
 const SIZE = CELL_SIZE * 1.4; // world px
+const FADE_START = 0.6; // part of the explosion
 
 const createResourceSheet = (source: SpriteSource) =>
   createSheet(source, { frameWidth: FRAME_SIZE, columns: FRAMES, drawWidth: SIZE });
@@ -21,7 +22,7 @@ const SHEETS = {
   mine: MINE_SHEET,
 };
 
-/** The resource and mine explosions over their cells. */
+/** The resource and mine explosions over their cells, fading out at the end. */
 export const EXPLOSION_OBJECT: WorldObject = {
   getSheets: () => Object.values(SHEETS),
   createDrawer:
@@ -31,7 +32,8 @@ export const EXPLOSION_OBJECT: WorldObject = {
         if (kind === 'ground') continue;
 
         const firstFrame = kind === 'mine' ? MINE_IDLE_FRAMES : 0;
-        const frame = Math.min(Math.floor((elapsed / EXPLOSION_DURATION) * FRAMES), FRAMES - 1);
+        const progress = Math.min(elapsed / EXPLOSION_DURATION, 1);
+        const frame = Math.min(Math.floor(progress * FRAMES), FRAMES - 1);
 
         drawSprite(
           canvas,
@@ -42,6 +44,7 @@ export const EXPLOSION_OBJECT: WorldObject = {
           -(level + 0.5) * CELL_SIZE - SIZE / 2,
           SIZE,
           SIZE,
+          Math.min((1 - progress) / (1 - FADE_START), 1),
         );
       }
     },

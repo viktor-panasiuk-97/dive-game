@@ -51,7 +51,14 @@ function mutateDropHeap(entities: GameEntities, column: number, level: number) {
 
   const amount = getMinedAmount(RESOURCES[resource].regularNumberInTile, Math.random);
 
-  mutateAddHeap(entities, { column, y: level * CELL_SIZE, row: level, resource, amount });
+  mutateAddHeap(entities, {
+    column,
+    y: level * CELL_SIZE,
+    row: level,
+    resource,
+    amount,
+    elapsed: 0,
+  });
   mutateClearCell(entities, column, level);
 }
 

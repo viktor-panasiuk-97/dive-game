@@ -1,7 +1,7 @@
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 
 import { LEVEL_CHARS } from '@/game/chars';
-import { CELL_SIZE } from '@/game/entities';
+import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { PLANT_SPRITE } from './plant';
 import { createSheet, type FrameSheet } from './sheet';
@@ -42,16 +42,36 @@ const CHEST = createCellIcon(LEVEL_CHARS.shownChest, SPRITE_SOURCES.tilesChest, 
 /** In drawing order. */
 export const CELL_SPRITES = [PLANT_SPRITE, GASOLINE, ROCK, CHEST];
 
-/** A layer with the sprite on each of its cells. */
+const isAppearingAt = (
+  { cellFades }: GameEntities,
+  char: string,
+  column: number,
+  level: number,
+) => {
+  for (let index = 0; index < cellFades.length; index++) {
+    const fade = cellFades[index];
+
+    if (fade.isAppearing && fade.column === column && fade.level === level && fade.char === char) {
+      return true;
+    }
+  }
+
+  return false;
+};
+
+/** A layer with the sprite on each of its cells, without the ones that are still appearing. */
 export function createCellSpriteLayer(
   resources: WorldDrawerResources,
   { char, sheet, overhang, getFrame }: CellSprite,
 ) {
   const batches = createSheetBatches(resources, [sheet]);
 
-  return createTileLayer((canvas, block, { map }) => {
+  return createTileLayer((canvas, block, entities) => {
+    const { map } = entities;
+
     forEachBlockCell(block, map[0].length, map.length, (column, level) => {
       if (map[map.length - 1 - level][column] !== char) return;
+      if (isAppearingAt(entities, char, column, level)) return;
 
       const { frame, size, bottom } = getFrame(column, level);
 

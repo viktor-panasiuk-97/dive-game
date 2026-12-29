@@ -4,7 +4,7 @@ import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer'
 import type { WorldSheet } from '@engine/graphics/types';
 import type { VisibleArea } from '@engine/loop/visibleRange';
 
-import type { GameEntities } from '@/game/entities';
+import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { CELL_SPRITES, createCellSpriteLayer } from './cellSprites';
 import { createGroundLayer, GROUND_SHEETS } from './ground';
 import { PLANT_SPRITE } from './plant';
@@ -24,10 +24,13 @@ export function createTileLayers(resources: WorldDrawerResources, plantsSway: bo
   const cellSprites = plantsSway
     ? CELL_SPRITES.filter((sprite) => sprite !== PLANT_SPRITE)
     : CELL_SPRITES;
+  const spriteLayers = new Map(
+    cellSprites.map((sprite) => [sprite.char, createCellSpriteLayer(resources, sprite)]),
+  );
   const layers = [
     createWaterLayer(resources),
     createGroundLayer(resources),
-    ...cellSprites.map((sprite) => createCellSpriteLayer(resources, sprite)),
+    ...spriteLayers.values(),
   ];
 
   return {
@@ -36,6 +39,11 @@ export function createTileLayers(resources: WorldDrawerResources, plantsSway: bo
         for (const layer of layers) layer.invalidateAt(cell.x, cell.y);
       }
       entities.dugCells.length = 0;
+
+      for (const { char, column, level } of entities.shownSprites) {
+        spriteLayers.get(char)?.invalidateAt(column * CELL_SIZE, level * CELL_SIZE);
+      }
+      entities.shownSprites.length = 0;
 
       for (const layer of layers) layer.draw(canvas, view, entities);
     },

@@ -1,0 +1,36 @@
+import { CELL_SIZE, FADE_DURATION } from '@/game/entities';
+import { CELL_SPRITES } from './cellSprites';
+import type { WorldObject } from './worldObject';
+
+const SPRITES = new Map(CELL_SPRITES.map((sprite) => [sprite.char, sprite]));
+
+/** The cell sprites that are appearing or disappearing; the tile layers draw the rest. */
+export const CELL_FADE_OBJECT: WorldObject = {
+  createDrawer:
+    (drawSprite) =>
+    (canvas, { map, cellFades }) => {
+      for (let index = 0; index < cellFades.length; index++) {
+        const { char, column, level, isAppearing, elapsed } = cellFades[index];
+        const sprite = SPRITES.get(char);
+
+        if (!sprite) continue;
+        // Broken before it has fully appeared: only its disappearing is drawn.
+        if (isAppearing && map[map.length - 1 - level][column] !== char) continue;
+
+        const progress = Math.min(elapsed / FADE_DURATION, 1);
+        const { frame, size, bottom } = sprite.getFrame(column, level);
+
+        drawSprite(
+          canvas,
+          sprite.sheet,
+          frame,
+          0,
+          (column + 0.5) * CELL_SIZE - size / 2,
+          -level * CELL_SIZE - bottom - size,
+          size,
+          size,
+          isAppearing ? progress : 1 - progress,
+        );
+      }
+    },
+};

@@ -23,8 +23,8 @@ export const MINE_SHEET = createSheet(SPRITE_SOURCES.objectsMine7x300, {
 });
 
 /**
- * The mines floating in water in view, bobbing on the waves. Armed mines fade in and out, the
- * hidden ground ones included.
+ * The mines floating in water in view, bobbing on the waves. Armed mines fade in and out; the hidden
+ * ground ones smoothly appear first.
  */
 export const MINE_OBJECT: WorldObject = {
   getSheets: () => [MINE_SHEET],
@@ -56,7 +56,16 @@ export const MINE_OBJECT: WorldObject = {
 
           const phase = (now / BOB_PERIOD) * Math.PI * 2 + column * BOB_PHASE_STEP + level;
           const bob = isFloating ? Math.sin(phase) * BOB_HEIGHT : 0;
-          const pulse = armed ? (1 + Math.cos((armed.elapsed / FADE_PERIOD) * Math.PI * 2)) / 2 : 1;
+          let opacity = 1;
+
+          if (armed) {
+            const periods = armed.elapsed / FADE_PERIOD;
+            const isAppearing = !isFloating && periods < 1;
+
+            opacity = isAppearing
+              ? (1 - Math.cos(periods * Math.PI)) / 2
+              : MIN_ALPHA + ((1 - MIN_ALPHA) * (1 + Math.cos(periods * Math.PI * 2))) / 2;
+          }
 
           drawSprite(
             canvas,
@@ -67,7 +76,7 @@ export const MINE_OBJECT: WorldObject = {
             -(level + 0.5) * CELL_SIZE - SIZE / 2 + bob,
             SIZE,
             SIZE,
-            MIN_ALPHA + (1 - MIN_ALPHA) * pulse,
+            opacity,
           );
         }
       }

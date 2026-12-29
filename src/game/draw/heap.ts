@@ -1,5 +1,7 @@
-import { RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
-import { CELL_SIZE, type GameEntities, HEAP_SIZE } from '@/game/entities';
+import type { SkCanvas } from '@shopify/react-native-skia';
+
+import { type Resource, RESOURCE_NAMES, RESOURCES } from '@/constants/resources';
+import { CELL_SIZE, FADE_DURATION, type GameEntities, HEAP_SIZE } from '@/game/entities';
 import { mutateFillHeapsInArea } from '@/game/heapGrid';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { createSheet } from './sheet';
@@ -25,14 +27,36 @@ const SHEETS = new Map(
   ]),
 );
 
-/** The fallen resource heaps in view. */
+/** The fallen resource heaps in view, fading in, and the taken ones fading out. */
 export const HEAP_OBJECT: WorldObject = {
   getSheets: () => [...SHEETS.values()],
   createDrawer: (drawSprite) => {
     const inView: GameEntities['heaps'] = [];
     const area = { left: 0, right: 0, bottom: 0, top: 0 };
 
-    return (canvas, { heapGrid }, _now, view) => {
+    const drawHeap = (
+      canvas: SkCanvas,
+      column: number,
+      y: number,
+      resource: Resource,
+      opacity: number,
+    ) => {
+      const { heapSprite, heapColumn } = RESOURCES[resource];
+
+      drawSprite(
+        canvas,
+        SHEETS.get(heapSprite)!,
+        heapColumn,
+        0,
+        (column + 0.5) * CELL_SIZE - SIZE / 2,
+        -y - ART_BOTTOM * SCALE,
+        SIZE,
+        SIZE,
+        opacity,
+      );
+    };
+
+    return (canvas, { heapGrid, takenHeaps }, _now, view) => {
       // A heap is listed by its bottom cell, but its art reaches past it.
       area.left = view.left;
       area.right = view.right;
@@ -40,19 +64,16 @@ export const HEAP_OBJECT: WorldObject = {
       area.top = view.top + SIZE;
       mutateFillHeapsInArea(inView, heapGrid, area);
 
-      for (const { column, y, resource } of inView) {
-        const { heapSprite, heapColumn } = RESOURCES[resource];
+      for (let index = 0; index < inView.length; index++) {
+        const { column, y, resource, elapsed } = inView[index];
 
-        drawSprite(
-          canvas,
-          SHEETS.get(heapSprite)!,
-          heapColumn,
-          0,
-          (column + 0.5) * CELL_SIZE - SIZE / 2,
-          -y - ART_BOTTOM * SCALE,
-          SIZE,
-          SIZE,
-        );
+        drawHeap(canvas, column, y, resource, Math.min(elapsed / FADE_DURATION, 1));
+      }
+
+      for (let index = 0; index < takenHeaps.length; index++) {
+        const { column, y, resource, elapsed } = takenHeaps[index];
+
+        drawHeap(canvas, column, y, resource, Math.max(1 - elapsed / FADE_DURATION, 0));
       }
     };
   },
