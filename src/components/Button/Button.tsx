@@ -5,6 +5,7 @@ import { useClickSound } from '@/hooks/useClickSound';
 import { usePendingPress } from '@/hooks/usePendingPress';
 
 const SMALL_HIT_SLOP = { top: 8, bottom: 8 }; // dp, brings the small button to 48 dp
+const THIN_HIT_SLOP = { top: 18 }; // dp, the same for the thin one, which sits at the row's bottom
 
 type ButtonProps = {
   title: string;
@@ -20,8 +21,8 @@ type ButtonProps = {
   changesCredits?: boolean;
   /** `filled` is for light backgrounds. */
   variant?: 'outline' | 'filled';
-  /** `compact` is only narrower, `small` sits in the bottom right corner of its row, `square` holds a single sign. */
-  size?: 'regular' | 'compact' | 'small' | 'square';
+  /** `compact` is only narrower, `small` sits in the bottom right corner of its row, `square` holds a single sign, `thin` is a low `small`, for rows of 48 dp or more. */
+  size?: 'regular' | 'compact' | 'small' | 'thin' | 'square';
   /** Makes the button a tab, outlined while `true`. */
   selected?: boolean;
 };
@@ -48,13 +49,14 @@ export function Button({
       accessibilityState={{ disabled: inactive, busy: pending, selected }}
       accessibilityLabel={accessibilityLabel}
       disabled={inactive}
-      hitSlop={size === 'small' ? SMALL_HIT_SLOP : undefined}
+      hitSlop={size === 'small' ? SMALL_HIT_SLOP : size === 'thin' ? THIN_HIT_SLOP : undefined}
       onPress={withClickSound(changesCredits ? press : onPress)}
       style={({ pressed }) => [
         styles.root,
         styles[variant],
         size === 'compact' && styles.compact,
         size === 'small' && styles.small,
+        size === 'thin' && styles.thin,
         size === 'square' && styles.square,
         selected !== undefined && styles.tab,
         selected && styles.selected,
@@ -63,7 +65,7 @@ export function Button({
       ]}
     >
       {leading}
-      <Text style={styles.title}>{title}</Text>
+      <Text style={[styles.title, size === 'thin' && styles.thinTitle]}>{title}</Text>
       {icon && <Image source={icon} style={styles.icon} fadeDuration={0} />}
       {inactive && <View style={styles.overlay} />}
     </Pressable>
@@ -99,6 +101,12 @@ const styles = StyleSheet.create({
     marginBottom: 8, // dp
     paddingVertical: 4, // dp
     paddingHorizontal: 8, // dp
+  },
+  thin: {
+    alignSelf: 'flex-end',
+    minWidth: 0,
+    paddingVertical: 4, // dp
+    paddingHorizontal: 14, // dp
   },
   square: {
     minWidth: 48, // dp
@@ -136,5 +144,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     color: '#ffffff',
+  },
+  thinTitle: {
+    fontSize: 14,
+    lineHeight: 20,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
   },
 });

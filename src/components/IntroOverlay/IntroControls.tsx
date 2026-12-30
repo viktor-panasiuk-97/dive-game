@@ -1,5 +1,13 @@
 import { useTranslation } from 'react-i18next';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Animated,
+  Image,
+  type ImageSourcePropType,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import { Button } from '@/components/Button';
 import { useUiWindowDimensions } from '@engine/ui/useUiScale';
@@ -12,9 +20,14 @@ const BOTTOM_WIDTH = 440; // dp
 const CORNER_CONTROLS_WIDTH = 176; // dp, the pad and the dive buttons
 const MENU_BUTTON_WIDTH = 280; // dp
 const EDGE_GAP = 8; // dp
+const PORTRAIT_HEIGHT = 80; // dp
+const CARD_PADDING = 8; // dp
+const PORTRAIT_OVERLAP = CARD_PADDING; // dp, any more would cover the button
 
 type IntroControlsProps = {
   message: string;
+  /** Who says the message. */
+  portrait?: ImageSourcePropType;
   /**
    * `side` is right of the menu, `bottom` is for the screens with no room there, `dive` is at the
    * bottom between the dive controls.
@@ -30,6 +43,7 @@ type IntroControlsProps = {
 /** With `onNext` covers the screen, so a tap outside the card goes to the next step. */
 export function IntroControls({
   message,
+  portrait,
   placement,
   isLast,
   canSkip,
@@ -50,25 +64,32 @@ export function IntroControls({
       <View style={[styles.slot, styles[placement === 'dive' ? 'bottom' : placement]]}>
         <Animated.View
           renderToHardwareTextureAndroid
-          style={[styles.card, { width: cardWidths[placement], transform: [{ scale }] }]}
+          style={[
+            styles.frame,
+            portrait ? styles.portraitSpace : null,
+            { width: cardWidths[placement], transform: [{ scale }] },
+          ]}
         >
-          <View style={styles.row}>
-            <Text style={styles.message} accessibilityLiveRegion="polite">
-              {message}
-            </Text>
-            {onNext && (
-              <Button
-                title={t(isLast ? 'intro.done' : 'intro.next')}
-                onPress={onNext}
-                size="small"
-              />
+          <View style={styles.card}>
+            <View style={[styles.row, portrait ? styles.portraitRow : null]}>
+              <Text style={styles.message} accessibilityLiveRegion="polite">
+                {message}
+              </Text>
+              {onNext && (
+                <Button
+                  title={t(isLast ? 'intro.done' : 'intro.next')}
+                  onPress={onNext}
+                  size={portrait ? 'thin' : 'small'}
+                />
+              )}
+            </View>
+            {canSkip && (
+              <Pressable accessibilityRole="link" hitSlop={12} onPress={withClickSound(onSkip)}>
+                <Text style={styles.skip}>{t('intro.skip')}</Text>
+              </Pressable>
             )}
           </View>
-          {canSkip && (
-            <Pressable accessibilityRole="link" hitSlop={12} onPress={withClickSound(onSkip)}>
-              <Text style={styles.skip}>{t('intro.skip')}</Text>
-            </Pressable>
-          )}
+          {portrait ? <Image source={portrait} style={styles.portrait} fadeDuration={0} /> : null}
         </Animated.View>
       </View>
     </View>
@@ -96,15 +117,34 @@ const styles = StyleSheet.create({
     bottom: EDGE_GAP,
     alignItems: 'center',
   },
+  frame: {
+    pointerEvents: 'box-none',
+  },
+  // Keeps the portrait inside the frame: the hardware texture clips anything outside it.
+  portraitSpace: {
+    paddingTop: PORTRAIT_HEIGHT - PORTRAIT_OVERLAP,
+  },
   card: {
     gap: 6, // dp
-    padding: 8, // dp
+    padding: CARD_PADDING,
     backgroundColor: 'rgba(11, 34, 57, 0.9)',
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12, // dp
+  },
+  // Room for the touch area of the thin button.
+  portraitRow: {
+    minHeight: 48, // dp
+  },
+  portrait: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    width: 60, // dp
+    height: PORTRAIT_HEIGHT,
+    pointerEvents: 'none',
   },
   message: {
     flex: 1,

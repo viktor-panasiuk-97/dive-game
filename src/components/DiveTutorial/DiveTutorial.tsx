@@ -4,6 +4,7 @@ import { UiScaleView } from '@engine/ui/UiScaleView';
 
 import { IntroControls } from '@/components/IntroOverlay';
 import type { useDiveTutorial } from '@/hooks/useDiveTutorial';
+import captain from '@assets/images/ui/captain.webp';
 
 type DiveTutorialProps = {
   tutorial: ReturnType<typeof useDiveTutorial>;
@@ -20,6 +21,7 @@ export function DiveTutorial({ tutorial }: DiveTutorialProps) {
     <UiScaleView pointerEvents="box-none">
       <IntroControls
         message={t(`intro.dive.${step.id}`)}
+        portrait={captain}
         placement="dive"
         isLast={false}
         canSkip={!isLast}

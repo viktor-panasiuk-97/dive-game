@@ -43,20 +43,20 @@
     },
     "diveTitle": "Wanna try an introduction dive?",
     "dive": {
-      "welcome": "This is your submarine, and your boat waits above. Mine resources, bring them to the boat and sell them.",
-      "move": "Hold the pad and swim around.",
-      "speed": "Hold this button to swim faster. It burns more gasoline.",
-      "depth": "Your depth. Deeper than your submarine can stand, it takes damage and uses more air.",
-      "gasoline": "Gasoline burns while you swim and drill. Without it you sink, and the dive is over.",
-      "air": "Air runs out under water. Without it your submarine takes damage.",
-      "health": "Hull health. At zero the dive is over. Beware of mines and fish.",
-      "modules": "The drill and the radar wear out. The drill also overheats in hard ground.",
-      "drill": "Swim down, then point the pad into the ground to drill. Mine 100 kg of coal.",
-      "capacity": "Your cargo hold. When it is full, unload at the boat.",
-      "radar": "Press the radar to find resources hidden nearby.",
-      "unload": "Swim up under your boat to unload.",
+      "welcome": "Ahoy, rookie! I'm your captain. This is your submarine, and your boat waits above. Mine resources, bring them up and we'll sell them.",
+      "move": "First, find your sea legs. Hold the pad and swim around.",
+      "speed": "In a hurry, sailor? Hold this button to swim faster, but it burns more gasoline.",
+      "depth": "Watch your depth. Go deeper than your submarine can stand, and it takes damage and uses more air.",
+      "gasoline": "Gasoline burns while you swim and drill. Run dry and you'll sink, and that ends the dive.",
+      "air": "Air runs out down there. Without it your submarine takes damage, so keep an eye on it.",
+      "health": "That's your hull. At zero the dive is over. Steer clear of mines and fish!",
+      "modules": "Your drill and radar wear out. In hard ground the drill overheats too.",
+      "drill": "Time to work! Swim down, point the pad into the ground and drill. Bring me 100 kg of coal.",
+      "capacity": "Here's your cargo hold. When it's full, unload at the boat.",
+      "radar": "Press the radar, and let's see what's hiding nearby.",
+      "unload": "Fine haul! Now swim up under your boat to unload.",
       "boat": "The boat carries gasoline, air and your cargo. Stay under it to refill.",
-      "leave": "Press the button by the boat to leave and sell your cargo."
+      "leave": "Well done, sailor! Press the button by the boat to head home and sell your cargo."
     }
   },
   "about": {
