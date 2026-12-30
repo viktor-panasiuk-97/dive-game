@@ -1,7 +1,7 @@
 {
   "price": 7500,
   "chestCredits": 1800,
-  "finds": { "gasoline": 0.02, "rock": 0.08, "chest": 0.007 },
+  "finds": { "gasoline": 0.02, "rock": 0.08, "chest": 0.007, "oil": 0.025 },
   "resources": {
     "silver": { "chance": 0.06, "minDepth": 0 },
     "gold": { "chance": 0.018, "minDepth": 0 },
