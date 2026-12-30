@@ -38,7 +38,7 @@ function RootLayout() {
       <ModalHost>
         <View
           style={styles.root}
-          importantForAccessibility={isTourShown ? 'no-hide-descendants' : 'auto'}
+          importantForAccessibility={isTourShown || isPortrait ? 'no-hide-descendants' : 'auto'}
         >
           <Stack
             screenOptions={{ headerShown: false }}

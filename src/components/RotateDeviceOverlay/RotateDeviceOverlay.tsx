@@ -1,34 +1,35 @@
 import { router } from 'expo-router';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, Modal, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, StyleSheet, Text, View } from 'react-native';
 
-/** Full-screen notice shown while the window is portrait (Android 16+ large screens, split-screen). */
 function goBack() {
   if (router.canGoBack()) router.back();
   else BackHandler.exitApp();
 }
 
+/** Full-screen notice shown while the window is portrait (Android 16+ large screens, split-screen). */
 export function RotateDeviceOverlay() {
   const { t } = useTranslation();
 
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      goBack();
+      return true;
+    });
+    return () => subscription.remove();
+  }, []);
+
   return (
-    <Modal
-      visible
-      animationType="none"
-      statusBarTranslucent
-      navigationBarTranslucent
-      onRequestClose={goBack}
-    >
-      <View style={styles.root}>
-        <Text style={styles.message}>{t('rotateDevice.message')}</Text>
-      </View>
-    </Modal>
+    <View style={styles.root}>
+      <Text style={styles.message}>{t('rotateDevice.message')}</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
-    flex: 1,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 32, // dp
