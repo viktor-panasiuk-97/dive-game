@@ -99,7 +99,7 @@ export const LevelHud = memo(function LevelHud({
         <DivePointer target="radar" side="left">
           <RadarButton onPress={onRadarPress} />
         </DivePointer>
-        <DivePointer target="speed" side="left">
+        <DivePointer target="speed" side="left" style={styles.speedUp}>
           <SpeedUpButton onPressedChange={onBoostingChange} />
         </DivePointer>
       </View>
@@ -162,9 +162,12 @@ const styles = StyleSheet.create({
     bottom: 24, // dp
     left: 24, // dp
   },
+  speedUp: {
+    marginRight: 16, // dp
+  },
   actions: {
     position: 'absolute',
-    bottom: 46, // dp
+    bottom: 38, // dp
     right: 24, // dp
     alignItems: 'flex-end',
     gap: 8, // dp

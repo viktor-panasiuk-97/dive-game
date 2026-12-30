@@ -7,15 +7,20 @@ import { Sprite } from '@engine/ui/Sprite/Sprite';
 import { CONTROLS_COLUMNS, CONTROLS_SHEET } from '@/constants/controlsSheet';
 import { useHoldButton } from '@/hooks/useHoldButton';
 
-const BUTTON_SIZE = 56; // dp
+const DEFAULT_SIZE = 56; // dp
 
 type HoldIconButtonProps = {
   icon: keyof typeof CONTROLS_COLUMNS;
+  size?: number;
   onPressedChange: (pressed: boolean) => void;
 };
 
 /** Round game control that stays pressed while a finger is on it, also while others are held. */
-export function HoldIconButton({ icon, onPressedChange }: HoldIconButtonProps) {
+export function HoldIconButton({
+  icon,
+  size = DEFAULT_SIZE,
+  onPressedChange,
+}: HoldIconButtonProps) {
   const { pressed, gesture } = useHoldButton(onPressedChange, ImpactFeedbackStyle.Light);
 
   return (
@@ -24,7 +29,7 @@ export function HoldIconButton({ icon, onPressedChange }: HoldIconButtonProps) {
         <Sprite
           sheet={CONTROLS_SHEET}
           column={CONTROLS_COLUMNS[icon]}
-          scale={BUTTON_SIZE / CONTROLS_SHEET.cellWidth!}
+          scale={size / CONTROLS_SHEET.cellWidth!}
         />
       </View>
     </GestureDetector>

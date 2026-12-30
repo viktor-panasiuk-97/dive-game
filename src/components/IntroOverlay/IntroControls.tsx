@@ -17,7 +17,7 @@ import { usePulse } from '@/hooks/usePulse';
 
 const MAX_SIDE_WIDTH = 220; // dp
 const BOTTOM_WIDTH = 440; // dp
-const CORNER_CONTROLS_WIDTH = 176; // dp, the pad and the dive buttons
+const CORNER_CONTROLS_WIDTH = 195; // dp, the pad and the dive buttons
 const MENU_BUTTON_WIDTH = 280; // dp
 const EDGE_GAP = 8; // dp
 const PORTRAIT_HEIGHT = 80; // dp

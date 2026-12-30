@@ -8,8 +8,6 @@ import type { GameEntities } from '@/game/entities';
 import { BurrIndicator } from './BurrIndicator';
 import { RadarIndicator } from './RadarIndicator';
 
-const COLUMN_WIDTH = 66; // dp, as the health icon
-
 type ModuleIconsProps = {
   loop: GameLoop<GameEntities>;
   onRepair: (item: ShopItem) => void;
@@ -17,7 +15,7 @@ type ModuleIconsProps = {
 
 export const ModuleIcons = memo(function ModuleIcons({ loop, onRepair }: ModuleIconsProps) {
   return (
-    <View style={styles.column}>
+    <View style={styles.row}>
       <BurrIndicator loop={loop} onRepair={onRepair} />
       <RadarIndicator loop={loop} onRepair={onRepair} />
     </View>
@@ -25,9 +23,9 @@ export const ModuleIcons = memo(function ModuleIcons({ loop, onRepair }: ModuleI
 });
 
 const styles = StyleSheet.create({
-  column: {
-    width: COLUMN_WIDTH,
+  row: {
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: 4, // dp
+    gap: 8, // dp
   },
 });
