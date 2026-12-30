@@ -8,10 +8,11 @@ import * as Sentry from '@sentry/react-native';
 import { Stack, useNavigationContainerRef } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { RotateDeviceOverlay, ScreenBackground } from '@/components';
+import { IntroOverlay, RotateDeviceOverlay, ScreenBackground } from '@/components';
+import { useIntroTour } from '@/hooks/useIntroTour';
 import { navigationIntegration } from '@/sentry';
 import { useSettingsStore } from '@/store';
 
@@ -25,6 +26,7 @@ function RootLayout() {
   useAudioContextLifecycle();
   useBackgroundMemoryRelease(MEMORY_RELEASE_DELAY);
   const isPortrait = useIsPortraitWindow();
+  const isTourShown = useIntroTour().step !== null;
 
   useEffect(() => {
     navigationIntegration.registerNavigationContainer(navigationRef);
@@ -34,15 +36,21 @@ function RootLayout() {
     <GestureHandlerRootView style={styles.root}>
       <StatusBar hidden />
       <ModalHost>
-        <Stack
-          screenOptions={{ headerShown: false }}
-          screenLayout={({ children, route }) => (
-            <ScreenBackground>
-              {/* The game scales only its HUD, so the world keeps the screen resolution. */}
-              {route.name === 'game' ? children : <UiScaleView>{children}</UiScaleView>}
-            </ScreenBackground>
-          )}
-        />
+        <View
+          style={styles.root}
+          importantForAccessibility={isTourShown ? 'no-hide-descendants' : 'auto'}
+        >
+          <Stack
+            screenOptions={{ headerShown: false }}
+            screenLayout={({ children, route }) => (
+              <ScreenBackground>
+                {/* The game scales only its HUD, so the world keeps the screen resolution. */}
+                {route.name === 'game' ? children : <UiScaleView>{children}</UiScaleView>}
+              </ScreenBackground>
+            )}
+          />
+        </View>
+        <IntroOverlay />
       </ModalHost>
       {isPortrait && <RotateDeviceOverlay />}
     </GestureHandlerRootView>

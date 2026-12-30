@@ -28,6 +28,7 @@ type SettingsState = {
   frameRate: FrameRate;
   fpsMonitor: boolean;
   drillVibration: boolean;
+  introSeen: boolean; // the main menu tour was offered
   setLanguage: (language: Language) => void;
   setMusicLevel: (musicLevel: number) => void;
   setSoundsLevel: (soundsLevel: number) => void;
@@ -37,6 +38,8 @@ type SettingsState = {
   setFrameRate: (frameRate: FrameRate) => void;
   setFpsMonitor: (fpsMonitor: boolean) => void;
   setDrillVibration: (drillVibration: boolean) => void;
+  markIntroSeen: () => void;
+  resetIntro: () => void;
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -50,6 +53,7 @@ export const useSettingsStore = create<SettingsState>()(
       ...GRAPHICS_PRESET_SETTINGS[DEFAULT_GRAPHICS_PRESET],
       fpsMonitor: false,
       drillVibration: true,
+      introSeen: false,
       setLanguage: (language) => set({ language }),
       setMusicLevel: (musicLevel) => set({ musicLevel: clamp(musicLevel, 0, 100) }),
       setSoundsLevel: (soundsLevel) => set({ soundsLevel: clamp(soundsLevel, 0, 100) }),
@@ -65,6 +69,8 @@ export const useSettingsStore = create<SettingsState>()(
       setFrameRate: (frameRate) => set({ frameRate }),
       setFpsMonitor: (fpsMonitor) => set({ fpsMonitor }),
       setDrillVibration: (drillVibration) => set({ drillVibration }),
+      markIntroSeen: () => set({ introSeen: true }),
+      resetIntro: () => set({ introSeen: false }),
     }),
     {
       name: 'settings',
@@ -80,6 +86,7 @@ export const useSettingsStore = create<SettingsState>()(
         frameRate: state.frameRate,
         fpsMonitor: state.fpsMonitor,
         drillVibration: state.drillVibration,
+        introSeen: state.introSeen,
       }),
     },
   ),

@@ -1,29 +1,48 @@
 import { router, useIsFocused } from 'expo-router';
+import * as Updates from 'expo-updates';
 import { useTranslation } from 'react-i18next';
 import { BackHandler, StyleSheet, Text, View } from 'react-native';
 
-import { Button, Credits, MenuPanel, OtaUpdateModal } from '@/components';
+import { Button, Credits, IntroModal, IntroTarget, MenuPanel, OtaUpdateModal } from '@/components';
+import { useIntroTour } from '@/hooks/useIntroTour';
 import { useOtaUpdate } from '@/hooks/useOtaUpdate';
+
+const SHOWS_INTRO_RESET = __DEV__ || Updates.channel === 'preview'; // a testing aid
 
 export default function Home() {
   const { t } = useTranslation();
   const focused = useIsFocused();
   const otaUpdate = useOtaUpdate();
+  const intro = useIntroTour();
+
+  const items: { step: 'play' | 'settings' | 'guide' | 'about' | 'exit'; onPress: () => void }[] = [
+    { step: 'play', onPress: () => router.push('/play') },
+    { step: 'settings', onPress: () => router.push('/settings') },
+    { step: 'guide', onPress: () => router.push('/guide') },
+    { step: 'about', onPress: () => router.push('/about') },
+    { step: 'exit', onPress: () => BackHandler.exitApp() },
+  ];
 
   return (
     <View style={styles.root}>
       <MenuPanel>
         <Text style={styles.title}>{t('title')}</Text>
-        <Button title={t('menu.play')} onPress={() => router.push('/play')} />
-        <Button title={t('menu.settings')} onPress={() => router.push('/settings')} />
-        <Button title={t('menu.guide')} onPress={() => router.push('/guide')} />
-        <Button title={t('menu.about')} onPress={() => router.push('/about')} />
-        <Button title={t('menu.exit')} onPress={() => BackHandler.exitApp()} />
+        {items.map(({ step, onPress }) => (
+          <IntroTarget key={step} step={step}>
+            <Button title={t(`menu.${step}`)} onPress={onPress} />
+          </IntroTarget>
+        ))}
       </MenuPanel>
       <View style={styles.credits}>
         <Credits />
       </View>
-      {focused && otaUpdate.ready && (
+      {SHOWS_INTRO_RESET && (
+        <View style={styles.reset}>
+          <Button title={t('menu.resetIntro')} onPress={intro.reset} size="compact" />
+        </View>
+      )}
+      {focused && intro.asks && <IntroModal onAccept={intro.start} onDecline={intro.decline} />}
+      {focused && !intro.asks && intro.step === null && otaUpdate.ready && (
         <OtaUpdateModal onRestart={otaUpdate.restart} onDismiss={otaUpdate.dismiss} />
       )}
     </View>
@@ -40,6 +59,11 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 16, // dp
     right: 24, // dp
+  },
+  reset: {
+    position: 'absolute',
+    top: 16, // dp
+    left: 16, // dp
   },
   title: {
     fontSize: 32,

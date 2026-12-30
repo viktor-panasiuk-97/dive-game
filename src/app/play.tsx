@@ -7,6 +7,7 @@ import {
   ContinueDiveModal,
   Credits,
   IncomeModal,
+  IntroTarget,
   MenuPanel,
   NavButton,
 } from '@/components';
@@ -22,9 +23,15 @@ export default function Play() {
   return (
     <View style={styles.root}>
       <MenuPanel>
-        <Button title={t('menu.dive')} onPress={dive.start} />
-        <Button title={t('menu.shop')} onPress={() => router.push('/shop')} />
-        <Button title={t('menu.inventory')} onPress={() => router.push('/inventory')} />
+        <IntroTarget step="dive">
+          <Button title={t('menu.dive')} onPress={dive.start} />
+        </IntroTarget>
+        <IntroTarget step="shop">
+          <Button title={t('menu.shop')} onPress={() => router.push('/shop')} />
+        </IntroTarget>
+        <IntroTarget step="inventory">
+          <Button title={t('menu.inventory')} onPress={() => router.push('/inventory')} />
+        </IntroTarget>
       </MenuPanel>
       <View style={styles.credits}>
         <Credits />

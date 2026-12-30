@@ -69,3 +69,6 @@ export { PriceTag } from './PriceTag';
 export { OtaUpdateModal } from './OtaUpdateModal';
 export { GeneralSettings } from './GeneralSettings';
 export { SoundSettings } from './SoundSettings';
+export { IntroModal } from './IntroModal';
+export { IntroOverlay } from './IntroOverlay';
+export { IntroTarget } from './IntroTarget';

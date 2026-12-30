@@ -1,19 +1,19 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Credits, NavButton, OwnedBoats, OwnedSubmarines, Tabs, TrunkLoader } from '@/components';
+import { useIntroTab } from '@/hooks/useIntroTab';
 
 const INVENTORY_TABS = ['submarines', 'boats', 'items'] as const;
 
 export default function Inventory() {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<(typeof INVENTORY_TABS)[number]>('submarines');
+  const [tab, setTab] = useIntroTab<(typeof INVENTORY_TABS)[number]>('/inventory', 'submarines');
   const options = INVENTORY_TABS.map((value) => ({ value, label: t(`shop.tabs.${value}`) }));
 
   return (
     <View style={styles.root}>
-      <Tabs options={options} value={tab} onChange={setTab} />
+      <Tabs options={options} value={tab} onChange={setTab} introPath="/inventory" />
       {tab === 'items' ? (
         <TrunkLoader />
       ) : (

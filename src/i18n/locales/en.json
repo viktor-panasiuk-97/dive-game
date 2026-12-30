@@ -8,7 +8,39 @@
     "settings": "Settings",
     "guide": "How to play",
     "about": "About",
-    "exit": "Exit"
+    "exit": "Exit",
+    "resetIntro": "Reset Intro"
+  },
+  "intro": {
+    "title": "Do you want a quick introduction?",
+    "accept": "Yes",
+    "decline": "No",
+    "next": "Next",
+    "skip": "Skip",
+    "done": "Got it",
+    "steps": {
+      "play": "Start here to dive, shop and manage your garage.",
+      "dive": "Choose where to dive and start mining.",
+      "shop": "Spend credits on new gear.",
+      "shopBoats": "Buy boats. Your boat stores the cargo and supplies the submarine.",
+      "shopSubmarines": "Buy submarines.",
+      "shopItems": "Buy items to take on a dive.",
+      "inventory": "Everything you own is in the garage.",
+      "garageSubmarines": "Your submarines.",
+      "garageBoats": "Your boats.",
+      "garageItems": "Move your items to the trunk before a dive.",
+      "settings": "Change sound, graphics and language.",
+      "settingsGeneral": "Language and drill vibration.",
+      "settingsSounds": "Volume of the music and sounds.",
+      "settingsGraphics": "Brightness, image quality and frame rate.",
+      "guide": "Learn how to play.",
+      "guideResources": "What you can mine.",
+      "guideGround": "The kinds of ground you drill.",
+      "guideLevels": "The places you can dive.",
+      "guideSubmarine": "How your submarine works.",
+      "about": "Developer, support and privacy policy.",
+      "exit": "Close the game."
+    }
   },
   "about": {
     "developedBy": "Developed by Viktor Panasiuk",

@@ -3,3 +3,4 @@ export { useProfileStore } from './useProfileStore';
 export { useInventoryStore } from './useInventoryStore';
 export { useSaveStore } from './useSaveStore';
 export { useDiveIncomeStore } from './useDiveIncomeStore';
+export { useIntroStore } from './useIntroStore';

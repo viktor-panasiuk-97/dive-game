@@ -1,19 +1,19 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 
 import { BoatList, Credits, NavButton, ShopItemList, SubmarineList, Tabs } from '@/components';
+import { useIntroTab } from '@/hooks/useIntroTab';
 
 const SHOP_TABS = ['boats', 'submarines', 'items'] as const;
 
 export default function Shop() {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<(typeof SHOP_TABS)[number]>('boats');
+  const [tab, setTab] = useIntroTab<(typeof SHOP_TABS)[number]>('/shop', 'boats');
   const options = SHOP_TABS.map((value) => ({ value, label: t(`shop.tabs.${value}`) }));
 
   return (
     <View style={styles.root}>
-      <Tabs options={options} value={tab} onChange={setTab} />
+      <Tabs options={options} value={tab} onChange={setTab} introPath="/shop" />
       <KeyboardAvoidingView behavior="padding" style={styles.body}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           {tab === 'boats' && <BoatList />}

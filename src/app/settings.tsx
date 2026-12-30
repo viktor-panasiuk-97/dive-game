@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -10,17 +9,18 @@ import {
   SoundSettings,
   Tabs,
 } from '@/components';
+import { useIntroTab } from '@/hooks/useIntroTab';
 
 const SETTINGS_TABS = ['general', 'sounds', 'graphics'] as const;
 
 export default function Settings() {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<(typeof SETTINGS_TABS)[number]>('general');
+  const [tab, setTab] = useIntroTab<(typeof SETTINGS_TABS)[number]>('/settings', 'general');
   const options = SETTINGS_TABS.map((value) => ({ value, label: t(`settings.tabs.${value}`) }));
 
   return (
     <View style={styles.root}>
-      <Tabs options={options} value={tab} onChange={setTab} />
+      <Tabs options={options} value={tab} onChange={setTab} introPath="/settings" />
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <MenuPanel>
           <Text style={styles.title}>{t('settings.title')}</Text>
