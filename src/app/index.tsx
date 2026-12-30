@@ -41,8 +41,17 @@ export default function Home() {
           <Button title={t('menu.resetIntro')} onPress={intro.reset} size="compact" />
         </View>
       )}
-      {focused && intro.asks && <IntroModal onAccept={intro.start} onDecline={intro.decline} />}
-      {focused && !intro.asks && intro.step === null && otaUpdate.ready && (
+      {focused && intro.asks && (
+        <IntroModal title={t('intro.title')} onAccept={intro.start} onDecline={intro.decline} />
+      )}
+      {focused && intro.offersDive && (
+        <IntroModal
+          title={t('intro.diveTitle')}
+          onAccept={intro.acceptDive}
+          onDecline={intro.declineDive}
+        />
+      )}
+      {focused && !intro.asks && !intro.offersDive && intro.step === null && otaUpdate.ready && (
         <OtaUpdateModal onRestart={otaUpdate.restart} onDismiss={otaUpdate.dismiss} />
       )}
     </View>

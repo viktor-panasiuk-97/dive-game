@@ -14,6 +14,7 @@ const COIN_SHEET: SpriteSheet = { source: coin, width: 50, height: 50 };
 
 /** The ground each level is named after. */
 const LEVEL_GROUNDS: Record<LevelId, GroundType> = {
+  intro: 'sand',
   level_1: 'sand',
   level_2: 'gravel',
   level_3: 'clay',

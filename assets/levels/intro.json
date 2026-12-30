@@ -1,0 +1,28 @@
+{
+  "price": 0,
+  "chestCredits": 0,
+  "finds": { "gasoline": 0, "rock": 0, "chest": 0 },
+  "resources": {
+    "coal": { "chance": 0, "minDepth": 0 },
+    "gold": { "chance": 0, "minDepth": 0 }
+  },
+  "surfaceRow": 3,
+  "map": [
+    "..............................",
+    "..............................",
+    "..............................",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~*~~~~*~~~~~~~~~~~~~*~~~*~~~",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAACACCCCACAAAAAAAAAAA",
+    "AAAAAAAWAACACACCACACAAWAAAAAAA",
+    "AAAAAAAAAAACACGGCACAAAAAAAAAAA",
+    "AAAAAAAAACAACAAAACAACAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  ]
+}

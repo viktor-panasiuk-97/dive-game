@@ -3,6 +3,8 @@ import { type ReactNode, useCallback, useState } from 'react';
 import { EngineGameScene } from '@engine/EngineGameScene/EngineGameScene';
 import { useIsPortraitWindow } from '@engine/hooks/useIsPortraitWindow';
 
+import { DiveTargetContext } from '@/components/DivePointer';
+import { DiveTutorial } from '@/components/DiveTutorial';
 import { GameOverModal } from '@/components/GameOverModal';
 import { LeaveModal } from '@/components/LeaveModal';
 import { Loader } from '@/components/Loader';
@@ -10,6 +12,7 @@ import { SPRITE_QUALITY } from '@/constants/graphicsQuality';
 import { type LevelId, LEVELS } from '@/constants/levels';
 import { GAME_RENDERER } from '@/game/renderer';
 import { SYSTEM_SLOTS } from '@/game/systems';
+import { useDiveTutorial } from '@/hooks/useDiveTutorial';
 import { useDrillVibration } from '@/hooks/useDrillVibration';
 import { useFoundCredits } from '@/hooks/useFoundCredits';
 import { useGameOver } from '@/hooks/useGameOver';
@@ -39,7 +42,9 @@ export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
   const [confirmsLeave, setConfirmsLeave] = useState(false);
   const openLeave = useCallback(() => setConfirmsLeave(true), []);
   const isPortrait = useIsPortraitWindow();
-  const isPaused = confirmsLeave || isPortrait;
+  const tutorial = useDiveTutorial(loop);
+  const showsCard = !!tutorial.step && !tutorial.isTask;
+  const isPaused = confirmsLeave || isPortrait || showsCard;
   const { showsLoader, setReady, fail } = useSceneLoader();
   useLevelSounds(loop, isPaused || showsLoader);
   const frameRate = useSettingsStore((state) => state.frameRate);
@@ -68,22 +73,26 @@ export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
       onLoadError={fail}
       onReadyChange={setReady}
     >
-      <LevelHud
-        loop={loop}
-        onLeavePress={openLeave}
-        onDirectionChange={setDirection}
-        onBoostingChange={setBoosting}
-        onRadarPress={startRadar}
-        onRepair={repair}
-      >
-        {children}
-      </LevelHud>
+      <DiveTargetContext value={tutorial.target}>
+        <LevelHud
+          loop={loop}
+          onLeavePress={openLeave}
+          onDirectionChange={setDirection}
+          onBoostingChange={setBoosting}
+          onRadarPress={startRadar}
+          onRepair={repair}
+        >
+          {children}
+        </LevelHud>
+      </DiveTargetContext>
+      {!confirmsLeave && !showsLoader && !showsGameOver && <DiveTutorial tutorial={tutorial} />}
       {confirmsLeave && (
         <LeaveModal
           loop={loop}
           onLeave={endSave}
           onCancel={() => setConfirmsLeave(false)}
           hidden={showsLoader}
+          isIntroDone={tutorial.isLast}
         />
       )}
       {showsGameOver && (

@@ -40,6 +40,23 @@
       "guideSubmarine": "How your submarine works.",
       "about": "Developer, support and privacy policy.",
       "exit": "Close the game."
+    },
+    "diveTitle": "Wanna try an introduction dive?",
+    "dive": {
+      "welcome": "This is your submarine, and your boat waits above. Mine resources, bring them to the boat and sell them.",
+      "move": "Hold the pad and swim around.",
+      "speed": "Hold this button to swim faster. It burns more gasoline.",
+      "depth": "Your depth. Deeper than your submarine can stand, it takes damage and uses more air.",
+      "gasoline": "Gasoline burns while you swim and drill. Without it you sink, and the dive is over.",
+      "air": "Air runs out under water. Without it your submarine takes damage.",
+      "health": "Hull health. At zero the dive is over. Beware of mines and fish.",
+      "modules": "The drill and the radar wear out. The drill also overheats in hard ground.",
+      "drill": "Swim down, then point the pad into the ground to drill. Mine 100 kg of coal.",
+      "capacity": "Your cargo hold. When it is full, unload at the boat.",
+      "radar": "Press the radar to find resources hidden nearby.",
+      "unload": "Swim up under your boat to unload.",
+      "boat": "The boat carries gasoline, air and your cargo. Stay under it to refill.",
+      "leave": "Press the button by the boat to leave and sell your cargo."
     }
   },
   "about": {
@@ -78,6 +95,10 @@
     "level_5": {
       "name": "Basalt Abyss",
       "description": "The hardest ground and the most mines. Diamonds, uranium and abyssal crystals."
+    },
+    "intro": {
+      "name": "Introduction Dive",
+      "description": "A safe guided dive: controls, drilling, unloading at the boat."
     }
   },
   "hud": {
@@ -107,7 +128,8 @@
     "price": "Credits",
     "total": "Total",
     "cancel": "Stay",
-    "confirm": "Leave"
+    "confirm": "Leave",
+    "noReward": "The introduction dive pays only once, after all its steps."
   },
   "incomeModal": {
     "title": "Expedition over",

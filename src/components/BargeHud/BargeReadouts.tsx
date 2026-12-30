@@ -4,6 +4,7 @@ import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 import { mutateFillArea } from '@engine/loop/visibleRange';
 
+import { DivePointer } from '@/components/DivePointer';
 import { UnloadPopups } from '@/components/UnloadPopups';
 import { WorldAnchor } from '@/components/WorldAnchor';
 import { getBargeRect, getBargeTop } from '@/game/draw/barge';
@@ -46,7 +47,9 @@ export function BargeReadouts({ loop }: BargeReadoutsProps) {
     <View style={styles.root}>
       <WorldAnchor loop={loop} getPoint={getBargePoint}>
         <UnloadPopups loop={loop} />
-        <BargeGauges loop={loop} />
+        <DivePointer target="boatGauges" side="left">
+          <BargeGauges loop={loop} />
+        </DivePointer>
       </WorldAnchor>
     </View>
   );

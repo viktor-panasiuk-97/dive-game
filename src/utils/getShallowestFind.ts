@@ -1,10 +1,10 @@
-import { LEVEL_IDS, LEVELS } from '@/constants/levels';
+import { INTRO_LEVEL, LEVEL_IDS, LEVELS } from '@/constants/levels';
 import type { Resource } from '@/constants/resources';
 import { getResourceDepth } from './getResourceDepth';
 
 /** The level where the resource lies closest to the surface and its depth (m) there. */
 export function getShallowestFind(resource: Resource) {
-  const finds = LEVEL_IDS.flatMap((levelId) => {
+  const finds = LEVEL_IDS.filter((levelId) => levelId !== INTRO_LEVEL).flatMap((levelId) => {
     const { map, resources } = LEVELS[levelId];
     const rule = resources[resource];
 

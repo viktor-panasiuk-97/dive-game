@@ -4,7 +4,7 @@ import { createGameLoop } from '@engine/loop/createGameLoop';
 import { createHandlersProfiler } from '@engine/loop/handlersProfiler';
 
 import type { Direction } from '@/components/DirectionPad';
-import { type LevelId, LEVELS } from '@/constants/levels';
+import { INTRO_LEVEL, type LevelId, LEVELS } from '@/constants/levels';
 import type { ShopItem } from '@/constants/shopItems';
 import { canRepair, mutateRepairModule } from '@/game/repairModule';
 import { createGameEntities } from '@/game/entities';
@@ -22,22 +22,30 @@ const PROFILER_ENABLED: boolean = false;
 /** The game loop of the saved dive or of a new one in the level, created once per mount, and the control inputs into it. */
 export function useLevelLoop(levelId: LevelId) {
   const [{ loop, boat, setDirection, setBoosting, startRadar, repair }] = useState(() => {
-    const snapshot = useSaveStore.getState().snapshots.regular;
-    const { selectedBoat, selectedSubmarine, upgrades, boatUpgrades, boatItems } =
-      useInventoryStore.getState();
-    const boatId = snapshot?.boat ?? selectedBoat;
-    const submarineId = snapshot?.submarine ?? selectedSubmarine;
-    const { map, terrain } = snapshot
-      ? { map: snapshot.map, terrain: snapshot.ground }
-      : createLevelMap(LEVELS[levelId], Math.random);
+    const isIntro = levelId === INTRO_LEVEL;
+    const snapshot = isIntro ? undefined : useSaveStore.getState().snapshots.regular;
+    const inventory = useInventoryStore.getState();
+    const boatId = isIntro ? 'minnow' : (snapshot?.boat ?? inventory.selectedBoat);
+    const submarineId = isIntro ? 'shrimp' : (snapshot?.submarine ?? inventory.selectedSubmarine);
+    const upgrades = isIntro ? undefined : inventory.upgrades[submarineId];
+    const boatUpgrades = isIntro ? undefined : inventory.boatUpgrades[boatId];
+    const items = isIntro ? undefined : inventory.boatItems[boatId];
+    const createMap = () => {
+      if (snapshot) return { map: snapshot.map, terrain: snapshot.ground };
+
+      const level = LEVELS[levelId];
+
+      return isIntro ? { map: level.map, terrain: level.map } : createLevelMap(level, Math.random);
+    };
+    const { map, terrain } = createMap();
     const entities = createGameEntities({
       levelId,
       map,
       ground: getGroundRows(terrain),
-      boatConfig: getBoatConfig(boatId, boatUpgrades[boatId]),
+      boatConfig: getBoatConfig(boatId, boatUpgrades),
       submarine: submarineId,
-      modules: getSubmarineModules(submarineId, upgrades[submarineId]),
-      items: boatItems[boatId] ?? {},
+      modules: getSubmarineModules(submarineId, upgrades),
+      items: items ?? {},
     });
 
     if (snapshot) mutateResumeSnapshot(entities, snapshot);

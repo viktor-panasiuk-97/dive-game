@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import type { Boat } from '@/constants/boats';
+import { INTRO_LEVEL } from '@/constants/levels';
 import type { GameEntities } from '@/game/entities';
 import { createSnapshot } from '@/game/snapshot';
 import { useInventoryStore, useSaveStore } from '@/store';
@@ -12,11 +13,14 @@ import { isGameOver } from '@/utils/isGameOver';
 /**
  * Saves the dive at its start, so its price isn't lost, when the submarine enters the station, the
  * app goes to the background, on a restart and when the level closes. An ended dive drops its save.
+ * The introduction dive leaves the saved dive and the inventory alone.
  */
 export function useGameSave(loop: GameLoop<GameEntities>, boat: Boat) {
   const endedRef = useRef(false);
 
   const save = useCallback(() => {
+    if (loop.entities.levelId === INTRO_LEVEL) return;
+
     const { snapshots, setSnapshot, clearSnapshot } = useSaveStore.getState();
     const { boatItems, setBoatItems } = useInventoryStore.getState();
     const { items } = loop.entities.boat;

@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useRef } from 'react';
 
-import { LEVELS, type LevelId } from '@/constants/levels';
+import { INTRO_LEVEL, LEVELS, type LevelId } from '@/constants/levels';
 import { RESOURCE_PRICES } from '@/constants/resources';
 import { useProfileStore, useSaveStore } from '@/store';
 import { getCargoValue } from '@/utils/getCargoValue';
@@ -29,8 +29,12 @@ export function useLevelEntry() {
     if (enteredRef.current || !canEnter(levelId)) return;
 
     enteredRef.current = true;
-    addCredits(cargoValue - LEVELS[levelId].price);
-    clearSnapshot('regular');
+
+    if (levelId !== INTRO_LEVEL) {
+      addCredits(cargoValue - LEVELS[levelId].price);
+      clearSnapshot('regular');
+    }
+
     // Replaced, so the way back skips the level list: the new dive is saved by then.
     router.replace({ pathname: '/game', params: { level: levelId } });
   };

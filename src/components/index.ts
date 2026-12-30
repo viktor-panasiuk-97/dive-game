@@ -72,3 +72,6 @@ export { SoundSettings } from './SoundSettings';
 export { IntroModal } from './IntroModal';
 export { IntroOverlay } from './IntroOverlay';
 export { IntroTarget } from './IntroTarget';
+export { IntroArrow } from './IntroArrow';
+export { DivePointer } from './DivePointer';
+export { DiveTutorial } from './DiveTutorial';

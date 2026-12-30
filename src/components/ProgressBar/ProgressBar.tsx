@@ -6,7 +6,7 @@ import { BLINK } from '@/constants/blink';
 import { UPDATE_INTERVAL } from '@/hooks/useThrottledLoopValue';
 import { type AlertLevels, isAlertLevel } from '@/utils/isAlertLevel';
 
-const ROW_MAX_WIDTH = 162; // dp
+export const ROW_MAX_WIDTH = 162; // dp
 const BAR_HEIGHT = 14; // dp
 const BAR_BORDER = 2; // dp
 const ICON_OVERLAP = 8; // dp

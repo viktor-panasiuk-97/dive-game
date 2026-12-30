@@ -1,6 +1,7 @@
 import { useLoopValue } from '@engine/EngineGameScene/hooks/useLoopValue';
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
+import { DivePointer } from '@/components/DivePointer';
 import { LeaveButton } from '@/components/LeaveButton';
 import { WorldAnchor } from '@/components/WorldAnchor';
 import { getBargeRect, getWaterlineY } from '@/game/draw/barge';
@@ -25,7 +26,9 @@ export function BargeLeaveButton({ loop, onPress }: BargeLeaveButtonProps) {
 
   return (
     <WorldAnchor loop={loop} getPoint={getBargeLeftPoint} pressable>
-      <LeaveButton onPress={onPress} />
+      <DivePointer target="leave" side="top">
+        <LeaveButton onPress={onPress} />
+      </DivePointer>
     </WorldAnchor>
   );
 }

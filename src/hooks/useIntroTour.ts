@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 
 import { INTRO_STEPS, type IntroPath } from '@/constants/introSteps';
+import { INTRO_LEVEL } from '@/constants/levels';
 import { useShownIntroStep } from '@/hooks/useShownIntroStep';
 import { useIntroStore, useSettingsStore } from '@/store';
 
@@ -33,6 +34,8 @@ export function useIntroTour() {
   const goTo = useIntroStore((state) => state.goTo);
   const arrive = useIntroStore((state) => state.arrive);
   const setDetour = useIntroStore((state) => state.setDetour);
+  const offersDive = useIntroStore((state) => state.offersDive);
+  const setOffersDive = useIntroStore((state) => state.setOffersDive);
   const { step, tourStep, paused, pathname, offset, isLast } = useShownIntroStep();
 
   useEffect(() => {
@@ -54,6 +57,7 @@ export function useIntroTour() {
       setDetour(pathname, offset + 1);
     } else if (index === null || isLast) {
       stop();
+      setOffersDive(true);
     } else {
       const isOpening = openScreen(INTRO_STEPS[index].path, INTRO_STEPS[index + 1].path);
       goTo(index + 1, isOpening);
@@ -71,5 +75,11 @@ export function useIntroTour() {
     next,
     stop,
     reset,
+    offersDive,
+    acceptDive: () => {
+      setOffersDive(false);
+      router.push({ pathname: '/game', params: { level: INTRO_LEVEL } });
+    },
+    declineDive: () => setOffersDive(false),
   };
 }

@@ -1,3 +1,4 @@
+import intro from '@assets/levels/intro.json';
 import level1 from '@assets/levels/level_1.json';
 import level2 from '@assets/levels/level_2.json';
 import level3 from '@assets/levels/level_3.json';
@@ -22,6 +23,7 @@ export type LevelConfig = {
 };
 
 const levels = {
+  intro,
   level_1: level1,
   level_2: level2,
   level_3: level3,
@@ -37,3 +39,6 @@ export const LEVELS: Record<LevelId, LevelConfig> = levels;
 export const LEVEL_IDS = Object.keys(levels) as LevelId[];
 
 export const FIRST_LEVEL: LevelId = 'level_1';
+
+/** The guided dive: a fixed map and starter gear, never saved. */
+export const INTRO_LEVEL: LevelId = 'intro';

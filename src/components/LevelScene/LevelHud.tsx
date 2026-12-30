@@ -13,11 +13,13 @@ import { BurrOverheatWarning } from '@/components/BurrOverheatWarning';
 import { CapacityBar } from '@/components/CapacityBar';
 import { DepthMeter } from '@/components/DepthMeter';
 import { type Direction, DirectionPad } from '@/components/DirectionPad';
+import { DivePointer } from '@/components/DivePointer';
 import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
 import { ModuleIcons } from '@/components/ModuleIcons';
 import { OverloadWarning } from '@/components/OverloadWarning';
 import { PickupPopups } from '@/components/PickupPopups';
+import { ROW_MAX_WIDTH } from '@/components/ProgressBar';
 import { RadarButton } from '@/components/RadarButton';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
 import { TrunkFullNotice } from '@/components/TrunkFullNotice';
@@ -60,9 +62,15 @@ export const LevelHud = memo(function LevelHud({
       <BargeHud loop={loop} onLeavePress={onLeavePress} />
       <PickupPopups loop={loop} />
       <View style={styles.bars}>
-        <GasolineBar loop={loop} />
-        <AirBar loop={loop} />
-        <CapacityBar loop={loop} />
+        <DivePointer target="gasoline" side="bottom" style={styles.bar}>
+          <GasolineBar loop={loop} />
+        </DivePointer>
+        <DivePointer target="air" side="bottom" style={styles.bar}>
+          <AirBar loop={loop} />
+        </DivePointer>
+        <DivePointer target="capacity" side="bottom" style={styles.bar}>
+          <CapacityBar loop={loop} />
+        </DivePointer>
       </View>
       <View style={styles.notices}>
         <OverloadWarning loop={loop} />
@@ -71,17 +79,29 @@ export const LevelHud = memo(function LevelHud({
       </View>
       <View style={styles.health}>
         <View style={styles.healthRow}>
-          <DepthMeter loop={loop} />
-          <HealthIcon loop={loop} />
+          <DivePointer target="depth" side="left">
+            <DepthMeter loop={loop} />
+          </DivePointer>
+          <DivePointer target="health" side="left">
+            <HealthIcon loop={loop} />
+          </DivePointer>
         </View>
-        <ModuleIcons loop={loop} onRepair={onRepair} />
+        <DivePointer target="modules" side="left">
+          <ModuleIcons loop={loop} onRepair={onRepair} />
+        </DivePointer>
       </View>
       <View style={styles.pad}>
-        <DirectionPad onDirectionChange={onDirectionChange} />
+        <DivePointer target="pad" side="top">
+          <DirectionPad onDirectionChange={onDirectionChange} />
+        </DivePointer>
       </View>
       <View style={styles.actions}>
-        <RadarButton onPress={onRadarPress} />
-        <SpeedUpButton onPressedChange={onBoostingChange} />
+        <DivePointer target="radar" side="left">
+          <RadarButton onPress={onRadarPress} />
+        </DivePointer>
+        <DivePointer target="speed" side="left">
+          <SpeedUpButton onPressedChange={onBoostingChange} />
+        </DivePointer>
       </View>
       {fpsMonitor && <FpsMonitor loop={loop} top={FPS_MONITOR_TOP} right={FPS_MONITOR_RIGHT} />}
       {loop.profiler && (
@@ -112,6 +132,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     opacity: 0.9,
     gap: 12, // dp
+  },
+  bar: {
+    flex: 1,
+    maxWidth: ROW_MAX_WIDTH,
+    flexDirection: 'row',
   },
   notices: {
     position: 'absolute',
