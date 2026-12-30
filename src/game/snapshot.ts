@@ -2,7 +2,7 @@ import type { Boat } from '@/constants/boats';
 import type { LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
 import { FADE_DURATION, type GameEntities } from './entities';
-import type { Fish, Heap, Point, Side, TimedCell } from './entityTypes';
+import type { Fish, Heap, OilDrop, OilSpill, Point, Side, TimedCell } from './entityTypes';
 import { createFishGrid } from './fishGrid';
 import { createHeapGrid } from './heapGrid';
 
@@ -32,6 +32,8 @@ export type GameSnapshot = PlainValues & {
   ground: string[];
   fish: Fish[];
   heaps: Heap[];
+  oilSpills: OilSpill[];
+  oilDrops: OilDrop[];
   armedMines: TimedCell[];
   gasoline: number; // L
   air: number; // kg
@@ -58,6 +60,8 @@ export function createSnapshot(entities: GameEntities, boatId: Boat): GameSnapsh
     ground: [...entities.ground],
     fish: copyEach(entities.fish),
     heaps: copyEach(entities.heaps),
+    oilSpills: copyEach(entities.oilSpills),
+    oilDrops: copyEach(entities.oilDrops),
     armedMines: copyEach(entities.armedMines),
     gasoline: entities.gasoline,
     air: entities.air,
@@ -79,6 +83,8 @@ export function mutateResumeSnapshot(entities: GameEntities, snapshot: GameSnaps
   entities.fishGrid = createFishGrid(entities.fish);
   entities.heaps = snapshot.heaps.map((heap) => ({ ...heap, elapsed: FADE_DURATION }));
   entities.heapGrid = createHeapGrid(entities.heaps);
+  entities.oilSpills = copyEach(snapshot.oilSpills ?? []);
+  entities.oilDrops = copyEach(snapshot.oilDrops ?? []);
   entities.armedMines = copyEach(snapshot.armedMines);
   entities.gasoline = Math.min(modules.gasoline, snapshot.gasoline);
   entities.air = Math.min(modules.air, snapshot.air);

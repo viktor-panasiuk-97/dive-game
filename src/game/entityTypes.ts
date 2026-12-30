@@ -20,6 +20,21 @@ export type Explosion = TimedCell & { kind: Resource | 'mine' | 'ground' };
 /** A cell sprite fading in or out. `char` is the one of the sprite. */
 export type CellFade = TimedCell & { char: string; isAppearing: boolean };
 
+/** A broken oil source. */
+export type OilSpill = Cell & {
+  /** Drops it can still let out. */
+  remaining: number;
+  /** Time since the last drop (ms). */
+  elapsed: number;
+};
+
+/** Oil floating to its place, with the time since it left the source (ms). */
+export type OilDrop = {
+  /** Cells from the source to where it comes to rest. */
+  path: Cell[];
+  elapsed: number;
+};
+
 /** Resource blasted out of the ground. */
 export type Heap = {
   column: number;

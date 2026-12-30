@@ -7,17 +7,19 @@ import type { VisibleArea } from '@engine/loop/visibleRange';
 import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { CELL_SPRITES, createCellSpriteLayer } from './cellSprites';
 import { createGroundLayer, GROUND_SHEETS } from './ground';
+import { createOilLayer, OIL_SHEET } from './oil';
 import { PLANT_SPRITE } from './plant';
 import { createWaterLayer, WATER_SHEETS } from './water';
 
 export const TILE_WORLD_SHEETS: WorldSheet[] = [
   ...WATER_SHEETS,
   ...GROUND_SHEETS,
+  OIL_SHEET,
   ...CELL_SPRITES.map(({ sheet }) => sheet),
 ];
 
 /**
- * The level tiles in view: the water, then the ground and the cell sprites over it, without the
+ * The level tiles in view: the water, the spilled oil, then the ground and the cell sprites over it, without the
  * plants when they sway.
  */
 export function createTileLayers(resources: WorldDrawerResources, plantsSway: boolean) {
@@ -27,8 +29,10 @@ export function createTileLayers(resources: WorldDrawerResources, plantsSway: bo
   const spriteLayers = new Map(
     cellSprites.map((sprite) => [sprite.char, createCellSpriteLayer(resources, sprite)]),
   );
+  const oil = createOilLayer(resources);
   const layers = [
     createWaterLayer(resources),
+    oil,
     createGroundLayer(resources),
     ...spriteLayers.values(),
   ];
@@ -39,6 +43,9 @@ export function createTileLayers(resources: WorldDrawerResources, plantsSway: bo
         for (const layer of layers) layer.invalidateAt(cell.x, cell.y);
       }
       entities.dugCells.length = 0;
+
+      for (const cell of entities.oilChanges) oil.invalidateAt(cell.x, cell.y);
+      entities.oilChanges.length = 0;
 
       for (const { char, column, level } of entities.shownSprites) {
         spriteLayers.get(char)?.invalidateAt(column * CELL_SIZE, level * CELL_SIZE);

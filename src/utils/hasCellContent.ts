@@ -17,7 +17,7 @@ function hasHeap(heapGrid: GameEntities['heapGrid'], column: number, level: numb
   );
 }
 
-/** Whether the cell holds a resource, a gasoline can, a chest, a mine, a plant, a fallen heap or a fish. */
+/** Whether the cell holds a resource, an oil source, a gasoline can, a chest, a mine, a plant, a fallen heap or a fish. */
 export function hasCellContent(
   { map, heapGrid, fishGrid }: Pick<GameEntities, 'map' | 'heapGrid' | 'fishGrid'>,
   column: number,
@@ -28,6 +28,7 @@ export function hasCellContent(
   return (
     !!getResource(char) ||
     isMine(char) ||
+    char === LEVEL_CHARS.oilSource ||
     char === LEVEL_CHARS.gasoline ||
     char === LEVEL_CHARS.chest ||
     char === LEVEL_CHARS.shownChest ||

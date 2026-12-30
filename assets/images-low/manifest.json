@@ -186,6 +186,11 @@
       "width": 520,
       "height": 520
     },
+    "tiles/oil_sheet.webp": {
+      "sourceHash": "8ca5b57f97ec331301cc629220be1da8ab164342",
+      "width": 520,
+      "height": 520
+    },
     "tiles/sand_sheet.webp": {
       "sourceHash": "8ac548b3a5e3b5614901990b6c57320f78ac823d",
       "width": 520,

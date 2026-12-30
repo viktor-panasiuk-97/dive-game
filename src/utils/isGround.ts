@@ -15,6 +15,7 @@ const GROUND_CHARS: ReadonlySet<string> = new Set([
   ...RESOURCE_NAMES.map((resource) => LEVEL_CHARS[resource]),
   LEVEL_CHARS.groundMine,
   LEVEL_CHARS.gasoline,
+  LEVEL_CHARS.oilSource,
   LEVEL_CHARS.rock,
   LEVEL_CHARS.shownRock,
   LEVEL_CHARS.chest,

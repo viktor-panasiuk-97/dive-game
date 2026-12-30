@@ -13,7 +13,7 @@ export type LevelConfig = {
   /** Average credits of a chest at the water surface. */
   chestCredits: number;
   /** Part of the plain ground cells that get each find, 0 to 1. */
-  finds: Record<'gasoline' | 'rock' | 'chest', number>;
+  finds: Record<'gasoline' | 'rock' | 'chest', number> & { oil?: number };
   /** Resources found in the level: `chance` is the part of the soil cells that get it, `minDepth` is in cells below the first ground row. */
   resources: Partial<Record<Resource, { chance: number; minDepth: number }>>;
   /** Index of the `map` row with the water surface. */

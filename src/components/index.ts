@@ -27,6 +27,7 @@ export { ResourcePopup } from './ResourcePopup';
 export { WorldAnchor } from './WorldAnchor';
 export { TrunkFullNotice } from './TrunkFullNotice';
 export { OverloadWarning } from './OverloadWarning';
+export { OilWarning } from './OilWarning';
 export { RingIcon } from './RingIcon';
 export { BargeHud } from './BargeHud';
 export { LeaveButton } from './LeaveButton';

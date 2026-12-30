@@ -1,6 +1,7 @@
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import { getBoatLoad } from '@/utils/getBoatLoad';
+import { isInOil } from '@/utils/isInOil';
 import { getDepth } from '@/utils/getDepth';
 import { getPercent } from '@/utils/getPercent';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
@@ -30,6 +31,8 @@ export const selectCanRepairBurr = ({ entities }: GameLoop<GameEntities>) =>
 export const selectCanRepairRadar = ({ entities }: GameLoop<GameEntities>) =>
   canRepair(entities, 'radarRepairBox');
 export const selectOverloaded = ({ entities }: GameLoop<GameEntities>) => entities.overloaded;
+export const selectInOil = ({ entities }: GameLoop<GameEntities>) =>
+  isInOil(entities) && !isGameOver(entities);
 export const selectLosingAirFast = ({ entities }: GameLoop<GameEntities>) =>
   entities.overloaded && entities.air > 0 && !isGameOver(entities);
 export const selectDepth = ({ entities }: GameLoop<GameEntities>) => getDepth(entities);

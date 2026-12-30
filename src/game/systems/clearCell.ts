@@ -1,5 +1,6 @@
+import { OIL_SOURCE_CELLS } from '@/constants/oil';
 import { LEVEL_CHARS } from '@/game/chars';
-import { CELL_SIZE, type GameEntities } from '@/game/entities';
+import { CELL_SIZE, type GameEntities, OIL_DROP_INTERVAL } from '@/game/entities';
 import { getCellChar } from '@/utils/getCellChar';
 import { isGround } from '@/utils/isGround';
 
@@ -42,15 +43,54 @@ function mutateSetCell(entities: GameEntities, column: number, level: number, ch
 
   mutateSetChar(entities, column, row, char);
   dugCells.push({ x: column * CELL_SIZE, y: level * CELL_SIZE });
+  entities.oilUnsettled = true;
   entities.heapsSettled = false;
 }
 
-/** Turns the cell into water, along with the plant on it. Broken ground bursts. */
+/**
+ * Swaps water and oil. Only the oil's tiles differ between them, so the other layers are redrawn
+ * just for a covered plant.
+ */
+export function mutateSetFluid(
+  entities: GameEntities,
+  column: number,
+  level: number,
+  char: string,
+) {
+  const row = entities.map.length - 1 - level;
+
+  if (entities.map[row][column] === LEVEL_CHARS.plant) {
+    mutateSetCell(entities, column, level, char);
+  } else {
+    mutateSetChar(entities, column, row, char);
+    entities.oilChanges.push({ x: column * CELL_SIZE, y: level * CELL_SIZE });
+  }
+
+  if (char === LEVEL_CHARS.oil) entities.oilUnsettled = true;
+}
+
+/** The source lets its first drop out at once. */
+function mutateStartSpill({ oilSpills }: GameEntities, column: number, level: number) {
+  const [min, max] = OIL_SOURCE_CELLS;
+
+  oilSpills.push({
+    column,
+    level,
+    remaining: min + Math.floor(Math.random() * (max - min + 1)),
+    elapsed: OIL_DROP_INTERVAL,
+  });
+}
+
+/** Turns the cell into water, along with the plant on it. Broken ground bursts, an oil source spills. */
 export function mutateClearCell(entities: GameEntities, column: number, level: number) {
   const { map, explosions } = entities;
 
   if (isGround(getCellChar(map, column, level))) {
     explosions.push({ column, level, kind: 'ground', elapsed: 0 });
+  }
+
+  if (getCellChar(map, column, level) === LEVEL_CHARS.oilSource) {
+    mutateStartSpill(entities, column, level);
   }
 
   mutateSetCell(entities, column, level, LEVEL_CHARS.water);

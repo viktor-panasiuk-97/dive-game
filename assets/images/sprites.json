@@ -39,6 +39,7 @@
     "tiles/clay_sheet.webp": { "cell": [200, 200] },
     "tiles/gravel_sheet.webp": { "cell": [200, 200] },
     "tiles/ground_sheet.webp": { "cell": [200, 200] },
+    "tiles/oil_sheet.webp": { "cell": [200, 200] },
     "tiles/sand_sheet.webp": { "cell": [200, 200] },
     "tiles/stone_sheet.webp": { "cell": [200, 200] },
     "tiles/water.webp": {},

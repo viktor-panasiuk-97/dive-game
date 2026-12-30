@@ -13,6 +13,8 @@ import type {
   Explosion,
   Fish,
   Heap,
+  OilDrop,
+  OilSpill,
   Pitch,
   Point,
   Popup,
@@ -31,6 +33,8 @@ export const MODULE_HEALTH_CAPACITY = 100;
 export const DAMAGE_IMMUNITY_DURATION = 1000; // ms
 export const FADE_DURATION = 250; // ms
 export const HEAP_SIZE = { width: 140, height: 105 }; // world px
+export const OIL_FLOW_DURATION = 120; // ms per cell
+export const OIL_DROP_INTERVAL = 250; // ms
 const START_ROW = 8; // map rows above the submarine's bottom at the start
 
 export type LevelSound = 'groundBreak' | 'pickup' | 'mineExplosion' | 'radarPing';
@@ -55,6 +59,15 @@ export type GameEntities = LoopEntities & {
   heaps: Heap[];
   /** Heaps just taken in full that are fading out, with the time since (ms). */
   takenHeaps: Heap[];
+  /** Broken oil sources that still have drops to let out. */
+  oilSpills: OilSpill[];
+  oilDrops: OilDrop[];
+  /** Bottom left corners (world px) of the cells the oil left or took that aren't redrawn yet. */
+  oilChanges: Point[];
+  /** True while settled oil may have a way up: set when a cell changes or a drop lands. */
+  oilUnsettled: boolean;
+  /** Time since the settled oil was last checked for a way up (ms). */
+  oilLiftTime: number;
   /** Cell sprites that are fading in or out, with the time so far (ms). */
   cellFades: CellFade[];
   /** Finished fades of the sprites that appeared and aren't in their tile layer yet. */
@@ -134,8 +147,10 @@ export type GameEntities = LoopEntities & {
   immunityTime: number;
   /** Time spent without air or overloaded since the last health loss (ms). */
   suffocationTime: number;
-  /** Health losses from the lack of air or the overload so far. */
+  /** Health losses from the lack of air, the overload or the oil so far. */
   suffocationCount: number;
+  /** Time spent in oil since the last health loss (ms). */
+  oilTime: number;
   /** Kg of each resource carried, `modules.trunk` in total at most. */
   trunk: Record<Resource, number>;
   /** Time left to show that the trunk had no room (ms). */
@@ -199,6 +214,11 @@ export function createGameEntities({
     explosions: [],
     heaps: [],
     takenHeaps: [],
+    oilSpills: [],
+    oilDrops: [],
+    oilChanges: [],
+    oilUnsettled: true,
+    oilLiftTime: 0,
     cellFades: [],
     shownSprites: [],
     heapGrid: createHeapGrid([]),
@@ -237,6 +257,7 @@ export function createGameEntities({
     immunityTime: 0,
     suffocationTime: 0,
     suffocationCount: 0,
+    oilTime: 0,
     trunk: mapResources(() => 0),
     trunkFullTime: 0,
     unloads: [],

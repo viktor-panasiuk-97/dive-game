@@ -27,12 +27,14 @@ export function createLevelMap(
   );
   const rocky = placeRocks(fueled, finds.rock, random);
 
+  const chested = placeInGround(
+    rocky,
+    { char: LEVEL_CHARS.chest, chance: finds.chest, underSurface: true },
+    random,
+  );
+
   return {
     terrain,
-    map: placeInGround(
-      rocky,
-      { char: LEVEL_CHARS.chest, chance: finds.chest, underSurface: true },
-      random,
-    ),
+    map: placeInGround(chested, { char: LEVEL_CHARS.oilSource, chance: finds.oil ?? 0 }, random),
   };
 }

@@ -17,6 +17,7 @@ import { DivePointer } from '@/components/DivePointer';
 import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
 import { ModuleIcons } from '@/components/ModuleIcons';
+import { OilWarning } from '@/components/OilWarning';
 import { OverloadWarning } from '@/components/OverloadWarning';
 import { PickupPopups } from '@/components/PickupPopups';
 import { ROW_MAX_WIDTH } from '@/components/ProgressBar';
@@ -74,6 +75,7 @@ export const LevelHud = memo(function LevelHud({
       </View>
       <View style={styles.notices}>
         <OverloadWarning loop={loop} />
+        <OilWarning loop={loop} />
         <BurrOverheatWarning loop={loop} />
         <TrunkFullNotice loop={loop} />
       </View>

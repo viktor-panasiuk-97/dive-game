@@ -10,6 +10,8 @@ import { DrillHandler } from './handlers/drill';
 import { FadeHandler } from './handlers/fade';
 import { FishHandler } from './handlers/fish';
 import { GasolineHandler } from './handlers/gasoline';
+import { OilHandler } from './handlers/oil';
+import { OilDamageHandler } from './handlers/oilDamage';
 import { PickupHandler } from './handlers/pickups';
 import { RadarHandler } from './handlers/radar';
 import { StaticItemsHandler } from './handlers/staticItems';
@@ -25,6 +27,8 @@ export const SYSTEMS: GameSystem<GameEntities>[] = [
   PickupHandler,
   DrillHandler,
   BurrHeatHandler,
+  OilHandler,
+  OilDamageHandler,
   FishHandler,
   RadarHandler,
   FadeHandler,
@@ -48,6 +52,8 @@ export const SYSTEM_NAMES = new Map<GameSystem<GameEntities>, string>([
   [PickupHandler, 'Pickup'],
   [DrillHandler, 'Drill'],
   [BurrHeatHandler, 'BurrHeat'],
+  [OilHandler, 'Oil'],
+  [OilDamageHandler, 'OilDamage'],
   [FishHandler, 'Fish'],
   [RadarHandler, 'Radar'],
   [FadeHandler, 'Fade'],

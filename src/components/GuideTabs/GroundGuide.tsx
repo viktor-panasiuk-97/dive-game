@@ -11,6 +11,7 @@ import { GuideList } from './GuideList';
 
 const TILE_SIZE = 200; // sheet px
 const CHEST_SIZE = 100; // sheet px
+const OIL_SHEET_SIZE = 800; // sheet px
 
 const GROUND_TYPE_NAMES = Object.keys(groundTypes.types) as GroundType[];
 
@@ -24,6 +25,14 @@ const CHEST_SHEET: SpriteSheet = {
   source: SPRITE_SOURCES.tilesChest.source,
   width: CHEST_SIZE,
   height: CHEST_SIZE,
+};
+
+const OIL_SHEET: SpriteSheet = {
+  source: SPRITE_SOURCES.tilesOilSheet.source,
+  width: OIL_SHEET_SIZE,
+  height: OIL_SHEET_SIZE,
+  cellWidth: TILE_SIZE,
+  cellHeight: TILE_SIZE,
 };
 
 export function GroundGuide() {
@@ -51,6 +60,12 @@ export function GroundGuide() {
         name={t('guide.chest.name')}
         description={t('guide.chest.description')}
         stats={[t('guide.chest.stat')]}
+      />
+      <GuideEntry
+        icon={{ sheet: OIL_SHEET, column: FULL_GROUND_TILE, row: FULL_GROUND_TILE }}
+        name={t('guide.oil.name')}
+        description={t('guide.oil.description')}
+        stats={[t('guide.oil.stat')]}
       />
     </GuideList>
   );

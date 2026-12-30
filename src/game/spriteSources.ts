@@ -301,6 +301,14 @@ export const SPRITE_SOURCES = {
       height: 520,
     },
   },
+  tilesOilSheet: {
+    source: require('@assets/images/tiles/oil_sheet.webp'),
+    low: {
+      source: require('@assets/images-low/tiles/oil_sheet.webp'),
+      width: 520,
+      height: 520,
+    },
+  },
   tilesSandSheet: {
     source: require('@assets/images/tiles/sand_sheet.webp'),
     low: {

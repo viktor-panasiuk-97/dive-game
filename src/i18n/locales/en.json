@@ -108,6 +108,7 @@
     "leave": "Leave",
     "depth": "{{value}} m",
     "overload": "Overload! Pressure is too high",
+    "oil": "Oil harms the engine! Get out!",
     "burrOverheat": "Burr overheating!",
     "repairBurr": "Repair the drill",
     "repairRadar": "Repair the radar"
@@ -335,6 +336,11 @@
       "name": "Chest",
       "stat": "Gives credits",
       "description": "Hides in the ground and shows up when you start drilling it. Drill it through to get credits at once: the deeper it lies and the more expensive the level, the more. Mines destroy it."
+    },
+    "oil": {
+      "name": "Oil source",
+      "stat": "Spills oil",
+      "description": "Hides in the ground, and the radar marks it. Drilling or blasting it lets the oil out, and it floats up. In oil the submarine is 3 times slower and loses 1 health every second."
     },
     "range": "{{name}}: {{min, number}}–{{max, number}} m",
     "itemPrice": "{{name}}: {{value}}",

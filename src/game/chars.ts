@@ -31,6 +31,10 @@ export const LEVEL_CHARS = {
   ...mapResources((resource) => RESOURCES[resource].char),
   /** Ground with a gasoline can in it. */
   gasoline: 'F',
+  /** Ground with an oil source hidden inside. */
+  oilSource: '@',
+  /** Water taken by spilled oil. */
+  oil: '%',
   /** Water with a fish starting its patrol there, chars from `FISH`. */
   mackerel: FISH.mackerel.char,
   pufferfish: FISH.pufferfish.char,

@@ -13,10 +13,12 @@ import { getSteering } from '@/utils/getSteering';
 import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { getSurfaceY } from '@/utils/getSurfaceY';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
+import { isInOil } from '@/utils/isInOil';
 import { isSubmarineBlocked } from '@/utils/isSubmarineBlocked';
 
 const SPEED = 0.4; // world px / ms
 const BOOST_SPEED_MULTIPLIER = 2;
+const OIL_SPEED_FACTOR = 1 / 3;
 const SINK_SPEED = 0.15; // world px / ms
 const INERTIA = 250; // ms
 const ALIGN_INERTIA = 120; // ms
@@ -141,7 +143,7 @@ function mutateAlign(
 
 /**
  * Moves the submarine with inertia toward the pad direction; its nose turns up or down with it.
- * With no gasoline the pad is ignored and the submarine sinks.
+ * Oil slows the engine down. With no gasoline the pad is ignored and the submarine sinks.
  */
 export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const { map, submarine } = entities;
@@ -185,7 +187,8 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   }
 
   const loadFactor = getLoadSpeedFactor(getTrunkLoad(entities.trunk));
-  const cruiseSpeed = SPEED * entities.modules.engine * loadFactor;
+  const oilFactor = isInOil(entities) ? OIL_SPEED_FACTOR : 1;
+  const cruiseSpeed = SPEED * entities.modules.engine * loadFactor * oilFactor;
   const speed = submarine.boosting ? cruiseSpeed * BOOST_SPEED_MULTIPLIER : cruiseSpeed;
 
   velocity.x += (direction.x * speed - velocity.x) * ease;
