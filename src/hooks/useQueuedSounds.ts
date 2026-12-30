@@ -11,6 +11,7 @@ const EFFECTS: Record<LevelSound, string> = {
   pickup: 'pickup',
   mineExplosion: 'mineExplosion',
   radarPing: 'radarPing',
+  oilSpill: 'oilSpill',
 };
 const LOOPED: LevelSound[] = [];
 

@@ -37,7 +37,7 @@ export const OIL_FLOW_DURATION = 120; // ms per cell
 export const OIL_DROP_INTERVAL = 250; // ms
 const START_ROW = 8; // map rows above the submarine's bottom at the start
 
-export type LevelSound = 'groundBreak' | 'pickup' | 'mineExplosion' | 'radarPing';
+export type LevelSound = 'groundBreak' | 'pickup' | 'mineExplosion' | 'radarPing' | 'oilSpill';
 
 export type GameEntities = LoopEntities & {
   levelId: LevelId;

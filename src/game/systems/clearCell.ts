@@ -70,8 +70,10 @@ export function mutateSetFluid(
 }
 
 /** The source lets its first drop out at once. */
-function mutateStartSpill({ oilSpills }: GameEntities, column: number, level: number) {
+function mutateStartSpill({ oilSpills, sounds }: GameEntities, column: number, level: number) {
   const [min, max] = OIL_SOURCE_CELLS;
+
+  sounds.push('oilSpill');
 
   oilSpills.push({
     column,

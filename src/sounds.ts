@@ -9,6 +9,7 @@ import drillIdle from '@assets/sounds/effects/drill_idle.mp3';
 import drillRock from '@assets/sounds/effects/drill_rock_1.mp3';
 import groundBreak from '@assets/sounds/effects/tile_dirt_collapse_3.mp3';
 import klaxon from '@assets/sounds/effects/klaxon_3.mp3';
+import oilSpill from '@assets/sounds/effects/oil_splash.mp3';
 import pickup from '@assets/sounds/effects/pickup_gem.mp3';
 import radarPing from '@assets/sounds/effects/radar_ping.mp3';
 import submarineSwim from '@assets/sounds/effects/sub_engine_propfan_1.mp3';
@@ -25,6 +26,7 @@ const SOUNDS = {
   klaxon: { source: klaxon, level: 0.5 },
   mineBeep: { source: mineBeep, level: 0.2 },
   mineExplosion: { source: mineExplosion, level: 1 },
+  oilSpill: { source: oilSpill, level: 0.7 },
   pickup: { source: pickup, level: 0.45 },
   radarPing: { source: radarPing, level: 0.6 },
   submarineSwim: { source: submarineSwim, level: 0.39 },

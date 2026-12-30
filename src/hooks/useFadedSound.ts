@@ -11,6 +11,8 @@ type SoundTune = {
   volume: number;
   /** Playback rate. */
   rate: number;
+  /** s, time of a volume change while the sound plays, the fade by default. */
+  ramp?: number;
 };
 
 const DEFAULT_TUNE: SoundTune = { volume: 1, rate: 1 };
@@ -36,6 +38,8 @@ export function useFadedSound(
     let tune: SoundTune | undefined;
     let pauseTimeout: ReturnType<typeof setTimeout> | undefined;
 
+    let fadeInEnd = 0; // ms
+
     player.current?.setVolume(0);
 
     const unsubscribe = loop.subscribe(() => {
@@ -52,7 +56,13 @@ export function useFadedSound(
       if (active) {
         clearTimeout(pauseTimeout);
         player.current?.play();
-        player.current?.setVolume((tune.volume * getSoundsLevel()) / 100, fade);
+
+        if (isToggled) fadeInEnd = Date.now() + fade * 1000;
+
+        // A tune with a short ramp must not cut the fade-in off.
+        const ramp = Math.max(tune.ramp ?? fade, (fadeInEnd - Date.now()) / 1000);
+
+        player.current?.setVolume((tune.volume * getSoundsLevel()) / 100, ramp);
       } else if (isToggled) {
         player.current?.setVolume(0, fade);
         pauseTimeout = setTimeout(() => player.current?.pause(), fade * 1000);

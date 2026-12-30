@@ -47,7 +47,7 @@
       "move": "First, find your sea legs. Hold the pad and swim around.",
       "speed": "In a hurry, sailor? Hold this button to swim faster, but it burns more gasoline.",
       "depth": "Watch your depth. Go deeper than your submarine can stand, and it takes damage and uses more air.",
-      "gasoline": "Gasoline burns while you swim and drill. Run dry and you'll sink, and that ends the dive.",
+      "gasoline": "Gasoline always burns a little, and much more while you swim and drill. Run dry and you'll sink, and that ends the dive.",
       "air": "Air runs out down there. Without it your submarine takes damage, so keep an eye on it.",
       "health": "That's your hull. At zero the dive is over. Steer clear of mines and fish!",
       "modules": "Your drill and radar wear out. In hard ground the drill overheats too.",
