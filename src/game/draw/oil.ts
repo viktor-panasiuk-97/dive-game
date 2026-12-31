@@ -33,7 +33,7 @@ const BLOB_CORNERS = [
 
 /**
  * The spilled oil, between the water and the ground: a cached tile layer of the taken cells and the
- * drops floating to theirs, drawn every frame.
+ * drops flowing to theirs, drawn every frame.
  */
 export function createOilLayer(resources: WorldDrawerResources) {
   const batches = createSheetBatches(resources, [OIL_SHEET]);

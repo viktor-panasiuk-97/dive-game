@@ -62,12 +62,8 @@ export type GameEntities = LoopEntities & {
   /** Broken oil sources that still have drops to let out. */
   oilSpills: OilSpill[];
   oilDrops: OilDrop[];
-  /** Bottom left corners (world px) of the cells the oil left or took that aren't redrawn yet. */
+  /** Bottom left corners (world px) of the cells the oil took that aren't redrawn yet. */
   oilChanges: Point[];
-  /** True while settled oil may have a way up: set when a cell changes or a drop lands. */
-  oilUnsettled: boolean;
-  /** Time since the settled oil was last checked for a way up (ms). */
-  oilLiftTime: number;
   /** Cell sprites that are fading in or out, with the time so far (ms). */
   cellFades: CellFade[];
   /** Finished fades of the sprites that appeared and aren't in their tile layer yet. */
@@ -219,8 +215,6 @@ export function createGameEntities({
     oilSpills: [],
     oilDrops: [],
     oilChanges: [],
-    oilUnsettled: true,
-    oilLiftTime: 0,
     cellFades: [],
     shownSprites: [],
     heapGrid: createHeapGrid([]),

@@ -44,30 +44,22 @@ function mutateSetCell(entities: GameEntities, column: number, level: number, ch
 
   mutateSetChar(entities, column, row, char);
   dugCells.push({ x: column * CELL_SIZE, y: level * CELL_SIZE });
-  entities.oilUnsettled = true;
   entities.heapsSettled = false;
 }
 
 /**
- * Swaps water and oil. Only the oil's tiles differ between them, so the other layers are redrawn
- * just for a covered plant.
+ * Fills the water cell with oil. Only the oil's tiles change, so the other layers are redrawn just
+ * for a covered plant.
  */
-export function mutateSetFluid(
-  entities: GameEntities,
-  column: number,
-  level: number,
-  char: string,
-) {
+export function mutateSetOil(entities: GameEntities, column: number, level: number) {
   const row = entities.map.length - 1 - level;
 
   if (entities.map[row][column] === LEVEL_CHARS.plant) {
-    mutateSetCell(entities, column, level, char);
+    mutateSetCell(entities, column, level, LEVEL_CHARS.oil);
   } else {
-    mutateSetChar(entities, column, row, char);
+    mutateSetChar(entities, column, row, LEVEL_CHARS.oil);
     entities.oilChanges.push({ x: column * CELL_SIZE, y: level * CELL_SIZE });
   }
-
-  if (char === LEVEL_CHARS.oil) entities.oilUnsettled = true;
 }
 
 /** The source lets its first drop out at once. */

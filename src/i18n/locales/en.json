@@ -340,7 +340,7 @@
     "oil": {
       "name": "Oil source",
       "stat": "Spills oil",
-      "description": "Hides in the ground, and the radar marks it. Drilling or blasting it lets the oil out, and it floats up. In oil the submarine is 3 times slower and loses 1 health every second."
+      "description": "Hides in the ground, and the radar marks it. Drilling or blasting it lets the oil out into the water around it. In oil the submarine is 3 times slower and loses 1 health every second."
     },
     "range": "{{name}}: {{min, number}}–{{max, number}} m",
     "itemPrice": "{{name}}: {{value}}",

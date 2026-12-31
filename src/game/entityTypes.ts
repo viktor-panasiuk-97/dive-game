@@ -28,7 +28,7 @@ export type OilSpill = Cell & {
   elapsed: number;
 };
 
-/** Oil floating to its place, with the time since it left the source (ms). */
+/** Oil flowing to its place, with the time since it left the source (ms). */
 export type OilDrop = {
   /** Cells from the source to where it comes to rest. */
   path: Cell[];
