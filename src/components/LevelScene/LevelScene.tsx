@@ -35,7 +35,8 @@ type LevelSceneProps = {
 };
 
 export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
-  const { loop, boat, setDirection, setBoosting, startRadar, repair } = useLevelLoop(levelId);
+  const { loop, boat, setDirection, setBoosting, releaseAir, startRadar, repair } =
+    useLevelLoop(levelId);
   useSuffocationVibration(loop);
   useDrillVibration(loop);
   useFoundCredits(loop);
@@ -79,6 +80,7 @@ export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
           onLeavePress={openLeave}
           onDirectionChange={setDirection}
           onBoostingChange={setBoosting}
+          onReleaseAir={releaseAir}
           onRadarPress={startRadar}
           onRepair={repair}
         >

@@ -1,5 +1,6 @@
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
+import { canReleaseAir } from '@/utils/canReleaseAir';
 import { getBoatLoad } from '@/utils/getBoatLoad';
 import { isInOil } from '@/utils/isInOil';
 import { getDepth } from '@/utils/getDepth';
@@ -14,6 +15,8 @@ export const selectGasolinePercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.gasoline, entities.modules.gasoline);
 export const selectAirPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.air, entities.modules.air);
+export const selectCanReleaseAir = ({ entities }: GameLoop<GameEntities>) =>
+  canReleaseAir(entities);
 export const selectHealthPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.health, entities.modules.body);
 export const selectBurrPercent = ({ entities }: GameLoop<GameEntities>) =>

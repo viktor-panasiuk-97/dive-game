@@ -1,6 +1,7 @@
 import { registerSounds, type SoundTable } from '@engine/audio/soundRegistry';
 
 import deepDrone from '@assets/sounds/background/deep_4_loop.mp3';
+import airRelease from '@assets/sounds/effects/air_release.mp3';
 import clickThud from '@assets/sounds/effects/click_thud.mp3';
 import mineBeep from '@assets/sounds/effects/beep_3.mp3';
 import mineExplosion from '@assets/sounds/effects/crack_3.mp3';
@@ -16,6 +17,7 @@ import submarineSwim from '@assets/sounds/effects/sub_engine_propfan_1.mp3';
 import conveyor from '@assets/sounds/effects/unloading_conveyor.mp3';
 
 const SOUNDS = {
+  airRelease: { source: airRelease, level: 0.8 },
   clickThud: { source: clickThud, level: 1 },
   conveyor: { source: conveyor, level: 0.4 },
   deepDrone: { source: deepDrone, level: 0.2 },

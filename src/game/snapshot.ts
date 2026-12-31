@@ -37,6 +37,8 @@ export type GameSnapshot = PlainValues & {
   armedMines: TimedCell[];
   gasoline: number; // L
   air: number; // kg
+  airBlowTime: number; // ms
+  strandedTime: number; // ms
   health: number;
   trunk: GameEntities['trunk'];
   boatGasoline: number; // L
@@ -65,6 +67,8 @@ export function createSnapshot(entities: GameEntities, boatId: Boat): GameSnapsh
     armedMines: copyEach(entities.armedMines),
     gasoline: entities.gasoline,
     air: entities.air,
+    airBlowTime: entities.airBlowTime,
+    strandedTime: entities.strandedTime,
     health: entities.health,
     trunk: { ...entities.trunk },
     boatGasoline: boat.gasoline,
@@ -88,6 +92,8 @@ export function mutateResumeSnapshot(entities: GameEntities, snapshot: GameSnaps
   entities.armedMines = copyEach(snapshot.armedMines);
   entities.gasoline = Math.min(modules.gasoline, snapshot.gasoline);
   entities.air = Math.min(modules.air, snapshot.air);
+  entities.airBlowTime = snapshot.airBlowTime ?? 0;
+  entities.strandedTime = snapshot.strandedTime ?? 0;
   entities.health = Math.min(modules.body, snapshot.health);
   entities.trunk = { ...snapshot.trunk };
   boat.gasoline = Math.min(boat.config.gasolineCapacity, snapshot.boatGasoline);

@@ -2,6 +2,7 @@ import type { GameSystem, SystemSlots } from '@engine/loop/types';
 
 import type { GameEntities } from '@/game/entities';
 import { AirHandler } from './handlers/air';
+import { AirBlowHandler } from './handlers/airBlow';
 import { BurrHeatHandler } from './handlers/burrHeat';
 import { ExplosionHandler } from './handlers/explosion';
 import { CameraHandler } from './handlers/camera';
@@ -21,6 +22,7 @@ import { UnloadHandler } from './handlers/unload';
 
 export const SYSTEMS: GameSystem<GameEntities>[] = [
   DamageHandler,
+  AirBlowHandler,
   SubmarineHandler,
   StaticItemsHandler,
   PickupHandler,
@@ -45,6 +47,7 @@ export const SYSTEM_SLOTS: SystemSlots<GameEntities> = new Map([[StaticItemsHand
 /** Names in the profiler panel: a release build drops the function names. */
 export const SYSTEM_NAMES = new Map<GameSystem<GameEntities>, string>([
   [DamageHandler, 'Damage'],
+  [AirBlowHandler, 'AirBlow'],
   [SubmarineHandler, 'Submarine'],
   [StaticItemsHandler, 'StaticItems'],
   [PickupHandler, 'Pickup'],

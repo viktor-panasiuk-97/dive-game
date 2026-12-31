@@ -20,12 +20,23 @@ const SPEED = 0.4; // world px / ms
 const BOOST_SPEED_MULTIPLIER = 2;
 const OIL_SPEED_FACTOR = 1 / 3;
 const SINK_SPEED = 0.15; // world px / ms
+const BLOW_RISE_SPEED = 0.6; // world px / ms
 const INERTIA = 250; // ms
 const ALIGN_INERTIA = 120; // ms
 const ALIGN_SNAP = 0.5; // world px
 const TURN_DEAD_ZONE = 0.25; // part of the knob travel
 /** How much stronger than sideways a vertical push must be to turn the nose in open water. */
 const TURN_RATIO = 2;
+
+const blowSteering = { x: 0, y: 0 };
+
+/** Where the pad steers a submarine rising on released air: aside, or nose up while it's let go. */
+function getBlowSteering({ direction }: GameEntities) {
+  blowSteering.x = Math.abs(direction.x) > TURN_DEAD_ZONE ? direction.x : 0;
+  blowSteering.y = blowSteering.x === 0 ? 1 : 0;
+
+  return blowSteering;
+}
 
 /** Frame position on one axis moved from `from` to `to` that ends flush with the cell edge it ran into. */
 function stopAtCell(from: number, to: number, offset: number, size: number) {
@@ -152,13 +163,16 @@ function mutateAlign(
 
 /**
  * Moves the submarine with inertia toward the pad direction; its nose turns up or down with it.
- * Oil slows the engine down. With no gasoline the pad is ignored and the submarine sinks.
+ * Oil slows the engine down. With no gasoline the pad is ignored and the submarine sinks, unless
+ * released air lifts it.
  */
 export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const { map, submarine } = entities;
   const isOutOfGasoline = entities.gasoline <= 0;
 
-  const direction = getSteering(entities);
+  const isBlowing = isOutOfGasoline && entities.airBlowTime > 0;
+  const direction = isBlowing ? getBlowSteering(entities) : getSteering(entities);
+  const driftSpeed = isBlowing ? BLOW_RISE_SPEED : -SINK_SPEED;
 
   if (isOutOfGasoline) submarine.alignTo = null;
 
@@ -174,6 +188,8 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   }
 
   mutateFacePad(entities);
+
+  if (isBlowing && direction.x !== 0) submarine.side = direction.x > 0 ? 1 : -1;
 
   const heading = getHeading(direction, submarine.side);
   let limits = getLimits(entities, submarine.pitch);
@@ -200,7 +216,7 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   const speed = submarine.boosting ? cruiseSpeed * BOOST_SPEED_MULTIPLIER : cruiseSpeed;
 
   velocity.x += (direction.x * speed - velocity.x) * ease;
-  velocity.y += ((isOutOfGasoline ? -SINK_SPEED : direction.y * speed) - velocity.y) * ease;
+  velocity.y += ((isOutOfGasoline ? driftSpeed : direction.y * speed) - velocity.y) * ease;
 
   mutateAlign(entities, delta, limits);
 
@@ -224,7 +240,7 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
   // Steers into a one cell passage the submarine only partly lines up with.
   const step = speed * delta;
 
-  if (heading.y === 0 && direction.x !== 0 && nextX !== x) {
+  if (!isBlowing && heading.y === 0 && direction.x !== 0 && nextX !== x) {
     const slidY = slideToCell(nextY, step);
 
     if (!isSubmarineBlocked(map, nextX + heading.x, slidY, submarine.pitch)) nextY = slidY;

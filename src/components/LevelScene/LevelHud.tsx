@@ -40,6 +40,7 @@ type LevelHudProps = {
   onLeavePress: () => void;
   onDirectionChange: (direction: Direction) => void;
   onBoostingChange: (boosting: boolean) => void;
+  onReleaseAir: () => void;
   onRadarPress: () => void;
   onRepair: (item: ShopItem) => void;
 };
@@ -51,6 +52,7 @@ export const LevelHud = memo(function LevelHud({
   onLeavePress,
   onDirectionChange,
   onBoostingChange,
+  onReleaseAir,
   onRadarPress,
   onRepair,
 }: LevelHudProps) {
@@ -102,7 +104,11 @@ export const LevelHud = memo(function LevelHud({
           <RadarButton onPress={onRadarPress} />
         </DivePointer>
         <DivePointer target="speed" side="left" style={styles.speedUp}>
-          <SpeedUpButton onPressedChange={onBoostingChange} />
+          <SpeedUpButton
+            loop={loop}
+            onPressedChange={onBoostingChange}
+            onReleaseAir={onReleaseAir}
+          />
         </DivePointer>
       </View>
       {fpsMonitor && <FpsMonitor loop={loop} top={FPS_MONITOR_TOP} right={FPS_MONITOR_RIGHT} />}

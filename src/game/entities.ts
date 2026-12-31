@@ -37,7 +37,8 @@ export const OIL_FLOW_DURATION = 120; // ms per cell
 export const OIL_DROP_INTERVAL = 250; // ms
 const START_ROW = 8; // map rows above the submarine's bottom at the start
 
-export type LevelSound = 'groundBreak' | 'pickup' | 'mineExplosion' | 'radarPing' | 'oilSpill';
+export type LevelSound =
+  'groundBreak' | 'pickup' | 'mineExplosion' | 'radarPing' | 'oilSpill' | 'airRelease';
 
 export type GameEntities = LoopEntities & {
   levelId: LevelId;
@@ -129,6 +130,10 @@ export type GameEntities = LoopEntities & {
   gasoline: number;
   /** Left in the air tank (kg). The submarine loses health while it's empty. */
   air: number;
+  /** Time the released air still pushes the submarine up (ms). */
+  airBlowTime: number;
+  /** Time spent on the bottom without gasoline (ms). */
+  strandedTime: number;
   /** True while the submarine is deeper than `modules.maxDepth`. It uses air faster and loses health then. */
   overloaded: boolean;
   /** Points left of `modules.body`. The game is over at 0. */
@@ -245,6 +250,8 @@ export function createGameEntities({
     modules,
     gasoline: modules.gasoline,
     air: modules.air,
+    airBlowTime: 0,
+    strandedTime: 0,
     overloaded: false,
     health: modules.body,
     burrHealth: MODULE_HEALTH_CAPACITY,

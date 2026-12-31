@@ -1,15 +1,17 @@
 import type { GameEntities } from '@/game/entities';
-import { getSubmarineBox } from './getSubmarineBox';
-import { overlapsGround } from './overlapsGround';
+import { isOnBottom } from './isOnBottom';
 
-const REACH = 1; // world px
+const RELEASE_AIR_WINDOW = 5000; // ms
 
-/** True once the submarine has no gasoline and rests on the ground or the level bottom. */
-export function isSunk({ map, submarine, gasoline }: GameEntities) {
-  if (gasoline > 0) return false;
+/**
+ * True once the submarine has no gasoline and rests on the ground or the level bottom. While it has
+ * air to release, it gets a few seconds there first.
+ */
+export function isSunk(entities: GameEntities) {
+  const { gasoline, air, airBlowTime, strandedTime } = entities;
 
-  const box = getSubmarineBox(submarine.pitch);
-  const bottom = submarine.y + box.y - REACH;
+  if (gasoline > 0 || airBlowTime > 0) return false;
+  if (air > 0 && strandedTime < RELEASE_AIR_WINDOW) return false;
 
-  return bottom < 0 || overlapsGround(map, submarine.x + box.x, bottom, box.width, REACH);
+  return isOnBottom(entities);
 }
