@@ -28,7 +28,7 @@ export const CELL_FADE_OBJECT: WorldObject = {
           sprite.sheet,
           frame,
           0,
-          getCellCenter(column) - size / 2,
+          getCellCenter(column) + (sprite.offsetX ?? 0) - size / 2,
           -level * CELL_SIZE - bottom - size,
           size,
           size,

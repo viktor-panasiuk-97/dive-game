@@ -27,8 +27,12 @@ describe('useLevelLoop', () => {
     expect(boat).toBe('minnow');
     expect(entities.submarine.id).toBe('shrimp');
     expect(entities.boat.items).toEqual({});
-    expect(entities.map.map((row) => row.replaceAll(LEVEL_CHARS.decor, LEVEL_CHARS.water))).toEqual(
-      LEVELS.intro.map,
-    );
+    expect(
+      entities.map.map((row) =>
+        row
+          .replaceAll(LEVEL_CHARS.decor, LEVEL_CHARS.water)
+          .replaceAll(LEVEL_CHARS.decorRight, LEVEL_CHARS.water),
+      ),
+    ).toEqual(LEVELS.intro.map);
   });
 });

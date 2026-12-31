@@ -6,12 +6,14 @@ import { CardCorners } from './CardCorners';
 type CardProps = {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
+  /** For overlays, so nothing behind shows through. */
+  solid?: boolean;
 };
 
-/** A translucent panel with animated corner lines. */
-export function Card({ children, style }: CardProps) {
+/** A panel with animated corner lines, translucent unless `solid`. */
+export function Card({ children, style, solid }: CardProps) {
   return (
-    <View style={[styles.root, style]}>
+    <View style={[styles.root, solid && styles.solid, style]}>
       {children}
       <CardCorners />
     </View>
@@ -21,5 +23,8 @@ export function Card({ children, style }: CardProps) {
 const styles = StyleSheet.create({
   root: {
     backgroundColor: 'rgba(36, 112, 163, 0.5)',
+  },
+  solid: {
+    backgroundColor: 'rgb(36, 112, 163)',
   },
 });

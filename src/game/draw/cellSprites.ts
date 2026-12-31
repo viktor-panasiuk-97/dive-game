@@ -16,6 +16,7 @@ export type CellSprite = {
   char: string;
   sheet: FrameSheet;
   overhang?: number; // world px
+  offsetX?: number; // world px from the middle of the cell
   /** The frame, its width and how far its bottom is above the bottom of the cell, in world px. */
   getFrame: (column: number, level: number) => { frame: number; size: number; bottom: number };
 };
@@ -65,7 +66,7 @@ const isAppearingAt = (
 /** A layer with the sprite on each of its cells, without the ones that are still appearing. */
 export function createCellSpriteLayer(
   resources: WorldDrawerResources,
-  { char, sheet, overhang, getFrame }: CellSprite,
+  { char, sheet, overhang, offsetX = 0, getFrame }: CellSprite,
 ) {
   const batches = createSheetBatches(resources, [sheet]);
 
@@ -81,7 +82,7 @@ export function createCellSpriteLayer(
       batches.add(
         sheet,
         frame,
-        getCellCenter(column) - size / 2,
+        getCellCenter(column) + offsetX - size / 2,
         -level * CELL_SIZE - bottom - size,
         size,
       );

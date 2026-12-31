@@ -46,6 +46,13 @@ function mutateSetCell(entities: GameEntities, column: number, level: number, ch
   mutateSetChar(entities, column, row, char);
   dugCells.push({ x: column * CELL_SIZE, y: level * CELL_SIZE });
   entities.heapsSettled = false;
+
+  // Decor goes as a whole: its other half turns into water
+  if (previous === LEVEL_CHARS.decor && map[row][column + 1] === LEVEL_CHARS.decorRight) {
+    mutateSetCell(entities, column + 1, level, LEVEL_CHARS.water);
+  } else if (previous === LEVEL_CHARS.decorRight && map[row][column - 1] === LEVEL_CHARS.decor) {
+    mutateSetCell(entities, column - 1, level, LEVEL_CHARS.water);
+  }
 }
 
 /**

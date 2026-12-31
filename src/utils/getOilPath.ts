@@ -5,6 +5,7 @@ import { isOilHeadedTo } from './isOilHeadedTo';
 const WATER = LEVEL_CHARS.water.charCodeAt(0);
 const PLANT = LEVEL_CHARS.plant.charCodeAt(0);
 const DECOR = LEVEL_CHARS.decor.charCodeAt(0);
+const DECOR_RIGHT = LEVEL_CHARS.decorRight.charCodeAt(0);
 const OIL = LEVEL_CHARS.oil.charCodeAt(0);
 
 // Search buffers, reused so a search allocates little. Cells are row * width + column.
@@ -26,7 +27,9 @@ function mutateVisit(map: readonly string[], column: number, row: number, from: 
 
   const code = map[row].charCodeAt(column);
 
-  if (code !== WATER && code !== PLANT && code !== DECOR && code !== OIL) return;
+  const isOpen = code === WATER || code === OIL;
+
+  if (!isOpen && code !== PLANT && code !== DECOR && code !== DECOR_RIGHT) return;
 
   visits[cell] = search;
   parents[cell] = from;

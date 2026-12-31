@@ -1,7 +1,7 @@
 import { getOilPath } from '@/utils/getOilPath';
 
 describe('getOilPath', () => {
-  it.each(['*', '^'])('lets the oil into a cell with "%s"', (growth) => {
+  it.each(['*', '^', '>'])('lets the oil into a cell with "%s"', (growth) => {
     const path = getOilPath([`#%${growth}`], { column: 1, level: 0 }, [], () => 0);
 
     expect(path).toEqual([

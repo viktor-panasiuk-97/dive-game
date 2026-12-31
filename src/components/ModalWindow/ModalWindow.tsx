@@ -24,7 +24,9 @@ export function ModalWindow({ children, onBack, style, hidden }: ModalWindowProp
     >
       <UiScaleView>
         <View style={styles.backdrop}>
-          <Card style={[styles.window, style]}>{children}</Card>
+          <Card style={[styles.window, style]} solid>
+            {children}
+          </Card>
         </View>
       </UiScaleView>
     </View>,

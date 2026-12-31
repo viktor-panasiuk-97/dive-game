@@ -52,6 +52,11 @@ export const LEVEL_CHARS = {
   groundMine: 'm',
   /** Water with a plant on the ground below; its type and size come from the cell. */
   plant: '*',
-  /** Water with a coral or a rock on the ground below; its type and size come from the cell. */
+  /**
+   * Water with the left half of a coral or a rock on the ground below; its type and size come from
+   * the cell.
+   */
   decor: '^',
+  /** Water with the right half of the decor of the cell to the left. */
+  decorRight: '>',
 } as const;

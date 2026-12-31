@@ -26,22 +26,49 @@ describe('mutateClearCell', () => {
     expect(entities.dugCells).toHaveLength(2);
   });
 
-  it('leaves the decor of the next column', () => {
-    const entities = createEntities(['^^', '##']);
+  it.each([0, 1])('removes the whole decor when the ground of half %i is dug', (column) => {
+    const entities = createEntities(['^>', '##']);
+
+    mutateClearCell(entities, column, 0);
+
+    expect(entities.map[0]).toBe('~~');
+    expect(entities.dugCells).toHaveLength(3);
+  });
+
+  it('leaves the decor of the next columns', () => {
+    const entities = createEntities(['~^>', '###']);
 
     mutateClearCell(entities, 0, 0);
 
-    expect(entities.map).toEqual(['~^', '~#']);
+    expect(entities.map).toEqual(['~^>', '~##']);
+  });
+});
+
+describe('mutateClearCell on decor', () => {
+  it('removes only the dug decor of two side by side', () => {
+    const entities = createEntities(['^>^>', '####']);
+
+    mutateClearCell(entities, 2, 0);
+
+    expect(entities.map).toEqual(['^>~~', '##~#']);
+  });
+
+  it.each([0, 1])('removes the whole decor when its half %i is cleared', (column) => {
+    const entities = createEntities(['^>', '##']);
+
+    mutateClearCell(entities, column, 1);
+
+    expect(entities.map).toEqual(['~~', '##']);
   });
 });
 
 describe('mutateSetOil', () => {
-  it('covers decor and redraws its cell', () => {
-    const entities = createEntities(['^', '#']);
+  it('covers decor, removing all of it', () => {
+    const entities = createEntities(['^>', '##']);
 
-    mutateSetOil(entities, 0, 1);
+    mutateSetOil(entities, 1, 1);
 
-    expect(entities.map).toEqual(['%', '#']);
-    expect(entities.dugCells).toHaveLength(1);
+    expect(entities.map).toEqual(['~%', '##']);
+    expect(entities.dugCells).toHaveLength(2);
   });
 });
