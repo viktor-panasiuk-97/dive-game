@@ -8,6 +8,8 @@ import { DAMAGE_IMMUNITY_DURATION, SUBMARINE_SIZE } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { getEaseFactor } from '@/utils/getEaseFactor';
 import { getSteering } from '@/utils/getSteering';
+import { isOnBottom } from '@/utils/isOnBottom';
+import { isSinkingFast } from '@/utils/isSinkingFast';
 import { createSheet } from './sheet';
 import type { WorldObject } from './worldObject';
 
@@ -35,6 +37,11 @@ const DIG_DISTANCE = 3; // world px
 const DIG_PERIOD = 200; // ms
 /** How fast it starts; it stops at once when the cell breaks. */
 const DIG_INERTIA = 80; // ms
+/** Rocking and swaying while it sinks fast. */
+const WOBBLE_ANGLE = 12; // degrees
+const WOBBLE_SWAY = 8; // world px
+const WOBBLE_PERIOD = 600; // ms
+const WOBBLE_INERTIA = 200; // ms
 
 const DRILL_EFFECT_SHEET = createPartSheet(SPRITE_SOURCES.effectsDrill6x200, FRAMES);
 
@@ -78,9 +85,12 @@ export const SUBMARINE_OBJECT: WorldObject = {
   createDrawer: (drawSprite) => {
     let bobStrength = 0;
     let digStrength = 0;
+    let wobbleStrength = 0;
     let lastTime = 0;
 
     return (canvas, entities, now) => {
+      if (entities.wrecked) return;
+
       const { submarine, gasoline } = entities;
       const direction = getSteering(entities);
       const isMoving = direction.x !== 0 || direction.y !== 0;
@@ -93,12 +103,16 @@ export const SUBMARINE_OBJECT: WorldObject = {
       digStrength = isDigging
         ? digStrength + (1 - digStrength) * getEaseFactor(delta, DIG_INERTIA)
         : 0;
+      const isWobbling = isSinkingFast(entities) && !isOnBottom(entities);
+      wobbleStrength +=
+        (Number(isWobbling) - wobbleStrength) * getEaseFactor(delta, WOBBLE_INERTIA);
       lastTime = now;
 
       const bob = Math.sin((now / BOB_PERIOD) * Math.PI * 2) * BOB_HEIGHT * bobStrength;
       const dig = Math.sin((now / DIG_PERIOD) * Math.PI * 2) * DIG_DISTANCE * digStrength;
+      const wobble = Math.sin((now / WOBBLE_PERIOD) * Math.PI * 2) * wobbleStrength;
       const target = {
-        x: submarine.x + submarine.sink.x,
+        x: submarine.x + submarine.sink.x + wobble * WOBBLE_SWAY,
         y: -(submarine.y + submarine.sink.y + SUBMARINE_SIZE) + bob,
         width: SUBMARINE_SIZE,
         height: SUBMARINE_SIZE,
@@ -119,7 +133,7 @@ export const SUBMARINE_OBJECT: WorldObject = {
       canvas.translate(centerX, centerY);
       canvas.scale(submarine.side, 1);
       const shake = isMoving ? Math.sin((now / SHAKE_PERIOD) * Math.PI * 2) * SHAKE_ANGLE : 0;
-      canvas.rotate(submarine.pitch * -90 + shake, 0, 0);
+      canvas.rotate(submarine.pitch * -90 + shake + wobble * WOBBLE_ANGLE, 0, 0);
       canvas.translate(dig - centerX, -centerY);
 
       for (const { sheet, frames, duration, isDrill, isFan, isDrillEffect } of PARTS[

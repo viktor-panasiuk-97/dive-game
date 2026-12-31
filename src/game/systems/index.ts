@@ -20,6 +20,7 @@ import { StaticItemsHandler } from './handlers/staticItems';
 import { StationHandler } from './handlers/station';
 import { SubmarineHandler } from './handlers/submarine';
 import { UnloadHandler } from './handlers/unload';
+import { WreckHandler } from './handlers/wreck';
 
 export const SYSTEMS: GameSystem<GameEntities>[] = [
   DamageHandler,
@@ -40,6 +41,7 @@ export const SYSTEMS: GameSystem<GameEntities>[] = [
   UnloadHandler,
   GasolineHandler,
   AirHandler,
+  WreckHandler,
   CameraHandler,
 ];
 
@@ -66,6 +68,7 @@ export const SYSTEM_NAMES = new Map<GameSystem<GameEntities>, string>([
   [UnloadHandler, 'Unload'],
   [GasolineHandler, 'Gasoline'],
   [AirHandler, 'Air'],
+  [WreckHandler, 'Wreck'],
   [CameraHandler, 'Camera'],
 ]);
 

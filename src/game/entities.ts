@@ -141,8 +141,12 @@ export type GameEntities = LoopEntities & {
   air: number;
   /** Time the released air still pushes the submarine up (ms). */
   airBlowTime: number;
+  /** Time without gasoline since it ran out or the released air stopped pushing (ms). */
+  emptyTankTime: number;
   /** Time spent on the bottom without gasoline (ms). */
   strandedTime: number;
+  /** True once the sunk submarine has blown up; it isn't drawn then. */
+  wrecked: boolean;
   /** True while the submarine is deeper than `modules.maxDepth`. It uses air faster and loses health then. */
   overloaded: boolean;
   /** Points left of `modules.body`. The game is over at 0. */
@@ -267,7 +271,9 @@ export function createGameEntities({
     gasoline: modules.gasoline,
     air: modules.air,
     airBlowTime: 0,
+    emptyTankTime: 0,
     strandedTime: 0,
+    wrecked: false,
     overloaded: false,
     health: modules.body,
     burrHealth: MODULE_HEALTH_CAPACITY,

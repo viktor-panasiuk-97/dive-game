@@ -14,12 +14,14 @@ import { getSubmarineBox } from '@/utils/getSubmarineBox';
 import { getSurfaceY } from '@/utils/getSurfaceY';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
 import { isInOil } from '@/utils/isInOil';
+import { isSinkingFast } from '@/utils/isSinkingFast';
 import { isSubmarineBlocked } from '@/utils/isSubmarineBlocked';
 
 const SPEED = 0.4; // world px / ms
 const BOOST_SPEED_MULTIPLIER = 2;
 const OIL_SPEED_FACTOR = 1 / 3;
 const SINK_SPEED = 0.15; // world px / ms
+const FAST_SINK_SPEED = 0.6; // world px / ms
 const BLOW_RISE_SPEED = 0.6; // world px / ms
 const INERTIA = 250; // ms
 const ALIGN_INERTIA = 120; // ms
@@ -163,8 +165,8 @@ function mutateAlign(
 
 /**
  * Moves the submarine with inertia toward the pad direction; its nose turns up or down with it.
- * Oil slows the engine down. With no gasoline the pad is ignored and the submarine sinks, unless
- * released air lifts it.
+ * Oil slows the engine down. With no gasoline the pad is ignored and the submarine sinks, fast
+ * after a second, unless released air lifts it.
  */
 export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) => {
   const { map, submarine } = entities;
@@ -172,7 +174,8 @@ export const SubmarineHandler: GameSystem<GameEntities> = (entities, { time }) =
 
   const isBlowing = isOutOfGasoline && entities.airBlowTime > 0;
   const direction = isBlowing ? getBlowSteering(entities) : getSteering(entities);
-  const driftSpeed = isBlowing ? BLOW_RISE_SPEED : -SINK_SPEED;
+  const sinkSpeed = isSinkingFast(entities) ? FAST_SINK_SPEED : SINK_SPEED;
+  const driftSpeed = isBlowing ? BLOW_RISE_SPEED : -sinkSpeed;
 
   if (isOutOfGasoline) submarine.alignTo = null;
 
