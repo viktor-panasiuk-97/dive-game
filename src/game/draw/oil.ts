@@ -9,6 +9,7 @@ import type { OilDrop } from '@/game/entityTypes';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { getGroundTileIndex } from '@/utils/getGroundTileIndex';
 import { isGround } from '@/utils/isGround';
+import { createOilGlints } from './oilGlints';
 import { createSheet } from './sheet';
 import { createSheetBatches } from './sheetBatches';
 import { createTileLayer, forEachBlockCell, TILE_SIZE } from './tileGrid';
@@ -33,10 +34,11 @@ const BLOB_CORNERS = [
 
 /**
  * The spilled oil, between the water and the ground: a cached tile layer of the taken cells and the
- * drops flowing to theirs, drawn every frame.
+ * drops flowing to theirs, drawn every frame, as are the glints over the cells.
  */
-export function createOilLayer(resources: WorldDrawerResources) {
+export function createOilLayer(resources: WorldDrawerResources, hasGlints: boolean) {
   const batches = createSheetBatches(resources, [OIL_SHEET]);
+  const glints = hasGlints ? createOilGlints() : null;
 
   const addTile = (column: number, level: number, index: number) =>
     batches.add(
@@ -96,13 +98,17 @@ export function createOilLayer(resources: WorldDrawerResources) {
       layer.invalidateAt(x, y + CELL_SIZE);
       layer.invalidateAt(x + CELL_SIZE, y + CELL_SIZE);
     },
-    draw: (canvas: SkCanvas, view: VisibleArea, entities: GameEntities) => {
+    draw: (canvas: SkCanvas, view: VisibleArea, entities: GameEntities, now: number) => {
       layer.draw(canvas, view, entities);
+      glints?.draw(canvas, view, entities.map, now, resources.paint);
 
       for (let index = 0; index < entities.oilDrops.length; index++) {
         drawDrop(canvas, entities.oilDrops[index]);
       }
     },
-    dispose: layer.dispose,
+    dispose: () => {
+      layer.dispose();
+      glints?.dispose();
+    },
   };
 }

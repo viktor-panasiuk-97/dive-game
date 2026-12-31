@@ -22,14 +22,18 @@ export const TILE_WORLD_SHEETS: WorldSheet[] = [
  * The level tiles in view: the water, the spilled oil, then the ground and the cell sprites over it, without the
  * plants when they sway.
  */
-export function createTileLayers(resources: WorldDrawerResources, plantsSway: boolean) {
+export function createTileLayers(
+  resources: WorldDrawerResources,
+  plantsSway: boolean,
+  oilGlints: boolean,
+) {
   const cellSprites = plantsSway
     ? CELL_SPRITES.filter((sprite) => sprite !== PLANT_SPRITE)
     : CELL_SPRITES;
   const spriteLayers = new Map(
     cellSprites.map((sprite) => [sprite.char, createCellSpriteLayer(resources, sprite)]),
   );
-  const oil = createOilLayer(resources);
+  const oil = createOilLayer(resources, oilGlints);
   const layers = [
     createWaterLayer(resources),
     oil,
@@ -38,7 +42,7 @@ export function createTileLayers(resources: WorldDrawerResources, plantsSway: bo
   ];
 
   return {
-    draw: (canvas: SkCanvas, view: VisibleArea, entities: GameEntities) => {
+    draw: (canvas: SkCanvas, view: VisibleArea, entities: GameEntities, now: number) => {
       for (const cell of entities.dugCells) {
         for (const layer of layers) layer.invalidateAt(cell.x, cell.y);
       }
@@ -52,7 +56,7 @@ export function createTileLayers(resources: WorldDrawerResources, plantsSway: bo
       }
       entities.shownSprites.length = 0;
 
-      for (const layer of layers) layer.draw(canvas, view, entities);
+      for (const layer of layers) layer.draw(canvas, view, entities, now);
     },
     dispose: () => {
       for (const layer of layers) layer.dispose();

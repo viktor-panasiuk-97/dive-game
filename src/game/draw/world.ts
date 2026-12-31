@@ -2,7 +2,7 @@ import type { WorldDrawer, WorldDrawerResources } from '@engine/EngineGameScene/
 
 import { mutateFillArea, type VisibleArea } from '@engine/loop/visibleRange';
 
-import { SWAYING_PLANTS_PRESETS } from '@/constants/graphicsPresets';
+import { OIL_GLINTS_PRESETS, SWAYING_PLANTS_PRESETS } from '@/constants/graphicsPresets';
 import { hasCharsInView, mutateUpdateCharsInView } from '@/game/charsInView';
 import type { GameEntities } from '@/game/entities';
 import { useSettingsStore } from '@/store';
@@ -63,8 +63,9 @@ function isObjectWanted(
 
 /** Draws the tiles and the objects over them, and the barge indicator on top. */
 export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<GameEntities> {
-  const plantsSway = SWAYING_PLANTS_PRESETS.has(useSettingsStore.getState().graphicsPreset);
-  const tiles = createTileLayers(resources, plantsSway);
+  const { graphicsPreset } = useSettingsStore.getState();
+  const plantsSway = SWAYING_PLANTS_PRESETS.has(graphicsPreset);
+  const tiles = createTileLayers(resources, plantsSway, OIL_GLINTS_PRESETS.has(graphicsPreset));
   const objects = plantsSway ? [SWAYING_PLANT_OBJECT, ...WORLD_OBJECTS] : WORLD_OBJECTS;
   const drawSprite = createSpritePainter(resources);
   const drawers = objects.map((object) => object.createDrawer(drawSprite, resources));
@@ -81,7 +82,7 @@ export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<
       canvas.translate(0, layout.height);
       canvas.scale(scale, scale);
       canvas.translate(-x, y);
-      tiles.draw(canvas, view, entities);
+      tiles.draw(canvas, view, entities, now);
       for (let index = 0; index < objects.length; index++) {
         if (isObjectWanted(objects[index], entities, view)) {
           drawers[index](canvas, entities, now, view);
