@@ -1,6 +1,7 @@
 import { ImpactFeedbackStyle } from 'expo-haptics';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
+import Animated, { type CSSAnimationProperties } from 'react-native-reanimated';
 
 import { Sprite } from '@engine/ui/Sprite/Sprite';
 
@@ -9,9 +10,20 @@ import { useHoldButton } from '@/hooks/useHoldButton';
 
 const DEFAULT_SIZE = 56; // dp
 
+const SPIN: CSSAnimationProperties = {
+  animationName: {
+    from: { transform: [{ rotate: '0deg' }] },
+    to: { transform: [{ rotate: '360deg' }] },
+  },
+  animationDuration: 1200, // ms
+  animationIterationCount: 'infinite',
+  animationTimingFunction: 'linear',
+};
+
 type HoldIconButtonProps = {
   icon: keyof typeof CONTROLS_COLUMNS;
   size?: number;
+  spinsWhenPressed?: boolean;
   onPressedChange: (pressed: boolean) => void;
 };
 
@@ -19,19 +31,23 @@ type HoldIconButtonProps = {
 export function HoldIconButton({
   icon,
   size = DEFAULT_SIZE,
+  spinsWhenPressed,
   onPressedChange,
 }: HoldIconButtonProps) {
   const { pressed, gesture } = useHoldButton(onPressedChange, ImpactFeedbackStyle.Light);
 
   return (
     <GestureDetector gesture={gesture}>
-      <View style={pressed && styles.pressed} collapsable={false}>
+      <Animated.View
+        style={[pressed && styles.pressed, pressed && spinsWhenPressed && SPIN]}
+        collapsable={false}
+      >
         <Sprite
           sheet={CONTROLS_SHEET}
           column={CONTROLS_COLUMNS[icon]}
           scale={size / CONTROLS_SHEET.cellWidth!}
         />
-      </View>
+      </Animated.View>
     </GestureDetector>
   );
 }

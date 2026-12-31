@@ -7,5 +7,12 @@ type SpeedUpButtonProps = {
 };
 
 export function SpeedUpButton({ onPressedChange }: SpeedUpButtonProps) {
-  return <HoldIconButton icon="speedUp" size={BUTTON_SIZE} onPressedChange={onPressedChange} />;
+  return (
+    <HoldIconButton
+      icon="speedUp"
+      size={BUTTON_SIZE}
+      spinsWhenPressed
+      onPressedChange={onPressedChange}
+    />
+  );
 }
