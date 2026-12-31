@@ -1,8 +1,9 @@
 import { router, useIsFocused } from 'expo-router';
 import * as Updates from 'expo-updates';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Image, StyleSheet, View } from 'react-native';
 
+import logo from '@assets/images/ui/logo.webp';
 import { Button, Credits, IntroModal, IntroTarget, MenuPanel, OtaUpdateModal } from '@/components';
 import { useIntroTour } from '@/hooks/useIntroTour';
 import { useOtaUpdate } from '@/hooks/useOtaUpdate';
@@ -26,7 +27,13 @@ export default function Home() {
   return (
     <View style={styles.root}>
       <MenuPanel>
-        <Text style={styles.title}>{t('title')}</Text>
+        <Image
+          source={logo}
+          style={styles.logo}
+          fadeDuration={0}
+          accessible
+          accessibilityLabel={t('title')}
+        />
         {items.map(({ step, onPress }) => (
           <IntroTarget key={step} step={step}>
             <Button title={t(`menu.${step}`)} onPress={onPress} />
@@ -74,8 +81,8 @@ const styles = StyleSheet.create({
     top: 16, // dp
     left: 16, // dp
   },
-  title: {
-    fontSize: 32,
-    color: '#ffffff',
+  logo: {
+    width: 200, // dp
+    height: 53, // dp
   },
 });
