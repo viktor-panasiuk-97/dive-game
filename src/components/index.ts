@@ -1,4 +1,5 @@
 export { Button } from './Button';
+export { Card } from './Card';
 export { NavButton } from './NavButton';
 export { LevelScene } from './LevelScene';
 export { LevelCard } from './LevelCard';

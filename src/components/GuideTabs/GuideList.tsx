@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'center',
     gap: 8, // dp
+    paddingTop: 4, // dp
     paddingHorizontal: 16, // dp
     paddingBottom: 16, // dp
   },

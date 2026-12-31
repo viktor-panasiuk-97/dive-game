@@ -24,6 +24,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'flex-start',
     paddingHorizontal: 16, // dp
+    paddingVertical: 4, // dp
   },
   row: {
     flexDirection: 'row',

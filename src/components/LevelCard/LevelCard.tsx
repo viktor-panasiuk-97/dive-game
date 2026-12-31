@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { Card } from '@/components/Card';
 import { PriceTag } from '@/components/PriceTag';
 import { type LevelId, LEVELS } from '@/constants/levels';
 import { LevelResources } from './LevelResources';
@@ -17,7 +18,7 @@ export function LevelCard({ levelId, affordable, onEnter }: LevelCardProps) {
   const { price } = LEVELS[levelId];
 
   return (
-    <View style={styles.root}>
+    <Card style={styles.root}>
       <Text style={styles.name}>{t(`levels.${levelId}.name`)}</Text>
       <Text style={styles.description}>{t(`levels.${levelId}.description`)}</Text>
       <LevelResources levelId={levelId} />
@@ -39,7 +40,7 @@ export function LevelCard({ levelId, affordable, onEnter }: LevelCardProps) {
           variant="filled"
         />
       </View>
-    </View>
+    </Card>
   );
 }
 
@@ -47,24 +48,24 @@ const styles = StyleSheet.create({
   root: {
     width: 240, // dp
     padding: 12, // dp
-    borderRadius: 12, // dp
     alignItems: 'center',
     gap: 6, // dp
-    backgroundColor: '#d9e6f2',
   },
   name: {
     fontSize: 20,
     textAlign: 'center',
+    color: '#ffffff',
   },
   description: {
     minHeight: 68, // dp, four lines, so the cards line up
     fontSize: 13,
     textAlign: 'center',
+    color: '#ffffff',
   },
   price: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#000000',
+    color: '#ffffff',
   },
   action: {
     alignSelf: 'stretch',

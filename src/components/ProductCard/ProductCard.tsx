@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Card } from '@/components/Card';
 import { Checkbox } from '@/components/Checkbox';
 import { PriceTag } from '@/components/PriceTag';
 import { StatRow } from '@/components/StatRow';
@@ -62,7 +63,7 @@ export function ProductCard({
   );
 
   return (
-    <View style={[styles.root, selected && styles.selected]}>
+    <Card style={[styles.root, selected && styles.selected]}>
       {selection ? (
         <Pressable
           accessibilityRole="button"
@@ -86,7 +87,7 @@ export function ProductCard({
           />
         </View>
       )}
-    </View>
+    </Card>
   );
 }
 
@@ -95,7 +96,6 @@ const styles = StyleSheet.create({
     width: 232, // dp
     padding: 12, // dp
     gap: 8, // dp
-    backgroundColor: 'rgba(36, 112, 163, 0.4)',
     borderWidth: 1,
     borderColor: 'transparent',
   },

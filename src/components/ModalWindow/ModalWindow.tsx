@@ -4,6 +4,8 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import { useModalPortal } from '@engine/ui/ModalHost';
 import { UiScaleView } from '@engine/ui/UiScaleView';
 
+import { Card } from '@/components/Card';
+
 type ModalWindowProps = {
   children: ReactNode;
   /** Called on the Android back button. */
@@ -22,7 +24,7 @@ export function ModalWindow({ children, onBack, style, hidden }: ModalWindowProp
     >
       <UiScaleView>
         <View style={styles.backdrop}>
-          <View style={[styles.window, style]}>{children}</View>
+          <Card style={[styles.window, style]}>{children}</Card>
         </View>
       </UiScaleView>
     </View>,
@@ -43,7 +45,5 @@ const styles = StyleSheet.create({
   },
   window: {
     alignItems: 'center',
-    borderRadius: 12, // dp
-    backgroundColor: '#0b2239',
   },
 });

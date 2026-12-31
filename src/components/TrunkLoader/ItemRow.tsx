@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { Card } from '@/components/Card';
 import { SHOP_ITEMS, type ShopItem } from '@/constants/shopItems';
 
 type ItemRowProps = {
@@ -19,7 +20,7 @@ export function ItemRow({ item, count, sign, actionLabel, disabled, onPress }: I
   const title = t(`shop.items.${item}.title`);
 
   return (
-    <View style={styles.root}>
+    <Card style={styles.root}>
       <View style={styles.info}>
         <Text style={styles.name}>{`${title} ×${count}`}</Text>
         <Text style={styles.weight}>{t('shop.weight', { value: SHOP_ITEMS[item].weight })}</Text>
@@ -32,7 +33,7 @@ export function ItemRow({ item, count, sign, actionLabel, disabled, onPress }: I
         variant="filled"
         size="square"
       />
-    </View>
+    </Card>
   );
 }
 
@@ -42,7 +43,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12, // dp
     padding: 8, // dp
-    backgroundColor: 'rgba(36, 112, 163, 0.4)',
   },
   info: {
     flex: 1,

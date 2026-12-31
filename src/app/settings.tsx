@@ -50,6 +50,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingTop: 4, // dp
     paddingBottom: 16, // dp
   },
   nav: {

@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { FittedSprite } from '@engine/ui/Sprite/FittedSprite';
 import type { SpriteIcon } from '@engine/ui/Sprite/Sprite';
 
+import { Card } from '@/components/Card';
 import { PriceTag } from '@/components/PriceTag';
 
 const ICON_SIZE = 56; // dp
@@ -20,7 +21,7 @@ type GuideEntryProps = {
 
 export function GuideEntry({ icon, name, description, stats, children }: GuideEntryProps) {
   return (
-    <View style={styles.root}>
+    <Card style={styles.root}>
       <FittedSprite icon={icon} size={ICON_SIZE} />
       <View style={styles.info}>
         <Text style={styles.name}>{name}</Text>
@@ -36,7 +37,7 @@ export function GuideEntry({ icon, name, description, stats, children }: GuideEn
         {description && <Text style={styles.description}>{description}</Text>}
         {children}
       </View>
-    </View>
+    </Card>
   );
 }
 
@@ -47,8 +48,6 @@ const styles = StyleSheet.create({
     gap: 8, // dp
     width: 260, // dp
     padding: 8, // dp
-    borderRadius: 12, // dp
-    backgroundColor: '#d9e6f2',
   },
   info: {
     flex: 1,
@@ -56,17 +55,19 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 16,
     fontWeight: 'bold',
+    color: '#ffffff',
   },
   stat: {
     fontSize: 13,
+    color: '#ffffff',
   },
   price: {
     fontSize: 13,
     fontWeight: 'normal',
-    color: '#000000',
   },
   description: {
     marginTop: 4, // dp
     fontSize: 12,
+    color: '#ffffff',
   },
 });

@@ -6,6 +6,7 @@ import coin from '@assets/images/ui/credits.webp';
 import star from '@assets/images/ui/milestone.webp';
 import timer from '@assets/images/ui/timer.webp';
 import { Button } from '@/components/Button';
+import { Card } from '@/components/Card';
 import { PlusSign } from '@/components/PlusSign';
 import { UpgradeProgress } from '@/components/UpgradeProgress';
 import { ValueChange } from '@/components/ValueChange';
@@ -49,7 +50,7 @@ export function UpgradeRow({
   const { t } = useTranslation();
 
   return (
-    <View style={styles.root}>
+    <Card style={styles.root}>
       <UpgradeProgress level={level} maxLevel={maxLevel} milestones={milestones} />
       <View style={styles.icon}>
         <Sprite sheet={MODULE_SHEET} column={MODULE_COLUMNS[icon]} scale={ICON_SCALE} />
@@ -86,7 +87,7 @@ export function UpgradeRow({
       ) : (
         <Text style={[styles.name, styles.maxLevel]}>{t('inventory.maxLevel')}</Text>
       )}
-    </View>
+    </Card>
   );
 }
 
@@ -97,7 +98,6 @@ const styles = StyleSheet.create({
     gap: 12, // dp
     paddingTop: 5, // dp, the progress line
     paddingRight: 8, // dp
-    backgroundColor: 'rgba(36, 112, 163, 0.4)',
   },
   icon: {
     padding: 4, // dp

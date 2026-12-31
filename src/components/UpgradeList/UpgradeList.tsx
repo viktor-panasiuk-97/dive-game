@@ -20,6 +20,8 @@ const styles = StyleSheet.create({
   },
   content: {
     gap: 8, // dp
+    paddingTop: 4, // dp
+    paddingHorizontal: 4, // dp
     paddingBottom: 16, // dp
   },
 });

@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+
+import { Card } from '@/components/Card';
 
 type MenuPanelProps = {
   children: ReactNode;
 };
 
 export function MenuPanel({ children }: MenuPanelProps) {
-  return <View style={styles.root}>{children}</View>;
+  return <Card style={styles.root}>{children}</Card>;
 }
 
 const styles = StyleSheet.create({
@@ -15,6 +17,5 @@ const styles = StyleSheet.create({
     gap: 8, // dp
     paddingVertical: 16, // dp
     width: 400, // dp
-    backgroundColor: 'rgba(36, 112, 163, 0.4)',
   },
 });
