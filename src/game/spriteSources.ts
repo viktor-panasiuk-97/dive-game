@@ -53,6 +53,14 @@ export const SPRITE_SOURCES = {
       height: 98,
     },
   },
+  objectsFishCloudSheet: {
+    source: require('@assets/images/objects/fish_cloud_sheet.webp'),
+    low: {
+      source: require('@assets/images-low/objects/fish_cloud_sheet.webp'),
+      width: 258,
+      height: 258,
+    },
+  },
   objectsFishSheet: {
     source: require('@assets/images/objects/fish_sheet.webp'),
     low: {
@@ -67,6 +75,14 @@ export const SPRITE_SOURCES = {
       source: require('@assets/images-low/objects/gasoline.webp'),
       width: 65,
       height: 65,
+    },
+  },
+  objectsMedusaCloudSheet: {
+    source: require('@assets/images/objects/medusa_cloud_sheet.webp'),
+    low: {
+      source: require('@assets/images-low/objects/medusa_cloud_sheet.webp'),
+      width: 344,
+      height: 258,
     },
   },
   objectsMine7x300: {

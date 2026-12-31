@@ -9,6 +9,7 @@ import { useSettingsStore } from '@/store';
 import { BARGE_OBJECT } from './barge';
 import { drawBargeIndicator } from './bargeIndicator';
 import { CELL_FADE_OBJECT } from './cellFade';
+import { FISH_CLOUD_OBJECT, MEDUSA_CLOUD_OBJECT } from './cloud';
 import { EXPLOSION_OBJECT } from './explosion';
 import { FISH_OBJECT } from './fish';
 import { GROUND_BURST_OBJECT } from './groundBurst';
@@ -25,6 +26,8 @@ import type { WorldObject } from './worldObject';
 /** In drawing order, over the tiles. */
 const WORLD_OBJECTS: WorldObject[] = [
   CELL_FADE_OBJECT,
+  MEDUSA_CLOUD_OBJECT,
+  FISH_CLOUD_OBJECT,
   FISH_OBJECT,
   MINE_OBJECT,
   HEAP_OBJECT,
@@ -62,7 +65,7 @@ export function createWorldDrawer(resources: WorldDrawerResources): WorldDrawer<
   const tiles = createTileLayers(resources, plantsSway);
   const objects = plantsSway ? [SWAYING_PLANT_OBJECT, ...WORLD_OBJECTS] : WORLD_OBJECTS;
   const drawSprite = createSpritePainter(resources);
-  const drawers = objects.map((object) => object.createDrawer(drawSprite));
+  const drawers = objects.map((object) => object.createDrawer(drawSprite, resources));
   const view = { left: 0, right: 0, bottom: 0, top: 0 };
 
   return {

@@ -6,6 +6,7 @@ import type { BoatConfig } from '@/constants/boats';
 import { LEVELS, type LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
 import { extractFish } from '@/utils/extractFish';
+import { type Cloud, getClouds } from '@/utils/getClouds';
 import { type CharsInView, createCharsInView } from './charsInView';
 import type {
   CellFade,
@@ -23,6 +24,7 @@ import type {
 } from './entityTypes';
 import { createFish, createFishGrid } from './fishGrid';
 import { createHeapGrid } from './heapGrid';
+import { LEVEL_CHARS } from './chars';
 import { mapResources, type Resource } from '@/constants/resources';
 import type { ShopItem } from '@/constants/shopItems';
 import type { getSubmarineModules } from '@/utils/getSubmarineModules';
@@ -73,6 +75,10 @@ export type GameEntities = LoopEntities & {
   heapGrid: GridIndex<Heap>;
   /** True while no heap can move: none sank on the last check and no cell or heap changed since. */
   heapsSettled: boolean;
+  /** Clouds of small fish with their random sizes. Never change during a dive. */
+  fishClouds: Cloud[];
+  /** Like `fishClouds`, of medusas. */
+  medusaClouds: Cloud[];
   fish: Fish[];
   /** `fish` by cell, so only the ones near the view are read each frame. */
   fishGrid: GridIndex<Fish>;
@@ -209,7 +215,11 @@ export function createGameEntities({
     levelId,
     camera: { x: 0, y: 0, scale: 1 },
     cameraShake: { x: 0, y: 0 },
-    map: level.map,
+    map: level.map.map((row) =>
+      row
+        .replaceAll(LEVEL_CHARS.fishCloud, LEVEL_CHARS.water)
+        .replaceAll(LEVEL_CHARS.medusaCloud, LEVEL_CHARS.water),
+    ),
     charsInView: createCharsInView(),
     surfaceRow: LEVELS[levelId].surfaceRow,
     ground,
@@ -224,6 +234,8 @@ export function createGameEntities({
     shownSprites: [],
     heapGrid: createHeapGrid([]),
     heapsSettled: false,
+    fishClouds: getClouds(LEVELS[levelId].map, LEVEL_CHARS.fishCloud, Math.random),
+    medusaClouds: getClouds(LEVELS[levelId].map, LEVEL_CHARS.medusaCloud, Math.random),
     fish,
     fishGrid: createFishGrid(fish),
     armedMines: [],

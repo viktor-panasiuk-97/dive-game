@@ -27,6 +27,9 @@ export const GRAPHICS_PRESET_SETTINGS: Record<
 /** Presets with the plants swaying; they stand still in the others. */
 export const SWAYING_PLANTS_PRESETS: ReadonlySet<GraphicsPreset> = new Set(['balanced', 'ultra']);
 
+/** Presets with the clouds of small fish and medusas standing still. */
+export const STILL_CLOUDS_PRESETS: ReadonlySet<GraphicsPreset> = new Set(['powerSaver']);
+
 const DEFAULT_PRESET_BY_QUALITY: Record<GraphicsQuality, FixedGraphicsPreset> = {
   veryLow: 'powerSaver',
   low: 'performance',

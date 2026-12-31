@@ -31,6 +31,11 @@
       "width": 228,
       "height": 98
     },
+    "objects/fish_cloud_sheet.webp": {
+      "sourceHash": "bcee7b96f987b8e1ee37469ed7027dd9965b1d79",
+      "width": 258,
+      "height": 258
+    },
     "objects/fish_sheet.webp": {
       "sourceHash": "f3a3c3848c092d3e2077c8fa319c40d1e68f8cde",
       "width": 1170,
@@ -40,6 +45,11 @@
       "sourceHash": "375732b157682eecab053de146c306828dd14039",
       "width": 65,
       "height": 65
+    },
+    "objects/medusa_cloud_sheet.webp": {
+      "sourceHash": "8ab500f88804ba5cb2c4899b524944488d7713e9",
+      "width": 344,
+      "height": 258
     },
     "objects/mine_7x300.webp": {
       "sourceHash": "91f528c36dd530807d5fe414df07331c3e34ac06",

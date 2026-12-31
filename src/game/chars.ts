@@ -42,6 +42,10 @@ export const LEVEL_CHARS = {
   anglerfish: FISH.anglerfish.char,
   swordfish: FISH.swordfish.char,
   shark: FISH.shark.char,
+  /** Water with the middle of a cloud of small fish, only scenery. */
+  fishCloud: '&',
+  /** Water with the middle of a cloud of small medusas, only scenery. */
+  medusaCloud: '$',
   /** Water with a mine floating in it. */
   mine: 'M',
   /** Ground with a mine hidden inside. */

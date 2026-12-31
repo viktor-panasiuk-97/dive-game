@@ -1,5 +1,6 @@
 import type { SkCanvas } from '@shopify/react-native-skia';
 
+import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 import type { WorldSheet } from '@engine/graphics/types';
 import type { VisibleArea } from '@engine/loop/visibleRange';
 
@@ -22,5 +23,5 @@ export type WorldObject = {
   chars?: readonly number[];
   /** Whether there is something to draw now. Objects without it and `chars` are always drawn. */
   isActive?: (entities: GameEntities, view: VisibleArea) => boolean;
-  createDrawer: (drawSprite: SpritePainter) => ObjectDrawer;
+  createDrawer: (drawSprite: SpritePainter, resources: WorldDrawerResources) => ObjectDrawer;
 };

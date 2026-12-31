@@ -13,8 +13,15 @@ export function createSheetBatches(
   const batches = sheets.map(() => createAtlasBatch());
 
   return {
-    /** Queues the frame of the sheet, `width` world px wide, with its top left corner at the canvas point. */
-    add: (sheet: FrameSheet, frame: number, left: number, top: number, width: number) => {
+    /** Queues the frame of the sheet, `width` world px wide, with its top left corner at the canvas point, rotated by `angle` radians around its center. */
+    add: (
+      sheet: FrameSheet,
+      frame: number,
+      left: number,
+      top: number,
+      width: number,
+      angle?: number,
+    ) => {
       const sprite = images.get(sheet.source);
 
       if (!sprite) return;
@@ -27,6 +34,7 @@ export function createSheetBatches(
         left,
         top,
         width,
+        angle,
       );
     },
     draw: (canvas: SkCanvas, paint: SkPaint) => {

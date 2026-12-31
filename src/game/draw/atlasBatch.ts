@@ -52,14 +52,21 @@ export function createAtlasBatch() {
   const pool: Transform[] = [];
 
   return {
-    /** Queues `source` of the image, `width` world px wide, with its top left corner at the canvas point. */
-    add: (source: SkRect, left: number, top: number, width: number) => {
+    /** Queues `source` of the image, `width` world px wide, with its top left corner at the canvas point, rotated by `angle` radians around its center. */
+    add: (source: SkRect, left: number, top: number, width: number, angle = 0) => {
       const index = sources.length;
       const transform = (pool[index] ??= { scos: 1, ssin: 0, tx: 0, ty: 0 });
 
-      transform.scos = width / source.width;
-      transform.tx = left;
-      transform.ty = top;
+      const scale = width / source.width;
+      const halfWidth = width / 2;
+      const halfHeight = (source.height * scale) / 2;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+
+      transform.scos = scale * cos;
+      transform.ssin = scale * sin;
+      transform.tx = left + halfWidth - cos * halfWidth + sin * halfHeight;
+      transform.ty = top + halfHeight - sin * halfWidth - cos * halfHeight;
       sources.push(source);
       transforms.push(transform);
     },
