@@ -11,6 +11,7 @@ import { QuantityInput } from './QuantityInput';
 const ITEM_SPRITES = {
   radarRepairBox: 'itemsRadarRepairBox',
   burrRepairBox: 'itemsBurrRepairBox',
+  dynamite: 'itemsDynamite',
 } as const;
 
 type ShopItemCardProps = {

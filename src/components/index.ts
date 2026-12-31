@@ -75,4 +75,5 @@ export { IntroOverlay } from './IntroOverlay';
 export { IntroTarget } from './IntroTarget';
 export { IntroArrow } from './IntroArrow';
 export { DivePointer } from './DivePointer';
+export { DynamiteButton } from './DynamiteButton';
 export { DiveTutorial } from './DiveTutorial';

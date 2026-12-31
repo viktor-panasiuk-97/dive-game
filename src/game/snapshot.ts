@@ -35,6 +35,7 @@ export type GameSnapshot = PlainValues & {
   oilSpills: OilSpill[];
   oilDrops: OilDrop[];
   armedMines: TimedCell[];
+  dynamites: TimedCell[];
   gasoline: number; // L
   air: number; // kg
   airBlowTime: number; // ms
@@ -65,6 +66,7 @@ export function createSnapshot(entities: GameEntities, boatId: Boat): GameSnapsh
     oilSpills: copyEach(entities.oilSpills),
     oilDrops: copyEach(entities.oilDrops),
     armedMines: copyEach(entities.armedMines),
+    dynamites: copyEach(entities.dynamites),
     gasoline: entities.gasoline,
     air: entities.air,
     airBlowTime: entities.airBlowTime,
@@ -90,6 +92,7 @@ export function mutateResumeSnapshot(entities: GameEntities, snapshot: GameSnaps
   entities.oilSpills = copyEach(snapshot.oilSpills ?? []);
   entities.oilDrops = copyEach(snapshot.oilDrops ?? []);
   entities.armedMines = copyEach(snapshot.armedMines);
+  entities.dynamites = copyEach(snapshot.dynamites ?? []);
   entities.gasoline = Math.min(modules.gasoline, snapshot.gasoline);
   entities.air = Math.min(modules.air, snapshot.air);
   entities.airBlowTime = snapshot.airBlowTime ?? 0;

@@ -34,6 +34,7 @@ export const SUBMARINE_SIZE = 190; // world px
 export const MODULE_HEALTH_CAPACITY = 100;
 export const DAMAGE_IMMUNITY_DURATION = 1000; // ms
 export const FADE_DURATION = 250; // ms
+export const DYNAMITE_FUSE_DURATION = 3000; // ms
 export const HEAP_SIZE = { width: 140, height: 105 }; // world px
 export const OIL_FLOW_DURATION = 120; // ms per cell
 export const OIL_DROP_INTERVAL = 250; // ms
@@ -84,6 +85,8 @@ export type GameEntities = LoopEntities & {
   fishGrid: GridIndex<Fish>;
   /** Mines the submarine came near, with the time since (ms). */
   armedMines: TimedCell[];
+  /** Placed dynamite charges, with the time since (ms). */
+  dynamites: TimedCell[];
   /** Hidden rocks the drill has left, with the time since (ms). */
   rockReveals: TimedCell[];
   /** Credits from the opened chests that aren't added to the profile yet. */
@@ -239,6 +242,7 @@ export function createGameEntities({
     fish,
     fishGrid: createFishGrid(fish),
     armedMines: [],
+    dynamites: [],
     rockReveals: [],
     foundCredits: 0,
     chestIncome: 0,

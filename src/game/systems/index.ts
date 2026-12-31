@@ -8,6 +8,7 @@ import { ExplosionHandler } from './handlers/explosion';
 import { CameraHandler } from './handlers/camera';
 import { DamageHandler } from './handlers/damage';
 import { DrillHandler } from './handlers/drill';
+import { DynamiteHandler } from './handlers/dynamite';
 import { FadeHandler } from './handlers/fade';
 import { FishHandler } from './handlers/fish';
 import { GasolineHandler } from './handlers/gasoline';
@@ -25,6 +26,7 @@ export const SYSTEMS: GameSystem<GameEntities>[] = [
   AirBlowHandler,
   SubmarineHandler,
   StaticItemsHandler,
+  DynamiteHandler,
   PickupHandler,
   DrillHandler,
   BurrHeatHandler,
@@ -50,6 +52,7 @@ export const SYSTEM_NAMES = new Map<GameSystem<GameEntities>, string>([
   [AirBlowHandler, 'AirBlow'],
   [SubmarineHandler, 'Submarine'],
   [StaticItemsHandler, 'StaticItems'],
+  [DynamiteHandler, 'Dynamite'],
   [PickupHandler, 'Pickup'],
   [DrillHandler, 'Drill'],
   [BurrHeatHandler, 'BurrHeat'],
@@ -66,10 +69,11 @@ export const SYSTEM_NAMES = new Map<GameSystem<GameEntities>, string>([
   [CameraHandler, 'Camera'],
 ]);
 
-/** What still runs after the game is over: the explosions, the fades, the radar wave and the hit fade play out. */
+/** What still runs after the game is over: the lit dynamite, the explosions, the fades, the radar wave and the hit fade play out. */
 export const GAME_OVER_SYSTEMS: GameSystem<GameEntities>[] = [
   DamageHandler,
   RadarHandler,
   FadeHandler,
+  DynamiteHandler,
   ExplosionHandler,
 ];

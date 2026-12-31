@@ -3,14 +3,14 @@ import { StyleSheet, View } from 'react-native';
 
 import type { GameLoop } from '@engine/loop/createGameLoop';
 
-import type { ShopItem } from '@/constants/shopItems';
+import type { RepairItem } from '@/constants/shopItems';
 import type { GameEntities } from '@/game/entities';
 import { BurrIndicator } from './BurrIndicator';
 import { RadarIndicator } from './RadarIndicator';
 
 type ModuleIconsProps = {
   loop: GameLoop<GameEntities>;
-  onRepair: (item: ShopItem) => void;
+  onRepair: (item: RepairItem) => void;
 };
 
 export const ModuleIcons = memo(function ModuleIcons({ loop, onRepair }: ModuleIconsProps) {

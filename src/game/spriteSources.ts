@@ -45,11 +45,27 @@ export const SPRITE_SOURCES = {
       height: 98,
     },
   },
+  itemsDynamite: {
+    source: require('@assets/images/items/dynamite.webp'),
+    low: {
+      source: require('@assets/images-low/items/dynamite.webp'),
+      width: 228,
+      height: 98,
+    },
+  },
   itemsRadarRepairBox: {
     source: require('@assets/images/items/radar_repair_box.webp'),
     low: {
       source: require('@assets/images-low/items/radar_repair_box.webp'),
       width: 228,
+      height: 98,
+    },
+  },
+  objectsDynamite4x150: {
+    source: require('@assets/images/objects/dynamite_4x150.webp'),
+    low: {
+      source: require('@assets/images-low/objects/dynamite_4x150.webp'),
+      width: 392,
       height: 98,
     },
   },

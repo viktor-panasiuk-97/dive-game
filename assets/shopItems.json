@@ -6,5 +6,9 @@
   "burrRepairBox": {
     "price": 250,
     "weight": 40
+  },
+  "dynamite": {
+    "price": 200,
+    "weight": 20
   }
 }

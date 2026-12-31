@@ -5,9 +5,10 @@ import { createHandlersProfiler } from '@engine/loop/handlersProfiler';
 
 import type { Direction } from '@/components/DirectionPad';
 import { INTRO_LEVEL, type LevelId, LEVELS } from '@/constants/levels';
-import type { ShopItem } from '@/constants/shopItems';
+import type { RepairItem } from '@/constants/shopItems';
 import { canRepair, mutateRepairModule } from '@/game/repairModule';
 import { createGameEntities } from '@/game/entities';
+import { mutatePlaceDynamite } from '@/game/placeDynamite';
 import { mutateReleaseAir } from '@/game/releaseAir';
 import { mutateResumeSnapshot } from '@/game/snapshot';
 import { mutateStartRadar } from '@/game/startRadar';
@@ -22,8 +23,8 @@ const PROFILER_ENABLED: boolean = false;
 
 /** The game loop of the saved dive or of a new one in the level, created once per mount, and the control inputs into it. */
 export function useLevelLoop(levelId: LevelId) {
-  const [{ loop, boat, setDirection, setBoosting, releaseAir, startRadar, repair }] = useState(
-    () => {
+  const [{ loop, boat, setDirection, setBoosting, releaseAir, startRadar, placeDynamite, repair }] =
+    useState(() => {
       const isIntro = levelId === INTRO_LEVEL;
       const snapshot = isIntro ? undefined : useSaveStore.getState().snapshots.regular;
       const inventory = useInventoryStore.getState();
@@ -66,15 +67,24 @@ export function useLevelLoop(levelId: LevelId) {
           entities.submarine.boosting = boosting;
         },
         releaseAir: () => mutateReleaseAir(entities),
-        repair: (item: ShopItem) => {
+        repair: (item: RepairItem) => {
           if (!canRepair(entities, item)) return;
 
           mutateRepairModule(entities, item);
         },
         startRadar: () => mutateStartRadar(entities),
+        placeDynamite: () => mutatePlaceDynamite(entities),
       };
-    },
-  );
+    });
 
-  return { loop, boat, setDirection, setBoosting, releaseAir, startRadar, repair };
+  return {
+    loop,
+    boat,
+    setDirection,
+    setBoosting,
+    releaseAir,
+    startRadar,
+    placeDynamite,
+    repair,
+  };
 }

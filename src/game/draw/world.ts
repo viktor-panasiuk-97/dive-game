@@ -10,6 +10,7 @@ import { BARGE_OBJECT } from './barge';
 import { drawBargeIndicator } from './bargeIndicator';
 import { CELL_FADE_OBJECT } from './cellFade';
 import { FISH_CLOUD_OBJECT, MEDUSA_CLOUD_OBJECT } from './cloud';
+import { DYNAMITE_OBJECT } from './dynamite';
 import { EXPLOSION_OBJECT } from './explosion';
 import { FISH_OBJECT } from './fish';
 import { GROUND_BURST_OBJECT } from './groundBurst';
@@ -34,6 +35,7 @@ const WORLD_OBJECTS: WorldObject[] = [
   BARGE_OBJECT,
   UNLOAD_AREA_OBJECT,
   SUBMARINE_OBJECT,
+  DYNAMITE_OBJECT,
   GROUND_BURST_OBJECT,
   EXPLOSION_OBJECT,
   RADAR_OBJECT,

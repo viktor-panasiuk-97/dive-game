@@ -246,6 +246,10 @@
       "burrRepairBox": {
         "title": "Drill repair box",
         "description": "Spare parts to fix a broken drill"
+      },
+      "dynamite": {
+        "title": "Dynamite",
+        "description": "Blows up the ground around it in 3 seconds"
       }
     }
   },

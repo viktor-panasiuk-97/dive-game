@@ -4,7 +4,7 @@ import type { SpriteSheet } from '@engine/ui/Sprite/Sprite';
 
 import star from '@assets/images/ui/milestone.webp';
 import { MODULE_COLUMNS, MODULE_SHEET } from '@/constants/moduleSheet';
-import { SHOP_ITEM_IDS, SHOP_ITEMS } from '@/constants/shopItems';
+import { REPAIR_ITEM_IDS, SHOP_ITEMS } from '@/constants/shopItems';
 import { SUBMARINE_IDS, SUBMARINES } from '@/constants/submarines';
 import { UPGRADES } from '@/constants/upgrades';
 import { getMilestones } from '@/utils/getMilestones';
@@ -53,7 +53,7 @@ export function SubmarineGuide() {
         icon={{ sheet: MODULE_SHEET, column: MODULE_COLUMNS.drill }}
         name={t('guide.repair.name')}
         description={t('guide.repair.description')}
-        stats={SHOP_ITEM_IDS.map((item) => {
+        stats={REPAIR_ITEM_IDS.map((item) => {
           const values = { name: t(`shop.items.${item}.title`), value: SHOP_ITEMS[item].price };
 
           return {

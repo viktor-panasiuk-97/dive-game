@@ -14,6 +14,7 @@ import { CapacityBar } from '@/components/CapacityBar';
 import { DepthMeter } from '@/components/DepthMeter';
 import { type Direction, DirectionPad } from '@/components/DirectionPad';
 import { DivePointer } from '@/components/DivePointer';
+import { DynamiteButton } from '@/components/DynamiteButton';
 import { GasolineBar } from '@/components/GasolineBar';
 import { HealthIcon } from '@/components/HealthIcon';
 import { ModuleIcons } from '@/components/ModuleIcons';
@@ -24,7 +25,7 @@ import { ROW_MAX_WIDTH } from '@/components/ProgressBar';
 import { RadarButton } from '@/components/RadarButton';
 import { SpeedUpButton } from '@/components/SpeedUpButton';
 import { TrunkFullNotice } from '@/components/TrunkFullNotice';
-import type { ShopItem } from '@/constants/shopItems';
+import type { RepairItem } from '@/constants/shopItems';
 import type { GameEntities } from '@/game/entities';
 import { useSettingsStore } from '@/store';
 
@@ -42,7 +43,8 @@ type LevelHudProps = {
   onBoostingChange: (boosting: boolean) => void;
   onReleaseAir: () => void;
   onRadarPress: () => void;
-  onRepair: (item: ShopItem) => void;
+  onDynamitePress: () => void;
+  onRepair: (item: RepairItem) => void;
 };
 
 /** Keep the props stable: the scene re-renders on pause, load and game over, the HUD shouldn't. */
@@ -54,6 +56,7 @@ export const LevelHud = memo(function LevelHud({
   onBoostingChange,
   onReleaseAir,
   onRadarPress,
+  onDynamitePress,
   onRepair,
 }: LevelHudProps) {
   const { t } = useTranslation();
@@ -100,9 +103,12 @@ export const LevelHud = memo(function LevelHud({
         </DivePointer>
       </View>
       <View style={styles.actions}>
-        <DivePointer target="radar" side="left">
-          <RadarButton onPress={onRadarPress} />
-        </DivePointer>
+        <View style={styles.tools}>
+          <DynamiteButton loop={loop} onPress={onDynamitePress} />
+          <DivePointer target="radar" side="left">
+            <RadarButton onPress={onRadarPress} />
+          </DivePointer>
+        </View>
         <DivePointer target="speed" side="left" style={styles.speedUp}>
           <SpeedUpButton
             loop={loop}
@@ -169,6 +175,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 24, // dp
     left: 24, // dp
+  },
+  tools: {
+    flexDirection: 'row',
+    gap: 12, // dp
   },
   speedUp: {
     marginRight: 16, // dp

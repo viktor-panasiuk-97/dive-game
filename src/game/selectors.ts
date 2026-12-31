@@ -33,6 +33,8 @@ export const selectCanRepairBurr = ({ entities }: GameLoop<GameEntities>) =>
   canRepair(entities, 'burrRepairBox');
 export const selectCanRepairRadar = ({ entities }: GameLoop<GameEntities>) =>
   canRepair(entities, 'radarRepairBox');
+export const selectDynamiteCount = ({ entities }: GameLoop<GameEntities>) =>
+  entities.boat.items.dynamite ?? 0;
 export const selectOverloaded = ({ entities }: GameLoop<GameEntities>) => entities.overloaded;
 export const selectInOil = ({ entities }: GameLoop<GameEntities>) =>
   isInOil(entities) && !isGameOver(entities);

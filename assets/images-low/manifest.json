@@ -26,9 +26,19 @@
       "width": 228,
       "height": 98
     },
+    "items/dynamite.webp": {
+      "sourceHash": "f7761eff5410d5449c0de635209294a7b5e7e08f",
+      "width": 228,
+      "height": 98
+    },
     "items/radar_repair_box.webp": {
       "sourceHash": "399b73393730e2c66a8ad13b51429835a9e348f9",
       "width": 228,
+      "height": 98
+    },
+    "objects/dynamite_4x150.webp": {
+      "sourceHash": "81e7180e1616e4237bc5df2df68f16b2ac180c18",
+      "width": 392,
       "height": 98
     },
     "objects/fish_cloud_sheet.webp": {
