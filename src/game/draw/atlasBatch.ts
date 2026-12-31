@@ -10,8 +10,9 @@ import {
   type SkRSXform,
 } from '@shopify/react-native-skia';
 
-// Same as drawImageRect: linear filtering would bleed the neighbor tiles of a sheet into the edges
-const SAMPLING = { filter: FilterMode.Nearest, mipmap: MipmapMode.None };
+const SAMPLING = { filter: FilterMode.Linear, mipmap: MipmapMode.None };
+/** Keeps linear filtering from reading the neighbor frames. */
+const FRAME_INSET = 0.5; // image px
 
 /** Read by `drawAtlas` like an `SkRSXform`, but can be reused without a native object. */
 type Transform = { scos: number; ssin: number; tx: number; ty: number };
@@ -34,10 +35,10 @@ export function getFrameRect(image: SkImage, index = 0, columns = 1, rows = 1) {
     const height = image.height() / rows;
 
     rect = Skia.XYWHRect(
-      (index % columns) * width,
-      Math.floor(index / columns) * height,
-      width,
-      height,
+      (index % columns) * width + FRAME_INSET,
+      Math.floor(index / columns) * height + FRAME_INSET,
+      width - FRAME_INSET * 2,
+      height - FRAME_INSET * 2,
     );
     rects[index] = rect;
   }

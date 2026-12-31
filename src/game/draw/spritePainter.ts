@@ -1,4 +1,4 @@
-import type { SkCanvas } from '@shopify/react-native-skia';
+import { FilterMode, MipmapMode, type SkCanvas } from '@shopify/react-native-skia';
 
 import type { WorldDrawerResources } from '@engine/EngineGameScene/GameRenderer';
 
@@ -37,7 +37,14 @@ export function createSpritePainter({ images, paint }: WorldDrawerResources) {
     target.height = height;
 
     if (opacity !== 1) paint.setAlphaf(opacity);
-    canvas.drawImageRect(sprite.image, source, target, paint);
+    canvas.drawImageRectOptions(
+      sprite.image,
+      source,
+      target,
+      FilterMode.Linear,
+      MipmapMode.None,
+      paint,
+    );
     if (opacity !== 1) paint.setAlphaf(1);
   };
 }
