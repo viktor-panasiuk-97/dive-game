@@ -20,6 +20,7 @@ Secrets are never written to the repo:
 - `npm run build:preview`: arm64 APK. `npm run build:production`: store build. Profiles and channels are in `eas.json`.
 - `APP_VARIANT` (`preview` / `development`, set by the profile) changes the app name and package in `app.config.ts`, so the variants install side by side.
 - Preview APK without EAS build credits: `.github/workflows/preview-android.yml`, started by hand from the Actions tab. It runs `eas build --local` and publishes a `preview-<run>` GitHub pre-release (the last 5 are kept).
+- Internal testing release: `npm run release:internal` (`docs/server-build.md`).
 
 ## Updates
 

@@ -14,6 +14,7 @@
     "check": "npm run lint && npm run typecheck && npm run check:sprites && npm test",
     "build:preview": "npx eas-cli@latest build -p android --profile preview",
     "build:production": "npx eas-cli@latest build -p android --profile production",
+    "release:internal": "bash scripts/release-internal.sh",
     "update:preview": "npx eas-cli@latest update --channel preview --environment preview",
     "update:production": "npx eas-cli@latest update --channel production --environment production",
     "build:sprites": "node dev-tool/buildSpriteSources.js",

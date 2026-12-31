@@ -42,6 +42,8 @@ Run `npm run check` before declaring any task done (or the `check-runner` agent)
 
 Preview APK without EAS cloud builds: on the server PC over SSH, see `docs/server-build.md`.
 
+`npm run release:internal`: production build of committed `main` on the server PC, then upload to Play internal testing (`docs/server-build.md`).
+
 ## Privacy policy
 
 - Published at https://viktor-panasiuk-97.github.io/deep-dive/privacy-policy.html; source `deep-dive/privacy-policy.md` + `.html` in the `viktor-panasiuk-97.github.io` repo. Linked from the About screen (`src/constants/links.ts`).

@@ -1,4 +1,6 @@
-# Preview build on the server PC
+# Builds on the server PC
+
+Preview APK below; Play internal testing release at the end.
 
 `eas build --local` in WSL on the second Windows PC. It uses no EAS cloud build. Only committed `main` is built.
 
@@ -56,3 +58,18 @@ adb install -r E:/Claude/apk/subdrill-preview.apk
 ```
 
 The package is `com.subdrill.app.preview`.
+
+## Play internal testing release
+
+```bash
+npm run release:internal                                  # build and upload
+npm run release:internal -- E:/Claude/aab/<file>.aab      # only upload, e.g. after a failed upload
+```
+
+`scripts/release-internal.sh` sends committed `main` to the server, where `scripts/server/build-production.sh` runs `npm run check` and builds the production AAB in WSL. It then copies the AAB to `E:/Claude/aab/` and runs `eas submit` with the `internal` profile of `eas.json`. EAS bumps `versionCode`. Release notes and the promotion to production are done in Play Console.
+
+It needs:
+
+- an EAS login on this PC
+- the Google service account key in `.secrets/google-play-submit.json` (gitignored; never commit it)
+- the app `com.subdrill.app` in Play Console, with the service account allowed to release it. If Play rejects the first upload through the API, upload that AAB by hand once.
