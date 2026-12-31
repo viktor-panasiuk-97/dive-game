@@ -5,6 +5,7 @@ import { CELL_SIZE, type GameEntities } from '@/game/entities';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { getCellCenter } from '@/utils/getCellCenter';
 import { getCellChar } from '@/utils/getCellChar';
+import { DECOR_SPRITE } from './decor';
 import { PLANT_SPRITE } from './plant';
 import { createSheet, type FrameSheet } from './sheet';
 import { createSheetBatches } from './sheetBatches';
@@ -42,7 +43,7 @@ const GASOLINE = createCellIcon(LEVEL_CHARS.gasoline, SPRITE_SOURCES.objectsGaso
 const CHEST = createCellIcon(LEVEL_CHARS.shownChest, SPRITE_SOURCES.tilesChest, 100, 70);
 
 /** In drawing order. */
-export const CELL_SPRITES = [PLANT_SPRITE, GASOLINE, ROCK, CHEST];
+export const CELL_SPRITES = [PLANT_SPRITE, DECOR_SPRITE, GASOLINE, ROCK, CHEST];
 
 const isAppearingAt = (
   { cellFades }: GameEntities,

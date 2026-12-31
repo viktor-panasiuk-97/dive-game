@@ -3,6 +3,7 @@ import { LEVEL_CHARS } from '@/game/chars';
 import { CELL_SIZE, type GameEntities, OIL_DROP_INTERVAL } from '@/game/entities';
 import { getCellChar } from '@/utils/getCellChar';
 import { isGround } from '@/utils/isGround';
+import { isSeabedGrowth } from '@/utils/isSeabedGrowth';
 
 /** Chars whose sprites fade out. */
 const FADING_CHARS: ReadonlySet<string> = new Set([LEVEL_CHARS.gasoline, LEVEL_CHARS.shownChest]);
@@ -49,12 +50,12 @@ function mutateSetCell(entities: GameEntities, column: number, level: number, ch
 
 /**
  * Fills the water cell with oil. Only the oil's tiles change, so the other layers are redrawn just
- * for a covered plant.
+ * for a covered plant or decor.
  */
 export function mutateSetOil(entities: GameEntities, column: number, level: number) {
   const row = entities.map.length - 1 - level;
 
-  if (entities.map[row][column] === LEVEL_CHARS.plant) {
+  if (isSeabedGrowth(entities.map[row][column])) {
     mutateSetCell(entities, column, level, LEVEL_CHARS.oil);
   } else {
     mutateSetChar(entities, column, row, LEVEL_CHARS.oil);
@@ -76,7 +77,10 @@ function mutateStartSpill({ oilSpills, sounds }: GameEntities, column: number, l
   });
 }
 
-/** Turns the cell into water, along with the plant on it. Broken ground bursts, an oil source spills. */
+/**
+ * Turns the cell into water, along with the plant or decor on it. Broken ground bursts, an oil
+ * source spills.
+ */
 export function mutateClearCell(entities: GameEntities, column: number, level: number) {
   const { map, explosions } = entities;
 
@@ -90,7 +94,7 @@ export function mutateClearCell(entities: GameEntities, column: number, level: n
 
   mutateSetCell(entities, column, level, LEVEL_CHARS.water);
 
-  if (getCellChar(map, column, level + 1) === LEVEL_CHARS.plant) {
+  if (isSeabedGrowth(getCellChar(map, column, level + 1))) {
     mutateSetCell(entities, column, level + 1, LEVEL_CHARS.water);
   }
 }

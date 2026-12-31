@@ -61,6 +61,14 @@ export const SPRITE_SOURCES = {
       height: 98,
     },
   },
+  objectsDecorSheet: {
+    source: require('@assets/images/objects/decor_sheet.webp'),
+    low: {
+      source: require('@assets/images-low/objects/decor_sheet.webp'),
+      width: 910,
+      height: 260,
+    },
+  },
   objectsDynamite4x150: {
     source: require('@assets/images/objects/dynamite_4x150.webp'),
     low: {

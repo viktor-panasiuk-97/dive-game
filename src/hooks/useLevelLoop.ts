@@ -18,6 +18,7 @@ import { createLevelMap } from '@/utils/createLevelMap';
 import { getBoatConfig } from '@/utils/getBoatConfig';
 import { getSubmarineModules } from '@/utils/getSubmarineModules';
 import { getGroundRows } from '@/utils/getGroundRows';
+import { placeDecor } from '@/utils/placeDecor';
 
 const PROFILER_ENABLED: boolean = false;
 
@@ -38,9 +39,11 @@ export function useLevelLoop(levelId: LevelId) {
 
         const level = LEVELS[levelId];
 
-        return isIntro
+        const created = isIntro
           ? { map: level.map, terrain: level.map }
           : createLevelMap(level, Math.random);
+
+        return { map: placeDecor(created.map, Math.random), terrain: created.terrain };
       };
       const { map, terrain } = createMap();
       const entities = createGameEntities({

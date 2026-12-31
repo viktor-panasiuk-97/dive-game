@@ -9,6 +9,7 @@
     "items/burr_repair_box.webp": {},
     "items/dynamite.webp": {},
     "items/radar_repair_box.webp": {},
+    "objects/decor_sheet.webp": { "cell": [200, 200] },
     "objects/dynamite_4x150.webp": { "cell": [150, 150] },
     "objects/fish_cloud_sheet.webp": { "cell": [66, 66] },
     "objects/fish_sheet.webp": { "cell": [300, 200] },

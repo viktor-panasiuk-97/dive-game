@@ -1,4 +1,5 @@
 import { LEVELS } from '@/constants/levels';
+import { LEVEL_CHARS } from '@/game/chars';
 // The mocks make it a plain function, so it is called without rendering
 import { useLevelLoop as readLoop } from '@/hooks/useLevelLoop';
 
@@ -26,6 +27,8 @@ describe('useLevelLoop', () => {
     expect(boat).toBe('minnow');
     expect(entities.submarine.id).toBe('shrimp');
     expect(entities.boat.items).toEqual({});
-    expect(entities.map).toEqual(LEVELS.intro.map);
+    expect(entities.map.map((row) => row.replaceAll(LEVEL_CHARS.decor, LEVEL_CHARS.water))).toEqual(
+      LEVELS.intro.map,
+    );
   });
 });

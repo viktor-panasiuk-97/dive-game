@@ -11,17 +11,17 @@ import type { WorldObject } from './worldObject';
 const FRAME_SIZE = 200; // sheet px
 const COLUMNS = 5;
 const ROWS = 2;
-const ROOT_DEPTH = 8; // world px
+export const ROOT_DEPTH = 8; // world px
 
 /** The bigger the plant, the slower and further it sways. */
-const SIZES = [
+export const PLANT_SIZES = [
   { size: 90, sway: 0.04, period: 3000 },
   { size: 125, sway: 0.05, period: 3500 },
   { size: 160, sway: 0.06, period: 4000 },
 ]; // world px, part of the height, ms
 const PHASE_STEP = 0.7; // rad per column
 
-const MAX_SIZE = Math.max(...SIZES.map(({ size }) => size));
+const MAX_SIZE = Math.max(...PLANT_SIZES.map(({ size }) => size));
 
 const PLANT_SHEET = createSheet(SPRITE_SOURCES.objectsPlantsSheet, {
   frameWidth: FRAME_SIZE,
@@ -36,9 +36,9 @@ export const PLANT_SPRITE: CellSprite = {
   sheet: PLANT_SHEET,
   overhang: MAX_SIZE + ROOT_DEPTH - CELL_SIZE,
   getFrame: (column, level) => {
-    const { type, size } = getPlantVariant(column, level, COLUMNS * ROWS, SIZES.length);
+    const { type, size } = getPlantVariant(column, level, COLUMNS * ROWS, PLANT_SIZES.length);
 
-    return { frame: type, size: SIZES[size].size, bottom: -ROOT_DEPTH };
+    return { frame: type, size: PLANT_SIZES[size].size, bottom: -ROOT_DEPTH };
   },
 };
 
@@ -66,8 +66,8 @@ function findPlants(map: readonly string[]) {
       column !== -1;
       column = cells.indexOf(LEVEL_CHARS.plant, column + 1)
     ) {
-      const variant = getPlantVariant(column, level, COLUMNS * ROWS, SIZES.length);
-      const { size, sway, period } = SIZES[variant.size];
+      const variant = getPlantVariant(column, level, COLUMNS * ROWS, PLANT_SIZES.length);
+      const { size, sway, period } = PLANT_SIZES[variant.size];
 
       plants[column].push({
         row,

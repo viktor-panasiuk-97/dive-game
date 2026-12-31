@@ -4,6 +4,7 @@ import { isOilHeadedTo } from './isOilHeadedTo';
 
 const WATER = LEVEL_CHARS.water.charCodeAt(0);
 const PLANT = LEVEL_CHARS.plant.charCodeAt(0);
+const DECOR = LEVEL_CHARS.decor.charCodeAt(0);
 const OIL = LEVEL_CHARS.oil.charCodeAt(0);
 
 // Search buffers, reused so a search allocates little. Cells are row * width + column.
@@ -15,7 +16,7 @@ let visits = new Uint32Array(0);
 let search = 0;
 let queueLength = 0;
 
-/** Queues the cell if it's water, a plant the oil covers or oil, and not reached yet. */
+/** Queues the cell if it's water, a plant or decor the oil covers or oil, and not reached yet. */
 function mutateVisit(map: readonly string[], column: number, row: number, from: number) {
   if (row < 0 || row >= map.length || column < 0 || column >= map[0].length) return;
 
@@ -25,7 +26,7 @@ function mutateVisit(map: readonly string[], column: number, row: number, from: 
 
   const code = map[row].charCodeAt(column);
 
-  if (code !== WATER && code !== PLANT && code !== OIL) return;
+  if (code !== WATER && code !== PLANT && code !== DECOR && code !== OIL) return;
 
   visits[cell] = search;
   parents[cell] = from;
