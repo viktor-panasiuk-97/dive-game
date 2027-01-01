@@ -17,6 +17,7 @@ import { LeaveModal } from '@/components/LeaveModal';
 import { Loader } from '@/components/Loader';
 import { OtaUpdateModal } from '@/components/OtaUpdateModal';
 import { RotateDeviceOverlay } from '@/components/RotateDeviceOverlay';
+import { AmountModal } from '@/components/TrunkLoader/AmountModal';
 import { INTRO_LEVEL, type LevelId } from '@/constants/levels';
 import type { GameEntities } from '@/game/entities';
 import type { GameSnapshot } from '@/game/snapshot';
@@ -87,6 +88,18 @@ export const CASE_SETUPS: Record<CaseName, CaseSetup> = {
   'inventory-submarines': screen(<Inventory />, { pathname: '/inventory' }),
   'inventory-boats': screen(<Inventory />, { pathname: '/inventory' }),
   'inventory-items': screen(<Inventory />, { pathname: '/inventory' }),
+  'move-amount': {
+    element: (
+      <AmountModal
+        item="dynamite"
+        amount={3}
+        max={3}
+        onChange={noop}
+        onConfirm={noop}
+        onCancel={noop}
+      />
+    ),
+  },
   'upgrade-submarine': screen(<Upgrade />, { params: { submarine: 'shrimp' } }),
   'upgrade-submarine-maxed': screen(<Upgrade />, {
     params: { submarine: 'shrimp' },

@@ -316,8 +316,13 @@
     },
     "title": "Inventory",
     "trunkLoad": "Trunk: {{load}} / {{capacity}} kg",
+    "dragHint": "Hold a card and drag it to the other column",
     "toTrunk": "Move to trunk",
     "toInventory": "Move to inventory",
+    "less": "Less",
+    "more": "More",
+    "cancel": "Cancel",
+    "move": "Move",
     "coolBurr": "Hardness: {{value}}, stays cool: {{ground}}",
     "milestone": "Milestone level: bigger boost"
   },

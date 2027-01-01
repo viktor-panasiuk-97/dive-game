@@ -13,6 +13,12 @@ export type ShopItemConfig = {
 /** Typed view of `assets/shopItems.json`, the only list of shop items. */
 export const SHOP_ITEMS: Record<ShopItem, ShopItemConfig> = shopItems;
 
+export const ITEM_SPRITES = {
+  radarRepairBox: 'itemsRadarRepairBox',
+  burrRepairBox: 'itemsBurrRepairBox',
+  dynamite: 'itemsDynamite',
+} as const satisfies Record<ShopItem, string>;
+
 export const SHOP_ITEM_IDS = Object.keys(shopItems) as ShopItem[];
 
 export const REPAIR_ITEM_IDS = SHOP_ITEM_IDS.filter(

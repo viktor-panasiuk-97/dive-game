@@ -21,8 +21,8 @@ type ButtonProps = {
   changesCredits?: boolean;
   /** `filled` is for light backgrounds. */
   variant?: 'outline' | 'filled';
-  /** `compact` is only narrower, `small` sits in the bottom right corner of its row, `square` holds a single sign, `thin` is a low `small`, for rows of 48 dp or more. */
-  size?: 'regular' | 'compact' | 'small' | 'thin' | 'square';
+  /** `compact` is only narrower, `small` sits in the bottom right corner of its row, `thin` is a low `small`, for rows of 48 dp or more. */
+  size?: 'regular' | 'compact' | 'small' | 'thin';
   /** Makes the button a tab, outlined while `true`. */
   selected?: boolean;
 };
@@ -57,7 +57,6 @@ export function Button({
         size === 'compact' && styles.compact,
         size === 'small' && styles.small,
         size === 'thin' && styles.thin,
-        size === 'square' && styles.square,
         selected !== undefined && styles.tab,
         selected && styles.selected,
         selected === false && styles.unselected,
@@ -107,12 +106,6 @@ const styles = StyleSheet.create({
     minWidth: 0,
     paddingVertical: 4, // dp
     paddingHorizontal: 14, // dp
-  },
-  square: {
-    minWidth: 48, // dp
-    minHeight: 48, // dp
-    paddingVertical: 0,
-    paddingHorizontal: 0,
   },
   tab: {
     paddingHorizontal: 14, // dp

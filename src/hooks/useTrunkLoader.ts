@@ -3,7 +3,7 @@ import { useInventoryStore } from '@/store';
 import { getBoatConfig } from '@/utils/getBoatConfig';
 import { getItemsWeight } from '@/utils/getItemsWeight';
 
-/** Items in the inventory and in the selected boat's trunk, and moving them one by one. */
+/** Items in the inventory and in the selected boat's trunk, and moving them between the two. */
 export function useTrunkLoader() {
   const boat = useInventoryStore((state) => state.selectedBoat);
   const boatUpgrades = useInventoryStore((state) => state.boatUpgrades[boat]);
@@ -28,5 +28,15 @@ export function useTrunkLoader() {
     })),
     loadItem: (item: ShopItem) => loadItem(boat, item),
     unloadItem: (item: ShopItem) => unloadItem(boat, item),
+    /** How many of the items can go to the other side. */
+    movableCount: (item: ShopItem, from: 'inventory' | 'trunk') => {
+      if (from === 'trunk') return loaded?.[item] ?? 0;
+
+      const fitting = Math.floor((capacity - load) / SHOP_ITEMS[item].weight);
+
+      return Math.max(0, Math.min(items[item] ?? 0, fitting));
+    },
+    moveItems: (item: ShopItem, from: 'inventory' | 'trunk', count: number) =>
+      (from === 'inventory' ? loadItem : unloadItem)(boat, item, count),
   };
 }

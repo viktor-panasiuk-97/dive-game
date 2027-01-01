@@ -4,15 +4,11 @@ import { StyleSheet, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { PriceTag } from '@/components/PriceTag';
 import { ProductCard } from '@/components/ProductCard';
-import { SHOP_ITEMS, type ShopItem } from '@/constants/shopItems';
+import { QuantitySelector } from '@/components/QuantitySelector';
+import { ITEM_SPRITES, SHOP_ITEMS, type ShopItem } from '@/constants/shopItems';
 import { useBuyItem } from '@/hooks/useBuyItem';
-import { QuantityInput } from './QuantityInput';
 
-const ITEM_SPRITES = {
-  radarRepairBox: 'itemsRadarRepairBox',
-  burrRepairBox: 'itemsBurrRepairBox',
-  dynamite: 'itemsDynamite',
-} as const;
+const MAX_QUANTITY = 999;
 
 type ShopItemCardProps = {
   item: ShopItem;
@@ -34,7 +30,12 @@ export function ShopItemCard({ item }: ShopItemCardProps) {
       stats={stats}
     >
       <View style={styles.purchase}>
-        <QuantityInput label={t('shop.quantity')} value={quantity} onChange={changeQuantity} />
+        <QuantitySelector
+          value={quantity}
+          max={MAX_QUANTITY}
+          accessibilityLabel={t('shop.quantity')}
+          onChange={changeQuantity}
+        />
         <PriceTag
           text={t('shop.total', { value: total })}
           accessibilityLabel={t('shop.totalLabel', { value: total })}
@@ -58,6 +59,7 @@ const styles = StyleSheet.create({
   purchase: {
     alignItems: 'center',
     gap: 4, // dp
+    marginTop: 8, // dp
   },
   buy: {
     flexDirection: 'row',

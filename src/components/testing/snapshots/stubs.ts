@@ -21,6 +21,8 @@ const REANIMATED = `${ANY}
   const Animated = { Image, ScrollView, Text, View, createAnimatedComponent: (component) => component };
   const exports = {
     __esModule: true,
+    // ES module packages get the whole module as the default export
+    ...Animated,
     default: Animated,
     useSharedValue: (value) => React.useState(() => ({ value }))[0],
     useDerivedValue: (update) => ({ value: update() }),

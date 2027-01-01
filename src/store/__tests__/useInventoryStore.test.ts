@@ -19,6 +19,26 @@ describe('dynamite in the inventory', () => {
     expect(state().boatItems.minnow?.dynamite).toBe(1);
   });
 
+  it('is moved in a stack both ways', () => {
+    state().addItems('dynamite', 5);
+
+    state().loadItem('minnow', 'dynamite', 4);
+    state().unloadItem('minnow', 'dynamite', 3);
+
+    expect(state().items.dynamite).toBe(4);
+    expect(state().boatItems.minnow?.dynamite).toBe(1);
+  });
+
+  it('is not moved when the stack is bigger than what there is', () => {
+    state().addItems('dynamite', 2);
+
+    state().loadItem('minnow', 'dynamite', 3);
+    state().unloadItem('minnow', 'dynamite', 1);
+
+    expect(state().items.dynamite).toBe(2);
+    expect(state().boatItems).toEqual({});
+  });
+
   it('is not loaded without any in the store', () => {
     state().loadItem('minnow', 'dynamite');
 

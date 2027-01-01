@@ -3,14 +3,22 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 type ItemColumnProps = {
   title: string;
+  /** Lets a dragged card leave the column. */
+  dragging?: boolean;
   children: ReactNode;
 };
 
-export function ItemColumn({ title, children }: ItemColumnProps) {
+export function ItemColumn({ title, dragging, children }: ItemColumnProps) {
   return (
     <View style={styles.root}>
       <Text style={styles.title}>{title}</Text>
-      <ScrollView contentContainerStyle={styles.content}>{children}</ScrollView>
+      <ScrollView
+        style={dragging && styles.unclipped}
+        contentContainerStyle={styles.content}
+        scrollEnabled={!dragging}
+      >
+        {children}
+      </ScrollView>
     </View>
   );
 }
@@ -19,6 +27,9 @@ const styles = StyleSheet.create({
   root: {
     width: 300, // dp
     gap: 8, // dp
+  },
+  unclipped: {
+    overflow: 'visible',
   },
   title: {
     fontSize: 20,

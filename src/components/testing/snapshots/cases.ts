@@ -23,6 +23,7 @@ export const SNAPSHOT_CASES = {
   'inventory-submarines': {},
   'inventory-boats': { press: ['shop.tabs.boats'] },
   'inventory-items': { press: ['shop.tabs.items'] },
+  'move-amount': {},
   'upgrade-submarine': {},
   'upgrade-submarine-maxed': {},
   'upgrade-boat': {},

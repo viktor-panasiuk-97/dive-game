@@ -22,8 +22,8 @@ type InventoryState = {
   addItems: (item: ShopItem, count: number) => void;
   /** Items moved from `items` into each boat's trunk. */
   boatItems: Partial<Record<Boat, Partial<Record<ShopItem, number>>>>;
-  loadItem: (boat: Boat, item: ShopItem) => void;
-  unloadItem: (boat: Boat, item: ShopItem) => void;
+  loadItem: (boat: Boat, item: ShopItem, count?: number) => void;
+  unloadItem: (boat: Boat, item: ShopItem, count?: number) => void;
   /** Replaces the boat's trunk with what is left in it after a dive. */
   setBoatItems: (boat: Boat, items: Partial<Record<ShopItem, number>>) => void;
   addBoat: (boat: Boat) => void;
@@ -34,12 +34,12 @@ type InventoryState = {
   upgradeBoatModule: (boat: Boat, module: BoatModule) => void;
 };
 
-/** Moves one item into the boat's trunk, or out of it with `step` -1. */
+/** Moves `step` items into the boat's trunk, or out of it when negative. */
 function moveItem(
   { items, boatItems }: InventoryState,
   boat: Boat,
   item: ShopItem,
-  step: 1 | -1,
+  step: number,
 ): Partial<InventoryState> {
   const stored = (items[item] ?? 0) - step;
   const loaded = (boatItems[boat]?.[item] ?? 0) + step;
@@ -63,8 +63,8 @@ export const useInventoryStore = create<InventoryState>()(
       boatUpgrades: {},
       items: {},
       boatItems: {},
-      loadItem: (boat, item) => set((state) => moveItem(state, boat, item, 1)),
-      unloadItem: (boat, item) => set((state) => moveItem(state, boat, item, -1)),
+      loadItem: (boat, item, count = 1) => set((state) => moveItem(state, boat, item, count)),
+      unloadItem: (boat, item, count = 1) => set((state) => moveItem(state, boat, item, -count)),
       setBoatItems: (boat, items) =>
         set((state) => ({ boatItems: { ...state.boatItems, [boat]: items } })),
       addItems: (item, count) =>
