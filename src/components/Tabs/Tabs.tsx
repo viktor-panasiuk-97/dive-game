@@ -4,9 +4,6 @@ import { Button } from '@/components/Button';
 import { IntroTarget } from '@/components/IntroTarget';
 import { INTRO_STEPS, type IntroPath } from '@/constants/introSteps';
 
-/** More tabs than this are drawn narrower to fit next to the back button. */
-const MAX_WIDE_TABS = 3;
-
 type TabsProps<T extends string> = {
   options: { value: T; label: string }[];
   value: T;
@@ -26,7 +23,7 @@ export function Tabs<T extends string>({ options, value, onChange, introPath }: 
             selected={option.value === value}
             onPress={() => onChange(option.value)}
             variant="filled"
-            size={options.length > MAX_WIDE_TABS ? 'compact' : 'regular'}
+            size="small"
           />
         );
         const step = INTRO_STEPS.find(
@@ -50,5 +47,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     zIndex: 1, // the tour arrow hangs over the content below
     gap: 8, // dp
+    // Room for the small button's hit slop, which can't leave its parent.
+    marginTop: -8, // dp
+    paddingTop: 8, // dp
   },
 });

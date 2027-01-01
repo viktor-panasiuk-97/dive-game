@@ -1,33 +1,42 @@
-import { useTranslation } from 'react-i18next';
-
-import type en from '@/i18n/locales/en.json';
-import type { Submarine } from '@/constants/submarines';
-import type { UpgradeModule } from '@/constants/upgrades';
+import { SUBMARINE_IDS, type Submarine } from '@/constants/submarines';
+import { UPGRADE_MODULES, type UpgradeModule } from '@/constants/upgrades';
 import { getEnginePower } from '@/utils/getEnginePower';
 import { getSubmarineModules } from '@/utils/getSubmarineModules';
+import { useProductStat } from './useProductStat';
+
+const MAX_LEVELS = Object.fromEntries(UPGRADE_MODULES.map((module) => [module, Infinity]));
+const MAXED_SUBMARINES = SUBMARINE_IDS.map((submarine) =>
+  getSubmarineModules(submarine, MAX_LEVELS),
+);
+
+type Modules = ReturnType<typeof getSubmarineModules>;
 
 /** Labels and values describing the submarine with the upgrade levels applied. */
 export function useSubmarineStats(
   submarine: Submarine,
   levels?: Partial<Record<UpgradeModule, number>>,
+  showUpgrades = false,
 ) {
-  const { t } = useTranslation();
+  const productStat = useProductStat();
+  const bought = getSubmarineModules(submarine);
   const modules = getSubmarineModules(submarine, levels);
 
-  const stat = (key: keyof typeof en.shop.statValues, values: Record<string, number>) => ({
-    label: t(`shop.stats.${key}`),
-    value: t(`shop.statValues.${key}`, values),
-  });
+  const stat = (key: Parameters<typeof productStat>[0], read: (from: Modules) => number) =>
+    productStat(key, {
+      base: read(bought),
+      total: read(modules),
+      max: showUpgrades ? Math.max(...MAXED_SUBMARINES.map(read)) : undefined,
+    });
 
   return [
-    stat('engine', { value: getEnginePower(modules.engine) }),
-    stat('health', { value: modules.body }),
-    stat('depth', { value: modules.maxDepth }),
-    stat('gasoline', { value: modules.gasoline }),
-    stat('air', { value: modules.air }),
-    stat('trunk', { value: modules.trunk }),
-    stat('drillSpeed', { value: modules.drill }),
-    stat('burrHardness', { value: modules.burr }),
-    stat('radar', { value: modules.radar }),
+    stat('engine', ({ engine }) => getEnginePower(engine)),
+    stat('health', ({ body }) => body),
+    stat('depth', ({ maxDepth }) => maxDepth),
+    stat('gasoline', ({ gasoline }) => gasoline),
+    stat('air', ({ air }) => air),
+    stat('trunk', ({ trunk }) => trunk),
+    stat('drillSpeed', ({ drill }) => drill),
+    stat('burrHardness', ({ burr }) => burr),
+    stat('radar', ({ radar }) => radar),
   ];
 }

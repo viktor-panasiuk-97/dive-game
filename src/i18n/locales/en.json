@@ -227,7 +227,8 @@
       "burrHardness": "{{value}}",
       "gasolineRefill": "{{value}} L/s",
       "airRefill": "{{value}} kg/s",
-      "unload": "{{value}} kg / {{seconds}} s",
+      "unload": "{{value}} kg",
+      "unloadInterval": "/ {{seconds}} s",
       "radar": "{{value}} m",
       "health": "{{value}}",
       "depth": "{{value}} m"

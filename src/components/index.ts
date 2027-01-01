@@ -56,6 +56,7 @@ export { ModuleIcons } from './ModuleIcons';
 export { WarningBanner } from './WarningBanner';
 export { BurrOverheatWarning } from './BurrOverheatWarning';
 export { PlusSign } from './PlusSign';
+export { UpgradeButton } from './UpgradeButton';
 export { ValueChange } from './ValueChange';
 export { UpgradeProgress } from './UpgradeProgress';
 export { ShopItemCard } from './ShopItemCard';

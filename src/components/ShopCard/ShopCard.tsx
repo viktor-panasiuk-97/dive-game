@@ -5,13 +5,14 @@ import { StyleSheet, Text } from 'react-native';
 import { Button } from '@/components/Button';
 import { ProductCard } from '@/components/ProductCard';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
+import type { ProductStat } from '@/hooks/useProductStat';
 import { useProfileStore } from '@/store';
 
 type ShopCardProps = {
   name: string;
   price: number; // credits
   sprite: keyof typeof SPRITE_SOURCES;
-  stats: { label: string; value: string }[];
+  stats: ProductStat[];
   owned: boolean;
   onBuy: () => void;
   /** Drawn centered over the image. */

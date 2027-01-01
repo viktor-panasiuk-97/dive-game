@@ -6,13 +6,15 @@ import { Card } from '@/components/Card';
 import { Checkbox } from '@/components/Checkbox';
 import { PriceTag } from '@/components/PriceTag';
 import { StatRow } from '@/components/StatRow';
+import { UpgradeButton } from '@/components/UpgradeButton';
 import { SPRITE_SOURCES } from '@/game/spriteSources';
 import { useClickSound } from '@/hooks/useClickSound';
+import type { ProductStat } from '@/hooks/useProductStat';
 
 type ProductCardProps = {
   name: string;
   sprite: keyof typeof SPRITE_SOURCES;
-  stats: { label: string; value: string }[];
+  stats: ProductStat[];
   /** Makes the card selectable. */
   selection?: {
     selected: boolean;
@@ -24,6 +26,8 @@ type ProductCardProps = {
   description?: string;
   /** Drawn centered over the image. */
   overlay?: ReactNode;
+  /** Shows the upgrade button in the top left corner. */
+  onUpgrade?: () => void;
   /** Controls under the stats. */
   children?: ReactNode;
 };
@@ -36,6 +40,7 @@ export function ProductCard({
   price,
   description,
   overlay,
+  onUpgrade,
   children,
 }: ProductCardProps) {
   const { t } = useTranslation();
@@ -56,8 +61,8 @@ export function ProductCard({
         />
       )}
       {description && <Text style={styles.description}>{description}</Text>}
-      {stats.map(({ label, value }) => (
-        <StatRow key={label} label={label} value={value} />
+      {stats.map((stat) => (
+        <StatRow key={stat.label} {...stat} />
       ))}
     </>
   );
@@ -76,7 +81,12 @@ export function ProductCard({
       ) : (
         <View style={styles.info}>{info}</View>
       )}
-      <View style={styles.actions}>{children}</View>
+      {children && <View style={styles.actions}>{children}</View>}
+      {onUpgrade && (
+        <View style={styles.upgrade}>
+          <UpgradeButton onPress={onUpgrade} />
+        </View>
+      )}
       {selection?.showCheckbox && (
         <View style={styles.checkbox}>
           <Checkbox
@@ -110,6 +120,13 @@ const styles = StyleSheet.create({
     marginTop: -8, // dp
     paddingTop: 8, // dp
   },
+  upgrade: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    // Room for the button's hit slop, which can't leave its parent.
+    padding: 8, // dp
+  },
   checkbox: {
     position: 'absolute',
     top: 8, // dp
@@ -134,7 +151,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   name: {
-    fontSize: 22,
+    fontSize: 18,
     fontWeight: 'bold',
     textAlign: 'center',
     color: '#ffffff',

@@ -115,6 +115,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 0,
   },
   tab: {
+    paddingHorizontal: 14, // dp
     borderBottomWidth: 2, // dp
     borderColor: 'transparent',
   },
