@@ -4,6 +4,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Card } from '@/components/Card';
 import { Checkbox } from '@/components/Checkbox';
+import { ConditionBar } from '@/components/ConditionBar';
 import { PriceTag } from '@/components/PriceTag';
 import { StatRow } from '@/components/StatRow';
 import { UpgradeButton } from '@/components/UpgradeButton';
@@ -28,6 +29,10 @@ type ProductCardProps = {
   overlay?: ReactNode;
   /** Shows the upgrade button in the top left corner. */
   onUpgrade?: () => void;
+  /** Drawn next to the upgrade button. */
+  corner?: ReactNode;
+  /** Hull share left, shown as a line at the top. */
+  condition?: number; // 0–1
   /** Controls under the stats. */
   children?: ReactNode;
 };
@@ -41,6 +46,8 @@ export function ProductCard({
   description,
   overlay,
   onUpgrade,
+  corner,
+  condition,
   children,
 }: ProductCardProps) {
   const { t } = useTranslation();
@@ -69,6 +76,7 @@ export function ProductCard({
 
   return (
     <Card style={[styles.root, selected && styles.selected]}>
+      {condition !== undefined && <ConditionBar condition={condition} />}
       {selection ? (
         <Pressable
           accessibilityRole="button"
@@ -85,6 +93,7 @@ export function ProductCard({
       {onUpgrade && (
         <View style={styles.upgrade}>
           <UpgradeButton onPress={onUpgrade} />
+          {corner}
         </View>
       )}
       {selection?.showCheckbox && (
@@ -124,6 +133,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     left: 0,
+    flexDirection: 'row',
+    gap: 8, // dp
     // Room for the button's hit slop, which can't leave its parent.
     padding: 8, // dp
   },

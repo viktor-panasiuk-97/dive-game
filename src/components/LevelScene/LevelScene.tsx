@@ -8,6 +8,7 @@ import { DiveTutorial } from '@/components/DiveTutorial';
 import { GameOverModal } from '@/components/GameOverModal';
 import { LeaveModal } from '@/components/LeaveModal';
 import { Loader } from '@/components/Loader';
+import { MechanicModal } from '@/components/MechanicModal';
 import { SPRITE_QUALITY } from '@/constants/graphicsQuality';
 import { type LevelId, LEVELS } from '@/constants/levels';
 import { GAME_RENDERER } from '@/game/renderer';
@@ -19,6 +20,7 @@ import { useGameOver } from '@/hooks/useGameOver';
 import { useGameSave } from '@/hooks/useGameSave';
 import { useLevelLoop } from '@/hooks/useLevelLoop';
 import { useLevelSounds } from '@/hooks/useLevelSounds';
+import { useMechanic } from '@/hooks/useMechanic';
 import { useSceneLoader } from '@/hooks/useSceneLoader';
 import { useSuffocationVibration } from '@/hooks/useSuffocationVibration';
 import { useSettingsStore } from '@/store';
@@ -53,9 +55,11 @@ export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
   const { systems, running, showsGameOver } = useGameOver(loop);
   const { save, endSave } = useGameSave(loop, boat);
 
+  const mechanic = useMechanic();
+
   const restart = () => {
     save();
-    onRestart();
+    mechanic.request(levelId, onRestart);
   };
 
   return (
@@ -98,7 +102,8 @@ export function LevelScene({ levelId, children, onRestart }: LevelSceneProps) {
           isIntroDone={tutorial.isLast}
         />
       )}
-      {showsGameOver && (
+      {mechanic.asks && <MechanicModal mechanic={mechanic} />}
+      {showsGameOver && !mechanic.asks && (
         <GameOverModal price={LEVELS[levelId].price} onRestart={restart} hidden={showsLoader} />
       )}
       {showsLoader && <Loader />}

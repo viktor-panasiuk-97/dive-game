@@ -54,6 +54,7 @@ export function useLevelLoop(levelId: LevelId) {
         submarine: submarineId,
         modules: getSubmarineModules(submarineId, upgrades),
         items: items ?? {},
+        condition: isIntro ? undefined : inventory.conditions[submarineId],
       });
 
       if (snapshot) mutateResumeSnapshot(entities, snapshot);

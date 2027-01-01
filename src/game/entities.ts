@@ -203,6 +203,8 @@ type GameEntitiesOptions = {
   submarine: Submarine;
   modules: GameEntities['modules'];
   items: GameEntities['boat']['items'];
+  /** Hull share the submarine starts with. */
+  condition?: number;
 };
 
 /** Entities at the start of a level. */
@@ -214,6 +216,7 @@ export function createGameEntities({
   submarine,
   modules,
   items,
+  condition = 1,
 }: GameEntitiesOptions): GameEntities {
   const level = extractFish(map, Math.random);
   const fish = level.fish.map(createFish);
@@ -275,7 +278,7 @@ export function createGameEntities({
     strandedTime: 0,
     wrecked: false,
     overloaded: false,
-    health: modules.body,
+    health: Math.round(modules.body * condition),
     burrHealth: MODULE_HEALTH_CAPACITY,
     burrHeat: 0,
     burrWasOverheated: false,

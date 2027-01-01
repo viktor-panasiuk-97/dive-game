@@ -5,6 +5,7 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import type { Boat } from '@/constants/boats';
 import { INTRO_LEVEL } from '@/constants/levels';
+import { FREE_CONDITION } from '@/constants/repair';
 import type { GameEntities } from '@/game/entities';
 import { createSnapshot } from '@/game/snapshot';
 import { useInventoryStore, useSaveStore } from '@/store';
@@ -17,13 +18,21 @@ import { isGameOver } from '@/utils/isGameOver';
  */
 export function useGameSave(loop: GameLoop<GameEntities>, boat: Boat) {
   const endedRef = useRef(false);
+  // So closing the level doesn't overwrite a repair paid for a restart.
+  const savedHealthRef = useRef<number>(undefined);
 
   const save = useCallback(() => {
     if (loop.entities.levelId === INTRO_LEVEL) return;
 
     const { snapshots, setSnapshot, clearSnapshot } = useSaveStore.getState();
-    const { boatItems, setBoatItems } = useInventoryStore.getState();
-    const { items } = loop.entities.boat;
+    const { boatItems, setBoatItems, setCondition } = useInventoryStore.getState();
+    const { health, modules, submarine, boat: diveBoat } = loop.entities;
+    const { items } = diveBoat;
+
+    if (savedHealthRef.current !== health) {
+      savedHealthRef.current = health;
+      setCondition(submarine.id, Math.max(FREE_CONDITION, health / modules.body));
+    }
 
     if (boatItems[boat] !== items) setBoatItems(boat, items);
 

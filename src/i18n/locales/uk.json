@@ -121,6 +121,13 @@
     "discard": "Нове занурення",
     "confirm": "Продовжити"
   },
+  "mechanic": {
+    "title": "Механік",
+    "condition": "Корпус: {{percent}}%",
+    "skip": "Пірнути",
+    "repair": "Ремонт: {{price}}",
+    "repairLabel": "Ремонт за кредити: {{price}}"
+  },
   "leaveModal": {
     "title": "Завершити експедицію?",
     "message": "Увесь вантаж буде продано за кредити.",

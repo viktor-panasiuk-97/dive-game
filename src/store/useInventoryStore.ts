@@ -17,6 +17,9 @@ type InventoryState = {
   upgrades: Partial<Record<Submarine, Partial<Record<UpgradeModule, number>>>>;
   /** Upgrade level of each boat module, 0 if absent. */
   boatUpgrades: Partial<Record<Boat, Partial<Record<BoatModule, number>>>>;
+  /** Hull share left of each submarine, full if absent. */
+  conditions: Partial<Record<Submarine, number>>;
+  setCondition: (submarine: Submarine, condition: number) => void;
   /** Owned count of each shop item, 0 if absent. */
   items: Partial<Record<ShopItem, number>>;
   addItems: (item: ShopItem, count: number) => void;
@@ -61,8 +64,11 @@ export const useInventoryStore = create<InventoryState>()(
       selectedSubmarine: 'shrimp',
       upgrades: {},
       boatUpgrades: {},
+      conditions: {},
       items: {},
       boatItems: {},
+      setCondition: (submarine, condition) =>
+        set((state) => ({ conditions: { ...state.conditions, [submarine]: condition } })),
       loadItem: (boat, item, count = 1) => set((state) => moveItem(state, boat, item, count)),
       unloadItem: (boat, item, count = 1) => set((state) => moveItem(state, boat, item, -count)),
       setBoatItems: (boat, items) =>
@@ -104,6 +110,7 @@ export const useInventoryStore = create<InventoryState>()(
         selectedSubmarine: state.selectedSubmarine,
         upgrades: state.upgrades,
         boatUpgrades: state.boatUpgrades,
+        conditions: state.conditions,
         items: state.items,
         boatItems: state.boatItems,
       }),

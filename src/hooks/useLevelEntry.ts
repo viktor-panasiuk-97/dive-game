@@ -39,5 +39,5 @@ export function useLevelEntry() {
     router.replace({ pathname: '/game', params: { level: levelId } });
   };
 
-  return { canEnter, enter };
+  return { canEnter, enter, cargoValue };
 }

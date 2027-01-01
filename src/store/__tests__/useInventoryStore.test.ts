@@ -45,3 +45,15 @@ describe('dynamite in the inventory', () => {
     expect(state().boatItems).toEqual({});
   });
 });
+
+describe('submarine condition', () => {
+  beforeEach(() => useInventoryStore.setState({ conditions: {} }));
+
+  it('is kept for each submarine apart', () => {
+    state().setCondition('shrimp', 0.5);
+    state().setCondition('manta', 0.8);
+    state().setCondition('shrimp', 1);
+
+    expect(state().conditions).toEqual({ shrimp: 1, manta: 0.8 });
+  });
+});

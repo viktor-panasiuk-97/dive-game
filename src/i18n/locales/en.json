@@ -121,6 +121,13 @@
     "discard": "New dive",
     "confirm": "Continue"
   },
+  "mechanic": {
+    "title": "Mechanic",
+    "condition": "Hull: {{percent}}%",
+    "skip": "Dive",
+    "repair": "Repair: {{price}}",
+    "repairLabel": "Repair for credits: {{price}}"
+  },
   "leaveModal": {
     "title": "Leave the expedition?",
     "message": "All cargo will be sold for credits.",
