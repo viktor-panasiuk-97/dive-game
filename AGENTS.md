@@ -13,7 +13,7 @@ This is an Expo/React Native mobile application. Prioritize mobile-first pattern
 - Never edit the engine in `node_modules`: change it in its repo, release a version, then update it here.
 - The engine holds only code reusable by any game unchanged. Game concepts, design values, stores and i18n live here and reach it through props, parameters or callbacks.
 - i18n: `i18next` + `react-i18next`, locales `src/i18n/locales` (en, uk), device language.
-- Tests: Jest (`jest-expo`), guide in `docs/testing.md`.
+- Tests: Jest (`jest-expo`), guide in `docs/testing.md`; UI screenshots: `npm run test:snapshots`.
 
 ## Conventions
 
