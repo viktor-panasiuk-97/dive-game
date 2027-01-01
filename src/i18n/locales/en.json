@@ -76,6 +76,7 @@
     "free": "Free",
     "price": "Dive: {{value}}",
     "priceLabel": "Dive price in credits: {{value}}",
+    "rarity": { "popular": "Popular", "rare": "Rare", "veryRare": "Very rare" },
     "level_1": {
       "name": "Sandy Shelf",
       "description": "Sand over soft soil. Easy to drill, with coal, metals and a little gold deeper down."

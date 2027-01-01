@@ -46,7 +46,7 @@ export function LevelCard({ levelId, affordable, onEnter }: LevelCardProps) {
 
 const styles = StyleSheet.create({
   root: {
-    width: 240, // dp
+    width: 318, // dp
     padding: 12, // dp
     alignItems: 'center',
     gap: 6, // dp

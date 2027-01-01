@@ -17,11 +17,13 @@ type GuideEntryProps = {
   stats: (string | { text: string; accessibilityLabel: string })[];
   /** Shown under the texts. */
   children?: ReactNode;
+  /** For overlays, so nothing behind shows through. */
+  solid?: boolean;
 };
 
-export function GuideEntry({ icon, name, description, stats, children }: GuideEntryProps) {
+export function GuideEntry({ icon, name, description, stats, children, solid }: GuideEntryProps) {
   return (
-    <Card style={styles.root}>
+    <Card style={styles.root} solid={solid}>
       <FittedSprite icon={icon} size={ICON_SIZE} />
       <View style={styles.info}>
         <Text style={styles.name}>{name}</Text>
