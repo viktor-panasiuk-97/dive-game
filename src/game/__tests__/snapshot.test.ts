@@ -1,5 +1,5 @@
 import { LEVEL_CHARS } from '@/game/chars';
-import { createGameEntities } from '@/game/entities';
+import { createGameEntities, SHIELD_CAPACITY } from '@/game/entities';
 import { createSnapshot, type GameSnapshot, mutateResumeSnapshot } from '@/game/snapshot';
 import { getBoatConfig } from '@/utils/getBoatConfig';
 import { getGroundRows } from '@/utils/getGroundRows';
@@ -42,5 +42,27 @@ describe('dynamite in a saved dive', () => {
     mutateResumeSnapshot(resumed, snapshot as GameSnapshot);
 
     expect(resumed.dynamites).toEqual([]);
+  });
+});
+
+describe('shield in a saved dive', () => {
+  it('is restored as it was left', () => {
+    const entities = createEntities();
+    entities.shield = 40;
+
+    const resumed = createEntities();
+    mutateResumeSnapshot(resumed, createSnapshot(entities, 'minnow'));
+
+    expect(resumed.shield).toBe(40);
+  });
+
+  it('is full in a save made before it', () => {
+    const snapshot: Partial<GameSnapshot> = createSnapshot(createEntities(), 'minnow');
+    delete snapshot.shield;
+
+    const resumed = createEntities();
+    mutateResumeSnapshot(resumed, snapshot as GameSnapshot);
+
+    expect(resumed.shield).toBe(SHIELD_CAPACITY);
   });
 });

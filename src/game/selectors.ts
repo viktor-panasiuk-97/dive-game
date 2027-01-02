@@ -8,7 +8,7 @@ import { getPercent } from '@/utils/getPercent';
 import { getTrunkLoad } from '@/utils/getTrunkLoad';
 import { hasCargoToUnload } from '@/utils/hasCargoToUnload';
 import { isGameOver } from '@/utils/isGameOver';
-import { type GameEntities, MODULE_HEALTH_CAPACITY } from './entities';
+import { type GameEntities, MODULE_HEALTH_CAPACITY, SHIELD_CAPACITY } from './entities';
 import { canRepair } from './repairModule';
 
 export const selectGasolinePercent = ({ entities }: GameLoop<GameEntities>) =>
@@ -19,6 +19,8 @@ export const selectCanReleaseAir = ({ entities }: GameLoop<GameEntities>) =>
   canReleaseAir(entities);
 export const selectHealthPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.health, entities.modules.body);
+export const selectShieldPercent = ({ entities }: GameLoop<GameEntities>) =>
+  getPercent(entities.shield, SHIELD_CAPACITY);
 export const selectBurrPercent = ({ entities }: GameLoop<GameEntities>) =>
   getPercent(entities.burrHealth, MODULE_HEALTH_CAPACITY);
 /** In steps of 5%, so the icon isn't redrawn on every frame. */

@@ -32,6 +32,7 @@ import type { getSubmarineModules } from '@/utils/getSubmarineModules';
 export const CELL_SIZE = 180; // world px
 export const SUBMARINE_SIZE = 190; // world px
 export const MODULE_HEALTH_CAPACITY = 100;
+export const SHIELD_CAPACITY = 100; // health points
 export const DAMAGE_IMMUNITY_DURATION = 1000; // ms
 export const FADE_DURATION = 250; // ms
 export const DYNAMITE_FUSE_DURATION = 3000; // ms
@@ -151,6 +152,8 @@ export type GameEntities = LoopEntities & {
   overloaded: boolean;
   /** Points left of `modules.body`. The game is over at 0. */
   health: number;
+  /** Damage the shield can still take instead of the hull. */
+  shield: number;
   /** Points left of `MODULE_HEALTH_CAPACITY`. The burr can't drill at 0. */
   burrHealth: number;
   /** 0 cold, 1 overheated: the burr wears out faster while it drills like that. */
@@ -279,6 +282,7 @@ export function createGameEntities({
     wrecked: false,
     overloaded: false,
     health: Math.round(modules.body * condition),
+    shield: SHIELD_CAPACITY,
     burrHealth: MODULE_HEALTH_CAPACITY,
     burrHeat: 0,
     burrWasOverheated: false,

@@ -3,11 +3,19 @@ import type { GameSystem } from '@engine/loop/types';
 
 import { DAMAGE_IMMUNITY_DURATION, type GameEntities } from '@/game/entities';
 
-/** Takes health unless the submarine is still immortal after the last hit. Returns whether it did. */
+/** Takes the damage from the shield first and the rest from the hull. */
+export function mutateApplyDamage(entities: GameEntities, amount: number) {
+  const absorbed = Math.min(entities.shield, amount);
+
+  entities.shield -= absorbed;
+  entities.health = Math.max(0, entities.health - (amount - absorbed));
+}
+
+/** Damages the submarine unless the submarine is still immortal after the last hit. Returns whether it did. */
 export function mutateTakeDamage(entities: GameEntities, amount: number) {
   if (entities.immunityTime > 0) return false;
 
-  entities.health = Math.max(0, entities.health - amount);
+  mutateApplyDamage(entities, amount);
   entities.immunityTime = DAMAGE_IMMUNITY_DURATION;
 
   return true;

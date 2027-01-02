@@ -125,6 +125,7 @@ describe('explosion', () => {
     const entities = createEntities();
     entities.submarine.x = 5 * CELL_SIZE;
     entities.submarine.y = 5 * CELL_SIZE;
+    entities.shield = 0;
     const { health } = entities;
 
     mutateExplode(entities, 4, 4);

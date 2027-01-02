@@ -12,13 +12,14 @@ type ModuleIconProps = {
   Glyph: ComponentType<{ color: string }>;
   progress: number; // 0–1
   isDisabled: boolean;
+  color?: string; // of the ring
   isBlinking?: boolean;
   background?: ReactNode;
 };
 
-export function ModuleIcon({ Glyph, isDisabled, ...ring }: ModuleIconProps) {
+export function ModuleIcon({ Glyph, isDisabled, color = RING_COLOR, ...ring }: ModuleIconProps) {
   return (
-    <RingIcon {...ring} isDisabled={isDisabled} color={RING_COLOR} scale={SCALE}>
+    <RingIcon {...ring} isDisabled={isDisabled} color={color} scale={SCALE}>
       <ModuleGlyph Glyph={Glyph} isDisabled={isDisabled} />
     </RingIcon>
   );

@@ -11,6 +11,7 @@ import { getSteering } from '@/utils/getSteering';
 import { isOnBottom } from '@/utils/isOnBottom';
 import { isSinkingFast } from '@/utils/isSinkingFast';
 import { createSheet } from './sheet';
+import { drawShieldBubble } from './shieldBubble';
 import type { WorldObject } from './worldObject';
 
 const FRAME_SIZE = 200; // sheet px
@@ -158,6 +159,8 @@ export const SUBMARINE_OBJECT: WorldObject = {
       }
 
       canvas.restore();
+
+      if (entities.shield > 0) drawShieldBubble(canvas, centerX, centerY, now);
 
       if (isFading) canvas.restore();
     };

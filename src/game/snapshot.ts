@@ -1,7 +1,7 @@
 import type { Boat } from '@/constants/boats';
 import type { LevelId } from '@/constants/levels';
 import type { Submarine } from '@/constants/submarines';
-import { FADE_DURATION, type GameEntities } from './entities';
+import { FADE_DURATION, type GameEntities, SHIELD_CAPACITY } from './entities';
 import type { Fish, Heap, OilDrop, OilSpill, Point, Side, TimedCell } from './entityTypes';
 import { createFishGrid } from './fishGrid';
 import { createHeapGrid } from './heapGrid';
@@ -41,6 +41,7 @@ export type GameSnapshot = PlainValues & {
   airBlowTime: number; // ms
   strandedTime: number; // ms
   health: number;
+  shield: number;
   trunk: GameEntities['trunk'];
   boatGasoline: number; // L
   boatAir: number; // kg
@@ -72,6 +73,7 @@ export function createSnapshot(entities: GameEntities, boatId: Boat): GameSnapsh
     airBlowTime: entities.airBlowTime,
     strandedTime: entities.strandedTime,
     health: entities.health,
+    shield: entities.shield,
     trunk: { ...entities.trunk },
     boatGasoline: boat.gasoline,
     boatAir: boat.air,
@@ -98,6 +100,7 @@ export function mutateResumeSnapshot(entities: GameEntities, snapshot: GameSnaps
   entities.airBlowTime = snapshot.airBlowTime ?? 0;
   entities.strandedTime = snapshot.strandedTime ?? 0;
   entities.health = Math.min(modules.body, snapshot.health);
+  entities.shield = snapshot.shield ?? SHIELD_CAPACITY;
   entities.trunk = { ...snapshot.trunk };
   boat.gasoline = Math.min(boat.config.gasolineCapacity, snapshot.boatGasoline);
   boat.air = Math.min(boat.config.airCapacity, snapshot.boatAir);

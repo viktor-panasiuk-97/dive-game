@@ -5,7 +5,7 @@ import type { GameLoop } from '@engine/loop/createGameLoop';
 
 import type { GameEntities } from '@/game/entities';
 
-/** Vibrates lightly each time the lack of air, the overload or the oil takes health. */
+/** Vibrates lightly each time the lack of air, the overload or the oil damages the submarine. */
 export function useSuffocationVibration(loop: GameLoop<GameEntities>) {
   useEffect(() => {
     let count = loop.entities.suffocationCount;
